@@ -16,11 +16,11 @@ A read falls through the stack. It checks the browser first, then the CDN, then 
 
 ## Two kinds of cache in one stack
 
-What happens on the way back depends on which layer answered, because the stack runs two different mechanisms.
+On the way back, two different mechanisms decide what gets kept.
 
 The browser and the CDN are HTTP caches. HTTP (Hypertext Transfer Protocol) is the request and response protocol of the web. These caches store responses traveling back from the server, and only when the response's Cache-Control header allows it. A public response may be stored by any cache. A private one may be stored only by the reader's own browser. A no-store response is stored by nobody. The header's max-age field says how many seconds a stored copy stays fresh.
 
-Redis is owned by the application, not by the HTTP path. The app fills it after a database read and gives each entry its own TTL (time to live), the number of seconds before the entry expires. A Redis hit therefore puts nothing into the browser or the CDN. No fresh response traveled the HTTP path for them to store; the app answered from its own cache.
+Redis is owned by the application, not by the HTTP path. The app fills it after a database read and gives each entry its own TTL (time to live), the number of seconds before the entry expires. Redis plays no part in what the browser and the CDN keep. Whether the app answered from Redis or from the database, its reply travels back over HTTP as an ordinary response, and the browser and the CDN store it or not according to its Cache-Control header alone.
 
 ## Which layer may keep a copy
 
