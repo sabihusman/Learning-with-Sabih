@@ -81,6 +81,13 @@
   color: var(--ink);
 }
 
+/* Headings carry ids (rehype-slug), so links can jump to a section; the margin
+   keeps a jumped-to heading clear of the sticky top nav. */
+.prose h2,
+.prose h3 {
+  scroll-margin-top: 4.5rem;
+}
+
 .prose h3 {
   font-size: 1em;
   font-weight: 600;
