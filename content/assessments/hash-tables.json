@@ -1,0 +1,81 @@
+{
+  "topic": "hash-tables",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ht-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, `fox` sits in bucket 11 of a 14-bucket table. The table then doubles to 28 buckets and rehashes. Which buckets could `fox` end up in?",
+      "options": [
+        "Bucket 11 or bucket 25, depending on its sum mod 28",
+        "Bucket 22 only, since doubling doubles each bucket number",
+        "Bucket 11 only, since a placed key keeps its bucket number",
+        "Any of the 28 buckets, since rehashing starts over from the sum"
+      ],
+      "answer": 0,
+      "explanation": "The key's sum does not change, so its remainder mod 28 is either its old remainder mod 14 or that plus 14: bucket 11 or 25. Rehashing does recompute the bucket from the sum, but the result is tied to the old remainder, so not every bucket is reachable.",
+      "section": "Where keys go when the table doubles"
+    },
+    {
+      "id": "ht-2",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "At 28 buckets, `dog` and `god` share bucket 6, and `owl` (sum 338) and `cod` (sum 310) share bucket 2. If the table doubled again to 56 buckets, which pairs would still share a bucket?",
+      "options": [
+        "Only dog and god, because only their sums are equal",
+        "Both pairs, because keys in one bucket move together",
+        "Neither pair, because doubling spreads colliding keys apart",
+        "Only owl and cod, because anagrams split in a large table"
+      ],
+      "answer": 0,
+      "explanation": "dog and god are anagrams with the same sum, so they get the same remainder at every table size. owl and cod share bucket 2 at 28 only because 338 and 310 differ by exactly 28; at 56 that difference no longer lines up, and owl stays in 2 while cod moves to 30.",
+      "section": "Why anagrams always collide"
+    },
+    {
+      "id": "ht-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Adding the eleven presets in order, the placements readout shows 2.00 per key after the first resize and 2.55 after the second. If the table kept doubling and you kept adding keys, what would happen to placements per key?",
+      "options": [
+        "It stays bounded by a constant, about 3, however many keys are added",
+        "It falls toward 1, because resizes become rare as the table grows",
+        "It grows with the number of keys, because each resize rehashes every key",
+        "It settles at exactly 2, because each key is placed once and rehashed once"
+      ],
+      "answer": 0,
+      "explanation": "Each resize rehashes every key present, but because the sizes double, the earlier resizes handled about half, a quarter, and so on of that many keys, so the total rehash work stays around 2n and placements per key stay near 3 at most. Rare resizes are not cheap ones: the latest resize is always the largest, which is why the average never drops toward 1.",
+      "section": "The cost of resizing"
+    },
+    {
+      "id": "ht-4",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "A classmate says hash table lookup is O(1) in every case, because the hash leads straight to the right bucket. Which correction matches the page?",
+      "options": [
+        "O(1) is the average for a reasonably empty table; if every key shares one bucket, lookup is O(n)",
+        "Lookup is O(1) in every case; only an insert that triggers a resize costs time proportional to n",
+        "Lookup is O(1) at any load factor, because chaining keeps every collided key in the right bucket",
+        "Lookup is O(1) only when the bucket count is prime, like the 7 buckets the figure starts with"
+      ],
+      "answer": 0,
+      "explanation": "The hash finds the bucket in constant time, but the lookup must then walk that bucket's chain, so a full or badly hashed table can make it walk through all n keys. Being in the right bucket is not the same as being found at once; the chain length is what the load factor and resizing keep small.",
+      "section": "Hash functions and buckets"
+    },
+    {
+      "id": "ht-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A different table uses the same 0.75 rule, but each resize adds 7 buckets instead of doubling (7, 14, 21, 28, and so on), and every resize still rehashes every key. As the number of keys grows large, what happens to placements per key?",
+      "options": [
+        "It keeps growing with the number of keys, since every few inserts trigger a full rehash",
+        "It matches the doubling table, since the resize trigger is still a load factor of 0.75",
+        "It falls toward 1, since each resize adds only a few buckets and so costs very little",
+        "It stays bounded, since each resize only moves the keys that land in a new bucket"
+      ],
+      "answer": 0,
+      "explanation": "Adding 7 buckets raises the resize threshold by only about 5 keys, so resizes keep coming every few inserts, and each one places every key again; the total work grows roughly with the square of the number of keys. The trigger alone does not bound the cost; the bound comes from the table growing in proportion to its size, and every key is placed again whether or not its bucket number changes.",
+      "section": "The cost of resizing"
+    }
+  ]
+}

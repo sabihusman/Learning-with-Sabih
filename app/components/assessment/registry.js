@@ -1,0 +1,15 @@
+// Topics with a live assessment. Each entry loads that topic's questions only when
+// its button is pressed (webpack splits every JSON file into its own chunk), so a
+// page never downloads another topic's questions. A topic that is not listed here
+// shows no button and keeps its static Summary and check block (decision D4).
+// scripts/validate-content.mjs fails the build if this list and the files in
+// content/assessments/ disagree.
+export const ASSESSMENTS = {
+  'gradient-descent': () => import('../../../content/assessments/gradient-descent.json'),
+  'hash-tables': () => import('../../../content/assessments/hash-tables.json'),
+  joins: () => import('../../../content/assessments/joins.json'),
+  'cap-theorem': () => import('../../../content/assessments/cap-theorem.json'),
+  encapsulation: () => import('../../../content/assessments/encapsulation.json'),
+}
+
+export const hasAssessment = (slug) => Object.prototype.hasOwnProperty.call(ASSESSMENTS, slug)

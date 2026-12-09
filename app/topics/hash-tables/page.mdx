@@ -52,15 +52,6 @@ The placements readout shows this bound in practice. Add the eleven presets in o
 
 The same basic idea, using a hash to decide where something goes, also scales up to spreading data across many servers.
 
-## Summary and check
+## Summary
 
 A hash table uses a hash function to turn a key into a bucket number, so a lookup goes straight to one bucket. Collisions are handled here by chaining, and the table doubles and rehashes when the load factor passes 0.75, which keeps chains short and the average cost per key constant. The demo's sum hash is a teaching device: it makes every pair of anagrams collide.
-
-Check: add cat, dog, owl, ant, hen and ram in that order, then finish the rehash. Which keys moved to a new bucket number, and where did they go?
-
-<details>
-<summary>Answer</summary>
-
-Only two of the six moved: hen from bucket 0 to 7, and ram from bucket 5 to 12. Each moved by 7, the old table size; the other four kept their bucket numbers.
-
-</details>

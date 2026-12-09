@@ -1,0 +1,81 @@
+{
+  "topic": "encapsulation",
+  "version": 1,
+  "questions": [
+    {
+      "id": "enc-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "While `balance` is a public field of `BankAccount`, which statement about the invariant (the balance never goes negative) is accurate?",
+      "options": [
+        "Any code can assign the field, so one sign error anywhere can break it.",
+        "The guard in `withdraw()` protects it, since every withdrawal is checked there.",
+        "Only deliberately malicious code can break it, since honest callers use `withdraw()`.",
+        "The compiler protects it, since a negative value cannot be assigned to `balance`."
+      ],
+      "answer": 0,
+      "explanation": "A public field can be written by any line in the program, so a typo, a sign error or a refund applied twice is enough to leave the account in an impossible state. The guard in `withdraw()` only runs when a caller chooses to call it; nothing forces outside code to go through it.",
+      "section": "An invariant the class must keep"
+    },
+    {
+      "id": "enc-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure's public mode the account starts at $100, and outside code runs `account.balance -= 40`, then `account.balance = -500`, then `account.balance -= 200`. What balance does the account end at?",
+      "options": [
+        "-$700",
+        "-$500",
+        "-$140",
+        "$60"
+      ],
+      "answer": 0,
+      "explanation": "The assignment replaces the $60 with -500 outright, and the last line subtracts 200 more, giving -$700. Answering -$500 assumes something refuses the third write, but a direct write to a public field passes through no check at all.",
+      "section": "Public field vs private field"
+    },
+    {
+      "id": "enc-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Once `balance` is private, where should the check that a withdrawal amount does not exceed the balance be written?",
+      "options": [
+        "Inside `withdraw()`, since every outside change to `balance` must pass through it.",
+        "In each caller, just before it calls `withdraw()`, so bad amounts never reach the account.",
+        "In the field declaration, since `private` makes the compiler check each assigned value.",
+        "In a separate checker that callers run on the account after each change they make."
+      ],
+      "answer": 0,
+      "explanation": "With the field private, `withdraw()` is the only door to the data, so a check placed there runs on every change and only the class has to get it right. Checks in each caller depend on every caller remembering them, and one forgetful caller breaks the rule.",
+      "section": "Who may touch the data"
+    },
+    {
+      "id": "enc-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "Suppose `balance` stays private but `withdraw()` loses its check and becomes just `balance -= amount`. Starting from $100, outside code tries `account.withdraw(40)`, then `account.balance = -500`, then `account.withdraw(200)`. Where does the balance end?",
+      "options": [
+        "-$140, because `withdraw(200)` now applies with nothing to refuse it",
+        "$60, because a private field cannot be pushed below zero",
+        "-$700, because without the check the field is as exposed as a public one",
+        "$0, because the subtraction stops once the balance reaches zero"
+      ],
+      "answer": 0,
+      "explanation": "Making the field private still shuts out the direct write, so the balance is $60 before the last call, and the unchecked `withdraw(200)` takes it to -$140. `private` decides who may change the field; it does not make the class's own code correct, so the invariant holds only if that code enforces it.",
+      "section": "Public field vs private field"
+    },
+    {
+      "id": "enc-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A `Room` class has `private int booked;` and the invariant that `booked` stays between 0 and 50 inclusive. Its only method is `void book(int n) { if (booked + n <= 50) booked += n; }`. With `booked` at 10, which line in outside code leaves the room breaking its invariant?",
+      "options": [
+        "`room.book(-20);`",
+        "`room.book(40);`",
+        "`room.book(60);`",
+        "`room.booked = -10;`"
+      ],
+      "answer": 0,
+      "explanation": "With n = -20 the check compares -10 with 50, passes, and leaves `booked` at -10, below the lower bound. The guard defends only one side of the invariant, so it must also reject a negative `n`. The tempting `book(40)` lands exactly on 50, which the inclusive rule allows.",
+      "section": "Who may touch the data"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "topic": "joins",
+  "version": 1,
+  "questions": [
+    {
+      "id": "jn-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, you switch from INNER to RIGHT. What changes in the result table?",
+      "options": [
+        "One row is added: session 2, with NULL in u.user_id and u.country.",
+        "One row is added: user 47, with NULL in every session column.",
+        "Two rows are added: user 47 and session 2, each padded with NULL.",
+        "One row is added: user 47 and session 2, paired as a single row."
+      ],
+      "answer": 0,
+      "explanation": "RIGHT keeps every row of the right table, so session 2, which has no partner among the users, comes back with NULL on the user side. User 47 stays out because RIGHT does not keep unmatched rows from the left table, and NULL padding never pairs two unmatched rows with each other.",
+      "section": "The four join types"
+    },
+    {
+      "id": "jn-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "With users as the left table and sessions as the right, you want every user listed with their sessions, including users who have no session, but no session whose user is missing. Which join gives exactly that?",
+      "options": [
+        "LEFT JOIN",
+        "FULL JOIN",
+        "RIGHT JOIN",
+        "INNER JOIN"
+      ],
+      "answer": 0,
+      "explanation": "LEFT keeps every row of the left table, filling the session side with NULL where there is no match, and drops unmatched sessions. FULL also keeps every user, but it brings back the unmatched sessions you asked to exclude.",
+      "section": "The four join types"
+    },
+    {
+      "id": "jn-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Which statement about an INNER JOIN holds for any two tables joined on a key?",
+      "options": [
+        "Every row it returns also appears in the LEFT, RIGHT, and FULL results.",
+        "It returns exactly one row for each row of the left table.",
+        "It returns the unmatched rows, with NULL filling the missing side.",
+        "It returns fewer rows than LEFT whenever the right table is smaller."
+      ],
+      "answer": 0,
+      "explanation": "INNER returns the matched pairs, and the outer joins keep those same pairs and only add unmatched rows on top, so nothing INNER returns is ever missing from them. Table size does not decide the gap between INNER and LEFT; unmatched left rows do, and a smaller right table can still match every user.",
+      "section": "The four join types"
+    },
+    {
+      "id": "jn-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "Two tables are joined on a key. The INNER JOIN returns 120 rows, the LEFT JOIN 150, and the RIGHT JOIN 135. How many rows does the FULL JOIN return?",
+      "options": [
+        "165",
+        "285",
+        "150",
+        "45"
+      ],
+      "answer": 0,
+      "explanation": "LEFT adds 30 unmatched left rows to the 120 matches and RIGHT adds 15 unmatched right rows, so FULL keeps the 120 matches plus both groups: 120 + 30 + 15 = 165. Adding LEFT and RIGHT gives 285 because it counts the 120 matched rows twice.",
+      "section": "Reading the row count"
+    },
+    {
+      "id": "jn-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "Suppose the figure's sessions table also held session 21, which belongs to user 5. How many rows would the LEFT JOIN return?",
+      "options": [
+        "5, because user 5 now pairs with two sessions and appears twice.",
+        "4, because a LEFT JOIN returns each user exactly once.",
+        "6, because session 21 adds a row and so does session 2.",
+        "5, because session 21 appears as its own row with NULL user columns."
+      ],
+      "answer": 0,
+      "explanation": "A join pairs rows wherever the keys are equal, so user 5 forms one pair with session 1 and another with session 21, and the 4 rows become 5. The rule is one row per matching pair, not one row per user, which is how a join can multiply rows when a key repeats.",
+      "section": "Reading the row count"
+    }
+  ]
+}
