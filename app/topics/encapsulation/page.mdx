@@ -8,11 +8,11 @@ export const metadata = {
 
 The previous topic ended with a warning: two references to one object mean anyone holding a reference can change it. This topic is about how a class defends itself.
 
-Consider a `BankAccount` with one rule it must never break: the balance can never go negative. That rule is called an invariant, a condition that must hold no matter what the rest of the program does.
+Consider a `BankAccount` with two rules it must never break: the balance can never go negative, and a withdrawal can never add money. Rules like these are called invariants, conditions that must hold no matter what the rest of the program does.
 
 If `balance` is a public field, the class cannot enforce its own rule. Any code anywhere can write `account.balance = -500` and the account is instantly in a state that should be impossible. Nothing malicious is required. A typo, a sign error, or a refund applied twice is enough. The class has an invariant but no way to defend it.
 
-Encapsulation fixes this by changing who is allowed to touch the data. Make `balance` private and it can only be changed from inside the class. Outside code must go through a method like `withdraw()`, and that method is where the rule lives: if the amount is more than the balance, the withdrawal is refused. Every path to the data now passes the guard.
+Encapsulation fixes this by changing who is allowed to touch the data. Make `balance` private and it can only be changed from inside the class. Outside code must go through a method like `withdraw()`, and that method is where the rules live: the amount must be positive and no larger than the balance, or the withdrawal is refused. Both halves of that check matter. Without the positive check, `withdraw(-100)` would pass the size test and add $100 to the account: no balance goes negative, but a withdrawal has added money. Outside code can no longer write the field at all, so every change it makes goes through this one check.
 
 The figure runs the same three actions against both versions. With a public field, all three land: the legitimate withdrawal, the direct write to -$500, and an overdraw on top of it. The account ends deep in an impossible state. With a private field, the direct write is not even a legal program, the compiler rejects it, and the overdraw is refused by the guard inside `withdraw()`. The account ends at $60 and the invariant holds.
 

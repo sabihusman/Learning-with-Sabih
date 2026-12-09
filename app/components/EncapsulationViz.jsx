@@ -37,13 +37,13 @@ const ROW_H = 46
 function classLines(mode) {
   const fieldLine =
     mode === 'public'
-      ? { text: 'double balance;', comment: '// anyone can write it', hot: true }
+      ? { text: 'public double balance;', comment: '// anyone can write it', hot: true }
       : { text: 'private double balance;', comment: '// only withdraw() can', hot: true }
   return [
     { text: 'class BankAccount {', comment: '' },
     { text: `    ${fieldLine.text}`, comment: fieldLine.comment, hot: true },
     { text: '    void withdraw(double amount) {', comment: '' },
-    { text: '        if (amount <= balance) balance -= amount;', comment: '' },
+    { text: '        if (amount > 0 && amount <= balance) balance -= amount;', comment: '' },
     { text: '    }', comment: '' },
     { text: '}', comment: '' },
   ]
@@ -129,7 +129,7 @@ export default function EncapsulationViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Run the same three outside actions in both modes. With a public field, every write lands, including a direct assignment that forces the balance negative, so the account cannot protect its one rule. Switch to a private field with withdraw(), replay, and watch the object refuse the writes it must not allow: the direct assignment no longer compiles, and the overdraw is turned away by the guard. That is encapsulation, an object defending its own invariants."
+      tryThis="Run the same three outside actions in both modes. With a public field, every write lands, including a direct assignment that forces the balance negative, so the account cannot protect its rules. Switch to a private field with withdraw(), replay, and watch the object refuse the writes it must not allow: the direct assignment no longer compiles, and the overdraw is turned away by the guard. That is encapsulation, an object defending its own invariants."
     >
       <div className={styles.layout}>
         {/* The class under test. Lines are strings so the guard's <= is not parsed as JSX. */}
