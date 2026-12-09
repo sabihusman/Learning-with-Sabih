@@ -52,21 +52,9 @@ matching pair. In the full seed data, user 5 has two sessions, 1 and 21, so user
 would appear twice in the joined result. Summing a user column over such a result
 counts that user once per session.
 
-## Summary and check
+## Summary
 
 A join pairs rows from two tables wherever their key columns are equal. INNER drops
 rows with no partner; LEFT, RIGHT, and FULL keep them from one or both sides and
 fill the gaps with NULL. The choice changes the row count, so it changes every
 number computed from the result.
-
-Check: which user disappears from the INNER JOIN result, and how many rows does the
-FULL JOIN return?
-
-<details>
-<summary>Answer</summary>
-
-User 47, who has no session, disappears from INNER, which returns 3 rows. FULL
-returns 5: the 3 matches, user 47 with NULL session columns, and session 2, whose
-user 31 is not in the left table.
-
-</details>

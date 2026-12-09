@@ -1,0 +1,81 @@
+{
+  "topic": "gradient-descent",
+  "version": 1,
+  "questions": [
+    {
+      "id": "gd-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "At the left start, the figure's readouts show x = -2.400 and f'(x) = -1.2017 at the default learning rate. What does the next step do?",
+      "options": [
+        "x increases, and the loss f(x) falls.",
+        "x decreases, and the loss f(x) falls.",
+        "x increases, and the loss f(x) rises.",
+        "x decreases, and the loss f(x) rises."
+      ],
+      "answer": 0,
+      "explanation": "The update subtracts `alpha * f'(x)`, and subtracting a negative number raises x, so the point moves right. A negative slope means the curve falls as x increases, so that move is downhill even though it heads toward the ridge; treating the slope's sign as the direction to move gives the leftward, uphill answer.",
+      "section": "The gradient"
+    },
+    {
+      "id": "gd-2",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "At the default start, the readouts show x = 2.400, f'(x) = 1.5017 and a learning rate of 0.12. What does the x readout show after one press of Step?",
+      "options": [
+        "x ≈ 2.220",
+        "x ≈ 2.580",
+        "x ≈ 2.280",
+        "x ≈ 0.898"
+      ],
+      "answer": 0,
+      "explanation": "The update is `x - alpha * f'(x)` = 2.400 - 0.12 * 1.5017 = 2.400 - 0.180, which is about 2.220. Taking 0.12 alone as the step size forgets that the step also scales with the slope, and subtracting the whole slope to reach 0.898 forgets the learning rate.",
+      "section": "The gradient"
+    },
+    {
+      "id": "gd-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "You start on the right at x = 2.4, keep the default learning rate, and let the run finish. Where does the point stop, and why?",
+      "options": [
+        "At x ≈ 1.939, because reaching the deeper valley would mean first climbing the ridge.",
+        "At x ≈ -2.056, because gradient descent keeps stepping until it finds the lowest loss.",
+        "At x ≈ 1.939, because the run uses up its steps before it can reach the deeper valley.",
+        "At x ≈ -2.056, because an early, steep step carries the point across the ridge."
+      ],
+      "answer": 0,
+      "explanation": "The point stops where the slope flattens, at x ≈ 1.939 after 20 steps, well inside the run's limit, so extra steps would not move it. The ridge at x ≈ 0.118 sits higher than the starting point, and a downhill step at this rate never climbs, so the deeper left valley stays out of reach.",
+      "section": "Why the starting point matters"
+    },
+    {
+      "id": "gd-4",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "Every gradient descent step moves against the slope. What does that guarantee about the loss f(x) after each step?",
+      "options": [
+        "It falls at every step only at small learning rates; a large step can land higher.",
+        "It falls at every step at any learning rate, because every step points downhill.",
+        "It falls at every step until the point crosses the ridge, the only way it can rise.",
+        "It falls at every step only at the default rate of 0.12; at any higher rate it rises."
+      ],
+      "answer": 0,
+      "explanation": "Moving against the slope fixes only the direction; the distance is the learning rate times the slope, and a long enough step carries the point past the valley floor and up the far wall. In the figure the loss still falls at every step at rates well above 0.12, and when it does first rise, the point has not left its valley.",
+      "section": "What the learning rate changes"
+    },
+    {
+      "id": "gd-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A different loss, `f(x) = (x - 3)^2`, has a single valley with its floor at x = 3, and its slope is `f'(x) = 2 * (x - 3)`. Starting at x = 0 with a learning rate of 1, what does gradient descent do?",
+      "options": [
+        "It jumps to x = 6, then back to x = 0, and repeats this forever.",
+        "It jumps straight to the floor at x = 3 and stops there.",
+        "It overshoots farther each time, so x grows without bound.",
+        "It overshoots once to x = 6, then settles back toward x = 3."
+      ],
+      "answer": 0,
+      "explanation": "Each step is `x - 1 * 2 * (x - 3)`, which simplifies to 6 - x, so it sends 0 to 6 and 6 back to 0 and the loss stays at 9 forever: the swing neither grows, so it does not diverge, nor shrinks, so it never settles. Landing exactly on the floor needs a smaller rate; at 0.5 the first step reaches x = 3.",
+      "section": "What the learning rate changes"
+    }
+  ]
+}

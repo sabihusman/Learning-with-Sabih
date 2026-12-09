@@ -8,9 +8,13 @@ export const metadata = {
 
 The previous topic ended with a warning: two references to one object mean anyone holding a reference can change it. This topic is about how a class defends itself.
 
+## An invariant the class must keep
+
 Consider a `BankAccount` with two rules it must never break: the balance can never go negative, and a withdrawal can never add money. Rules like these are called invariants, conditions that must hold no matter what the rest of the program does.
 
 If `balance` is a public field, the class cannot enforce its own rule. Any code anywhere can write `account.balance = -500` and the account is instantly in a state that should be impossible. Nothing malicious is required. A typo, a sign error, or a refund applied twice is enough. The class has an invariant but no way to defend it.
+
+## Who may touch the data
 
 Encapsulation fixes this by changing who is allowed to touch the data. Make `balance` private and it can only be changed from inside the class. Outside code must go through a method like `withdraw()`, and that method is where the rules live: the amount must be positive and no larger than the balance, or the withdrawal is refused. Both halves of that check matter. Without the positive check, `withdraw(-100)` would pass the size test and add $100 to the account: no balance goes negative, but a withdrawal has added money. Outside code can no longer write the field at all, so every change it makes goes through this one check.
 

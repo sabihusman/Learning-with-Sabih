@@ -113,20 +113,9 @@ new step, so the point can carry speed over a small rise. Stochastic noise
 comes from computing the gradient on a random subset of the training data,
 which jitters each step and can knock the point out of a shallow valley.
 
-## Summary and check
+## Summary
 
 Gradient descent repeatedly moves a parameter against the slope of the loss,
 scaled by the learning rate. With small steps it settles in whichever valley it
 starts in, so it can stop at a local minimum. Larger steps overshoot,
 and very large ones usually diverge.
-
-Check: start on the right at the default learning rate and let the run finish.
-At what value of x does the point stop, and is that the global minimum?
-
-<details>
-<summary>Answer</summary>
-
-It stops at x ≈ 1.939, the local minimum in the right valley. The global
-minimum is at x ≈ -2.056, on the other side of the ridge.
-
-</details>

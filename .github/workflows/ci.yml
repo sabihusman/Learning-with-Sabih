@@ -30,6 +30,9 @@ jobs:
 
       - run: npm ci
 
+      # Assessment content rules (5 questions, 4 options, one answer, sections that
+      # exist, no static check left on the page). Fails fast, before the build.
+      - run: npm run validate:content
       - run: npm run build
         # emits ./out (Next.js static export)
 

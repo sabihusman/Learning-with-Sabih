@@ -1,0 +1,81 @@
+{
+  "topic": "cap-theorem",
+  "version": 1,
+  "questions": [
+    {
+      "id": "cap-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "An architect says: \"We will keep consistency and availability, and give up partition tolerance.\" What is wrong with this plan?",
+      "options": [
+        "A partition is not chosen; the network imposes it, so the plan leaves undecided what happens when the link fails.",
+        "Consistency and availability cannot both hold even on a healthy network, so the chosen pair is impossible.",
+        "Giving up partition tolerance works only in a cluster of two nodes, where no side can hold a majority.",
+        "Nothing is wrong; a designer may keep any two of the three properties and drop the third one."
+      ],
+      "answer": 0,
+      "explanation": "The network can split whatever the design says, so the real decision is what the system does when it splits: refuse operations or let copies diverge. Consistency and availability do hold together, but only while the link is healthy, which is the case the plan describes.",
+      "section": "The healthy case"
+    },
+    {
+      "id": "cap-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Under the page's majority rule for preferring consistency, why may only a side holding more than half the nodes keep serving during a partition?",
+      "options": [
+        "Only one side can hold more than half, so that side can be sure no other side is accepting writes.",
+        "The larger side always holds the most recent value, so its reads are guaranteed to be the latest.",
+        "Writes on the larger side still reach every node, including the nodes across the partition.",
+        "The smaller side's nodes stop running during a partition, so only the larger side still works."
+      ],
+      "answer": 0,
+      "explanation": "Two different sides cannot both hold more than half the nodes, so the majority side knows its writes are the only writes, and the copies cannot split into competing values. Its writes do not cross the partition; the other nodes are still running, they refuse operations and fall behind. The majority rule is one way to implement the consistent choice, used by this page's figure; the CAP theorem itself does not require it.",
+      "section": "The choice under a partition"
+    },
+    {
+      "id": "cap-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "In the figure's three-node cluster, node C is cut off from nodes A and B, and the system prefers consistency. The six operations run, then the link heals. What happens?",
+      "options": [
+        "Node C's 3 operations are refused, and on heal node C catches up to x = 4 with no conflict.",
+        "All 6 operations are refused, since no node can reach every other node, and every node keeps x = 1.",
+        "Node C's 3 operations are refused, and on heal the system holds a conflict between x = 1 and x = 4.",
+        "Node C serves its two reads with x = 1 and refuses only its write, then catches up to x = 4."
+      ],
+      "answer": 0,
+      "explanation": "Nodes A and B hold 2 of 3 nodes, a majority, so they serve while node C refuses all three of its operations, reads included, since a read there would return an old value. Node C never accepted a write, so it is behind rather than diverged, and on heal it simply catches up to x = 4. Requiring a majority is the figure's way of implementing the consistent choice; the CAP theorem only says that the system must refuse or diverge, not how to decide which.",
+      "section": "Reading the prices"
+    },
+    {
+      "id": "cap-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A replicated bank database enforces the rule that no balance may go negative, and every node honors it. During a partition both sides keep serving, and reads on the two sides return different balances for the same account, each one non-negative. Which description fits?",
+      "options": [
+        "It keeps ACID's consistency, since each node honors its rules, but it breaks CAP's consistency.",
+        "It keeps both kinds of consistency, since every node still honors the rule about balances.",
+        "It breaks both kinds of consistency, since the two balances disagree with each other.",
+        "It keeps CAP's consistency but breaks ACID's, since the copies no longer act as one database."
+      ],
+      "answer": 0,
+      "explanation": "ACID's consistency asks whether a database honors its own rules, and each node does; CAP's consistency asks whether every read sees the latest write as if there were one copy, and two sides returning different balances fails that. The two Cs measure different things, so honoring the rules says nothing about whether the copies agree.",
+      "section": "Two meanings of consistency"
+    },
+    {
+      "id": "cap-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A team runs four replicas, two in each of two data centers, and prefers consistency under the majority rule. The link between the data centers fails, leaving two nodes on each side. What happens?",
+      "options": [
+        "Both sides refuse every operation, because 2 of 4 nodes is not more than half.",
+        "Both sides keep serving, because each side holds half and neither is a minority.",
+        "The side that accepted the most recent write keeps serving, and the other refuses.",
+        "Both sides keep serving, and a majority vote settles the copies when the link heals."
+      ],
+      "answer": 0,
+      "explanation": "A majority of four is three, so a two-and-two split leaves neither side a majority, the same dead end as the two-node cluster, and every operation is refused. Exactly half is not enough: if both halves served, both could accept writes and the copies would diverge. The majority rule is one way to implement the consistent choice; CAP itself does not demand it, but under this rule an even split leaves no side able to serve.",
+      "section": "The choice under a partition"
+    }
+  ]
+}

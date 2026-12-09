@@ -46,15 +46,6 @@ When the network partitions, the system chooses which cost to pay: refused opera
 
 The C in CAP is stricter than the C in ACID. ACID names the guarantees of a database transaction: atomicity, consistency, isolation, and durability. ACID's consistency means a single database honors its own rules, such as constraints. CAP's consistency is a statement about replicas: every read sees the latest write as if there were one copy.
 
-## Summary and check
+## Summary
 
 During a network partition, a replicated system must either refuse operations on some side or let the sides diverge. A majority rule lets the side with more than half the nodes keep serving while the rest refuse and catch up later. The figure models one key with synchronous replication; production systems add asynchronous replication, more replicas, and consistency levels between the two poles.
-
-Check: with three nodes, node C cut off, and consistency preferred, how many operations are refused, and what value does node C hold after the link heals?
-
-<details>
-<summary>Answer</summary>
-
-3 operations are refused, all on node C. After the heal node C catches up to x = 4.
-
-</details>
