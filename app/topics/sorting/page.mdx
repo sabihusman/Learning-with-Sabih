@@ -42,7 +42,7 @@ Merge sort's buffer peaks at 14 cells, the whole array, during the top merge. Th
 
 ## Which sorts keep equal keys in order
 
-On the duplicates input, bubble, insertion and merge sort keep every a before its b. Each result follows from a rule in the code. Merge sort's tie rule takes from the left half when keys are equal (left <= right), and the left half holds the earlier copy. Bubble and insertion sort move an item only past a strictly greater one, so equal items never pass each other.
+On the duplicates input, bubble, insertion and merge sort keep every a before its b. Each result follows from a rule in the code. Merge sort's tie rule takes from the left half when keys are equal (`left <= right`), and the left half holds the earlier copy. Bubble and insertion sort move an item only past a strictly greater one, so equal items never pass each other.
 
 Lomuto quicksort swaps items across long distances, so an item can jump past its equal twin. With the last-element pivot, the run ends with 1b before 1a, and the same reversal for 2, 3, 5 and 6. One run only shows that order was kept on that input; the code rule makes it hold on every input.
 
