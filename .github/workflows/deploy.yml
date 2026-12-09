@@ -106,3 +106,10 @@ jobs:
             echo "ERROR: server stamp does not match the deployed SHA"
             exit 1
           fi
+
+      - name: Verify bare-IP redirect and shared proxies
+        # The bare IP must 301 study-guide paths to the domain while the other
+        # services on the same nginx server block (/wellmark, /vault, /baby, the
+        # OAuth .well-known endpoints) keep answering as before. Plain HTTPS: the
+        # IP's certificate is publicly valid, so no TLS exception is needed.
+        run: bash scripts/check-bare-ip-redirect.sh
