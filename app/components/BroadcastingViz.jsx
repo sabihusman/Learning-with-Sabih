@@ -47,7 +47,7 @@ export default function BroadcastingViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis="Pick shapes A and B and read the alignment from the right. Try (3,) with (4,) to see a clean failure, then (4, 1) with (3,) to watch both size-1 dimensions stretch to make (4, 3). The shorter shape is always padded with 1s on its left, never its right."
+      tryThis="Pick a shape A and a shape B, then read the alignment from the right. Try (3,) with (4,), then (4, 1) with (3,). Press Swap A and B to confirm the order does not change the result."
     >
       <div className={styles.selectors}>
         <div className={shared.group} role="group" aria-label="Shape A">
@@ -141,11 +141,8 @@ export default function BroadcastingViz() {
       )}
 
       <p className={shared.caption}>
-        The compatibility of each dimension pair and the result shape are computed for real
-        from the standard NumPy-style broadcasting rule: align from the right, pad the
-        shorter shape with 1s on the left, a pair fits when the sizes are equal or one is 1,
-        and the result takes the larger size. The shapes are kept small and simple so the
-        alignment stays easy to read.
+        The compatibility of each dimension pair and the result shape are computed from the NumPy broadcasting rule. The
+        figure works on shapes only: it shows which dimensions stretch, not the values in the tensors.
       </p>
     </Figure>
   )

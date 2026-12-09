@@ -6,20 +6,43 @@ export const metadata = {
 
 # Why models struggle with math
 
-It can feel surprising: language models write fluent essays and code, yet they often fail at arithmetic a calculator handles instantly, or miscount the letters in a word. Why does something that sounds so capable stumble on exact tasks?
+It can feel surprising: a language model can write fluent essays and code, yet get a multi-digit multiplication wrong that a calculator handles instantly, or miscount the letters in a word. Why does something that sounds so capable stumble on exact tasks?
 
-The core reason is that a model generates an answer by predicting the next token, one step at a time, based on patterns in its training data. It is not running a calculation. Asked "27 x 14", it does not multiply 27 by 14 the way a calculator does. It predicts a sequence of digits that looks like a plausible answer. That guess may be close, and it may even be right, but it is frequently wrong, because the process is pattern prediction, not arithmetic.
+## Next-token prediction
 
-Tokenization adds friction. Because numbers and words are chopped into tokens, the model does not reliably see individual digits or letters the way we do. Exact, position-sensitive work like carrying digits in multiplication or counting letters in a word gets harder when the pieces the model sees do not line up cleanly with the characters we care about.
+A language model generates an answer one token at a time. At each step the network computes a probability for every possible next token, based on patterns learned from its training data, and one token is picked. Asked "27 x 14" and answering in one go, it does not run long multiplication, digit by digit with carries, the way a calculator does. It predicts the digits of the product directly, as tokens that fit the patterns it has learned. That prediction may be close, and it may be right, but nothing in the process guarantees it.
 
-The deeper point is that prediction is not computation. A calculator follows an exact algorithm and gives the right answer every time. A model produces what is statistically likely to come next. That is a different kind of process, and it has no guarantee of being exact.
+A calculator follows an exact procedure and gives the same correct answer every time. The model's output is only as reliable as its learned patterns are for that particular problem. Long products tend to fail first: each extra digit is another token that must be exactly right, and carries tie each digit to many others.
 
-Models can still seem good at math sometimes, because many common problems appeared often in training, so the likely next tokens happen to match the correct answer. The weakness shows up with larger numbers, unusual examples, or problems the model has not effectively memorized.
+## Why tokens make it harder
 
-This is why models are paired with real tools, like a calculator or a code interpreter, for exact work, instead of being trusted to compute on their own.
+Tokenization adds friction. Because numbers and words are chopped into tokens, the model does not reliably see individual digits or letters the way we do. Exact, position-sensitive work, like carrying digits in multiplication or counting letters in a word, gets harder when the pieces the model sees do not line up with the characters we care about.
 
-In the figure, the multiplication model side generates its token probabilities from a formula shaped to blur more on later digits and bigger answers, the letter-counting side uses hand-authored probabilities, and the calculation side is computed for real in both.
+## When it looks right
 
-## Prediction versus computation
+Models can still answer many math questions correctly, because common problems appeared often in training, so the most likely next tokens match the correct answer. Errors become more likely with larger numbers, unusual examples, or problems unlike the training data. How often a given model errs depends on the model and the problem; this page does not measure any real model.
+
+## Writing the steps out
+
+A model does better when it writes its working out first. Prompted to show intermediate steps, a technique called chain-of-thought prompting (Wei et al., 2022), a model can carry out long multiplication in its own output, one partial product at a time. Each step is then a small prediction, and the earlier steps sit in front of it as context. That makes multi-step arithmetic far more reliable, but not guaranteed: every written step is still a prediction that can slip. The figure shows the model answering in one go, without written steps.
+
+For exact work, a model can be given a tool, such as a calculator or a code interpreter. The model writes the expression, the tool computes it, and the result goes back into the answer.
+
+Before you step through it: with the default operands, 27 and 14, will the model side get the product right? What about 999 times 999?
+
+## A guess and a procedure, side by side
 
 <ModelsAndMathViz />
+
+## Summary and check
+
+The calculator side runs an algorithm and is correct for any operands. The model side predicts the answer's tokens directly, without written steps, so its answer is only as good as its probabilities. In the figure, those probabilities blur more for later digits and larger answers, so big products go wrong first.
+
+Check: press count "s" and step to the end. Which answer does the model side pick, with what probability, and what is the true count?
+
+<details>
+<summary>Answer</summary>
+
+The model picks 3, its most likely candidate at 52%. The calculator side finds 4 s's in "mississippi".
+
+</details>

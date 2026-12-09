@@ -87,7 +87,7 @@ export default function QkvViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis={`Pick a word to use it as the Query. Its Query is compared against every word's Key, and the match bars show how strong each comparison is (a higher bar is a higher attention weight). The word then pulls in a blend of every word's Value, weighted by those matches, to form its output row at the bottom. Pick "it" and its Query matches "animal"'s Key most, so its output is mostly "animal"'s Value. The Q, K, and V vectors are hand-set so the example is small, but the match, scaling, and softmax that turn them into weights are the real computation.`}
+      tryThis={`Pick a word to use its Query, and read the match bars and percentages against every Key. Read the output row at the bottom, the Values blended by those weights. Pick "it", then "tired", and compare which word gets the largest share.`}
     >
       <svg role="img"
         viewBox={`0 0 ${VB_W} ${VB_H}`}
@@ -169,8 +169,8 @@ export default function QkvViz() {
         Compare my Query to your Key; the better the match, the more of your Value I take.
       </p>
       <p className={shared.caption}>
-        The Q, K, and V vectors are hand-authored to illustrate the mechanism. A real model learns them from each
-        word and computes the matches on the fly.
+        The matches, the scaled softmax weights, and the blended output are computed from the vectors shown. The Q, K,
+        and V vectors are hand-set over five readable features for a four-word slice; a real model learns them from data.
       </p>
     </Figure>
   )

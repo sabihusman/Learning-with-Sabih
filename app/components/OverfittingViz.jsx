@@ -8,7 +8,7 @@ import shared from './vizShared.module.css'
 import styles from './OverfittingViz.module.css'
 
 const TEAL = BLUE // training points and training-error curve
-const GREEN = OK // held-out test points and test-error curve
+const GREEN = OK // held-out validation points and validation-error curve
 
 // ── SVG geometry ──────────────────────────────────────────────────────────────
 const VB_W = 560
@@ -105,9 +105,9 @@ export default function OverfittingViz() {
   const readouts = [
     { label: 'complexity', value: `degree ${deg}` },
     { label: 'training error', value: trainErr.toFixed(3) },
-    { label: 'test error', value: testErr.toFixed(3) },
+    { label: 'validation error', value: testErr.toFixed(3) },
   ]
-  const status = `Training error keeps dropping; test error has a U-shape ('${reg}')`
+  const status = `Training error keeps dropping; validation error has a U-shape ('${reg}')`
 
   // x grid lines (just two: 0 and 1)
   const yTicks = [-1, 0, 1]
@@ -118,13 +118,13 @@ export default function OverfittingViz() {
       title="Underfitting, a good fit, and overfitting"
       readouts={readouts}
       status={status}
-      tryThis={`The blue dots are the training data: a true underlying curve (faint grey) plus random noise. The red curve is a polynomial fit; the slider sets its degree. At low complexity the fit is a straight line that misses the trend (underfitting). In the middle it follows the trend smoothly while ignoring the noise (a good fit). At high complexity it wiggles to chase the training points and fit the noise (overfitting). Watch the readouts: training error keeps dropping as complexity rises, but test error on the green held-out points drops then rises again. The minimum of test error is the best-generalizing model.`}
+      tryThis="Drag the complexity slider from degree 1 to 14. Watch the red fit change shape and compare the two error readouts at each step. Find the degree where validation error in the lower panel is lowest."
     >
       <div className={shared.scroll}>
       <svg role="img"
         viewBox={`0 0 ${VB_W} ${VB_H}`}
         className={styles.svg}
-        aria-label="A scatter of training points with a polynomial fit. As the complexity slider increases, the fit goes from a straight line to a smooth curve to a wiggly overfit. A few held-out test points show where the fit fails to generalize."
+        aria-label="A scatter of training points with a polynomial fit. As the complexity slider increases, the fit goes from a straight line to a smooth curve to a wiggly overfit. A few held-out validation points show where the fit fails to generalize."
       >
         {/* axes */}
         <line x1={PAD_L} y1={yPx(0)} x2={PAD_L + PLOT_W} y2={yPx(0)} stroke={LINE} strokeWidth={1} strokeDasharray="2 3" />
@@ -155,7 +155,7 @@ export default function OverfittingViz() {
         {/* legend */}
         <g transform={`translate(${PAD_L + 6}, ${PAD_T + 4})`}>
           <circle cx={4} cy={6} r={3.5} fill={TEAL} /><text x={14} y={9} fontSize={11.5} fill={INK} fontFamily={MONO}>training</text>
-          <circle cx={4} cy={20} r={4.5} fill="none" stroke={GREEN} strokeWidth={1.8} /><text x={14} y={23} fontSize={11.5} fill={INK} fontFamily={MONO}>test (held out)</text>
+          <circle cx={4} cy={20} r={4.5} fill="none" stroke={GREEN} strokeWidth={1.8} /><text x={14} y={23} fontSize={11.5} fill={INK} fontFamily={MONO}>validation (held out)</text>
           <line x1={0} y1={34} x2={9} y2={34} stroke={ACCENT} strokeWidth={2} /><text x={14} y={37} fontSize={11.5} fill={INK} fontFamily={MONO}>fit</text>
           <line x1={0} y1={47} x2={9} y2={47} stroke={FADE} strokeWidth={1.3} strokeDasharray="3 3" /><text x={14} y={50} fontSize={11.5} fill={INK} fontFamily={MONO}>true trend</text>
         </g>
@@ -186,7 +186,7 @@ export default function OverfittingViz() {
       <svg role="img"
         viewBox={`0 0 ${VB_W} ${U_H}`}
         className={`${styles.svg} ${styles.svgLower}`}
-        aria-label="Training and test error plotted against polynomial degree. Training error falls as degree rises; test error falls then rises again in a U shape. Dots mark the current slider degree on both curves, and the test-error minimum is flagged as the best fit."
+        aria-label="Training and validation error plotted against polynomial degree. Training error falls as degree rises; validation error falls then rises again in a U shape. Dots mark the current slider degree on both curves, and the validation-error minimum is flagged as the best fit."
       >
         {/* log-scale error gridlines */}
         {ERR_TICKS.map((tv) => (
@@ -222,17 +222,17 @@ export default function OverfittingViz() {
         {/* legend */}
         <g transform={`translate(${U_PAD_L + 8}, ${U_PAD_T + 6})`}>
           <line x1={0} y1={4} x2={12} y2={4} stroke={TEAL} strokeWidth={2} /><text x={17} y={7} fontSize={11.5} fill={INK} fontFamily={MONO}>training error</text>
-          <line x1={0} y1={18} x2={12} y2={18} stroke={GREEN} strokeWidth={2} /><text x={17} y={21} fontSize={11.5} fill={INK} fontFamily={MONO}>test error</text>
+          <line x1={0} y1={18} x2={12} y2={18} stroke={GREEN} strokeWidth={2} /><text x={17} y={21} fontSize={11.5} fill={INK} fontFamily={MONO}>validation error</text>
         </g>
       </svg>
       </div>
 
       <p className={shared.caption}>
-        Real polynomial least-squares fit over a fixed, seeded dataset (16 training + 6 held-out test points around a
-        gentle sine curve plus noise). No ML library; the curve and both errors are recomputed from scratch on each
-        slider tick. The lower panel runs the same fit at every degree and plots both errors on a log scale; the
-        flagged minimum is computed, not hand-picked. At the flagged degree the test error (0.007) sits below the
-        training error (0.034); with only 6 held-out points that ordering is noise, not a sign of a better model.
+        Each fit is a polynomial least-squares solve on a fixed dataset drawn once from a seeded random generator, so the
+        points are the same on every load: 16 training and 6 held-out validation points around a gentle sine curve plus noise.
+        Both errors, the lower panel at every degree, and the flagged minimum are computed from those fits. At the flagged
+        degree the validation error (0.007) sits below the training error (0.034); with only 6 held-out points that ordering is
+        noise, not a sign of a better model.
       </p>
     </Figure>
   )

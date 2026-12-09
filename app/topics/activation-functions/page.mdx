@@ -8,18 +8,37 @@ export const metadata = {
 
 The previous topic showed a small network learning to separate two groups of points. This topic answers a question that is easy to skip: why does the network need an activation function at all?
 
-An activation function is a small nonlinear step applied to each neuron's output. Without it, each neuron only takes inputs, multiplies them by weights, adds them up, and passes the result forward. That is a straight-line operation. If every layer only does straight-line operations, then stacking layers does not make the network more powerful. A stack of straight-line operations can always be collapsed into one straight-line operation. No matter how many layers or neurons you add, the network can only draw a straight boundary. Depth buys it nothing.
+## What a layer does without one
 
-That is a problem because lots of real data cannot be split by a straight line. Imagine one group of points sitting inside a ring, with another group surrounding it. No single straight line can separate the inside from the outside. A network with no activation is stuck trying to solve a curved problem with a straight ruler.
+An activation function is a small nonlinear step applied to each neuron's output. Without it, each neuron only takes inputs, multiplies them by weights, adds them up, and passes the result forward. That is a straight-line operation. Strictly, a weighted sum plus a bias is an affine map, and a stack of affine maps can always be collapsed into one affine map. No matter how many layers or neurons you add, the network can only draw a straight boundary. Depth adds nothing.
 
-ReLU is one common activation function, and it is very simple. It passes positive values through unchanged and turns negative values into zero. That small bend is enough to change what the network can represent. Once each neuron can bend its output, the network can combine many small bends into a boundary that curves around the data. Each ReLU unit adds another possible bend, so more hidden units let the boundary take on a more complex shape.
+That is a problem because lots of data cannot be split by a straight line. Imagine one group of points sitting inside a ring, with another group surrounding it. No single straight line can separate the inside from the outside. A network with no activation is stuck trying to solve a curved problem with a straight ruler.
 
-Turn the activation off in the figure and watch the boundary fall back to a straight line that cannot separate the groups. Then turn ReLU on and watch the boundary bend to fit the pattern. Add hidden units and watch the boundary gain more bends and fit more tightly.
+## ReLU: one bend per unit
 
-This small nonlinear step is what makes deep networks powerful. Without it, all the layers in the world collapse into one straight line.
+ReLU, the rectified linear unit, is one common activation function:
 
-The figure shows real network behavior on a small fixed dataset. The network is trained for real on the fixed dataset, and the boundary you see is that real result. The dataset is kept small so the effect is easy to see.
+```
+ReLU(x) = max(0, x)
+```
+
+It passes positive values through unchanged and turns negative values into zero. That small bend is enough to change what the network can represent. Once each neuron can bend its output, the network can combine many small bends into a boundary that curves around the data. Each ReLU unit adds another possible bend, so more hidden units let the boundary take on a more complex shape.
+
+Before you try it: with the activation off, should adding hidden units change the boundary at all?
 
 ## Toggling the activation
 
 <ActivationViz />
+
+## Summary and check
+
+Without an activation function, every layer is an affine map, and any stack of them collapses into one, so the boundary stays a straight line. ReLU, `max(0, x)`, adds one bend per hidden unit, and enough bends can wrap a curved class. The dataset here is small and fixed, so it shows the principle, not how many units a real task needs.
+
+Check: with the activation off, what accuracy does the readout show, and does it change as you move the hidden-units slider?
+
+<details>
+<summary>Answer</summary>
+
+It shows 56%, and it stays at 56% for every unit count from 1 to 8, because the boundary is a straight line whatever the width.
+
+</details>

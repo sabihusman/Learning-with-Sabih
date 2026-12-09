@@ -8,22 +8,40 @@ export const metadata = {
 
 Often you want to combine two tensors that do not have the same shape. You might add a small array to a bigger one, or apply one set of values across many rows. Broadcasting is the set of rules that lets this work without writing loops and, in the usual case, without copying the smaller data over and over.
 
-The intuition is that the smaller array is "stretched" to fit the larger one. That stretching is conceptual. The computer is not usually making a full expanded copy in memory. Broadcasting is really a rule for lining shapes up so the operation knows which values to reuse.
+The intuition is that the smaller array is "stretched" to fit the larger one. That stretching is conceptual: the computer does not usually make a full expanded copy in memory. Broadcasting is a rule for lining shapes up so the operation knows which values to reuse.
 
-The rule starts from the right side of the shapes. Line up the last dimensions first, then move leftward. Two dimensions fit if they are the same size, or if one of them is 1. When a dimension has size 1, that value can be reused across the larger matching dimension.
+## The rule
 
-If the two tensors do not have the same rank, the shorter shape is treated as if it had extra dimensions of size 1 added on the left side. Missing leading dimensions count as size 1. If any lined-up pair is not equal and neither side is 1, the shapes do not fit, and the operation fails with an error.
+The rule below is the one NumPy, the standard Python library for numerical arrays, uses; most machine learning libraries follow it.
 
-When the shapes do fit, the result takes the larger size at each position. So if one tensor has a size-1 dimension and the other has a larger size in that same position, the result uses the larger size. The smaller side is reused along that dimension.
+1. Line the shapes up from the right. If one shape has fewer dimensions, pad it on the left with dimensions of size 1.
+2. Two lined-up dimensions fit if they are the same size, or if one of them is 1. A size-1 dimension is reused across the larger size.
+3. If any pair is unequal and neither side is 1, the shapes do not fit and the operation fails with an error.
+4. When every pair fits, the result takes the larger size at each position.
 
-A simple working example is adding one row of numbers to every row of a grid. The row is reused across the grid. Another example is scaling each color channel of an image by one value per channel. A simple failing case is trying to combine two dimensions where both are larger than 1 but not the same size. There is no safe way to line them up, so broadcasting rejects it.
+## Examples and failures
 
-Broadcasting matters in machine learning because these shape tricks happen constantly. It is how a bias gets added to every row of outputs, how data is normalized, and how per-channel or per-feature values are applied across a whole batch without slow manual loops.
+A simple working example is adding one row of numbers to every row of a grid: the row is reused across the grid. Another is scaling each color channel of an image by one value per channel. A simple failing case is combining two dimensions that are both larger than 1 but not the same size. There is no safe way to line them up, so broadcasting rejects it.
 
-Pick two shapes in the figure, line them up from the right, and watch which dimensions are compatible, which size-1 dimensions stretch, and what result shape is produced, or see the operation marked incompatible when a pair does not fit.
+## Where it shows up
 
-The figure checks compatibility and computes the result shape for real, using the standard NumPy-style broadcasting rule. The shapes are kept small and simple so the alignment is easy to read.
+These shape rules apply constantly in machine learning. Adding a bias, a learned constant added to each output, to every row of a batch is a broadcast. So is normalization, subtracting a per-feature mean and dividing by a per-feature spread so features share a common scale. Per-channel and per-feature values are applied across a whole batch the same way, without slow manual loops.
+
+Before you pick shapes: what result shape do you expect from (7, 1, 5) and (8, 1, 6, 1)?
 
 ## Lining up two shapes
 
 <BroadcastingViz />
+
+## Summary and check
+
+Broadcasting aligns two shapes from the right, pads the shorter one with 1s on the left, and lets a size-1 dimension be reused across a larger one. Any other mismatch is an error. The figure checks shapes only; it does not compute the values of the combined tensors.
+
+Check: select (7, 1, 5) and (8, 1, 6, 1). Do they broadcast, and to what shape?
+
+<details>
+<summary>Answer</summary>
+
+Yes. The shorter shape is padded to (1, 7, 1, 5), every pair fits, and the result is (8, 7, 6, 5).
+
+</details>

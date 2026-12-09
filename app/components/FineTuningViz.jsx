@@ -103,7 +103,7 @@ export default function FineTuningViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Press Fine-tune on domain data. A general base model is trained a little further on a small labeled set of support examples, and its answers to the domain prompts shift from generic to specialized, one at a time. Notice the two general-knowledge prompts: their answers do not change, because fine-tuning specializes behavior without erasing what the base model already knows. Reset to compare before and after. The answers here are hand-authored to show the behavior; no real model is being trained."
+      tryThis="Press Fine-tune on domain data and watch each test prompt as training runs. Compare the domain prompts with the two general-knowledge prompts. Press Reset to see the answers before fine-tuning again."
     >
       {/* base -> tuned flow (SVG) with a progress-filled arrow */}
       <svg className={styles.flow} viewBox="0 0 480 60" role="img" aria-label="A general base model is fine-tuned on domain data into a domain-tuned model; the arrow fills as training runs.">
@@ -163,9 +163,8 @@ export default function FineTuningViz() {
       </ul>
 
       <p className={shared.caption}>
-        Illustrative only: the before and after answers are hand-authored to show the effect of fine-tuning. No real
-        model is trained here. RLHF, in the figure above, is one kind of fine-tuning where the specialized data is
-        human preferences.
+        No model is trained here: the before and after answers are hand-written to show the typical effect of
+        fine-tuning on a small domain dataset, and AcmeCloud is a made-up product.
       </p>
     </Figure>
   )

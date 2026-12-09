@@ -92,7 +92,7 @@ export default function AttentionViz() {
       status={status}
       readouts={readouts}
       tryThis={
-        'In the Softmax Lab, pick "it", then drag the "street" score up until its weight passes "animal", and watch every other weight in the row fall to keep the total at 1.00. Then switch scaling off and compare how much sharper the row becomes. Finally, find the word whose row is the flattest, the one spreading its attention most evenly, and say why that makes sense for that word\'s job in the sentence.'
+        'Pick "it" in the Softmax Lab and drag the "street" score up until its weight passes "animal". Switch Divide by √d off and compare how sharp the row becomes. Then click rows in the grid, or words in the 3D scene, which you can drag to orbit, and find the flattest row.'
       }
     >
       <div className={styles.pair}>
@@ -184,8 +184,9 @@ export default function AttentionViz() {
       <AttentionScene selected={selected} row={row ? row.weights : null} onSelect={(id) => (id == null ? setSelected(null) : selectQuery(id))} />
 
       <p className={shared.caption}>
-        Attention for the example sentence, computed live: dot products of hand-written query and key vectors,
-        scaled, then softmax. Every row sums to 1.00. In a trained model the vectors are learned, not written.
+        Every weight is computed from hand-set query and key vectors over {DIMS} readable features: dot product,
+        division by √{DIMS}, then softmax. A trained model learns its vectors from data, so this shows the mechanism,
+        not what any real model attends to.
       </p>
     </Figure>
   )

@@ -124,7 +124,7 @@ export default function ConfusionMatrixViz() {
       eyebrow="Classification"
       title="Precision and recall at a decision threshold"
       readouts={readouts}
-      tryThis="Drag the threshold. Slide it left and recall climbs while precision drops (you catch more real positives but also wave through more false ones). Slide it right and the trade reverses. Push it past the highest score and precision reads n/a, because the model predicts no positives at all."
+      tryThis="Drag the threshold left and right, and watch the four cells and the precision and recall readouts. Then push it past the highest score and read precision."
     >
       <div className={shared.scroll}>
       <svg role="img"
@@ -247,6 +247,13 @@ export default function ConfusionMatrixViz() {
           <MatrixCell {...grid.tn} name="TN" />
         </div>
       </div>
+
+      <p className={shared.caption}>
+        The 50 emails are synthetic: 24 spam and 26 not spam, with scores drawn from two overlapping bell curves by a
+        pseudo-random generator started from a fixed seed, so the dataset is the same on every visit. The matrix counts
+        and both measures are computed from those scores at the current threshold; a real filter&apos;s scores come from a
+        trained model.
+      </p>
     </Figure>
   )
 }
