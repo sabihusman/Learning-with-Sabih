@@ -3,7 +3,23 @@
 import { useMemo, useState } from 'react'
 import Figure from './Figure'
 import { usePacedInterval } from './usePacedInterval'
-import { PRESETS, HEAP_SIZE, buildFrames, shuffledValues, leftOf, depthOf, offsetInDepth } from './heapsData'
+import {
+  PRESETS,
+  HEAP_SIZE,
+  INSERT_VALUE,
+  RAISED_VALUE,
+  SCALING_SIZES,
+  buildFrames,
+  heapifyBound,
+  insertBound,
+  insertOneByOneSwaps,
+  operationCosts,
+  scalingRow,
+  shuffledValues,
+  leftOf,
+  depthOf,
+  offsetInDepth,
+} from './heapsData'
 import { INK, FADE, RULE, ACCENT, OK, OK_SOFT, OK_BG, ERR_BG, PANEL, CONTROL_BG, MONO } from './vizPalette'
 import shared from './vizShared.module.css'
 import styles from './HeapsViz.module.css'
@@ -63,6 +79,9 @@ export default function HeapsViz() {
     [presetKey, shuffleSeed],
   )
   const sim = useMemo(() => buildFrames(values), [values])
+  const costs = useMemo(() => operationCosts(sim.heapArray), [sim])
+  const oneByOne = useMemo(() => insertOneByOneSwaps(values), [values])
+  const scaling = useMemo(() => SCALING_SIZES.map(scalingRow), [])
   const frames = sim.frames
   const last = frames.length - 1
   const f = frames[step]
@@ -100,6 +119,10 @@ export default function HeapsViz() {
     { label: 'step', value: `${step} / ${last}` },
     { label: 'comparisons', value: f.comparisons },
     { label: 'swaps', value: f.swaps },
+    {
+      label: 'build swaps per item',
+      value: step > sim.buildEndStep ? `${sim.stats.build.swaps} / ${HEAP_SIZE} = ${(sim.stats.build.swaps / HEAP_SIZE).toFixed(2)}` : '-',
+    },
   ]
 
   return (
@@ -110,7 +133,7 @@ export default function HeapsViz() {
       speedControl
       status={f.note}
       readouts={readouts}
-      tryThis="Build with each preset and compare the swap counts. Descending takes none, because a descending array already satisfies the heap rule. Ascending takes the most, in both phases. Watch both views as you step: every swap in the tree is the same swap in the array, and the tree is only ever a picture of the indexes."
+      tryThis="Build with each preset and compare the swap counts when the build ends. Predict which preset needs the most before you run it. Then read the costs table under the figure: which operation stays at 0 swaps, and which grows with the height of the tree?"
     >
       <div className={styles.heapFigure}>
         <div className={shared.group}>
@@ -221,10 +244,78 @@ export default function HeapsViz() {
         </svg>
         </div>
 
+        <section className={styles.costs} data-testid="heap-costs">
+          <div className={styles.costsHead}>What each operation costs on this heap ({costs.n} items, {costs.height} levels below the root)</div>
+          <table className={styles.costsTable}>
+            <thead>
+              <tr>
+                <th>operation</th>
+                <th>cost</th>
+                <th>on this heap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>peek at the largest</td>
+                <td className={styles.big}>O(1)</td>
+                <td>{`read index 0: ${costs.root}, no swaps`}</td>
+              </tr>
+              <tr>
+                <td>insert</td>
+                <td className={styles.big}>O(log n)</td>
+                <td>{`insert ${INSERT_VALUE}: item ${costs.n + 1} starts level ${costs.insertHeight}, then sifts up ${costs.insertSwaps} swaps to the root`}</td>
+              </tr>
+              <tr>
+                <td>extract the largest</td>
+                <td className={styles.big}>O(log n)</td>
+                <td>{`first extract: the new root sifts down ${costs.extractSwaps} swaps (at most ${costs.height})`}</td>
+              </tr>
+              <tr>
+                <td>increase a key</td>
+                <td className={styles.big}>O(log n)</td>
+                <td>{`raise ${costs.minValue} (index ${costs.minIndex}) to ${RAISED_VALUE}: sifts up ${costs.raiseSwaps} swaps`}</td>
+              </tr>
+              <tr>
+                <td>build from an array</td>
+                <td className={styles.big}>O(n)</td>
+                <td>{`bottom-up: ${sim.stats.build.swaps} swaps (worst case ${heapifyBound(HEAP_SIZE)}); inserting one at a time: ${oneByOne} (worst case ${insertBound(HEAP_SIZE)})`}</td>
+              </tr>
+              <tr>
+                <td>heapsort</td>
+                <td className={styles.big}>O(n log n)</td>
+                <td>{`${sim.stats.total.swaps} swaps in all: ${sim.stats.build.swaps} to build, ${sim.stats.sort.swaps} to empty`}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div className={styles.costsHead}>Building from ascending values, the worst case for both methods</div>
+          <table className={styles.costsTable} data-testid="heap-scaling">
+            <thead>
+              <tr>
+                <th>n</th>
+                <th>bottom-up swaps</th>
+                <th>per item</th>
+                <th>one-at-a-time swaps</th>
+                <th>per item</th>
+              </tr>
+            </thead>
+            <tbody>
+              {scaling.map((r) => (
+                <tr key={r.n}>
+                  <td>{r.n}</td>
+                  <td>{r.heapify}</td>
+                  <td>{(r.heapify / r.n).toFixed(2)}</td>
+                  <td>{r.insert}</td>
+                  <td>{(r.insert / r.n).toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
         <p className={shared.caption}>
-          Both phases are real. The array, the tree, the counters, and every swap are computed from the input rather
-          than replayed from a recording, and the tree and array views are drawn from the same state. The presets are
-          kept small so the tree fits on screen; real priority queues hold far more.
+          Every swap, counter and table entry is computed by running the algorithms on the values shown; the tree and the
+          array are drawn from the same state. Increase-key is the max-heap mirror of the decrease-key a min-heap offers;
+          a heap-based Dijkstra can use it when it finds a cheaper route, or push a new entry instead.
         </p>
       </div>
     </Figure>

@@ -1,5 +1,21 @@
 import { test, expect } from '@playwright/test'
-import { PRESETS, HEAP_SIZE, buildFrames, shuffledValues, isMaxHeap, leftOf, rightOf, parentOf } from '../app/components/heapsData'
+import {
+  PRESETS,
+  HEAP_SIZE,
+  SCALING_SIZES,
+  buildFrames,
+  heapifyBound,
+  heapifySwaps,
+  insertBound,
+  insertOneByOneSwaps,
+  isMaxHeap,
+  leftOf,
+  operationCosts,
+  parentOf,
+  rightOf,
+  scalingRow,
+  shuffledValues,
+} from '../app/components/heapsData'
 
 // Pure-logic correctness for the Heaps and Priority Queues figure. No page, no
 // browser.
@@ -207,4 +223,52 @@ test('the already-a-heap preset does no swapping in phase 1', () => {
   expect(preset, 'heapAlready preset exists').toBeTruthy()
   expect(isMaxHeap(preset!.values), 'the preset is already a valid max-heap before any work').toBe(true)
   expect(buildFrames(preset!.values).stats.build.swaps, 'phase 1 has nothing to move').toBe(0)
+})
+
+// Item 34: operation costs, build bounds and the scaling table.
+
+test.describe('heap operation costs', () => {
+  test('bottom-up build stays within n minus the 1 bits of n; ascending input hits both bounds', () => {
+    for (const n of [15, 31, 63, 127, 255]) {
+      const ones = n.toString(2).split('').filter((c) => c === '1').length
+      expect(heapifyBound(n)).toBe(n - ones)
+      const asc = Array.from({ length: n }, (_, i) => i + 1)
+      expect(heapifySwaps(asc)).toBe(heapifyBound(n))
+      expect(insertOneByOneSwaps(asc)).toBe(insertBound(n))
+    }
+  })
+
+  test('every preset: build swaps match the stepper, and one-at-a-time never beats the bound', () => {
+    for (const p of PRESETS) {
+      const sim = buildFrames(p.values)
+      expect(heapifySwaps(p.values)).toBe(sim.stats.build.swaps)
+      expect(insertOneByOneSwaps(p.values)).toBeLessThanOrEqual(insertBound(15))
+      const c = operationCosts(sim.heapArray)
+      expect(c.root).toBe(Math.max(...p.values))
+      expect(c.extractSwaps).toBeLessThanOrEqual(c.height)
+      expect(c.insertSwaps).toBe(c.insertHeight) // 99 beats everything, so it rises all the way
+    }
+  })
+
+  test('the scaling table: bottom-up stays under 1 swap per item, one-at-a-time keeps growing', () => {
+    const rows = SCALING_SIZES.map(scalingRow)
+    for (const r of rows) expect(r.heapify / r.n).toBeLessThan(1)
+    for (let i = 1; i < rows.length; i += 1) expect(rows[i].insert / rows[i].n).toBeGreaterThan(rows[i - 1].insert / rows[i - 1].n)
+    expect(rows.map((r) => [r.n, r.heapify, r.insert])).toEqual([
+      [15, 11, 34],
+      [63, 57, 258],
+      [255, 247, 1538],
+      [1023, 1013, 8194],
+      [4095, 4083, 40962],
+    ])
+  })
+})
+
+test('heaps figure: the costs panel shows the ascending build at its worst case', async ({ page }) => {
+  await page.goto('/topics/heaps-and-priority-queues/')
+  await page.getByRole('button', { name: 'Ascending', exact: true }).click()
+  const costs = page.getByTestId('heap-costs')
+  await expect(costs).toContainText('bottom-up: 11 swaps (worst case 11); inserting one at a time: 34 (worst case 34)')
+  await expect(costs).toContainText('read index 0: 91, no swaps')
+  await expect(page.getByTestId('heap-scaling')).toContainText('4083')
 })
