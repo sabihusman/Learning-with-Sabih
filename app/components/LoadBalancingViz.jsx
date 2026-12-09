@@ -121,9 +121,9 @@ export default function LoadBalancingViz() {
 
   const policyLabel = POLICIES.find((p) => p.id === state.policy).label
   const remaining = STREAM.length - state.nextIndex
-  const status = done
-    ? `Done. ${policyLabel} finished the stream in ${state.tick} ticks. Peak server load was ${state.peakLoad}, ${state.dropped} dropped.`
-    : `${policyLabel}. ${remaining} of ${STREAM.length} requests still incoming. Max server load right now is ${maxLoad(state)}.`
+  let status = `${policyLabel}. ${remaining} of ${STREAM.length} requests still incoming. Max server load right now is ${maxLoad(state)}.`
+  if (state.tick === 0) status = `${policyLabel}. Press Step or Play to start sending the ${STREAM.length} requests.`
+  if (done) status = `Done. ${policyLabel} finished the stream in ${state.tick} ticks. Peak server load was ${state.peakLoad}, ${state.dropped} dropped.`
 
   return (
     <Figure
