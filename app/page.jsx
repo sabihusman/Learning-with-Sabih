@@ -26,6 +26,14 @@ export default function ContentsPage() {
         <p className={styles.subline}>
           {topicCount} hands-on topics across {chapterCount} chapters. Every one is a live demo, drag, slide and break things until they make sense.
         </p>
+        <p className={styles.prereq}>
+          The topics assume you can read a short program in any language: variables, if statements, loops, functions and
+          lists. If that is new, work through the{' '}
+          <a href="https://docs.python.org/3/tutorial/" rel="noopener noreferrer">
+            official Python tutorial
+          </a>{' '}
+          first, then start with chapter one.
+        </p>
       </header>
 
       <div className={styles.grid}>

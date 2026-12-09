@@ -149,3 +149,20 @@
   line-height: 1.4;
   color: #5d564a;
 }
+
+/* The assumed-background line under the subline (decision 8) */
+.prereq {
+  position: relative;
+  z-index: 1;
+  max-width: 60ch;
+  margin-top: 0.75rem;
+  font-size: 0.9375em;
+  line-height: 1.55;
+  color: #5d564a;
+}
+
+.prereq a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
