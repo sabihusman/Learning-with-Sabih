@@ -1,7 +1,13 @@
 import createMDX from '@next/mdx'
+import rehypeSlug from 'rehype-slug'
 
 const withMDX = createMDX({
-  // remark/rehype plugins can go here
+  options: {
+    // Every topic heading gets an id derived from its text ("Why buckets collide"
+    // becomes #why-buckets-collide), so links can point at a section: the
+    // assessment's "Review: <section>" links and any cross-topic link.
+    rehypePlugins: [rehypeSlug],
+  },
 })
 
 /** @type {import('next').NextConfig} */
