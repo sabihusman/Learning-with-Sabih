@@ -118,7 +118,7 @@ export default function OverfittingViz() {
       title="Underfitting, a good fit, and overfitting"
       readouts={readouts}
       status={status}
-      tryThis={`The blue dots are the training data: a true underlying curve (faint grey) plus random noise. The red curve is a polynomial fit; the slider sets its degree. At low complexity the fit is a straight line that misses the trend (underfitting). In the middle it follows the trend smoothly while ignoring the noise (a good fit). At high complexity it wiggles to chase the training points and fit the noise (overfitting). Watch the readouts: training error keeps dropping as complexity rises, but test error on the green held-out points drops then rises again. The minimum of test error is the best-generalizing model.`}
+      tryThis="Drag the complexity slider from degree 1 to 14. Watch the red fit change shape and compare the two error readouts at each step. Find the degree where test error in the lower panel is lowest."
     >
       <div className={shared.scroll}>
       <svg role="img"
@@ -228,11 +228,11 @@ export default function OverfittingViz() {
       </div>
 
       <p className={shared.caption}>
-        Real polynomial least-squares fit over a fixed, seeded dataset (16 training + 6 held-out test points around a
-        gentle sine curve plus noise). No ML library; the curve and both errors are recomputed from scratch on each
-        slider tick. The lower panel runs the same fit at every degree and plots both errors on a log scale; the
-        flagged minimum is computed, not hand-picked. At the flagged degree the test error (0.007) sits below the
-        training error (0.034); with only 6 held-out points that ordering is noise, not a sign of a better model.
+        Each fit is a polynomial least-squares solve on a fixed dataset drawn once from a seeded random generator, so the
+        points are the same on every load: 16 training and 6 held-out test points around a gentle sine curve plus noise.
+        Both errors, the lower panel at every degree, and the flagged minimum are computed from those fits. At the flagged
+        degree the test error (0.007) sits below the training error (0.034); with only 6 held-out points that ordering is
+        noise, not a sign of a better model.
       </p>
     </Figure>
   )

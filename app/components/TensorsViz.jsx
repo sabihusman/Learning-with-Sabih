@@ -115,7 +115,7 @@ export default function TensorsViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis="Step the rank from 0 to 4 and watch the array grow: a scalar becomes a row, the row becomes a grid, the grid stacks into a cube, and the cube lines up into a batch. At each rank, click a cell to see its full index path, and check that the element count is exactly the shape multiplied out."
+      tryThis="Step the rank from 0 to 4 and watch the shape and element-count readouts. At each rank, click a cell to read its index path. Check that the element count equals the shape multiplied out."
     >
       <div className={styles.stage}>{renderArray(shape, [], 0, selectedKey, setPicked)}</div>
 
@@ -137,10 +137,9 @@ export default function TensorsViz() {
       </div>
 
       <p className={shared.caption}>
-        The shape, the element count, and every index path are computed for real from the
-        rank you pick. The dimension sizes are kept deliberately small so the array stays
-        readable; nothing here is hard-coded per cell. Rank {MAX_RANK} is drawn as a row of
-        stacks, which is a display choice, not a property of the tensor.
+        The shape, the element count, and every index path are computed from the rank you pick. The dimension sizes are
+        small so the array stays readable. Rank {MAX_RANK} is drawn as a row of stacks, which is a display choice, not a
+        property of the tensor.
       </p>
     </Figure>
   )

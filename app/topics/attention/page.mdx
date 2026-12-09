@@ -7,56 +7,117 @@ export const metadata = {
 
 # Attention
 
-To understand a sentence, a model has to figure out how the words relate. Read
+To understand a sentence, a model has to work out how the words relate. Read
 the sentence "the animal didn't cross the street because it was tired." What does
 "it" refer to? Almost certainly the animal, not the street, because streets do
 not get tired. You resolved that by letting "it" look back at the other words and
-deciding which one matters. Attention is how a transformer does the same thing.
+deciding which one matters. Attention is the mechanism that does the same job in
+a transformer, the neural network architecture that large language models are
+built on. It was introduced in "Attention Is All You Need" (Vaswani et al., 2017).
 
 ## Every word looks at every other word
 
 For each word, attention asks a simple question: to understand this word, how much
-should I focus on each of the other words? The answer is a set of weights, one per
-word, showing how much focus each word gets. A high weight means "this other word is
-important for me right now," a low weight means "I can mostly ignore it."
+weight should each word in the sentence get? The answer is a set of weights, one per
+word. A high weight means the other word contributes a lot to this word's new
+representation; a low weight means it contributes little.
 
-Crucially, every word does this for every other word, all at once, in a single step. That is what lets a model link "it" to "animal" even though several words sit between them. Distance in the sentence does not matter; only the match between the words does. In the figure below the matches are computed, not drawn in: each word carries a small query vector and a small key vector, the figure scores every pair, and softmax turns the scores into the weights you see. The vectors here are hand-written so the pattern is visible; a real model learns its vectors from data.
+Every word does this for every other word in a single step. Distance does not
+matter, so "it" can link to "animal" across the intervening words. Only the match
+between the words decides the weight.
+
+## Query, key, and softmax
+
+Each word carries two vectors, lists of numbers, for this job. Its query
+represents what the word is looking for. Its key represents what the word offers
+to other words.
+
+To score how well one word matches another, the model takes the dot product of the
+first word's query with the second word's key: multiply the two vectors element by
+element and add the products. The result is a single number, and a bigger number
+means a closer match.
+
+Raw scores are not weights yet. First, each score is divided by the square root of
+d, the length of the vectors. This scaling keeps the scores from growing large,
+which would make the next step too extreme. Then softmax, a function that turns a
+list of scores into positive weights that add up to 1, converts each word's row of
+scaled scores into weights. Softmax also widens the gaps: a slightly higher score
+becomes a clearly higher weight, so the strongest match stands out.
+
+```
+weight = softmax(query · key / √d)
+```
+
+Before you open the lab: which word do you expect "it" to give its largest weight,
+and what happens to that weight if you remove the scaling?
 
 <AttentionViz />
 
 ## Reading the figure
 
-The figure has two views of the same numbers. The Softmax Lab shows one word's row in full: its raw match scores against every word, the scores after scaling, and the weights softmax produces from them, with the row's total shown as 1.00. Pick "it" and its weight lands mostly on "animal" (0.41), with the next word far behind (0.08): that is the model resolving what "it" stands for, arrived at by arithmetic rather than placed there. Nudge any word's score up and watch the weights shift: the raised word gains, every other word in the row loses a little, and the total never leaves 1.00. Switch the scaling off and the weights sharpen toward the top match, which is why the scaling step exists.
+The figure has two views of the same numbers. The Softmax Lab shows one word's row
+in full: its raw query-key scores against every word, the scores after scaling, and
+the weights softmax produces, with the row's total. The grid beside it shows every
+word's row at once.
 
-The grid below the lab shows every word's row at once, with a sum column reading 1.00 on every row. Read across a row to see where that word's focus goes: "cross" leans on "street" and then "animal", and "tired" leans on "it".
+With "it" selected, most of its weight lands on "animal" (0.41). The next largest
+weight in the lab row is 0.08, on "it" itself. The top-links readout skips a word's
+weight on itself, so it lists "the" at 0.07 next. The link from "it" to "animal"
+comes from the arithmetic on the vectors; no rule placed it there.
 
-A real model is not told that "it" means "animal". It learns its query, key, and value vectors from data, computes these weights on the fly for every sentence, and usually runs many attention heads at once, each head watching for a different kind of relationship.
+Raising one word's score raises its weight and lowers every other weight in the row,
+because softmax always divides by the row's total. Without the scaling, the weights
+sharpen toward the top match, which is why the scaling step exists. Reading across
+other rows of the grid, "cross" leans on "street" and then "animal", and "tired"
+leans on "it".
+
+A real model is not told that "it" means "animal". It learns its query and key
+vectors from data and computes these weights for every sentence it reads. It also
+runs many attention heads at once. Each head computes weights from its own learned
+query and key vectors, so different heads weight different word pairs.
+
+## Value: what each word passes along
+
+The weights decide how much each word contributes. What it contributes is a third
+vector, the value. Each word produces its query, key, and value from its embedding,
+the vector that represents the word.
+
+A word's output is a weighted sum: each word's value, multiplied by its attention
+weight, added together. Because the weights sum to 1, the output is a blend of the
+values, with each word's share set by its weight.
+
+```
+output = sum over words of (weight × value)
+```
+
+The figure below runs all three steps on a four-word slice of the sentence: match
+the picked word's query against every key, turn the matches into weights with
+scaling and softmax, then blend the values into one output vector.
+
+<QkvViz />
 
 ## Why it matters
 
-Attention is the core mechanism of the transformer, the architecture behind modern
-language models. Before attention, models read text strictly in order and tended
-to forget what came far earlier. Attention removed that limit: any word can draw
-on any other word directly, no matter how far apart, which is what let these
-models handle long passages and capture the relationships that make language mean
-something.
+Before attention, language models typically read text one word at a time and
+passed information forward step by step, so early words had to survive many steps
+to influence later ones. Attention gives any word a direct path to any other word,
+however far apart. That direct path is what lets transformers relate words across
+long passages.
 
-## What the demo shows
+## Summary and check
 
-The demo computes attention for the example sentence. The Softmax Lab and the grid run the real mechanism on small hand-written query and key vectors: dot product, scaling, softmax. The 3D scene draws the same weights as links between the words; drag to orbit it, and click a word to highlight its links. Nothing in any of the three views is hand-set: change a score in the lab and the grid and the scene change with it.
+Attention scores every pair of words by a query-key dot product, divides by the
+square root of the vector length, and applies softmax so each word's weights are
+positive and sum to 1. Each word's output is the weighted sum of the values. The
+vectors in both figures are hand-set, so the figures show the mechanism, not what
+a trained model attends to.
 
-## Query, key, and value
+Check: in the Softmax Lab with "it" selected, what weight does "animal" get with
+scaling on, and what does it become with scaling off?
 
-The mechanism you just ran in the lab is query, key, and value. Each word starts with its embedding and produces three vectors from it: a Query, representing what this word is looking for, a Key, representing what it offers to other words, and a Value, the information it passes along if another word attends to it.
+<details>
+<summary>Answer</summary>
 
-To decide how much one word attends to another, the model compares the first word's Query against the second word's Key. It does this with a dot product, which is just a single number measuring how well the two vectors line up. A bigger number means a closer match.
+0.41 with scaling on. With scaling off the row sharpens and "animal" rises to 0.91.
 
-But raw match numbers are not weights yet. Two things happen to turn them into weights. First, each match is divided by the square root of the vector size. This scaling keeps the numbers from getting too large, which would make the next step too extreme. Then all the scaled matches go through softmax, which turns a list of numbers into a set of weights that are all positive and add up to 1. Softmax also exaggerates the gaps: a slightly higher match becomes a clearly higher weight, so the strongest match stands out.
-
-This is the real formula from the transformer paper: attention weights are softmax of the Query-Key match, scaled by the square root of the key size.
-
-Try it in the figure. Click "it" and watch where its attention goes. Its strongest weight lands on "animal," which is what "it" refers to in the sentence. The model has no grammar rules telling it this. It falls out of the Query and Key vectors and the softmax over their matches.
-
-The attention weights here are the real computation: a Query-Key dot product, scaled by the square root of the vector size, then softmax, exactly the transformer paper's formula. What is hand-authored is the Query, Key, and Value vectors themselves. A real model learns those from data over billions of words; here they are set by hand so the example is small enough to read. The math on top of them is genuine.
-
-<QkvViz />
+</details>

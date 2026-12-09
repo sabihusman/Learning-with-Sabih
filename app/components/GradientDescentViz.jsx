@@ -381,7 +381,7 @@ export default function GradientDescentViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="While paused, drag the red point anywhere along the curve to set the start, then press Play. Where you release it decides the outcome: on the right slope it settles in the local minimum, left of the central ridge it reaches the deeper global minimum. Then raise the learning rate. A small rate takes slow, careful steps; a large one overshoots the valley, bounces, and eventually blows up and leaves the chart entirely."
+      tryThis="Press Play from the default start and note where the point stops. Press Start left and run again, or drag the point while paused to choose any start. Then raise the learning rate until the point bounces, and keep going until the status reads Diverged."
     >
       <div className={shared.scroll}>
       <svg
@@ -469,6 +469,12 @@ export default function GradientDescentViz() {
           <span>overshoot, then diverge</span>
         </div>
       </div>
+
+      <p className={shared.caption}>
+        Every step applies the update rule to f and its derivative, and settling and divergence are detected from those
+        values. The loss curve is a hand-picked one-dimensional function, so the walk stays visible; a real model descends
+        a loss over many parameters at once.
+      </p>
     </Figure>
   )
 }

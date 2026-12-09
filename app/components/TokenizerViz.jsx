@@ -56,7 +56,7 @@ export default function TokenizerViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis={`Edit the sentence and watch the tokens change. Common words like "the" and "apple" stay as a single token, but longer or rarer words split into subword pieces, like un / break / able. Each block is one token with an integer ID; a model reads this stream of IDs, not the letters. That is why models stumble on spelling or counting letters: in this demo's tokenizer, "strawberry" is a single token, so the model never sees its individual r's. Real tokenizers vary: many split a word like this into pieces, and byte-level tokenizers keep a path back to the letters, which softens the problem without removing it. This splitter is a simplified illustration, not a real model's tokenizer.`}
+      tryThis="Edit the sentence and watch which words stay whole and which split into pieces. Press Spelling example and find the token for strawberry. Compare the tokens, words, and characters readouts as you type."
     >
       <input
         className={shared.input}
@@ -110,8 +110,8 @@ export default function TokenizerViz() {
       </div>
 
       <p className={shared.caption}>
-        Token IDs come from a small fixed lookup, with a stable fallback for rare pieces. A real tokenizer learns its
-        vocabulary from data and uses tens of thousands of tokens; this one is hand-made to show the idea.
+        Token IDs come from a small fixed lookup, with a stable fallback ID for pieces it does not know. A real tokenizer
+        learns a vocabulary of tens of thousands of tokens from data; this one is hand-made to show the idea.
       </p>
     </Figure>
   )

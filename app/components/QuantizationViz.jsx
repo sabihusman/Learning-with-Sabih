@@ -77,7 +77,7 @@ export default function QuantizationViz() {
       title="Weights snapping to a quantization grid"
       status={status}
       readouts={readouts}
-      tryThis="Start at INT8 and walk the bit width down: the grid thins from 255 levels to 3, and the red connectors, each weight's rounding error, grow from invisible to enormous. At INT4 switch the outlier on: one extreme weight stretches the shared scale and every ordinary weight's error jumps. Now switch to per-group: only the outlier's own group pays for it, and the other three groups get their tight grids back. Check the bytes-per-weight readout while you are there: the per-group rescue is not free, because every group's scale has to be stored."
+      tryThis="Step the bit width down from INT8 to INT2 and watch the red connectors, the rounding error of each weight. At INT4, switch the outlier on, then switch to per-group. Compare the mean error and bytes-per-weight readouts at each step."
     >
       <div className={shared.group}>
         <span className={shared.groupLabel}>bit width</span>
@@ -210,15 +210,12 @@ export default function QuantizationViz() {
       </div>
 
       <p className={shared.caption}>
-        The 120 weights are authored once (a fixed normal-shaped draw, frozen as
-        literals) so the figure is identical on every load; the optional 121st is a
-        single authored outlier at {OUTLIER}. Everything else is computed by a real
-        symmetric integer quantizer: scales, snapped values, every error, and both
-        size readouts. Symmetric quantization keeps zero exact, which costs one
-        level: 2 to the b minus 1 values, so INT2 means three levels. The 7B figure
-        assumes the same format for every weight and FP16 group scales, and reports
-        storage only. Nothing here measures model quality; that would require a real
-        model, and this figure does not run one.
+        The 120 weights are fixed values, drawn once from a normal-shaped distribution, so the figure is identical on
+        every load; the optional 121st is a single added outlier at {OUTLIER}. The scales, snapped values, errors, and
+        size readouts are computed by a symmetric integer quantizer. The 7B figure assumes the same format for every
+        weight and FP16 group scales, and reports storage only. The figure measures how far each weight moves, nothing
+        else: whether a model still works at a given bit width depends on the model, the task, and which parts of the
+        network are quantized, and no figure at this scale can answer it.
       </p>
     </Figure>
   )

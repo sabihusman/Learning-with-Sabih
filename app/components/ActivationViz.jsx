@@ -87,11 +87,11 @@ export default function ActivationViz() {
 
   return (
     <Figure
-      eyebrow="Non-linearity"
-      title="Why a non-linear activation lets the boundary bend"
+      eyebrow="Nonlinearity"
+      title="Why a nonlinear activation lets the boundary bend"
       status={status}
       readouts={readouts}
-      tryThis="Turn the activation off: the boundary is a straight line and adding hidden units changes nothing, because a stack of linear layers is still just one linear layer. Turn ReLU on and the same boundary bends to wrap the inner ring. Then drag the hidden-units slider up and watch the boundary gain more bends and fit more tightly."
+      tryThis="Turn the activation off and drag the hidden-units slider, watching whether the boundary changes. Turn ReLU on and drag the slider again, from 1 unit up to 8. Compare the accuracy readout at each setting."
     >
       <div className={shared.group} role="group" aria-label="Activation">
         {[
@@ -152,9 +152,9 @@ export default function ActivationViz() {
       </div>
 
       <p className={shared.caption}>
-        The network is trained for real in the browser (a tiny two-input network, one hidden layer, seeded so the result
-        is identical every time). The decision boundary shown is computed from that trained network, not drawn by hand.
-        The point set is fixed and cannot be split by any straight line.
+        A two-input network with one hidden layer is trained in the browser from a fixed random seed, and the shaded
+        boundary is that trained network&apos;s prediction. The 140 points are a fixed random sample, a disc inside a
+        ring, that no straight line can split; a real task has far more data and more layers.
       </p>
     </Figure>
   )

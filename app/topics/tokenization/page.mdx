@@ -8,14 +8,35 @@ export const metadata = {
 
 Before a language model can do anything with text, it has to chop the text into pieces called tokens. A token is often a whole common word, but longer or rarer words get split into smaller subword pieces. For example, "apple" might be a single token, while "unbreakable" might split into "un", "break", "able". This gives the model a manageable vocabulary that can still represent new words by combining pieces.
 
-Each token is mapped to an integer ID. The model never sees letters or words directly. It sees a sequence like `[314, 9271, 18, 502]`, where each number stands for one token. This sets up the next step, embeddings: each token ID becomes a vector of numbers the model can compute with.
+## From text to IDs
 
-This matters because tokenization changes what the model can directly see. Since the model operates on tokens, not characters, it can struggle with tasks that need letter-level detail. Spelling a word backwards, counting the letters in a word, or making rhymes can be harder than you expect. If a whole word is swallowed into a single token, the model has no direct view of the letters inside it.
+Each token is mapped to an integer ID. The model never sees letters or words directly. It sees a sequence like `[314, 9271, 18, 502]`, where each number stands for one token. This sets up the next step, embeddings: each token ID becomes a vector, a fixed-length list of numbers the model can compute with.
 
-Tokens are also why text length is measured in tokens, not words. Usage limits and context windows are counted in tokens, because that is the unit the model processes.
+Real models learn their vocabulary from data, typically tens of thousands of tokens. A common method is byte-pair encoding, which starts from single characters or bytes and repeatedly merges the most frequent adjacent pair into a new token.
 
-The figure below uses a simplified, illustrative tokenizer. Real models use a learned vocabulary of tens of thousands of tokens, often built with byte-pair encoding. The behavior is the real point: common words stay whole, rare words split, and each piece becomes an ID.
+## What tokens hide
+
+Tokenization changes what the model can directly see. Since the model operates on tokens, not characters, it can struggle with tasks that need letter-level detail. Spelling a word backwards, counting the letters in a word, or making rhymes can be harder than you expect. If a whole word is swallowed into a single token, the model has no direct view of the letters inside it.
+
+Real tokenizers vary here. Many split a word like "strawberry" into several pieces, and byte-level tokenizers keep a path back to the letters, which softens the problem without removing it.
+
+Tokens are also why text length is measured in tokens, not words. Usage limits and the context window, the maximum number of tokens a model can read at once, are counted in tokens, because that is the unit the model processes.
+
+Before you type: will a sentence usually have more tokens than words, or fewer?
 
 ## The demo tokenizer
 
 <TokenizerViz />
+
+## Summary and check
+
+A tokenizer turns text into a sequence of integer IDs, keeping common words whole and splitting rarer ones into subword pieces. The model computes on those IDs, so letters inside a single token are invisible to it. The tokenizer in the figure is a small fixed lookup, not a learned vocabulary.
+
+Check: press Spelling example. How many tokens does "strawberry" become in this tokenizer?
+
+<details>
+<summary>Answer</summary>
+
+One token. The model receives a single ID for the whole word and has no direct view of the three r's inside it.
+
+</details>

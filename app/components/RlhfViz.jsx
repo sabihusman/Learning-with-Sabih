@@ -95,7 +95,7 @@ export default function RlhfViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Keep choosing responses with the same quality, say always the most concise one, or always the most enthusiastic. Watch that trait's meter climb while the others fall, and notice the candidate responses start trending toward what you keep picking. This is a simplified stand-in, not a real language model: a real system trains a reward model on many human comparisons, then fine-tunes the language model against it."
+      tryThis="Pick the response with the same dominant trait every round, for example always the most concise one. Watch the preference meters and the leaning toward readout after each pick. Notice which traits the offered candidates start to share."
     >
       <div className={styles.wrap}>
         {/* prompt */}
@@ -189,9 +189,9 @@ export default function RlhfViz() {
 
         {/* honesty disclaimer */}
         <p className={styles.disclaimer}>
-          Simplified illustration: no real language model is running. The responses come from a fixed set of
-          trait-based templates, and your picks nudge a tiny preference model with a seeded rule. A real system trains a
-          reward model on many human comparisons, then fine-tunes the language model against that reward.
+          No language model runs here. The responses are fixed templates, one per trait, and each pick moves four trait
+          weights by a fixed update rule, which also biases which candidates appear next. A real system trains a reward
+          model on many human comparisons, then fine-tunes the language model against it.
         </p>
       </div>
     </Figure>

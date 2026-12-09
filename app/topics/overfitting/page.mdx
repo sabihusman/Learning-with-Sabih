@@ -6,16 +6,43 @@ export const metadata = {
 
 # Overfitting and generalization
 
-The goal in machine learning is not to match the training data perfectly. It is to learn the underlying pattern and then work well on NEW data the model has not seen. That ability to perform on fresh examples is called generalization. Real data usually contains a true trend plus random noise, and a good model captures the trend while mostly ignoring the noise.
+The goal in machine learning is not to match the training data perfectly. It is to learn the underlying pattern and then work well on new data the model has not seen. That ability to perform on fresh examples is called generalization. Data usually contains a true trend plus random noise, and a good model captures the trend while mostly ignoring the noise.
 
-Underfitting happens when a model is too simple for the pattern. If the real relationship is curved but you fit a straight line, the model cannot represent what is going on. It does poorly even on the training data, because it is missing the basic structure.
+## Too simple and too complex
 
-Overfitting is the opposite. If a model is too complex, it can bend itself to match every training point, including the noise. It can look perfect on the training set, but that "success" is really memorization. Give it new data, where the noise is different, and its overly specific curve fails. The classic picture is a wildly wiggly curve that hits every dot.
+The figure fits a polynomial to a set of points. The degree of a polynomial is its highest power of x: degree 1 is a straight line, degree 2 a parabola, and each extra degree allows one more bend. Degree is the model's complexity here.
 
-The key signal is how error changes as complexity increases. Training error usually keeps dropping, because a more flexible model fits the training data better and better. But error on held-out data drops at first and then starts rising. Two held-out sets do different jobs: a validation set is used while you choose the model, and a test set is touched once at the end for an honest final score. This demo picks the best degree by its held-out curve, which in real work would be the validation set's job. That rise is the sign of overfitting. The best model is usually in the middle: complex enough to capture the trend, simple enough to ignore the noise.
+Underfitting happens when a model is too simple for the pattern. If the relationship is curved but you fit a straight line, the model cannot represent what is going on. It does poorly even on the training data, because it is missing the basic structure.
 
-This is why more complexity or longer training is not always better, and why techniques exist to hold a model back from memorizing.
+Overfitting is the opposite. If a model is too complex, it can bend itself to match every training point, including the noise. It can look perfect on the training set, but that apparent success is memorization. Give it new data, where the noise is different, and its overly specific curve fails. The classic picture is a wildly wiggly curve that hits every dot.
+
+## Reading the error curves
+
+The key signal is how error changes as complexity increases. Training error usually keeps dropping, because a more flexible model fits the training data better and better. Error on held-out data, points the fit never saw, drops at first and then starts rising. That rise is the sign of overfitting. The best model is usually in the middle: complex enough to capture the trend, simple enough to ignore the noise.
+
+The lower panel plots both errors against degree on a log scale, where each step up the axis multiplies the error by the same factor. That keeps small and large errors readable in one panel.
+
+Before you drag the slider: at which degree do you expect the held-out error to be lowest, and does training error ever rise?
 
 ## Where the curves diverge
 
 <OverfittingViz />
+
+## Validation versus test
+
+Two held-out sets do different jobs. A validation set is used while you choose the model, for example to pick the degree. A test set is touched once at the end to estimate how the chosen model performs on new data. The figure labels its held-out points "test" and flags the degree with the lowest test error. In real work, choosing the degree that way would make those points a validation set. Their error for the chosen degree would then be optimistic, and a separate test set would be needed for the final score.
+
+More complexity or longer training is therefore not always better. Regularization techniques exist to hold a model back from memorizing. Two common ones are a penalty on large coefficients, added to the training error, and early stopping, which ends training when validation error starts to rise.
+
+## Summary and check
+
+Training error falls as a model gets more complex, but held-out error falls and then rises once the model starts fitting noise. The best degree sits at the bottom of that U. With only 6 held-out points, the exact position of the minimum is itself noisy.
+
+Check: which degree does the lower panel flag as best, and what are the training and test errors there?
+
+<details>
+<summary>Answer</summary>
+
+Degree 4, with a training error of 0.034 and a test error of 0.007.
+
+</details>
