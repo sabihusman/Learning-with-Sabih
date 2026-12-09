@@ -38,7 +38,7 @@ The alternative is inserting items one at a time. Each new item enters at the bo
 
 Peek, reading the largest item, is O(1): it is always at index 0.
 
-Insert puts the new item in the next free slot and sifts it up, swapping it with its parent while it is larger. Extract swaps the root with the last item, shrinks the heap by one, and sifts the new root down. Each swap moves an item one level, and a heap of n items has about log2 n levels, so both are O(log n). Increase-key raises an item's priority in place; the item may now outrank its parent, so it sifts up, also O(log n).
+Insert puts the new item in the next free slot and sifts it up, swapping it with its parent while it is larger. Extract swaps the root with the last item, shrinks the heap by one, and sifts the new root down. Each swap moves an item one level, and a heap of n items has about log2 n levels, so both are O(log n). Increase-key raises an item's priority in place; the item may now outrank its parent, so it sifts up, also O(log n). Items with equal priority come out in whatever order the heap happens to hold them, not the order they arrived: a heap is not stable.
 
 ## Emptying it into a sorted array
 
@@ -50,7 +50,7 @@ Before you run the figure, check the presets against the parent rule. Can an arr
 
 ## What the swap counts show
 
-Descending needs no swaps: every parent is already larger than its children, so the rule holds by accident. Ascending is just as sorted but breaks the rule at every parent. It needs 11 swaps bottom-up and 34 one at a time, and scrambled needs 8 and 9.
+Descending needs no swaps: every parent is already larger than its children, so the rule holds by accident. It is not free, though: the build still compares each parent with its children to find that out. Ascending is just as sorted but breaks the rule at every parent. It needs 11 swaps bottom-up and 34 one at a time, and scrambled needs 8 and 9.
 
 Ascending input is a worst case for both methods. The bottom-up worst case is the sum of node heights. For 15 items that is 4 nodes of height 1, 2 of height 2 and 1 of height 3: 4 + 4 + 3 = 11. In general the sum is n minus the number of 1 bits in n. 15 is 1111 in binary, so 15 - 4 = 11. That is always below n, so bottom-up building takes under one swap per item at every size: 0.73 at 15 items, and 4083 swaps for 4095.
 

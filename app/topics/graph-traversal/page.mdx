@@ -38,4 +38,4 @@ When edges carry weights, like distances or costs, finding the cheapest path nee
 
 ## Summary
 
-BFS and DFS visit every node reachable from a start node with the same loop. The only algorithmic difference is the frontier: a queue makes BFS spread out in layers, and a stack makes DFS follow one path as deep as it goes before backtracking. Neither uses edge weights; finding the cheapest weighted path needs Dijkstra's algorithm.
+BFS and DFS visit every node reachable from a start node with the same loop. The only algorithmic difference is the frontier: a queue makes BFS spread out in layers, and a stack makes DFS follow one path as deep as it goes before backtracking. Neither uses edge weights; finding the cheapest weighted path needs Dijkstra's algorithm. Each visits every reachable node once and looks at each edge a constant number of times, so both run in O(V + E) for V nodes and E edges, and the visited set is what stops them circling forever on a graph with cycles. Both reach only the nodes connected to the start: in a graph that falls into separate pieces, the other pieces are never visited.

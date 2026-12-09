@@ -12,13 +12,13 @@ Plain breadth-first search (BFS) counts the edges you cross. It does not add up 
 
 ## Locking in the nearest node
 
-Dijkstra's algorithm keeps a best-known distance from the start, called the source, to every node. The source starts at zero and every other node at infinity, meaning no route is known yet. The algorithm then repeats one step: take the nearest node whose distance is not final, lock in, or finalize, that distance, and check its neighbors.
+Dijkstra's algorithm keeps a best-known distance from the start, called the source, to every node. The source starts at zero and every other node at infinity, meaning no route is known yet; a node that no path reaches stays at infinity and is never finalized. The figure's graph is undirected, so each edge can be crossed both ways at the same cost; on a directed graph Dijkstra works the same way, following each edge only in its own direction. The algorithm then repeats one step: take the nearest node whose distance is not final, lock in, or finalize, that distance, and check its neighbors.
 
 Checking a neighbor is called relaxing the edge. If reaching the neighbor through the node just finalized is cheaper, its best-known distance drops to that total. If not, it stays.
 
 ## Why the lock-in is safe
 
-Suppose the nearest unfinalized node is at distance d. Any other route to it must leave the finalized nodes through some node whose best-known distance is already at least d. Every edge after that adds zero or more, so no other route costs less than d. That argument needs edge weights that are never negative. With a negative edge, a route through a farther node could come back cheaper, and the lock-in would no longer be safe.
+Suppose the nearest unfinalized node is at distance d. Any other route to it starts inside the finalized set and must cross out of it somewhere, along an edge to an unfinalized node. That first unfinalized node already has a best-known distance of at least d, because d is the smallest. Every edge after that adds zero or more, so no other route costs less than d. That argument needs edge weights that are never negative. With a negative edge, a route through a farther node could come back cheaper, and the lock-in would no longer be safe.
 
 ## Finding the nearest node with a priority queue
 

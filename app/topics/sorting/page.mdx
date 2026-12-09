@@ -48,4 +48,4 @@ Lomuto quicksort swaps items across long distances, so an item can jump past its
 
 ## Summary
 
-Bubble and insertion sort are quadratic on random lists, though insertion sort does little work on nearly sorted data. Merge sort and quicksort divide the list and reach n log n, but merge sort needs an O(n) buffer, and quicksort turns quadratic when its pivots split badly. Bubble, insertion and merge sort are stable; Lomuto quicksort is not.
+Bubble and insertion sort are quadratic on random lists, but both finish already sorted input in one linear pass: bubble sort stops after a pass with no swaps, and insertion sort shifts nothing. Insertion sort also stays cheap on nearly sorted data. Merge sort and quicksort divide the list and reach n log n, but merge sort needs an O(n) buffer, and quicksort turns quadratic when its pivots split badly. Bubble, insertion and merge sort are stable; Lomuto quicksort is not. No sort that works only by comparing items can beat about n log n comparisons in the worst case; sorts that use the keys directly, such as counting sort on small integers, can.
