@@ -64,8 +64,9 @@ export function replay(mode, upto) {
         outcome = 'nocompile' // private field: the compiler rejects the write
       }
     } else {
-      // method: withdraw() enforces the invariant with its guard
-      if (a.amount <= balance) {
+      // method: withdraw() enforces both rules with its guard: a positive amount
+      // (a withdrawal must never add money) no larger than the balance
+      if (withdrawAllowed(balance, a.amount)) {
         balance -= a.amount
         outcome = 'applied'
       } else {
@@ -76,6 +77,10 @@ export function replay(mode, upto) {
   }
   return { balance, outcomes }
 }
+
+// The guard inside withdraw(): a positive amount (a withdrawal must never add
+// money) that is no larger than the balance (the balance must never go negative).
+export const withdrawAllowed = (balance, amount) => amount > 0 && amount <= balance
 
 export const invariantBroken = (balance) => balance < 0
 
