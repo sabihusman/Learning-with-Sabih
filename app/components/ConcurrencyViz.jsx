@@ -131,7 +131,7 @@ export default function ConcurrencyViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Run the unprotected mode and find the exact step where the loss becomes inevitable: it is the second read, not the second write. Then run the version check and watch the second write match zero rows. The bug was born at the stale read; every fix is a way of closing that gap."
+      tryThis="Choose read, then write, and step the transactions so both read before either writes. Find the step where the lost update becomes unavoidable. Then repeat with the version check and watch the rows affected and retries for T2."
     >
       <ChoiceGroup label="each transaction adds 50 by" options={MODES} value={state.mode} onChange={restart} testPrefix="cc-mode" />
       <ChoiceGroup
@@ -168,10 +168,10 @@ export default function ConcurrencyViz() {
       )}
 
       <p className={shared.caption}>
-        Real arithmetic on fixed numbers (start 100, each transaction adds 50, correct total 200). You pick the
-        interleaving: run the transactions one after the other and every mode lands on 200; overlap them, both reading
-        before either writes, and read, then write lands on 150 while the three fixes land on 200. In real systems the
-        overlap is timing-dependent and does not always occur, which is exactly what makes the bug dangerous.
+        A small engine executes each mode&apos;s SQL one statement per step, under PostgreSQL&apos;s default READ
+        COMMITTED rules, on fixed numbers: the balance starts at 100 and each transaction adds 50. It models one
+        row and two transactions so the interleavings stay countable; in production the overlap depends on timing
+        and does not always occur.
       </p>
     </Figure>
   )

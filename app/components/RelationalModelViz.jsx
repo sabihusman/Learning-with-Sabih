@@ -122,7 +122,7 @@ export default function RelationalModelViz() {
       eyebrow="Data model"
       title="Two tables linked by a key"
       readouts={readouts}
-      tryThis="A relational database splits data into focused tables. The users table has one row per user, and the sessions table has one row per session. Each table has a primary key (PK) that uniquely identifies its rows: user_id for users, session_id for sessions. The sessions table also has a foreign key (FK), user_id, that points back to users.user_id, recording who the session belongs to. Hover or click a row to light up its related rows: a session links to its one user, and a user links to all of its sessions (user 31 has two). Because the data lives in separate tables, putting it back together needs a join."
+      tryThis="Hover or click a user row to light up the sessions that carry its key. Then click a session to see the one user it points to. Watch the linked sessions readout as you go."
     >
       <div className={shared.scroll}>
       <svg
@@ -161,8 +161,9 @@ export default function RelationalModelViz() {
       </div>
 
       <p className={shared.caption}>
-        The data is not one giant table. It is split into focused tables connected by keys, which is what
-        &quot;relational&quot; means, and why combining them needs a join.
+        Four users and five sessions hand-picked from the site&apos;s shared seed dataset so the key
+        relationship is easy to see. The highlights are computed by filtering sessions on the clicked
+        user&apos;s key, not from a stored mapping; real schemas link many more tables this way.
       </p>
     </Figure>
   )

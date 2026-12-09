@@ -6,19 +6,39 @@ export const metadata = {
 
 # Tables and the relational model
 
-A database table stores data in rows and columns, like a spreadsheet. Each row is one record, such as one user or one session. Each column is a field on that record, such as `country` or `plan`. A table is useful because you can add many rows of the same shape and reliably refer to the same column across all of them.
+A database table stores data in rows and columns, like a spreadsheet. Each row is one record, such as one user or one session. Each column is a field on that record, such as `country` or `plan`. A table is useful because you can add many rows of the same shape and reliably refer to the same column across all of them. Relational databases store data this way, and you query them with SQL (Structured Query Language).
+
+## Splitting data into focused tables
 
 The relational model is the idea that you should not cram everything into one giant table. Instead, you split data into focused tables that each describe one kind of thing. A `users` table holds one row per user. A `sessions` table holds one row per session. This avoids repeating a user's details on every session row. If a user's `country` changes, you update it once in `users`, not across all their session records.
 
-Keys are how tables connect. A primary key uniquely identifies each row in a table. For example, `user_id` is the primary key of `users`, and `session_id` is the primary key of `sessions`. A foreign key is a column in one table that points to a unique key in another: usually the primary key, but any column guaranteed unique (a candidate key) can be the target. Foreign keys are normally enforced: the database rejects a session whose user_id matches no user, so orphan rows are prevented, not just discouraged. Here, `sessions.user_id` is a foreign key pointing to `users.user_id`. That link is what makes the data relational: it encodes "this session belongs to this user."
+## Primary keys and foreign keys
 
-The payoff is that splitting data keeps it clean and free of repetition, but it also means the information you need is spread across tables. To answer a question like "show each session with the user's country," you have to recombine rows using the keys. That recombination is exactly what a join does, and it is why joins exist.
+Keys are how tables connect. A primary key (PK) uniquely identifies each row in a table. For example, `user_id` is the primary key of `users`, and `session_id` is the primary key of `sessions`.
+
+A foreign key (FK) is a column in one table that points to a unique key in another. The target is usually the primary key, but any column guaranteed to be unique (a candidate key) can serve. Here, `sessions.user_id` is a foreign key pointing to `users.user_id`. That link is what makes the data relational: it encodes "this session belongs to this user."
+
+Foreign keys are normally enforced. The database rejects a session whose `user_id` matches no user, so orphan rows cannot be stored.
+
+## Why splitting leads to joins
+
+Splitting data keeps it clean and free of repetition. It also means the information you need is spread across tables. To answer a question like "show each session with the user's country," you have to recombine rows using the keys. That recombination is what a join does, and it is why joins exist.
 
 ## Linking rows with keys
 
+Before you click: how many of the five sessions belong to user 31?
+
 <RelationalModelViz />
 
-The tables are a small hand-picked slice of the site's shared seed dataset,
-four users and five sessions chosen so the key relationship is easy to see.
-The row linking is real: highlights come from filtering sessions by the
-clicked user's key, not from an authored mapping.
+## Summary and check
+
+A relational database splits data into focused tables, one per kind of thing. A primary key identifies each row, and a foreign key in another table points back to it, so a session records which user it belongs to. The cost of the split is that answering questions across tables needs a join.
+
+Check: which column in the figure is a foreign key, and how many sessions does user 31 link to?
+
+<details>
+<summary>Answer</summary>
+
+`sessions.user_id` is the foreign key. Clicking user 31 highlights two sessions, and the linked sessions readout shows 2.
+
+</details>

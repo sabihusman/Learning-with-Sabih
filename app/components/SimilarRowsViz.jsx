@@ -61,10 +61,10 @@ export default function SimilarRowsViz() {
   return (
     <Figure
       eyebrow="Vectors over tables"
-      title="Nearest neighbours with pgvector"
+      title="Nearest neighbors with pgvector"
       status={status}
       readouts={readouts}
-      tryThis="Click a row to make it the query and watch the ranking re-sort by distance. Query C06 and switch the operator: under <-> the long vector C09 is too far away to make the list, under <=> it comes first, because cosine distance ignores length. Then add an IVFFlat index with probes = 1 and query C11: the search reaches only one list, and recall drops. Raise probes until it matches the exact scan."
+      tryThis="Click a row to make it the query. Query C06 and switch between the two operators, watching where C09 lands. Then choose IVFFlat with probes = 1, query C11, and raise probes until recall reaches 100%."
     >
       {/* content wider than the 656px column: break out on wide screens (topics/layout.module.css) */}
       <span hidden data-figure-wide />
@@ -134,7 +134,7 @@ export default function SimilarRowsViz() {
         <section className={styles.indexCard}>
           <div className={styles.indexHead}>HNSW (named, not simulated)</div>
           <p>
-            Builds a layered graph linking each vector to near neighbours; a query walks the graph toward the
+            Builds a layered graph linking each vector to near neighbors; a query walks the graph toward the
             target. A better speed and recall trade-off, with no training step, at the cost of slower builds and
             more memory.
           </p>
@@ -144,7 +144,7 @@ export default function SimilarRowsViz() {
       <section className={styles.bridge} data-testid="vec-bridge">
         <div className={styles.indexHead}>How it worked before embeddings</div>
         <p>
-          {`Without a model, ${queryId} becomes a bag of its own values (${ppmiBag}), counted against how often values share a row and weighted with PPMI. Its three nearest that way: ${ppmiList}.`}
+          {`Without a model, ${queryId} becomes a bag of its own values (${ppmiBag}), counted against how often values share a row and weighted with PPMI (positive pointwise mutual information). Its three nearest that way: ${ppmiList}.`}
         </p>
       </section>
 

@@ -8,16 +8,51 @@ export const metadata = {
 
 A funnel measures progress through a sequence of steps where some users drop off along the way. In a learning app, you might expect a session to open a topic, then use an interactive, then complete the topic. A funnel counts how many sessions reach each step, so you can see where people fall away.
 
-In SQL, a funnel is built from an events table. Each row is an event with fields like session_id, event, and occurred_at. The counting rule is what makes it a funnel rather than three separate totals: a session counts at a step only if it fired the earlier steps first, in order. A session that completes a topic without ever opening one has not travelled the funnel, whatever its events say. Order alone is not enough, either. The steps must also happen close together, inside a time window that starts at the session's first step, or a session that opens a topic in January and completes one in June counts as a conversion nobody actually made. Distinct still matters: one session can fire the same event many times, and you are counting sessions, not raw events.
+## Counting in order, inside a window
 
-Then you calculate conversion rates, and every rate in the funnel uses the same base: the sessions that entered at step one, here the 143 sessions that opened a topic. The step-to-step conversion is each step divided by the one before it. The overall completion rate is the last step divided by that same step-one count: 45 of 143, which is 31.5%. One base, stated once, is what keeps the percentages honest. The version of this page that shipped before the rebuild divided by all 146 sessions in the data, including 3 that never opened a topic, and reported 30.8% next to a first bar of 143: two different bases in one figure, quietly disagreeing.
+In SQL (Structured Query Language), a funnel is built from an events table. Each row is an event with fields like session_id, event, and occurred_at.
 
-This is useful because the biggest drop between two steps is usually the best place to investigate. If many sessions open a topic but few use the interactive, the interactive might be hard to find or slow to load. If usage is high but completion is low, the content might be too long or confusing.
+The counting rule is what makes it a funnel rather than three separate totals: a session counts at a step only if it fired the earlier steps first, in order. A session that completes a topic without ever opening one has not travelled the funnel, whatever its events say.
 
-The SQL in the figure is the ordered version: it finds each session's first time at each step, keeps only sessions whose times rise in step order within the window, and counts those. It is longer than counting each step on its own, and that length is the price of the funnel meaning what it claims to mean.
+Order alone is not enough, either. The steps must also happen inside a time window that starts at the session's first step. Without one, a session that opens a topic in January and completes one in June counts as a conversion nobody made.
 
-In the figure below, the three steps are counted in order, inside the window you set. Use the window control to tighten it and watch late steps fall away: at a 1-minute window the funnel drops to 143, 59, 5, because most sessions take longer than a minute to finish a topic. Use the cohort buttons to slice the same funnel by plan or signup month; the counts and the SQL both recompute. Two switches teach the failure modes. Add the messy sessions and the figure adds five hand-written sessions whose events arrive out of order or incomplete, the way real event data actually looks. Then switch the counting to the old way, each step counted on its own, and completions jump from 45 to 50, with a warning that 2 of the counted sessions never opened a topic at all. The old way does not just round differently; it counts journeys that never happened.
+Distinct counting still matters. One session can fire the same event many times, and you are counting sessions, not raw events.
+
+## One base for every rate
+
+Conversion rates in the funnel all use the same base: the sessions that entered at step one, here the sessions that opened a topic. The step-to-step conversion is each step divided by the one before it. The overall completion rate is the last step divided by that same step-one count. Using one base keeps every percentage comparable.
+
+## Where to look first
+
+The biggest drop between two steps is usually the best place to investigate. If many sessions open a topic but few use the interactive, the interactive might be hard to find or slow to load. If usage is high but completion is low, the content might be too long or confusing.
+
+## The SQL behind the funnel
+
+The SQL in the figure is the ordered version. It is written with CTEs (common table expressions: named subqueries introduced by `WITH`). They find each session's first time at each step, keep only sessions whose times rise in step order within the window, and count those. This is longer than counting each step on its own, and the extra length is what makes the count mean "sessions that went through the steps in order."
+
+The figure can also slice the funnel by cohort, a group of users who share a trait, here their plan or their signup month.
 
 ## Watching sessions drop off
 
+Before you add the messy sessions and switch to the old counting: will the completion count go up, go down, or stay the same?
+
 <FunnelViz />
+
+## What the old counting gets wrong
+
+With the default 30-minute window, 45 of the 143 sessions that opened a topic complete one, which is 31.5%. Tightening the window to 1 minute drops the funnel to 143, 59, and 5, because most sessions take longer than a minute to finish a topic.
+
+The messy sessions are five sessions whose events arrive out of order or incomplete, as event data often does. The ordered funnel still counts 45 completions with them added. The old way counts each step on its own, and completions rise to 50. The warning shows that 2 of the sessions counted at a later step never opened a topic. The old way counts journeys that never happened.
+
+## Summary and check
+
+A funnel counts a session at a step only if it reached the earlier steps first, in order, inside a time window. Every rate divides by the same base, the sessions that entered at step one. Counting each step on its own inflates later steps with sessions that skipped earlier ones.
+
+Check: at a 1-minute window with all users, how many sessions complete a topic, and what completion rate does the figure report?
+
+<details>
+<summary>Answer</summary>
+
+5 of the 143 sessions that opened a topic complete it, a completion rate of 3.5%.
+
+</details>

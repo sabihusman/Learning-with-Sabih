@@ -6,16 +6,51 @@ export const metadata = {
 
 # Window functions
 
-A window function does a calculation over a window of rows while keeping the original rows visible. With `GROUP BY`, you collapse many rows into one summary per group, like one row per session with a total. A window function computes across multiple rows but does not collapse anything. It adds a new column to each row, so you keep every row, now with a calculated value alongside it.
+A window function, a feature of SQL (Structured Query Language), does a calculation over a window of rows while keeping the original rows visible. With `GROUP BY`, you collapse many rows into one summary per group, like one row per session with a total. A window function computes across multiple rows but does not collapse anything. It adds a new column to each row, so you keep every row, now with a calculated value alongside it.
 
-A common use is ranking. `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()` number rows in an order you choose, such as events ordered by time. They differ on ties. If two rows are tied for second place, `ROW_NUMBER()` still assigns distinct numbers, giving them 2 and 3. `RANK()` gives both 2, and the next row becomes 4, leaving a gap after the tie. `DENSE_RANK()` gives both 2, and the next becomes 3, with no gap. Many mistakes come from using the wrong one when ties exist. One catch hides inside ROW_NUMBER(). The SQL promises the tied rows the numbers 2 and 3, but it does not promise which row gets which: with nothing in the ORDER BY to separate them, the choice is the engine's, and it can differ between runs. Add a tie-breaker, a unique column such as event_id, and every number becomes fixed. RANK() and DENSE_RANK() dodge the problem by giving tied rows the same number. ROW_NUMBER() cannot.
+## Ranking and ties
 
-Another use is running totals. SUM(value) OVER (ORDER BY occurred_at) adds values as you go down the rows, so each row shows a 'so far' total next to it. But 'so far' depends on the frame, the set of rows the sum covers, and SQL's default frame is subtler than it looks. The default is RANGE, which treats rows that tie on the ORDER BY value as one step: both tied rows show the same total, the sum including both of them. The alternative frame, ROWS, counts physical rows one at a time, so tied rows show different totals, in whichever order the engine happens to feed them. One word changes the numbers on exactly the rows where ties live. The frame is part of the meaning, not a detail.
+A common use is ranking. `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()` number rows in an order you choose, such as events ordered by time. They differ on ties. Suppose two rows are tied for second place:
+
+- `ROW_NUMBER()` still assigns distinct numbers, giving them 2 and 3.
+- `RANK()` gives both 2, and the next row becomes 4, leaving a gap after the tie.
+- `DENSE_RANK()` gives both 2, and the next row becomes 3, with no gap.
+
+Many mistakes come from using the wrong one when ties exist.
+
+## ROW_NUMBER on tied rows is not fixed
+
+One catch hides inside `ROW_NUMBER()`. The SQL promises the tied rows the numbers 2 and 3, but it does not promise which row gets which. With nothing in the `ORDER BY` to separate them, the choice is the engine's, and it can differ between runs.
+
+Add a tie-breaker, a unique column such as `event_id`, and every number becomes fixed. `RANK()` and `DENSE_RANK()` avoid the problem by giving tied rows the same number. `ROW_NUMBER()` cannot.
+
+## Running totals: RANGE versus ROWS
+
+Another use is running totals. `SUM(value) OVER (ORDER BY occurred_at)` adds values as you go down the rows, so each row shows a "so far" total next to it.
+
+What "so far" means depends on the frame, the set of rows the sum covers. When you write `ORDER BY` and no frame, SQL uses `RANGE`. `RANGE` treats rows that tie on the `ORDER BY` value as one step. Both tied rows show the same total, and that sum includes both of them.
+
+The alternative frame, `ROWS`, counts physical rows one at a time. Tied rows then show different totals, in whichever order the engine happens to read them. Changing that one word changes the totals only on rows that tie.
+
+## PARTITION BY restarts the calculation
 
 `PARTITION BY` splits the rows into groups and restarts the calculation within each group. `SUM(...) OVER (PARTITION BY session_id ORDER BY occurred_at)` gives each session its own running total instead of one total across the whole table. The same applies to ranking: you can number rows within each session, user, or any grouping key.
 
-In the figure below, the table is the output of the SQL printed under it, run over all 10 events of two sessions, with value defined inside the query itself. Toggle the ranking functions to see how they differ on the tied pair, events 2 and 3, which share a timestamp. Switch the frame between RANGE and ROWS and watch the running totals on those same rows change. Then add the event_id tie-break: every value the SQL used to leave open, shown as a range such as '2 or 4', snaps to a single number.
-
 ## Ranking and running totals
 
+In the figure, events 2 and 3 share a timestamp. Before you switch the frame: under which frame will those two rows show the same running total?
+
 <WindowFunctionsViz />
+
+## Summary and check
+
+A window function adds a computed column to every row without collapsing rows. On tied rows, `ROW_NUMBER()` is not determined by the query, `RANK()` and `DENSE_RANK()` give peers the same number, and a running total depends on whether the frame is `RANGE` or `ROWS`. A unique tie-breaker in `ORDER BY` fixes every value.
+
+Check: with no tie-break, what running total do events 2 and 3 show under `RANGE`, and what can event 2 show under `ROWS`?
+
+<details>
+<summary>Answer</summary>
+
+Under `RANGE` both show 4. Under `ROWS` event 2 shows "2 or 4", because SQL does not fix which of the two tied rows is read first.
+
+</details>
