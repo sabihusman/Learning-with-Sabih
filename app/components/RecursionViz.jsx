@@ -121,7 +121,7 @@ export default function RecursionViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Step through the solve. Each move is one disk; watch the call stack on the right grow as the recursion descends to move a small disk, then shrink as those calls return so a larger disk can move. The deepest the stack ever gets equals the disk count, and the total number of moves is exactly two to the power of the disks, minus one."
+      tryThis="Press Step and watch the call stack on the right. It grows as the recursion descends to move a small disk and shrinks as those calls return. Then add one disk and compare the total-moves readout with the one before."
     >
       {/* content wider than the 656px column: break out on wide screens (topics/layout.module.css) */}
       <span hidden data-figure-wide />
@@ -180,9 +180,8 @@ export default function RecursionViz() {
       </div>
 
       <p className={shared.caption}>
-        The solve and every readout are computed for real from the recursive algorithm, and the total is exactly two to
-        the power of the disk count, minus one. The disk count is kept small so the stack stays readable; the move count
-        still doubles with each disk added.
+        Every move and readout comes from running the recursive solver. The disk count is limited to 3 to 6 so the stack
+        stays readable; larger towers follow the same pattern with many more moves.
       </p>
     </Figure>
   )

@@ -6,20 +6,61 @@ export const metadata = {
 
 # Hash tables
 
-A hash table solves a common problem: you want to store items and find them again fast, using a key. The key might be a username, an email address, or an ID. Without a hash table, you might have to scan through many items until you find the one you want. A hash table is built to avoid that scan and give near-instant lookup by key.
+A hash table solves a common problem: you want to store items and find them again fast, using a key. The key might be a username, an email address, or an ID. Without a hash table, you might have to scan through many items until you find the one you want. A hash table is built to avoid that scan.
+
+## Hash functions and buckets
 
 The trick is a hash function. A hash function takes a key and turns it into a number. That number is used to choose a slot in the table, usually called a bucket. When you store an item, the key decides which bucket it goes in. When you want to find it later, you run the same hash function on the same key, get the same bucket, and look there. The table does not need to search from the beginning.
 
-This is why hash table lookup is the constant-time case. In the usual case, it goes more or less straight to the right bucket no matter how many items are stored. This is the O(1) lane from the Big-O figure, now shown as a real data structure.
+The figure uses a simple hash. It adds up the character codes of the key's letters and takes that sum mod the number of buckets, meaning the remainder after dividing by it. The result is always a valid bucket number, from 0 up to one less than the bucket count.
 
-There is one catch: different keys can hash to the same bucket. This is called a collision. Collisions are normal, and once there are more possible keys than buckets, they are unavoidable. One common fix is chaining. Each bucket holds a small list, and keys that collide are added to that list. The figure uses chaining, so you can see colliding keys stack up in the same bucket. Another approach, called open addressing, puts a collided key into a different open bucket instead.
+On average, lookup takes constant time, O(1), as long as the table is kept reasonably empty. The hash leads more or less straight to the right bucket, no matter how many items are stored. This is the O(1) lane from the Big-O figure. The worst case is different. If every key lands in the same bucket, a lookup has to walk through all of them, which takes time proportional to the number of keys, O(n).
 
-As the table fills up, collisions become more likely. The load factor describes how full the table is. When the load factor rises, chains tend to get longer, and lookup slows down because the table has to walk through the chain inside a bucket. Keeping the table from getting too full is how hash tables stay fast. Add a few keys in the figure and watch where they land, then compare the load-factor and chain readouts.
+## Collisions and chaining
+
+Different keys can hash to the same bucket. This is called a collision. Collisions are normal, and once there are more possible keys than buckets, they are unavoidable. One common fix is chaining. Each bucket holds a small list, and keys that collide are added to that list. The figure uses chaining, so you can see colliding keys stack up in the same bucket. Another approach, called open addressing, puts a collided key into a different open bucket instead.
+
+## Load factor and resizing
+
+As the table fills up, collisions become more likely. The load factor measures how full the table is: the number of keys divided by the number of buckets. When the load factor rises, chains tend to get longer, and lookup slows down because the table has to walk through the chain inside a bucket.
+
+Hash tables stay fast by resizing before they get too full. The figure follows the rule Java's HashMap uses. After each insert, if the load factor is over 0.75, the table doubles its number of buckets. It then rehashes every key: it computes each key's bucket again with the new bucket count.
+
+## Inserting, colliding, and resizing
+
+Before you trigger a resize, predict two things. When the table doubles from 7 to 14 buckets, which bucket numbers can a key from bucket 5 end up in? And dog and god are made of the same letters: will any table size put them in different buckets?
+
+<HashTableViz />
+
+## Where keys go when the table doubles
+
+When the table doubles from c buckets to 2c, a key in bucket b can only stay in bucket b or move to bucket b + c. Its sum has not changed, so its remainder mod 2c is either its old remainder or that plus c. In the figure, a key in bucket 5 of 7 lands in 5 or 12 of 14, which is why every moving key drops straight down in the drawing.
+
+Doubling does not split every chain. owl, cod and jay all sit in bucket 2 of 7, and all three stay together in bucket 2 of 14. Only jay leaves, to bucket 16, when the table reaches 28 buckets.
+
+## Why anagrams always collide
+
+Anagrams are words made of the same letters in a different order, such as dog and god, or cat and act. They have the same character-code sum, so under this hash they share a bucket at every table size, and no resize separates them. The figure rings them in amber.
+
+Not every shared bucket is an anagram. At 28 buckets owl and cod share bucket 2 because their sums, 338 and 310, differ by exactly 28. That is a coincidence of this table size, not a property of the keys. Production hash functions mix the characters and their positions, so they scatter keys far more evenly than a sum does.
+
+## The cost of resizing
+
+A resize is expensive: every key in the table is placed again. Doubling keeps the total cost bounded. Because the sizes double, the rehash work across all resizes adds up to less than 2n for n keys. Counting each key's own insert, that is fewer than 3 placements per key on average, however large the table grows. This is an amortized constant cost: an occasional expensive insert, spread over the many cheap ones, still averages out to a constant.
+
+The placements readout shows this bound in practice. Add the eleven presets in order and it reads 2.00 per key just after the first resize and 2.55 after the second. Both are under 3, and neither is close to 1.
 
 The same basic idea, using a hash to decide where something goes, also scales up to spreading data across many servers.
 
-The hash function in the figure is a simple teaching example: it just adds up the character codes of the key and wraps that around the table size. Real hash functions are far more complex and are designed to scatter keys much more evenly than this one does. The placement, collisions, and load factor shown are all computed for real from that simple hash; the table is kept small so collisions are easy to see.
+## Summary and check
 
-## Watching collisions stack up
+A hash table uses a hash function to turn a key into a bucket number, so a lookup goes straight to one bucket. Collisions are handled here by chaining, and the table doubles and rehashes when the load factor passes 0.75, which keeps chains short and the average cost per key constant. The demo's sum hash is a teaching device: it makes every pair of anagrams collide.
 
-<HashTableViz />
+Check: add cat, dog, owl, ant, hen and ram in that order, then finish the rehash. Which keys moved to a new bucket number, and where did they go?
+
+<details>
+<summary>Answer</summary>
+
+Only two of the six moved: hen from bucket 0 to 7, and ram from bucket 5 to 12. Each moved by 7, the old table size; the other four kept their bucket numbers.
+
+</details>

@@ -149,7 +149,7 @@ export default function GraphTraversalViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Pick BFS or DFS, click a node to start, and step. Watch the side panel: BFS drives the visits with a queue (first in, first out), DFS with a stack (last in, first out). Now toggle between the two and watch the code listing instead. Almost every line holds still. The marked line is the algorithm difference, the whole of it. The second marked line is ours rather than the algorithm's: reversing the push order means DFS takes a node's neighbours off the stack alphabetically, so it descends into a node's first neighbour rather than its last. Without it the two traversals would walk the graph in opposite directions and the visit orders would be much harder to line up. Run both from the same start and read the numbers filling the nodes. BFS fans out level by level, DFS dives down one path before backtracking."
+      tryThis="Pick BFS, click a node to start, and step, watching the frontier panel. Then switch to DFS and run it from the same start. Compare the visit numbers that fill the nodes, and note which two lines of the code listing change."
     >
       <div className={shared.group} role="group" aria-label="Traversal algorithm">
         {[['bfs', 'BFS'], ['dfs', 'DFS']].map(([k, label]) => (
@@ -220,9 +220,10 @@ export default function GraphTraversalViz() {
       </div>
 
       <p className={shared.caption}>
-        Both traversals are real and deterministic, run on one shared graph with a fixed neighbour order, and the panel
-        shows the actual queue or stack contents. The listing is a trimmed version of the loop that drives this figure,
-        with the step recording left out. The graph is kept small for clarity; real graphs are far larger.
+        Both traversals run on one hand-made 8-node graph, taking neighbors in alphabetical order, so every run from a
+        given start is the same; the panel shows the frontier the loop is using at each step. The listing is that loop
+        with the step recording left out. Real graphs are far larger, and their neighbor order depends on how the edges
+        are stored.
       </p>
     </Figure>
   )

@@ -114,7 +114,7 @@ export default function BinarySearchViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Click a cell to pick a target, then Step. Binary search checks the middle of the active range and throws away the half that cannot contain the target, so the search space halves every comparison. Watch lo and hi close in while the eliminated cells grey out. Compare the two readouts: binary search finishes in a handful of comparisons where a linear scan would check far more. Try the missing value to see the search end in not-found."
+      tryThis="Click a cell to choose a target, then press Step. Watch lo and hi close in as each comparison greys out half of the remaining range. Then search the missing value and compare the binary-search and linear-scan readouts."
     >
       <div className={shared.scroll}>
         <svg
@@ -173,9 +173,9 @@ export default function BinarySearchViz() {
       </div>
 
       <p className={shared.caption}>
-        The search is real: lo, hi, and the comparison count are computed live, and the linear-scan number is the
-        position this target would sit at. The list is kept small for clarity; real datasets are far larger, where the
-        gap between the two counts is enormous.
+        The search runs on a fixed, hand-picked list of 15 sorted values. lo, hi and the binary-search count come from
+        the algorithm; the linear-scan count is the target&apos;s position in the list, or 15 when it is absent. Real lists
+        are far larger, and the gap between the two counts grows with them.
       </p>
     </Figure>
   )

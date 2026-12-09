@@ -168,10 +168,10 @@ export default function EntropyCompressionViz() {
   return (
     <Figure
       eyebrow="Compression"
-      title="Entropy and a live Huffman code over four symbols"
+      title="Entropy and a Huffman code over four symbols"
       status={status}
       readouts={readouts}
-      tryThis="Drag toward powers of one-half, like 0.5/0.25/0.125/0.125, and the gap closes to zero: Huffman meets entropy exactly. Drag all four to 25% and both settle at 2.000 bits. Skew hard toward one symbol, like 0.7/0.15/0.10/0.05, and entropy drops well below 2 while the gap widens past 0.1. Then press Start from the leaves and merge the two smallest until one tree stands, and decode the message one bit at a time: no separators are needed, because no code is the start of another."
+      tryThis="Drag the sliders toward 0.5/0.25/0.125/0.125, then to 25% each, then to 0.7/0.15/0.10/0.05, and watch the gap readout. Press Start from the leaves and merge until one tree stands. Then decode the message one bit at a time and notice that no separators are needed."
     >
       <div className={styles.rows}>
         {SYMBOLS.map((label, i) => {
@@ -315,12 +315,11 @@ export default function EntropyCompressionViz() {
       </section>
 
       <p className={shared.caption}>
-        Moving one slider renormalizes the other three proportionally, so the table always sums to 100%. Entropy,
-        the Huffman code for every symbol, and the average code length are all recomputed live from the current
-        probabilities, not scripted. The tree is the same build that produces the codes, shown one merge at a time;
-        on a tie, the node that was waiting longer is merged first. The {MESSAGE_LENGTH}-symbol message is made
-        from the current probabilities (each symbol appears in proportion, rounded to whole symbols and spread out),
-        so its bit count can differ slightly from {MESSAGE_LENGTH} times the Huffman average.
+        The four symbols and default probabilities are hand-picked; moving one slider rescales the other three so they
+        sum to 100%, and entropy, the tree, the codes and the averages are computed from the current values (on a tie,
+        the node waiting longer is merged first). The {MESSAGE_LENGTH}-symbol message uses whole-symbol counts in
+        proportion to the probabilities, so its bit count can differ slightly from {MESSAGE_LENGTH} times the Huffman
+        average. The figure codes one symbol at a time and does not model context between symbols.
       </p>
     </Figure>
   )
