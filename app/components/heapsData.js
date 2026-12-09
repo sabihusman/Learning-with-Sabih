@@ -169,3 +169,102 @@ export function isMaxHeap(a, size = a.length) {
   }
   return true
 }
+
+// ── operation costs (item 34) ───────────────────────────────────────────────────
+// Small counting versions of the same sift-up and sift-down, used to measure what
+// each priority-queue operation costs on the heap the figure builds. They return
+// swap counts; one swap moves an item one level, so a count is at most the height.
+
+function siftUpSwaps(a, i) {
+  let s = 0
+  while (i > 0) {
+    const p = parentOf(i)
+    if (a[i] <= a[p]) break
+    ;[a[i], a[p]] = [a[p], a[i]]
+    i = p
+    s += 1
+  }
+  return s
+}
+
+function siftDownSwaps(a, i, size) {
+  let s = 0
+  for (;;) {
+    const l = leftOf(i)
+    const r = rightOf(i)
+    let m = i
+    if (l < size && a[l] > a[m]) m = l
+    if (r < size && a[r] > a[m]) m = r
+    if (m === i) return s
+    ;[a[i], a[m]] = [a[m], a[i]]
+    i = m
+    s += 1
+  }
+}
+
+// Bottom-up heapify (the figure's build) and the alternative: insert one at a time.
+export function heapifySwaps(values) {
+  const a = [...values]
+  let s = 0
+  for (let i = Math.floor(a.length / 2) - 1; i >= 0; i -= 1) s += siftDownSwaps(a, i, a.length)
+  return s
+}
+
+export function insertOneByOneSwaps(values) {
+  const a = []
+  let s = 0
+  for (const x of values) {
+    a.push(x)
+    s += siftUpSwaps(a, a.length - 1)
+  }
+  return s
+}
+
+// Worst cases: heapify's swaps are at most the sum of node heights (n minus the
+// number of 1 bits in n, so always below n); one-at-a-time inserts are at most the
+// sum of node depths, which grows like n log n.
+export function heapifyBound(n) {
+  let t = 0
+  for (let i = 0; i < n; i += 1) {
+    let j = i
+    while (leftOf(j) < n) {
+      j = leftOf(j)
+      t += 1
+    }
+  }
+  return t
+}
+
+export function insertBound(n) {
+  let t = 0
+  for (let i = 1; i < n; i += 1) t += depthOf(i)
+  return t
+}
+
+export const INSERT_VALUE = 99 // larger than every preset value: an insert that rises all the way
+export const RAISED_VALUE = 95 // increase-key target for the smallest item
+
+// What each operation costs on a built max-heap `heap` (the figure's build result).
+export function operationCosts(heap) {
+  const n = heap.length
+  const height = depthOf(n - 1)
+  const ins = [...heap, INSERT_VALUE]
+  const insertSwaps = siftUpSwaps(ins, ins.length - 1)
+  const ex = [...heap]
+  ;[ex[0], ex[n - 1]] = [ex[n - 1], ex[0]]
+  const extractSwaps = siftDownSwaps(ex, 0, n - 1)
+  const minValue = Math.min(...heap)
+  const minIndex = heap.indexOf(minValue)
+  const ik = [...heap]
+  ik[minIndex] = RAISED_VALUE
+  const raiseSwaps = siftUpSwaps(ik, minIndex)
+  return { n, height, root: heap[0], insertSwaps, extractSwaps, minValue, minIndex, raiseSwaps, insertHeight: depthOf(n) }
+}
+
+// Building a heap from n values in ascending order (the worst case for both
+// methods), for the scaling table.
+export const SCALING_SIZES = [15, 63, 255, 1023, 4095]
+export function scalingRow(n) {
+  const asc = Array.from({ length: n }, (_, i) => i + 1)
+  return { n, heapify: heapifySwaps(asc), insert: insertOneByOneSwaps(asc) }
+}

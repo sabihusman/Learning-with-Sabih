@@ -10,3 +10,43 @@
   display: block;
   margin: 0 auto;
 }
+
+/* Operation-costs panel (item 34) */
+.costs {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.costsHead {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--fade);
+  margin: 0 0 6px;
+}
+
+.costsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  margin: 0 0 14px;
+}
+
+.costsTable th,
+.costsTable td {
+  text-align: left;
+  padding: 4px 8px 4px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.costsTable th {
+  font-weight: 400;
+  color: var(--fade);
+}
+
+.big {
+  white-space: nowrap;
+}
