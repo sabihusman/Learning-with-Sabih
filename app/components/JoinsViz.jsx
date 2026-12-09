@@ -225,8 +225,8 @@ export default function JoinsViz() {
       <p className={shared.caption}>
         Four users and four sessions from the site&apos;s seed dataset, chosen so one user has no session
         and one session&apos;s user is outside the slice. The joined rows and counts are computed in the
-        browser, and the SQL is shown for reference. That orphan session can exist only because
-        foreign-key enforcement is off here; an enforcing database would reject it at insert.
+        browser, and the SQL is shown for reference. That session is unmatched only because its
+        user, user 31, is outside the slice; in the full tables every session has a user.
       </p>
     </Figure>
   )

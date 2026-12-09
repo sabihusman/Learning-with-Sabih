@@ -29,8 +29,8 @@ rows, and which the fewest?
 ## The four join types
 
 An INNER JOIN keeps only rows that match on both sides. A user with no session
-disappears, and so does a session whose user is missing. It is the strictest join
-and returns the fewest rows.
+disappears, and so does a session whose user is missing. It is the strictest join:
+it never returns more rows than any of the outer joins.
 
 The outer joins keep unmatched rows instead of dropping them. They fill the missing
 side with NULL, which is SQL's marker for "no value here." A LEFT JOIN keeps every
@@ -44,7 +44,13 @@ The figure has one unmatched user and one unmatched session. INNER returns the
 fewest rows, LEFT and RIGHT each add back the unmatched rows from their side, and
 FULL adds back both. The join type decides whether unmatched rows are dropped or
 kept as NULLs, and that directly changes how many rows you get. Picking the wrong
-one is a common way to silently lose or duplicate data.
+one is a common way to silently lose data.
+
+Duplicated rows have a different cause. A join pairs rows wherever the keys are
+equal, so a key that appears more than once on one side produces one result row per
+matching pair. In the full seed data, user 5 has two sessions, 1 and 21, so user 5
+would appear twice in the joined result. Summing a user column over such a result
+counts that user once per session.
 
 ## Summary and check
 
