@@ -6,22 +6,54 @@ export const metadata = {
 
 # Deadlock
 
-The last topic used a lock to stop two threads from corrupting shared data. Locks fix races, but they introduce a new way to get stuck. If a thread needs more than one lock, and two threads reach for the same locks in different orders, they can end up waiting on each other forever. That is deadlock.
+The last topic used a lock to stop two threads from corrupting shared data. A thread is one sequence of instructions running inside a program, and several threads can run at once over the same memory. Locks fix races, but they introduce a new way to get stuck. If a thread needs more than one lock, and two threads reach for the same locks in different orders, they can end up waiting on each other forever. That is deadlock.
 
-Here is the setup. Two threads, A and B, each need both lock 1 and lock 2 to finish their work. A grabs lock 1 first, then lock 2. B grabs lock 2 first, then lock 1. As long as one thread gets both locks before the other starts, everything is fine and nobody waits.
+## Two threads, two locks
 
-The trouble is the interleaving. Suppose A takes lock 1, and before A can take lock 2, B takes lock 2. Now A wants lock 2, which B holds, so A waits. B wants lock 1, which A holds, so B waits. Neither will ever release what it has, because neither can move. They are stuck, and nothing crashed. The program just stops making progress.
+Here is the setup. Two threads, A and B, each need both lock 1 and lock 2 to finish their work. A takes lock 1 first, then lock 2. B takes lock 2 first, then lock 1. As long as one thread gets both locks before the other starts, both finish and neither waits.
 
-The figure draws this as a wait-for graph. Each lock and each thread is a node. A solid line shows a lock held by a thread. An arrow shows a thread waiting for a lock. When the deadlock happens, those lines close into a loop: A holds 1 and points at 2, B holds 2 and points at 1. That closed circle is the deadlock. You can see it form.
+The trouble is the interleaving. Suppose A takes lock 1, and before A can take lock 2, B takes lock 2. Now A wants lock 2, which B holds, so A waits. B wants lock 1, which A holds, so B waits. Neither will release what it has, because neither can move. Nothing crashes; the program stops making progress.
 
-Step the threads in the opposite-order mode and try to close the loop. You will not always deadlock, because if one thread gets both locks first, it finishes and frees them. Deadlock is something the bad interleaving can reach, not something that always happens. That is part of what makes it nasty in real systems: it shows up only sometimes, depending on timing.
+## The four conditions
 
-The fix is lock ordering. Make every thread acquire locks in the same order, always lock 1 then lock 2. Switch the figure to same-order mode and try to cause a deadlock. You cannot. If both threads want lock 1 first, one of them gets it and the other waits for just that one lock. Whoever holds lock 1 can still go on to take lock 2, finish, and release both. The waiting thread then proceeds. There is no way to form the circle, because no thread ever holds lock 2 while waiting for lock 1.
+A deadlock needs four conditions at once, and this setup has all of them:
 
-That is the standard defense against deadlock: not cleverness at the moment it happens, but a rule agreed up front that makes the circular wait impossible to build.
+- Mutual exclusion: a lock can be held by only one thread at a time.
+- Hold and wait: a thread keeps the locks it already has while it waits for another.
+- No preemption: a lock cannot be taken away from a thread; only its holder can release it.
+- Circular wait: there is a closed chain of threads, each waiting for a lock the next one holds.
 
-The lock ownership and each thread's waiting status are real state, and the deadlock is detected as a genuine circular wait in that state, not scripted to appear. Opposite ordering can reach deadlock but does not always, which the figure lets you confirm by stepping. Same ordering has been checked exhaustively across every interleaving of the two threads, and it never deadlocks. This is the smallest case, two threads and two locks. A real deadlock needs four conditions together (mutual exclusion, hold and wait, no preemption, and a circular wait), and real systems can deadlock across many threads and resources this figure does not show. Lock ordering works by making the circular wait impossible.
+Remove any one condition and deadlock cannot happen. The fix on this page targets the last one.
+
+## The wait-for graph
+
+The figure draws the state as a wait-for graph. Each lock and each thread is a node. A solid line shows a lock held by a thread. An arrow shows a thread waiting for a lock. A circular wait appears as a closed loop in this graph.
+
+Before you step: in opposite-order mode, does every interleaving deadlock, or only some? And can same-order mode ever close the loop?
 
 ## Watching the wait-for graph
 
 <DeadlockViz />
+
+## Only some interleavings deadlock
+
+In opposite-order mode the loop closes when each thread takes its first lock before the other takes its second. If one thread gets both locks first, it finishes and frees them, and the other proceeds. Deadlock is reachable but not certain, which is why it can show up only sometimes in production, depending on timing.
+
+## The fix: lock ordering
+
+The fix is lock ordering: every thread acquires locks in the same order, always lock 1 then lock 2. In same-order mode, if both threads want lock 1 first, one gets it and the other waits for that one lock. The holder of lock 1 can still take lock 2, finish, and release both. The waiting thread then proceeds. No thread ever holds lock 2 while waiting for lock 1, so the loop cannot form.
+
+Lock ordering is a rule agreed before any thread runs. It removes circular wait by design instead of detecting deadlock after it happens.
+
+## Summary and check
+
+Deadlock needs mutual exclusion, hold and wait, no preemption, and a circular wait together. Two threads taking the same two locks in opposite orders can reach the circular wait, though only under some interleavings. Acquiring locks in one global order removes the circular wait. The figure shows two threads and two locks; production deadlocks can span many threads and resources.
+
+Check: in opposite-order mode, step A once and then B once. After one more step each, which lock is each thread waiting for, and who holds it?
+
+<details>
+<summary>Answer</summary>
+
+A waits for lock 2, which B holds, and B waits for lock 1, which A holds: the loop is closed and neither thread can step.
+
+</details>

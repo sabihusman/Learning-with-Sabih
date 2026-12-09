@@ -149,7 +149,7 @@ export default function CapTheoremViz() {
       speedControl
       status={statusFor(state, conflict)}
       readouts={readouts}
-      tryThis="Run the two-node partition both ways and read the two prices. Then switch to three nodes, cut one node off, and run it consistent: watch the majority keep serving while the lone node refuses and falls behind, then heal and watch it catch up without a conflict. Run the same cut under availability and a conflict appears instead. Who accepted writes during the partition is the whole difference."
+      tryThis="Partition the two-node cluster and run the sequence under each choice, noting the refused and divergences counts. Then switch to three nodes, partition, run it preferring consistency, and heal the network. Repeat the three-node run preferring availability and heal again."
     >
       <ChoiceGroup
         label="cluster"
@@ -345,11 +345,10 @@ export default function CapTheoremViz() {
       </div>
 
       <p className={shared.caption}>
-        A deliberately small model: one key x, synchronous replication while the link is healthy, in clusters of two and
-        three nodes. Consistency here means the nodes never disagree (stricter than the ACID consistency of the Isolation
-        Levels topic). Real systems use larger quorums, asynchronous replication, and finer-grained levels, and must
-        resolve the conflict a healed availability partition leaves behind. Every count above is read from the
-        simulation, not typed in.
+        A small model: one key x, a fixed six-operation sequence, synchronous replication while the link is healthy,
+        and clusters of two and three nodes; every count is computed by the simulation. Production systems run more
+        replicas, replicate asynchronously, offer consistency levels between these two poles, and must resolve the
+        conflict a healed availability partition leaves behind.
       </p>
     </Figure>
   )

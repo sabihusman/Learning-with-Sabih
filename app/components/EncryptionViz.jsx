@@ -333,7 +333,7 @@ export default function EncryptionViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis="In Send a secret, encrypt a message to Bob, then try opening it with Eve's private key and watch it refuse; then flip one byte of the ciphertext and watch the integrity check refuse as well. In Sign and verify, sign a message and verify it, then change a single character and verify again. In Check the key, compare the attacker's two certificates: they fail for two different reasons, and the difference is the lesson."
+      tryThis="In Send a secret, open the message with Eve's private key, then flip one byte of the ciphertext. In Sign and verify, change one character after signing. In Check the key, try all three certificates and note which check each one fails."
     >
       <div className={styles.wrap}>
         <label className={styles.msgLabel} htmlFor="enc-message">
@@ -368,8 +368,12 @@ export default function EncryptionViz() {
       </div>
 
       <p className={shared.caption}>
-        Every key here is generated fresh in your browser when the page loads, and every operation is the real
-        algorithm, run locally by the WebCrypto API. No keys or messages leave your device.
+        Keys are generated fresh when the page loads, and every operation runs locally through the browser&apos;s
+        built-in Web Cryptography (WebCrypto) API, so no keys or messages leave your device. The algorithms are
+        AES-GCM (Advanced Encryption Standard in Galois/Counter Mode) for the message, RSA-OAEP (RSA with Optimal
+        Asymmetric Encryption Padding) for the session key, ECDSA on the P-256 curve for signatures, and SHA-256
+        (Secure Hash Algorithm, 256-bit) for hashes. The demo CA signs certificates directly, without the chain of
+        intermediate authorities used on the web.
       </p>
     </Figure>
   )

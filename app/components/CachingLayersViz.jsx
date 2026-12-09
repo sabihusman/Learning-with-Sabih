@@ -94,7 +94,7 @@ export default function CachingLayersViz() {
       status={statusFor(state)}
       readouts={readouts}
       speedControl
-      tryThis="Step to read 5: Redis serves /api/prices, and still nothing above it keeps a copy, because the response says no-store. Then set /api/prices to public and step again: the CDN and the browsers start serving it, and Redis goes quiet. Finally set /api/me to public and watch the CDN hand Ana's profile to Ben."
+      tryThis="Step to read 5 and note which layer serves /api/prices and which layers keep a copy. Then set /api/prices to public and step on. Finally set /api/me to public and watch the CDN box and the private data leaked count."
     >
       <div className={styles.policies}>
         {RESOURCES.map((r) => (
@@ -163,10 +163,10 @@ export default function CachingLayersViz() {
       </div>
 
       <p className={shared.caption}>
-        Browsers and the CDN cache HTTP responses, and only as the response&apos;s Cache-Control header allows; Redis
-        is the application&apos;s own cache, filled after a database read. A Redis hit therefore never puts anything in
-        a browser or the CDN by itself. The read stream and the three resources are hand-written; every outcome is
-        computed. Latencies are typical lookup costs, shown as labels.
+        The read stream and the three resources are hand-written; who serves each read, what each layer stores, and
+        every count are computed by applying the Cache-Control and Redis rules to that stream. Latencies are typical
+        orders of magnitude shown as labels, not measurements. The CDN here keys its copies by URL alone; production
+        CDNs can be configured to add cookies or headers to the key.
       </p>
     </Figure>
   )

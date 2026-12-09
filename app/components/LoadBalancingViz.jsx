@@ -133,7 +133,7 @@ export default function LoadBalancingViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Run the whole stream once under Round robin and watch max load climb to 4 on one server while the others sit near idle. Reset, switch to Least connections, and run the same stream: max load never passes 2. Then try killing server 2 partway through each run. Round robin keeps feeding its dead slot's neighbours until one is buried; least connections just routes around the gap."
+      tryThis="Press Play under Round robin and note the max load readout and the tick count when it finishes. Reset, switch to Least connections, and run the same stream. Then kill a server partway through each run and compare the dropped count."
     >
       {/* policy switch + per-server kill toggles: real buttons, keyboard reachable */}
       <div className={shared.group}>
@@ -288,12 +288,11 @@ export default function LoadBalancingViz() {
       </div>
 
       <p className={shared.caption}>
-        Each server handles one request at a time; the rest queue behind it, so its
-        active count is the queue length and a long request holds up everything after
-        it. Least connections sends each request to the up server with the shortest
-        queue, ties going to the lowest number. Switching policy replays the same
-        stream from the start, and a killed server loses whatever it was holding. Every
-        count is read from the simulation, not typed in.
+        Each server works one request at a time, so its count is its queue length. The 16 requests and their
+        durations are hand-built so the two policies diverge; every count comes from the tick-by-tick simulation,
+        and switching policy replays the same stream. Here a killed server loses what it was holding, while
+        production balancers health-check servers, retry or drain requests off a failing one, and often add
+        weights or hashing to the decision.
       </p>
     </Figure>
   )

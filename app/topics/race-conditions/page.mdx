@@ -6,26 +6,45 @@ export const metadata = {
 
 # Race conditions and locks
 
-When two threads run at the same time and both touch the same piece of data, the result can depend on the exact order their steps happen to interleave. That is a race condition: the same code, run twice, can give different answers depending on timing you do not control.
+A thread is one sequence of instructions running inside a program. A program can run several threads at the same time, and they all share the program's memory. When two threads touch the same piece of data, the result can depend on the order their steps happen to interleave. That is a race condition: the same code, run twice, can give different answers depending on timing you do not control.
 
-Here is the smallest example. A shared balance holds 100. Two threads each want to add 1, so the balance should end at 102. But adding 1 is not one step. Each thread has to read the balance into its own local copy, add 1 to that copy, then write the copy back. Three steps, and the two threads run their three steps in some interleaved order.
+## Three steps per increment
 
-Step them cleanly and it works. Let one thread finish all three steps before the other starts, and you get 102. Each thread reads the other's finished result, so the increments stack.
+Here is the smallest example. A shared balance holds 100. Two threads each want to add 1, so the balance should end at 102. But adding 1 is not one step. Each thread reads the balance into its own register (a small private storage slot the processor works in), adds 1 to the register, then writes the register back. That is three steps per thread, and the two threads run their steps in some interleaved order.
 
-Step them badly and one addition vanishes. Let both threads read before either writes, and both read 100. Both add 1 to get 101 in their own copy. Both write 101. Two increments went in, but the balance only moved by one. A dollar is gone, and nothing errored. The code looks correct. The order was the problem.
+If one thread finishes all three steps before the other starts, the second thread reads the first one's finished result, and the increments stack.
 
-In the figure, step the two threads by hand, or let auto-play run a clean order or an interleaved one. The balance and each thread's local copy are real; the final number is whatever the order you chose produces. The bad result only appears when you actually create the bad interleaving.
-
-The fix is a lock. A lock lets only one thread into the critical section at a time. The first thread to arrive takes the lock, does its read, add, and write, then releases it. Until then the other thread has to wait. It cannot read a half-finished value because it cannot start at all.
-
-Turn the lock on in the figure and try to cause the lost update again. You cannot. Once one thread takes the lock, the other's steps are blocked until the first finishes, so the only orders left are the clean ones. The balance always ends at 102.
-
-That is the whole tradeoff of concurrency in one figure. Threads running at once are fast but can step on each other. A lock makes them take turns at the critical moment, which is slower but correct.
-
-The balance and each thread's local copy are real state, and the final number is computed from the exact step order you run, not scripted. The lost update only happens when the interleaving actually causes it, and the lock genuinely blocks the steps that would cause it. Every possible interleaving of the two threads has been checked, and with the lock on the balance lands on 102 every time. This is a simplified model: one shared variable, two threads, one step at a time. Real races involve many threads, CPU caches, and instruction reordering that this figure does not show.
+Before you run it: if both threads read before either writes, what will each register hold, and where will the balance end?
 
 ## Stepping through the interleaving
 
 <RaceConditionsViz />
 
-Related: [Concurrency](/topics/concurrency/), in Databases, where the database's own machinery fights the same problem.
+## The lost update
+
+In the interleaved order both threads read 100. Both add 1 to get 101 in their own register. Both write 101. Two increments went in, but the balance moved by one. No step raised an error and each thread's code is correct on its own; the order of the steps lost the update.
+
+The bad result appears only when the steps actually interleave this way. A clean order on the same code gives 102.
+
+## The fix: a lock
+
+A lock lets only one thread into the critical section, the stretch of code that touches the shared data, at a time. The first thread to arrive takes the lock, does its read, add, and write, then releases it. Until then the other thread waits. It cannot read a half-finished value because it cannot start at all.
+
+With the lock on, the interleaved order is no longer possible. Once one thread takes the lock, the other's steps are blocked until the first finishes, so the only orders left are the clean ones, and the balance ends at 102.
+
+The lock trades speed for correctness. While one thread holds it, the other does no work on the shared data.
+
+Related: [Concurrency](/topics/concurrency/), in Databases, where the database's own machinery handles the same problem.
+
+## Summary and check
+
+A race condition happens when threads interleave the read, modify, and write steps of an update to shared data, so one update overwrites another. A lock makes the whole read, add, and write sequence run by one thread at a time, which removes the bad orderings at the cost of waiting. The figure models one shared variable and two threads.
+
+Check: with the lock off and the interleaved order, what does each register hold just before its write, and what is the final balance?
+
+<details>
+<summary>Answer</summary>
+
+Both registers hold 101, because both threads read 100 before either wrote. The final balance is 101 instead of 102.
+
+</details>

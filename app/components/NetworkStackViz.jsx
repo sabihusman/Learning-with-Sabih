@@ -108,7 +108,7 @@ export default function NetworkStackViz() {
       status={status}
       readouts={readouts}
       tryThis={
-        "Send from Host A to Host B and the packet never touches the router: the switch alone delivers it, reading nothing but the layer 2 header. Then send from Host A to Host C and step slowly through the router hop: the layer 2 header is thrown away and rewritten for the second network, while the layer 3 addresses ride through untouched. That one swap is the whole division of labor between switches and routers."
+        "Send from Host A to Host B and note which devices the packet visits. Then send from Host A to Host C and step slowly through the router hop. Compare the layer 2 and layer 3 boxes before and after the router."
       }
     >
       <div className={styles.wrap}>
@@ -225,10 +225,11 @@ export default function NetworkStackViz() {
       </div>
 
       <p className={shared.caption}>
-        The path, per-hop headers, and the router&apos;s layer 2 rewrite are computed from the small topology model
-        above, and the layer 3 addresses are real RFC 1918 private IPv4 addresses (one /24 subnet per network). The
-        layer 2 labels are deliberately simplified stand-ins, not real MAC addresses, and how the devices learn where
-        to forward (ARP, routing tables) is not modeled here at all.
+        The path, per-hop headers, and the router&apos;s layer 2 rewrite are computed from the four-host topology
+        above. Layer 3 addresses are RFC 1918 private IPv4 addresses (ranges reserved for private networks), one /24
+        subnet per network, meaning the first 24 bits (192.168.1 or 192.168.2) name the network. Layer 2 labels are
+        simplified stand-ins for MAC addresses, and how devices learn where to forward (ARP, the Address Resolution
+        Protocol, and routing tables) is not modeled.
       </p>
     </Figure>
   )
