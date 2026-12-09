@@ -8,52 +8,69 @@ export const metadata = {
 
 Sometimes you do not want the items in order. You just want the biggest one, over and over, as new items keep arriving.
 
-A hospital waiting room works this way. Patients arrive, each with some urgency. The next patient called is the most urgent one waiting, not the one who arrived first. Then someone worse walks in and goes ahead of everyone. A task scheduler works this way too, and so does the frontier in the next topic, Dijkstra's algorithm, where the next node to expand is the one with the smallest distance found so far.
+A hospital waiting room works this way. Patients arrive, each with some urgency. The next patient called is the most urgent one waiting, not the one who arrived first. Then someone worse walks in and goes ahead of everyone. The frontier in the next topic, Dijkstra's algorithm, works the same way: the next node to expand is the one with the smallest distance found so far.
 
 That is a priority queue: a collection where you add items freely and always remove the highest-priority one.
 
 ## Why the obvious answers are not good enough
 
-Keep the items in an unsorted list. Adding is instant, just append. But finding the biggest means checking every single item, every time.
+Big-O notation describes how work grows with the number of items, n: O(1) is the same at any size, O(n) grows in proportion to n.
 
-Keep the items sorted instead. Now the biggest is right there at the end, free. But adding means finding the right slot and shifting everything after it.
+An unsorted list adds in O(1), just append, but finding the biggest means checking every item, O(n). A sorted list has the biggest at the end, O(1), but adding means shifting items to make room, O(n). A heap does both jobs in O(log n), where log n is log2 n, the number of times n can be halved before reaching 1.
 
-Both are fast at one job and slow at the other. A heap is the structure that refuses to pick.
+## The heap is a tree stored in an array
 
-## The heap is a tree hiding in an array
+A binary max-heap is a tree where each node has at most two children, with one rule: every parent is at least as large as its children. The rule says nothing about left versus right or how siblings compare. The largest item is at the root, and beyond that the order is loose, which keeps the heap cheap to maintain.
 
-A binary heap is a tree with one rule: every parent is at least as large as its children. That is the whole rule. It says nothing about left versus right, and nothing about how any two siblings compare. The largest item is at the root, and beyond that the ordering is loose.
-
-That looseness is the point. A fully sorted structure is expensive to maintain. A heap maintains just enough order to answer one question fast.
-
-The tree is not built from pointers. It is stored as a flat array, and the shape is implied by arithmetic. Each item's children sit at predictable slots further along the array, and its parent sits at a predictable slot behind it. No links, no allocation, just index math.
+The tree is a flat array, filled level by level from the left. The item at index i has children at `2i + 1` and `2i + 2`, and its parent is at `floor((i - 1) / 2)`. Index 1 has children at 3 and 4, and the parent of 4 is `floor(3 / 2)`, which is 1.
 
 ## Building it backward
 
-Given an arbitrary array, you could build a heap by inserting items one at a time. There is a better way, and it runs backward.
+The second half of the array holds leaves, nodes with no children. Each leaf is already a valid heap of size one.
 
-Look at the second half of the array. Those items are leaves. They have no children, so there is nothing below them to violate the rule. Every one of them is already a valid heap, of size one. Half the work is done before you start.
+So the build starts at the last item with children, index `floor(n / 2) - 1`, and sifts it down. Sifting down swaps the item with its larger child while that child is bigger. The build then steps back one index at a time to index 0. Everything below the current item is already a heap, so one downward pass is enough.
 
-So you begin at the last item that does have children and sift it down: compare it against its children, swap it with the larger one if it is smaller, and keep going until it settles. Then step backward one index and repeat. Each time you sift, everything below is already a valid heap, so a single downward pass is enough.
+This build is O(n). An item can sift down no further than its height, the number of levels below it. Half the items are leaves with height 0, a quarter have height 1, an eighth have height 2. Most items sit near the bottom, where the trip is short.
 
-Work backward to the front and the whole array is a heap.
+The alternative is inserting items one at a time. Each new item enters at the bottom and sifts up, and its trip can be as long as its depth. Most items are deep, so that build is O(n log n).
 
-## Emptying it
+## What each operation costs
 
-Once built, taking the largest item out is easy, since it is sitting at the root. The trick is what happens next.
+Peek, reading the largest item, is O(1): it is always at index 0.
 
-Swap the root with the last item in the heap and shrink the heap by one. The largest value is now parked at the end of the array, outside the heap, in its final sorted position. But the item now sitting at the root came from the bottom and is almost certainly too small to be there. So sift it down until it settles.
+Insert puts the new item in the next free slot and sifts it up, swapping it with its parent while it is larger. Extract swaps the root with the last item, shrinks the heap by one, and sifts the new root down. Each swap moves an item one level, and a heap of n items has about log2 n levels, so both are O(log n). Increase-key raises an item's priority in place; the item may now outrank its parent, so it sifts up, also O(log n).
 
-Repeat. Each round parks one more item at the tail, and the tail grows into a sorted run from the back.
+## Emptying it into a sorted array
 
-Empty the heap completely and the array is fully sorted. That is heapsort, and it comes free from a structure that was not built to sort anything.
+Each extract parks the largest remaining value just past the end of the shrinking heap, in its final sorted position. Extract until the heap is empty and the array is sorted from the back. That is heapsort. Its n extracts at O(log n) each make it O(n log n); the O(n) build adds less than that.
+
+Before you run the figure, check the presets against the parent rule. Can an array in descending order need any swaps at all to become a heap?
 
 <HeapsViz />
 
-## What to watch for
+## What the swap counts show
 
-Run the descending preset. It costs nothing to build, because a descending array is already a valid max-heap. Every parent is already bigger than its children and not a single swap is needed.
+Descending needs no swaps: every parent is already larger than its children, so the rule holds by accident. Ascending is just as sorted but breaks the rule at every parent. It needs 11 swaps bottom-up and 34 one at a time, and scrambled needs 8 and 9.
 
-Now run ascending. It is the most expensive preset in both phases. Building it means dragging the largest values up from the tail of the array. Emptying it means the values you pull back to the root are the smallest ones left, so they tend to sink a long way back down before settling.
+Ascending input is the worst case for both methods. The bottom-up worst case is the sum of node heights. For 15 items that is 4 nodes of height 1, 2 of height 2 and 1 of height 3: 4 + 4 + 3 = 11. In general the sum is n minus the number of 1 bits in n. 15 is 1111 in binary, so 15 - 4 = 11. That is always below n, so bottom-up building takes under one swap per item at every size: 0.73 at 15 items, and 4083 swaps for 4095.
 
-The lesson is not that one arrangement is cheap and another dear. It is that a heap does not care about sorted order at all. Descending order happens to satisfy the heap rule by accident. Ascending order violates it as thoroughly as an arrangement can. Neither one is more sorted than the other.
+The one-at-a-time worst case is the sum of node depths. Here 2 nodes at depth 1, 4 at depth 2 and 8 at depth 3 give 2 + 8 + 24 = 34. Per item it grows with log2 n, from 2.27 at 15 items to 10.00 at 4095.
+
+## Decrease-key and Dijkstra
+
+Dijkstra's algorithm, the next topic, uses a min-heap, where every parent is at most as large as its children. When it finds a cheaper route to a node already in the heap, that node's distance drops and it sifts up. This is decrease-key, the mirror of the figure's increase-key, which raises 12 to 95 in 3 swaps.
+
+To sift an item you must know its slot, so decrease-key needs a second index from item to heap slot, updated on every swap. Many implementations use lazy deletion instead: they push a new entry with the cheaper distance and leave the old one in place. When the old entry comes out, its distance is larger than the best known, so it is skipped. The heap holds extra entries but needs no index.
+
+## Summary and check
+
+A heap keeps the largest item at the root of a tree stored in an array. Peek is O(1); insert, extract and increase-key are O(log n) because a sift moves one level per swap. Building bottom-up is O(n) because most items sit near the bottom, and heapsort is O(n log n) from its n extracts. Beyond the root the order is loose, so a heap answers only the largest-item question fast.
+
+Check: Run the scrambled preset to the end. How many swaps does the whole heapsort take, and how many of them happen during the build?
+
+<details>
+<summary>Answer</summary>
+
+45 swaps in all: 8 during the build (the readout shows 8 / 15 = 0.53) and 37 while emptying.
+
+</details>

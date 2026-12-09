@@ -314,8 +314,8 @@ export default function HeapsViz() {
 
         <p className={shared.caption}>
           Every swap, counter and table entry is computed by running the algorithms on the values shown; the tree and the
-          array are drawn from the same state. Increase-key is the max-heap mirror of the decrease-key a min-heap offers,
-          the operation Dijkstra&apos;s algorithm needs when it finds a cheaper route.
+          array are drawn from the same state. Increase-key is the max-heap mirror of the decrease-key a min-heap offers;
+          a heap-based Dijkstra can use it when it finds a cheaper route, or push a new entry instead.
         </p>
       </div>
     </Figure>
