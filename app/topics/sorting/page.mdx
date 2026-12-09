@@ -38,7 +38,7 @@ The middle-element pivot splits each sorted range near its middle. The same inpu
 
 ## What merge sort pays for
 
-Merge sort's buffer peaks at 14 cells, the whole array, during the top merge. That is O(n) extra space: memory that grows in proportion to the list. Its work is also fixed: every merge writes its whole range back, so it makes 54 moves on all three inputs, sorted included. On sorted input, insertion sort makes 13 comparisons and 0 moves, one comparison per item after the first, so it does little work on nearly sorted data. Bubble sort matches it there, because it stops after one pass with no swaps.
+Merge sort's buffer peaks at 14 cells, the whole array, during the top merge. That is O(n) extra space: memory that grows in proportion to the list. Its moves are also fixed: every merge writes its whole range back, so it makes 54 moves on all three inputs, sorted included. On sorted input, insertion sort makes 13 comparisons and 0 moves, one comparison per item after the first, so it does little work on nearly sorted data. Bubble sort matches it there, because it stops after one pass with no swaps.
 
 ## Which sorts keep equal keys in order
 
@@ -46,15 +46,6 @@ On the duplicates input, bubble, insertion and merge sort keep every a before it
 
 Lomuto quicksort swaps items across long distances, so an item can jump past its equal twin. With the last-element pivot, the run ends with 1b before 1a, and the same reversal for 2, 3, 5 and 6. One run only shows that order was kept on that input; the code rule makes it hold on every input.
 
-## Summary and check
+## Summary
 
 Bubble and insertion sort are quadratic on random lists, though insertion sort does little work on nearly sorted data. Merge sort and quicksort divide the list and reach n log n, but merge sort needs an O(n) buffer, and quicksort turns quadratic when its pivots split badly. Bubble, insertion and merge sort are stable; Lomuto quicksort is not.
-
-Check: pick the input with duplicates and run Quicksort with the middle-element pivot. Which pairs of equal keys end in reversed order?
-
-<details>
-<summary>Answer</summary>
-
-Three pairs: 3b before 3a, 4b before 4a, and 6b before 6a. The 1, 2, 5 and 7 pairs keep their order, so the stability line reports that this sort is not stable.
-
-</details>

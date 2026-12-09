@@ -20,7 +20,7 @@ BFS and DFS run the same loop and differ in one choice: the data structure that 
 
 ## Running both from the same start
 
-Before you run them, predict which traversal will reach H sooner when both start at A. H is three steps from A, as far as any node in this graph.
+Before you run them from A, predict which traversal will have visited F after four visits. F is three steps from A.
 
 <GraphTraversalViz />
 
@@ -28,21 +28,14 @@ Before you run them, predict which traversal will reach H sooner when both start
 
 Switching between BFS and DFS changes two lines of the listing. The first is the algorithmic difference. `shift()` takes the node at the front of the frontier, as a queue does, and `pop()` takes the node at the end, as a stack does. The second is a presentation choice made for this figure. DFS pushes each node's neighbors in reverse order, so they come off the stack alphabetically and DFS descends into a node's first neighbor rather than its last. Without it, the two traversals would head in opposite directions and their visit orders would be harder to compare.
 
+Both listings mark a node visited when it leaves the frontier, not when it joins it. That is what makes the stack version a true depth-first search: it follows one path to its end before backing up. The price is that a node can wait in the frontier twice, added by two different neighbors; the second copy is skipped when it comes off, and the figure shows each skip as a step of its own. Marking nodes when they join would avoid the duplicates, and for BFS it gives the same order, but with a stack it breaks the depth-first order.
+
 ## Which one to use
 
 BFS is useful when you want the path with the fewest steps from the start, such as a route with the fewest hops through an unweighted network. DFS is useful when you want to explore possibilities deeply, such as searching a maze, walking every branch, or checking whether something is reachable.
 
 When edges carry weights, like distances or costs, finding the cheapest path needs a different method. That method, Dijkstra's algorithm, comes two topics from now, and it relies on the priority queue in the next topic. A priority queue always gives back the waiting item with the smallest key, such as the shortest distance found so far.
 
-## Summary and check
+## Summary
 
 BFS and DFS visit every node reachable from a start node with the same loop. The only algorithmic difference is the frontier: a queue makes BFS spread out in layers, and a stack makes DFS follow one path as deep as it goes before backtracking. Neither uses edge weights; finding the cheapest weighted path needs Dijkstra's algorithm.
-
-Check: start at A and run each traversal to the end. In what position does each one visit H?
-
-<details>
-<summary>Answer</summary>
-
-BFS visits H last, eighth of eight (A, B, D, C, E, G, F, H), because it finishes every closer layer first. DFS visits H fifth (A, B, C, F, H, ...), because it follows one path from A as deep as it goes.
-
-</details>

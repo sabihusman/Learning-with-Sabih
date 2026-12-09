@@ -1,0 +1,81 @@
+{
+  "topic": "graph-traversal",
+  "version": 1,
+  "questions": [
+    {
+      "id": "gt-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "BFS spreads out in layers: everything one step from the start, then everything two steps away, and so on. What in the loop produces that layering?",
+      "options": [
+        "The queue returns the node that has waited longest, and closer nodes join the frontier first",
+        "Neighbors are taken in alphabetical order, so the nearest nodes are always processed first",
+        "The visited set stops any node being visited twice, so no single path can run deep",
+        "The frontier is searched for the node closest to the start, and that node is taken next"
+      ],
+      "answer": 0,
+      "explanation": "A queue is first in, first out, and every node one step away is added before any node two steps away, so a whole layer leaves the frontier before the next one starts. DFS uses the same alphabetical neighbor lists and the same visited set yet dives deep, so neither of those causes the layers, and the queue never searches for the closest node; it only takes the oldest.",
+      "section": "The frontier: queue or stack"
+    },
+    {
+      "id": "gt-2",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "In the figure, you pick BFS, start at A, and step to the end. H is three steps from A. In what position is H visited?",
+      "options": [
+        "Eighth, after every node one or two steps away and after F",
+        "Fourth, because H is three steps from the start at A",
+        "Sixth, right after the three nodes two steps from A",
+        "Fifth, because BFS reaches it by way of B and E"
+      ],
+      "answer": 0,
+      "explanation": "BFS visits A, then B and D, then C, E, and G, then F and H, so H comes eighth; within the last layer F entered the queue (from C) before H did (from E). Being three steps away fixes which layer H is in, not its position, which also depends on how many nodes the closer layers hold and on the order the queue received them.",
+      "section": "Running both from the same start"
+    },
+    {
+      "id": "gt-3",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "The DFS listing loops over `[...neighbours(node)].reverse()` where BFS loops over `neighbours(node)`. What does the reversal do?",
+      "options": [
+        "It makes neighbors come off the stack alphabetically; without it DFS is still depth-first",
+        "It is what makes the loop depth-first; without it the stack would visit nodes in layers",
+        "It keeps DFS from visiting a node twice; without it the cycles would trap DFS in a loop",
+        "It has no effect on the order, since a stack returns the newest node however they are pushed"
+      ],
+      "answer": 0,
+      "explanation": "A stack returns the last node pushed, so pushing neighbors in reverse makes them come off in alphabetical order, and DFS from A descends into B before D; the page calls this a presentation choice. Depth comes from `pop()` taking the newest node, so without the reversal DFS still dives, only toward each node's last neighbor first: from A it would go to D, then G, then H.",
+      "section": "Reading the code listing"
+    },
+    {
+      "id": "gt-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate runs BFS on a road map where each road has a length in miles, and says the route it finds to the destination is the shortest in miles. Which response is right?",
+      "options": [
+        "Not in general: BFS finds the fewest roads and ignores lengths, so a route with more but shorter roads can win",
+        "Yes, as long as every road length is positive, since BFS then reaches the destination along the shortest route",
+        "Not with BFS, but DFS would find it, since DFS follows each path to its end before it settles on one",
+        "Yes, because BFS visits closer places first, and a place fewer roads away is also fewer miles away"
+      ],
+      "answer": 0,
+      "explanation": "BFS counts steps and never reads a weight, so it finds the route with the fewest roads; three short roads can total fewer miles than one long one, which is why weighted graphs need Dijkstra's algorithm. Fewer steps does not mean fewer miles, and DFS ignores weights just as BFS does.",
+      "section": "Which one to use"
+    },
+    {
+      "id": "gt-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A network of computers is joined by cables, and each cable works in both directions. You want to know whether every computer can reach every other one. Which traversal can answer this?",
+      "options": [
+        "Either one, run once from any computer, checking whether the run visits every computer",
+        "Only DFS, because checking whether something is reachable is the job DFS is suited to",
+        "Only BFS, because DFS follows one path deep and can finish before reaching every computer",
+        "Neither, because whether computers connect is a distance question that needs Dijkstra"
+      ],
+      "answer": 0,
+      "explanation": "Both traversals visit every node reachable from the start and differ only in order, and since cables work both ways, if one run reaches every computer then any two can reach each other through the start. DFS backs up and keeps going until its stack is empty, so it does not stop early, and no distances are needed because the question is only whether a path exists.",
+      "section": "Which one to use"
+    }
+  ]
+}

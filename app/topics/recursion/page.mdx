@@ -6,7 +6,7 @@ export const metadata = {
 
 # Recursion and the call stack
 
-Recursion is when a function solves a problem by calling itself on a smaller version of the same problem. It keeps doing that until it reaches a case small enough to solve directly. That stopping point is called the base case. Without a base case, the function would keep calling itself forever.
+Recursion is when a function solves a problem by calling itself on a smaller version of the same problem. It keeps doing that until it reaches a case small enough to solve directly. That stopping point is called the base case. Without a base case, the function would keep calling itself until the call stack runs out of space and the program fails with a stack overflow.
 
 ## The call stack
 
@@ -26,15 +26,6 @@ Before you change the disk count, predict how the total number of moves changes 
 
 <RecursionViz />
 
-## Summary and check
+## Summary
 
 A recursive function calls itself on a smaller problem until it reaches a base case, and the call stack holds every call that has not finished yet. For Towers of Hanoi with n disks, the stack never gets deeper than n, and the solve takes exactly `2^n − 1` moves. Each added disk doubles the work, plus one move.
-
-Check: set the disk count to 5 and run the solve. How many moves does it take, and what is the largest stack depth you see?
-
-<details>
-<summary>Answer</summary>
-
-It takes 31 moves, which is `2^5 − 1`. The deepest the stack gets is 5, the disk count.
-
-</details>

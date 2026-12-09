@@ -1,0 +1,81 @@
+{
+  "topic": "dijkstra",
+  "version": 1,
+  "questions": [
+    {
+      "id": "dj-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Dijkstra has just finalized node X at distance 5. Its neighbor Y is not finalized and has a best-known distance of 9, and the edge X-Y has weight 3. What happens when that edge is relaxed?",
+      "options": [
+        "Y drops to 8, and the entry (8, Y) is pushed onto the queue",
+        "Y drops to 3, the weight of the edge that now reaches it",
+        "Y stays at 9, since a node keeps the first distance found for it",
+        "Y is finalized at 8 at once, since a finalized node reaches it"
+      ],
+      "answer": 0,
+      "explanation": "Relaxing compares the route through X, 5 + 3 = 8, with Y's best-known 9; it is cheaper, so Y drops to 8 and the new distance goes into the queue. The edge weight alone is not a distance from the source, and Y is not final until an entry for it is the smallest one popped.",
+      "section": "Locking in the nearest node"
+    },
+    {
+      "id": "dj-2",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "A classmate says Dijkstra should keep rechecking finalized nodes, in case a later relaxation finds a cheaper route to one of them. With non-negative weights, why is that unnecessary?",
+      "options": [
+        "Any other route leaves the finalized nodes through a node at least as far, and its edges add zero or more",
+        "The heap holds exactly one entry per node, so a second, cheaper distance for a node can never arrive",
+        "A finalized node was reached by the route with the fewest edges, and that route is always the cheapest",
+        "Every edge into a node is relaxed before that node is finalized, so no route to it is left unchecked"
+      ],
+      "answer": 0,
+      "explanation": "A node is finalized when it is the nearest unfinalized node, at distance d; any other route must leave the finalized nodes through a node already at d or more, and non-negative edges cannot bring the total back below d. Fewest edges is what breadth-first search measures, and in the figure the cheapest route from A to H crosses four edges.",
+      "section": "Why the lock-in is safe"
+    },
+    {
+      "id": "dj-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "Run the figure from source G. E's best-known distance drops three times: to 12 through H, to 9 through F, then to 8 through D. How many entries for E enter the queue, and how many of them pop stale?",
+      "options": [
+        "Three entries are pushed, and two of them pop stale after E is finalized at 8",
+        "One entry is pushed and lowered in place twice, so none of E's entries pops stale",
+        "Three entries are pushed, but each older one is deleted, so none of them pops stale",
+        "Three entries are pushed, and only the first, (12, E), pops stale after E is finalized"
+      ],
+      "answer": 0,
+      "explanation": "With lazy deletion every lowered distance is pushed as a new entry, so (12, E), (9, E) and (8, E) all enter the queue; (8, E) pops first and finalizes E, and the other two pop later and are skipped. (9, E) is outdated too, since a cheaper entry for E exists, and old entries are skipped when popped, not removed when replaced.",
+      "section": "Finding the nearest node with a priority queue"
+    },
+    {
+      "id": "dj-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "A graph has V nodes and nearly every pair of nodes is joined, so E is close to V². How do the two ways of finding the nearest node compare?",
+      "options": [
+        "The scan's O(V²) is the better bound; the heap's O((V + E) log V) grows to O(V² log V)",
+        "The heap still has the better bound, because log V grows far more slowly than V does",
+        "Both become O(V log V), because each node is finalized only once in either version",
+        "The scan grows to O(V³), because each of the V² edges triggers a scan of every node"
+      ],
+      "answer": 0,
+      "explanation": "The heap pays O(log V) per push or pop, but it makes about one push per edge, so with E near V² the run is about V² log V, while the scan does one pass over V nodes for each of V finalizations. The scan happens once per finalized node, not once per edge, and the edges are why the heap's log V saving disappears.",
+      "section": "What the run costs"
+    },
+    {
+      "id": "dj-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "Someone proposes handling negative weights by adding the same amount to every edge until none is negative, then running Dijkstra. Test the idea on the figure's graph: from A, the route A, D, E, F, H costs 9 and A, D, E, H costs 12. If 5 is added to every edge, what happens to the cheapest route from A to H?",
+      "options": [
+        "It changes to A, D, E, H, at 27 against 29, since each route gains 5 for every edge",
+        "It stays A, D, E, F, H, at 14 against 17, since each route's total rises by 5 once",
+        "It stays A, D, E, F, H, since adding 5 keeps the edges in the same order by weight",
+        "It stays A, D, E, F, H, now at 29, since the lock-in holds once no weight is negative"
+      ],
+      "answer": 0,
+      "explanation": "A route's cost rises by 5 times the number of edges it crosses, so the four-edge route goes from 9 to 29 and the three-edge route from 12 to 27, and the cheapest route changes. Dijkstra is correct on the shifted weights, but those weights describe a different problem, one that penalizes every extra edge.",
+      "section": "Negative weights"
+    }
+  ]
+}

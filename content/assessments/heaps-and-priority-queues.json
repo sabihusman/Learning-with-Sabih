@@ -1,0 +1,81 @@
+{
+  "topic": "heaps-and-priority-queues",
+  "version": 1,
+  "questions": [
+    {
+      "id": "hp-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "The figure's three presets hold the same 15 values in different orders. Which one needs the most swaps in the bottom-up build?",
+      "options": [
+        "Ascending, since every parent starts out smaller than its children",
+        "Scrambled, since a random order breaks the parent rule most often",
+        "Ascending and descending tie, since both start out fully sorted",
+        "All three tie, since they hold exactly the same 15 values"
+      ],
+      "answer": 0,
+      "explanation": "In ascending order every child sits at a higher index than its parent, so every parent starts below both children and the build needs 11 swaps, against 8 for scrambled and 0 for descending. Being sorted is not what counts: descending happens to satisfy the parent rule, while ascending breaks it at every parent.",
+      "section": "What the swap counts show"
+    },
+    {
+      "id": "hp-2",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "After the build, the scrambled preset's array begins 91, 84, 71, 60, 55, 66. A classmate says the build is broken, because 66 comes after the smaller values 60 and 55. What is the right response?",
+      "options": [
+        "It is a valid heap: 66 only has to be no larger than its parent, 71 at index 2",
+        "It is broken: a max-heap array must be in descending order from index 0",
+        "It is broken: on each level, the larger items must take the lower indexes",
+        "It is a valid heap: the rule only requires 66 to beat its sibling, 47"
+      ],
+      "answer": 0,
+      "explanation": "The parent rule compares an item only with its own parent and children: 66 is at index 5, whose parent is index 2, holding 71, so the rule holds. 60 and 55 sit under 84 in the other branch and are never compared with 66, and the rule says nothing about siblings either, so a heap is not a sorted array.",
+      "section": "The heap is a tree stored in an array"
+    },
+    {
+      "id": "hp-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Building bottom-up is O(n), while inserting the items one at a time is O(n log n), even though both move an item one level per swap. What makes the difference?",
+      "options": [
+        "Sifting down is bounded by height, small for most items; sifting up is bounded by depth, large for most",
+        "Bottom-up skips the leaves, so it handles only half of the items that one at a time must handle",
+        "Sifting down compares an item with both children, so each swap can move it down two levels at once",
+        "Each insert has to sift every item already in the heap again, while bottom-up visits each item once"
+      ],
+      "answer": 0,
+      "explanation": "Most items sit in the bottom levels, where the trip down is short but the trip up is long, so the sum of heights stays below n while the sum of depths grows like n log n. Skipping the leaves saves at most half the work, which changes a constant factor, not how the cost grows.",
+      "section": "Building it backward"
+    },
+    {
+      "id": "hp-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Run to the end, the scrambled preset's heapsort takes 45 swaps: 8 during the build and 37 while emptying. Which statement explains why heapsort is O(n log n)?",
+      "options": [
+        "The emptying does it: n extracts, each sifting a new root down at most about log2 n levels",
+        "The build does it: building costs O(n log n), and each extract is O(1) since the largest is on top",
+        "The emptying does it: each extract scans the remaining items to find the next largest one",
+        "Both phases do it: the build and the emptying each cost O(n log n), and the two costs add up"
+      ],
+      "answer": 0,
+      "explanation": "Each extract swaps the root with the last item and sifts the new root down one level per swap, so n extracts cost O(n log n), and the O(n) bottom-up build adds less than that. Reading the largest item is O(1), but removing it is not, because the heap must be repaired with a sift down.",
+      "section": "Emptying it into a sorted array"
+    },
+    {
+      "id": "hp-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A program reads a million scores one at a time and must keep the 1,000 highest seen so far, holding no more than 1,000 at once. Each new score either joins the kept set, pushing one kept score out, or is discarded. Which structure should hold the kept scores?",
+      "options": [
+        "A min-heap, whose root is the lowest kept score, the one each new score must beat",
+        "A max-heap, whose root is the highest kept score, the one each new score must beat",
+        "A max-heap, whose lowest kept score always sits in the last slot of its array",
+        "An unsorted list, since appending a new score costs O(1) instead of O(log n)"
+      ],
+      "answer": 0,
+      "explanation": "A new score belongs in the set only if it beats the lowest kept score, and a min-heap keeps exactly that score at the root, so each check is O(1) and a replacement is one O(log n) sift down. A max-heap puts the wrong end on top: its lowest item could be any of its leaves, about half the items, so finding it takes a scan, as it would in an unsorted list.",
+      "section": "What each operation costs"
+    }
+  ]
+}

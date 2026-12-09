@@ -48,15 +48,6 @@ The alternative to lazy deletion is decrease-key, which lowers an entry in place
 
 For negative weights, the standard choice is the Bellman-Ford algorithm, which relaxes every edge V - 1 times for O(VE) and can detect a negative cycle. The figure cannot show a negative edge, because its graph is undirected. An undirected edge can be crossed back and forth, so a negative one is a negative cycle that lowers the cost without limit, and no shortest path exists.
 
-## Summary and check
+## Summary
 
 Dijkstra's algorithm finalizes the nearest unfinalized node and relaxes its edges until every reachable node has its cheapest distance from the source. A binary min-heap finds the nearest node, and lazy deletion pushes each lowered distance as a new entry and skips stale ones. The run costs O((V + E) log V) and needs non-negative weights; Bellman-Ford handles negative ones.
-
-Check: run the figure from source G. How many entries for E enter the queue, and how many pops are stale by the end?
-
-<details>
-<summary>Answer</summary>
-
-Three entries for E are pushed: (12, E), (9, E) and (8, E). E is finalized at 8, so the other two pop stale, and the run ends with 10 pushes and 10 pops, 2 of them stale.
-
-</details>

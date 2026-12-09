@@ -16,7 +16,7 @@ That is a priority queue: a collection where you add items freely and always rem
 
 Big-O notation describes how work grows with the number of items, n: O(1) is the same at any size, O(n) grows in proportion to n.
 
-An unsorted list adds in O(1), just append, but finding the biggest means checking every item, O(n). A sorted list has the biggest at the end, O(1), but adding means shifting items to make room, O(n). A heap does both jobs in O(log n), where log n is log2 n, the number of times n can be halved before reaching 1.
+An unsorted list adds in O(1), just append, but finding the biggest means checking every item, O(n). A sorted list has the biggest at the end, O(1), but adding means shifting items to make room, O(n). A heap adds an item and removes the largest in O(log n), and finds the largest in O(1), where log n is log2 n, the number of times n can be halved before reaching 1.
 
 ## The heap is a tree stored in an array
 
@@ -32,7 +32,7 @@ So the build starts at the last item with children, index `floor(n / 2) - 1`, an
 
 This build is O(n). An item can sift down no further than its height, the number of levels below it. Half the items are leaves with height 0, a quarter have height 1, an eighth have height 2. Most items sit near the bottom, where the trip is short.
 
-The alternative is inserting items one at a time. Each new item enters at the bottom and sifts up, and its trip can be as long as its depth. Most items are deep, so that build is O(n log n).
+The alternative is inserting items one at a time. Each new item enters at the bottom and sifts up, and its trip can be as long as its depth. Most items are deep, so in the worst case that build is O(n log n).
 
 ## What each operation costs
 
@@ -52,7 +52,7 @@ Before you run the figure, check the presets against the parent rule. Can an arr
 
 Descending needs no swaps: every parent is already larger than its children, so the rule holds by accident. Ascending is just as sorted but breaks the rule at every parent. It needs 11 swaps bottom-up and 34 one at a time, and scrambled needs 8 and 9.
 
-Ascending input is the worst case for both methods. The bottom-up worst case is the sum of node heights. For 15 items that is 4 nodes of height 1, 2 of height 2 and 1 of height 3: 4 + 4 + 3 = 11. In general the sum is n minus the number of 1 bits in n. 15 is 1111 in binary, so 15 - 4 = 11. That is always below n, so bottom-up building takes under one swap per item at every size: 0.73 at 15 items, and 4083 swaps for 4095.
+Ascending input is a worst case for both methods. The bottom-up worst case is the sum of node heights. For 15 items that is 4 nodes of height 1, 2 of height 2 and 1 of height 3: 4 + 4 + 3 = 11. In general the sum is n minus the number of 1 bits in n. 15 is 1111 in binary, so 15 - 4 = 11. That is always below n, so bottom-up building takes under one swap per item at every size: 0.73 at 15 items, and 4083 swaps for 4095.
 
 The one-at-a-time worst case is the sum of node depths. Here 2 nodes at depth 1, 4 at depth 2 and 8 at depth 3 give 2 + 8 + 24 = 34. Per item it grows with log2 n, from 2.27 at 15 items to 10.00 at 4095.
 
@@ -62,15 +62,6 @@ Dijkstra's algorithm, the next topic, uses a min-heap, where every parent is at 
 
 To sift an item you must know its slot, so decrease-key needs a second index from item to heap slot, updated on every swap. Many implementations use lazy deletion instead: they push a new entry with the cheaper distance and leave the old one in place. When the old entry comes out, its distance is larger than the best known, so it is skipped. The heap holds extra entries but needs no index.
 
-## Summary and check
+## Summary
 
 A heap keeps the largest item at the root of a tree stored in an array. Peek is O(1); insert, extract and increase-key are O(log n) because a sift moves one level per swap. Building bottom-up is O(n) because most items sit near the bottom, and heapsort is O(n log n) from its n extracts. Beyond the root the order is loose, so a heap answers only the largest-item question fast.
-
-Check: Run the scrambled preset to the end. How many swaps does the whole heapsort take, and how many of them happen during the build?
-
-<details>
-<summary>Answer</summary>
-
-45 swaps in all: 8 during the build (the readout shows 8 / 15 = 0.53) and 37 while emptying.
-
-</details>
