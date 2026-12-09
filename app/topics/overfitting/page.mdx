@@ -30,7 +30,7 @@ Before you drag the slider: at which degree do you expect the held-out error to 
 
 ## Validation versus test
 
-Two held-out sets do different jobs. A validation set is used while you choose the model, for example to pick the degree. A test set is touched once at the end to estimate how the chosen model performs on new data. The figure labels its held-out points "test" and flags the degree with the lowest test error. In real work, choosing the degree that way would make those points a validation set. Their error for the chosen degree would then be optimistic, and a separate test set would be needed for the final score.
+Two held-out sets do different jobs. A validation set is used while you choose the model, for example to pick the degree. A test set is touched once at the end, after every choice is made, to estimate how the chosen model performs on new data. The figure's held-out points are a validation set: the flagged best degree is the one with the lowest validation error. Because those points were used to make the choice, their error at the chosen degree is optimistic. An honest final score would need a separate test set that played no part in choosing.
 
 More complexity or longer training is therefore not always better. Regularization techniques exist to hold a model back from memorizing. Two common ones are a penalty on large coefficients, added to the training error, and early stopping, which ends training when validation error starts to rise.
 
@@ -38,11 +38,11 @@ More complexity or longer training is therefore not always better. Regularizatio
 
 Training error falls as a model gets more complex, but held-out error falls and then rises once the model starts fitting noise. The best degree sits at the bottom of that U. With only 6 held-out points, the exact position of the minimum is itself noisy.
 
-Check: which degree does the lower panel flag as best, and what are the training and test errors there?
+Check: which degree does the lower panel flag as best, and what are the training and validation errors there?
 
 <details>
 <summary>Answer</summary>
 
-Degree 4, with a training error of 0.034 and a test error of 0.007.
+Degree 4, with a training error of 0.034 and a validation error of 0.007.
 
 </details>
