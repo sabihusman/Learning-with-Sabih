@@ -166,7 +166,7 @@ export default function QkvViz() {
       </svg>
 
       <p className={styles.formula}>
-        Compare my Query to your Key; the better the match, the more of your Value I take.
+        Each word&apos;s query is compared with every key; the better the match, the larger the share of that word&apos;s value in the output.
       </p>
       <p className={shared.caption}>
         The Q, K, and V vectors are hand-authored to illustrate the mechanism. A real model learns them from each

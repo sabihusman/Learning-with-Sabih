@@ -115,7 +115,7 @@ export default function RlhfViz() {
               >
                 <span className={styles.cardText}>{c.text}</span>
                 <span className={`${styles.cardTag} ${picked ? styles.cardTagPicked : ''}`}>
-                  {picked ? 'you picked this' : `mostly ${c.dominant}`}
+                  {picked ? 'picked' : `mostly ${c.dominant}`}
                 </span>
               </button>
             )
