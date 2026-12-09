@@ -60,7 +60,7 @@ export default function SelectWhereCaseViz() {
       title="Selecting columns, filtering rows, bucketing with CASE"
       status={status}
       readouts={readouts}
-      tryThis="SELECT chooses columns: tick or untick country, plan, and signup_date to change what the query returns (user_id always stays as the row's identity). WHERE chooses rows: pick a condition and the rows that fail it fade out, leaving only the matches. CASE adds a derived column without changing the source data: turn it on to bucket each row into a paid or free tier from its plan, colouring the rows by bucket. The SQL below updates to match every choice."
+      tryThis="Untick columns to change what SELECT returns. Pick a WHERE condition and watch which rows fade out. Turn on the tier column to add the CASE label, and compare the SQL below with the table."
     >
       <svg role="img"
         viewBox={`0 0 ${VB_W} ${VB_H}`}
@@ -162,8 +162,9 @@ export default function SelectWhereCaseViz() {
       <pre className={styles.sql}>{buildSql(selectedKeys, caseOn, where.sql)}</pre>
 
       <p className={styles.note}>
-        SELECT picks columns, WHERE picks rows, and CASE derives a new column per row. None of them change the
-        stored table; they shape what the query returns.
+        Eight users from the site&apos;s seed dataset. The kept rows, the tier labels, and the SQL text are
+        computed in the browser from your choices rather than run on a database engine. The CASE has no
+        ELSE &apos;unknown&apos; guard, so every plan other than &apos;pro&apos; is labeled free.
       </p>
     </Figure>
   )

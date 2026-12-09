@@ -66,7 +66,7 @@ export default function FunnelViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis="Set the window to 1 minute and note which step loses the most sessions. Then add the messy sessions, switch to the old counting, and find the exact moment the completion count rises from 45 to 50. Those 5 extra completions are the bug this topic exists to warn about: which sessions are they, and what did each of them actually do?"
+      tryThis="Set the window to 1 minute and note which step loses the most sessions. Then add the messy sessions and switch to the old counting. Find the extra completions: which sessions are they, and what did each one do?"
     >
       <div className={shared.scroll}>
         <svg
@@ -180,9 +180,9 @@ export default function FunnelViz() {
       )}
 
       <p className={shared.caption}>
-        Every percentage on this page divides by the same base: the sessions that opened a topic (143 in the full
-        cohort). The messy sessions are five hand-written sessions added on request; the shared dataset itself fires
-        every step in order.
+        Counts, rates, and SQL are computed from the site&apos;s seed events table for the chosen cohort and
+        window, and every percentage divides by the sessions that opened a topic (143 for all users). The five
+        messy sessions are hand-written; the seed data itself fires every step in order.
       </p>
     </Figure>
   )

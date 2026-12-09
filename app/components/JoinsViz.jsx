@@ -161,7 +161,7 @@ export default function JoinsViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis="Switch the join type. INNER keeps only rows that match on user_id, so the user with no session and the session with no matching user both vanish. LEFT keeps every user (the session columns go NULL when there is none), RIGHT keeps every session, and FULL keeps both sides. Watch the row count: INNER is the smallest, FULL the largest, because the outer joins add back the unmatched rows as NULLs."
+      tryThis="Switch between the four join types. Watch which rows vanish and which gain NULL cells, then compare the row counts in the readouts."
     >
       <div className={shared.scroll}>
       <svg
@@ -221,6 +221,13 @@ export default function JoinsViz() {
 
       {/* the SQL for the selected join */}
       <pre className={styles.sql}>{SQL[joinType]}</pre>
+
+      <p className={shared.caption}>
+        Four users and four sessions from the site&apos;s seed dataset, chosen so one user has no session
+        and one session&apos;s user is outside the slice. The joined rows and counts are computed in the
+        browser, and the SQL is shown for reference. That orphan session can exist only because
+        foreign-key enforcement is off here; an enforcing database would reject it at insert.
+      </p>
     </Figure>
   )
 }

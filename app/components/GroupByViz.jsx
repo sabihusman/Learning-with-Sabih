@@ -91,7 +91,7 @@ export default function GroupByViz() {
       controls={aggControls}
       status={status}
       readouts={readouts}
-      tryThis="GROUP BY collapses every row in a group into one summary row. Switch the grouping column to recluster the rows, then pick an aggregate. COUNT(*) counts rows, but COUNT(DISTINCT user_id) folds a user's repeat sessions into one (watch the faded rows), so it is smaller wherever a group has repeat users. Drag the HAVING slider to drop whole groups by their COUNT(*): HAVING filters groups after aggregating, whereas WHERE would filter rows before. Window functions, covered separately, instead keep every row."
+      tryThis="Switch the grouping column, then pick each aggregate. Compare COUNT(*) with COUNT(DISTINCT user_id) and watch the faded repeat rows. Drag the HAVING slider to drop whole groups."
     >
       <div className={shared.scroll}>
       <svg
@@ -265,8 +265,9 @@ export default function GroupByViz() {
       <pre className={styles.sql}>{buildSql(groupCol, agg, havingN)}</pre>
 
       <p className={shared.caption}>
-        GROUP BY collapses each group&apos;s rows into a single summary row. A window function, by contrast, keeps
-        every row and adds the calculated value alongside it.
+        Sixteen sessions from the site&apos;s seed dataset, each carrying its user&apos;s country and plan and
+        its event count. The groups, aggregates, and HAVING filter are computed in the browser from those
+        rows. The slice has no NULLs, so it cannot show COUNT(col), SUM, and AVG skipping missing values.
       </p>
     </Figure>
   )

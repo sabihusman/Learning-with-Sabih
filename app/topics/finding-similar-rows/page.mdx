@@ -6,64 +6,79 @@ export const metadata = {
 
 # Finding similar rows
 
-SQL is built on exact matching. Where the contract is month to month, where the charge is above sixty. That works when you know what you are looking for. It is less help when the question is vaguer: which other customers look like this one?
+SQL (Structured Query Language) is built on exact matching: where the contract is month to month, where the charge is above sixty. That works when you know what you are looking for. It is less help when the question is vaguer: which other customers look like this one?
 
-The figure works through one way to answer that. The table is small enough to check by eye, so you can judge whether the answer it gives is the answer you would have given.
+The figure works through one way to answer that, on a table small enough to check by eye.
 
 ## Rows as points
 
-The modern way to answer "which rows look like this one" starts by giving every row a position: a short list of numbers, called an embedding, that captures what the row is like. Rows that resemble each other get nearby positions. Finding similar rows then stops being a judgement call and becomes arithmetic: measure the distance between positions and take the smallest.
+The common way to answer "which rows look like this one" starts by giving every row a position: a short list of numbers, called an embedding, that describes the row. Rows that resemble each other get nearby positions. Finding similar rows then becomes arithmetic: measure the distance between positions and take the smallest.
 
-The embeddings here are four numbers per customer, set by hand so the groups are visible: month-to-month customers cluster in one corner of the space, two-year customers in another, one-year customers between them. A real embedding is produced by a model trained on the data, and it usually runs to hundreds of numbers rather than four. The Embeddings topic covers where those numbers come from. This topic is about what you do once a table has them.
+The embeddings here are four numbers per customer, set by hand so the groups are visible. Month-to-month customers cluster in one corner of the space, two-year customers in another, and one-year customers between them. A production embedding is produced by a model trained on the data and usually has hundreds of numbers. The Embeddings topic covers where those numbers come from; this topic is about what you do once a table has them.
 
-Postgres stores them in a column type called vector, added by an extension named pgvector. That is the whole trick, and it is a good one: similarity search becomes an ordinary query against an ordinary table, with the database doing the measuring.
+PostgreSQL stores them in a column type called `vector`, added by an extension named pgvector. Similarity search then becomes an ordinary query against an ordinary table, with the database doing the measuring.
 
 ## Asking the question in SQL
 
-The figure runs the query underneath the table. It takes the embedding of one customer, C04, and orders every other customer by distance from it. Two details in that query carry the topic.
+The query under the table takes the embedding of one customer, C04, and orders every other customer by distance from it. Two details in that query matter.
 
-The first is the operator between the vectors. `<->` measures straight-line distance, called L2: how far apart the points sit. `<=>` measures cosine distance: the angle between the vectors, ignoring how long they are. They answer different questions, and a later section shows a case where they flatly disagree.
+The first is the operator between the vectors. `<->` measures L2 distance, the straight-line (Euclidean) distance between the points. `<=>` measures cosine distance: the angle between the vectors, ignoring how long they are. They answer different questions, and on some queries they disagree.
 
-The second is the shape of the query itself: order by the distance, then LIMIT. Nothing is filtered by equality first. The database ranks the entire table by closeness and hands back the top of the ranking, which is exactly the shape of the question "which rows look like this one".
+The second is the shape of the query: order by the distance, then `LIMIT`. Nothing is filtered by equality first. The database ranks the whole table by closeness and returns the top of the ranking.
+
+## Nearest neighbors with pgvector
+
+Before you look at the ranking: which contract type do you expect C04's nearest neighbors to have?
 
 <SimilarRowsViz />
 
 ## Reading the result
 
-The default view asks for C04's five nearest neighbours by straight-line distance, and the answer is worth reading slowly: C03 at 0.067, C01 at 0.081, C05 at 0.132, C02 at 0.153, C14 at 0.385. The first four are all month-to-month customers, like C04. The two-year customers mostly sit far down the list, past 1.2; the one exception is C16, sixth at 0.679, a two-year customer whose vector sits between the groups. The geometry is doing what it was built to do: the group C04 belongs to is the group nearest to it.
+The default view asks for C04's five nearest neighbors by L2 distance: C03 at 0.067, C01 at 0.081, C05 at 0.132, C02 at 0.153, and C14 at 0.385. All five are month-to-month customers, like C04. Most two-year customers sit past 1.2. The exception is C16, a two-year customer whose vector sits between the groups: it is tied for sixth with the one-year C15 at 0.679.
 
-Distance is not a score with a passing mark. It only means anything relative to the other distances in the same query: 0.067 is near because the far rows are at 1.4, not because 0.067 is small in itself. A different table, or vectors of a different length, would put the same relationships at completely different numbers.
+Distance is not a score with a passing mark. It means something only relative to the other distances in the same query: 0.067 is near because the far rows are at 1.4, not because 0.067 is small in itself. A different table, or vectors of a different length, would put the same relationships at different numbers.
 
-One more habit from exact SQL does not survive the move: there is no "no match". Ask for five neighbours and you always get five rows back, even if the fifth is barely related to the query row. C14 makes the default list at 0.385, roughly six times farther than C03. Whether it counts as similar is a decision the query leaves to you.
+Exact SQL also has a "no match" result, and nearest-neighbor search does not. Ask for five neighbors and you always get five rows back, even if the fifth is barely related. C14 makes the default list at 0.385, roughly six times farther than C03. Whether it counts as similar is a decision the query leaves to you.
 
-## Two ways to measure, and when the ranking lies
+## L2 versus cosine distance
 
-Switch the operator and the distances change meaning. Straight-line distance cares about length: a vector that points the same way as the query but runs much longer is far away by `<->`. Cosine distance ignores length entirely and compares only direction.
+L2 distance depends on length: a vector that points the same way as the query but is much longer is far away by `<->`. Cosine distance ignores length and compares only direction.
 
-Query with C06 and both operators. Under `<->`, the long vector C09 sits seventh, outside the LIMIT 5 list, at a distance of 0.640. Under `<=>`, C09 comes first, at 0.001: its direction from the origin is almost exactly C06's, and cosine notices nothing else. Neither answer is wrong. They are answers to "how far" and "which way" respectively, and picking the operator is picking which of those your word "similar" means.
+With C06 as the query, the long vector C09 is seventh under `<->`, at 0.640, outside the `LIMIT 5` list. Under `<=>`, C09 comes first, at 0.001, because its direction is almost the same as C06's. Neither answer is wrong. One answers "how far" and the other "which way", and choosing the operator is choosing which of those "similar" means for you.
 
-This is also why the numbers from the two operators can never be compared with each other. A cosine distance of 0.001 and an L2 distance of 0.067 are not two measurements of one thing. Only rankings within one operator, on one query, mean anything.
+The two operators' numbers cannot be compared with each other. A cosine distance of 0.001 and an L2 distance of 0.067 do not measure the same thing. Only rankings within one operator, on one query, carry meaning.
 
-## Indexes: exact answers, then fast ones
+## Approximate indexes
 
-With no index, the database computes the distance to every row and sorts: an exact scan. On sixteen rows that is nothing. On millions of rows with hundreds of numbers per vector, doing it for every query gets expensive, and that is the problem the index modes solve. They trade a little accuracy for a lot of speed.
+With no index, the database computes the distance to every row and sorts: an exact scan. On sixteen rows that costs nothing. On millions of rows with hundreds of numbers per vector, it gets expensive for every query. Approximate indexes trade some accuracy for speed.
 
-IVFFlat splits the vectors into groups when the index is built, using k-means clustering. A query then searches only the groups nearest to it: the probes setting is how many. With probes set to 1 and C11 as the query, the search reaches a single group and misses neighbours sitting in the next one, so the footer reports recall below 100 percent: the share of the true nearest neighbours the search actually found. Raise the probes and recall climbs back to an exact match, at the cost of searching more of the table. That dial, speed against recall, is the real control an approximate index gives you.
+IVFFlat (inverted file index with flat lists) splits the vectors into lists when the index is built, using k-means clustering. A query then searches only the lists nearest to it, and the `probes` setting says how many. Recall is the share of the true nearest neighbors the search found. With probes set to 1 and C11 as the query, the search reaches a single list and misses neighbors in the others, so recall falls below 100 percent. Raising probes brings recall back to the exact result, at the cost of searching more of the table.
 
-HNSW, the other index pgvector offers, builds a layered graph of neighbour links instead and walks it toward the query. It usually wins on both speed and recall, with no training step, and pays for it in build time and memory. The figure names it rather than simulating it; the trade-off sentence is the part to keep.
+HNSW (hierarchical navigable small world graph), the other index pgvector offers, builds a layered graph of neighbor links and walks it toward the query. It usually gives a better trade of speed against recall, with no training step, and costs more build time and memory. The figure names it but does not simulate it.
 
-## The embedding only knows what it was fed
+## The representation decides
 
-There is an older version of this page's figure still on it, in the panel titled "How it worked before embeddings", and it is worth comparing the two answers. The old method turned C04 into a bag of its own values and weighted how often values share a row. Its three nearest neighbours were C01, C02 and C05, all tied at a cosine of 0.925: close, and too coarse to separate. The embedding ranking puts the same three in its top four but in a definite order, with C03 ahead of all of them. Same table, same question, sharper instrument.
+The panel titled "How it worked before embeddings" shows an older method. It turns C04 into a bag of its own column values and weights how often values share a row using PPMI (positive pointwise mutual information). Its three nearest neighbors are C01, C02, and C05, all tied at a cosine of 0.925, so it cannot separate them. The embedding ranking puts the same three in its top four in a definite order, with C03 ahead of all of them.
 
-The limit did not move, though; it only changed address. The old method's answer was fixed by which columns you turned into tokens. The embedding's answer is fixed by whatever the model was trained to notice. If the embedding was built from contract and tenure, it cannot rank by anything else, and a column it never saw might as well not exist. Similarity is never a property of the rows alone. It is a property of the rows as represented, and the representation is a choice someone made.
+The limit is the same in both methods. The older method's answer depends on which columns you turned into tokens. The embedding's answer depends on what the model was trained on. If the embedding was built from contract and tenure, it cannot rank by anything else. Similarity is a property of the rows as represented, and the representation is a choice someone made.
 
 ## Doing it in the database
 
-The reason this approach exists is where it runs. Once each row has a position, similarity is a number you can compute in a query, so the analysis stays where the data already is. Nothing is exported, no pipeline moves rows to a separate system, and anyone who can write a query can ask the question.
+Once each row has a position, similarity is a number you can compute in a query, so the analysis stays where the data is. Nothing is exported to a separate system, and anyone who can write a query can ask the question.
 
-IBM ships a version of this in Db2 for z/OS, called SQL Data Insights, which trains on your tables and adds functions like AI_SIMILARITY that you call in ordinary SQL. Other databases have taken a different route, storing vectors produced elsewhere in a dedicated column type and comparing them in the query.
-
-The figure's embeddings are four numbers set by hand, standing in for a model's output, and the honesty note under the figure says so. Everything downstream of them is real: the distances, the rankings, the index behaviour and the SQL are computed exactly as pgvector computes them. What changes at real scale is not the method but the stakes of the choices: hundreds of dimensions instead of four, millions of rows instead of sixteen, and an approximate index that stops being optional.
+IBM added a version of this to Db2 13 for z/OS (IBM's mainframe database) in 2022, called SQL Data Insights. It trains on your tables and adds functions like `AI_SIMILARITY` that you call in ordinary SQL. Other databases, PostgreSQL with pgvector among them, store vectors produced elsewhere in a dedicated column type and compare them in the query.
 
 Related: [Embeddings](/topics/embeddings/), the topic that builds the vectors this one searches.
+
+## Summary and check
+
+Embeddings give each row a position, and a nearest-neighbor query orders the table by distance from one row and keeps the top results. L2 distance measures how far apart points are and cosine distance measures direction only, so they can rank the same rows differently. An approximate index such as IVFFlat searches part of the table and can miss true neighbors, and the ranking can only reflect what the embedding encodes.
+
+Check: query C11 with the IVFFlat index and probes set to 1. How many rows come back, and what recall does the readout report?
+
+<details>
+<summary>Answer</summary>
+
+Only 2 rows come back, C12 and C13, and recall against the exact scan is 40%. The probed list holds no more rows, and the index misses C15, C10, and C08.
+
+</details>

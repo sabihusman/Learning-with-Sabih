@@ -6,16 +6,37 @@ export const metadata = {
 
 # GROUP BY and aggregation
 
-`GROUP BY` is how SQL turns detailed rows into summaries. It collapses many rows into one summary row per group. You choose a grouping column, like `country` or `plan`, and every row with the same value is treated as one group. The result shows one row per group, not the original rows. This is the opposite of window functions, which compute across related rows but keep every original row. `GROUP BY` reduces the number of rows; window functions do not.
+`GROUP BY` is how SQL (Structured Query Language) turns detailed rows into summaries. It collapses many rows into one summary row per group. You choose a grouping column, like `country` or `plan`, and every row with the same value is treated as one group. The result shows one row per group, not the original rows. Window functions, the next topic, compute across related rows too, but they keep every original row.
+
+## Aggregate functions
 
 The summary numbers per group come from aggregate functions. `COUNT` counts how many rows are in each group. `SUM` adds up a numeric column inside the group. `AVG` computes the average. You typically select the group key plus one or more aggregates.
 
-A common source of mistakes is `COUNT(*)` versus `COUNT(DISTINCT col)`. `COUNT(*)` counts all rows in the group, including several sessions from the same user. One more trap: `COUNT(col)`, `SUM` and `AVG` quietly skip rows where the value is NULL. `COUNT(*)` is the only form that counts every row, NULLs included. `COUNT(DISTINCT user_id)` counts unique users. If you ask "how many users" but write `COUNT(*)`, you may accidentally count sessions instead of people.
+## COUNT(*) versus COUNT(DISTINCT)
+
+A common source of mistakes is `COUNT(*)` versus `COUNT(DISTINCT col)`. `COUNT(*)` counts all rows in the group, including several sessions from the same user. `COUNT(DISTINCT user_id)` counts unique users. If you ask "how many users" but write `COUNT(*)`, you may count sessions instead of people.
+
+One more trap involves `NULL`, SQL's marker for a missing value. `COUNT(col)`, `SUM`, and `AVG` quietly skip rows where the value is `NULL`. `COUNT(*)` is the only form that counts every row, `NULL`s included.
+
+## WHERE before grouping, HAVING after
 
 Filtering happens in two stages, which SQL splits into `WHERE` and `HAVING`. `WHERE` filters individual rows before grouping, like keeping only events from one week. `HAVING` filters whole groups after aggregation, like keeping only groups with `COUNT(*) > 10`. Putting an aggregate like `COUNT(*) > 10` in `WHERE` is an error, because the count does not exist until after grouping.
 
-In the figure below, choose a `GROUP BY` column to watch rows collapse into groups, switch between `COUNT`, `SUM`, and `AVG`, compare `COUNT(*)` with `COUNT(DISTINCT)`, and adjust a `HAVING` threshold to drop whole groups.
-
 ## Collapsing rows into groups
 
+Before you drag the `HAVING` slider with the rows grouped by country: which country's group will disappear first?
+
 <GroupByViz />
+
+## Summary and check
+
+`GROUP BY` collapses rows that share a value into one row per group, and aggregate functions compute one number from each group's rows. `WHERE` filters rows before grouping, and `HAVING` filters groups after. `COUNT(*)` counts rows, so it overstates people whenever one user has several rows.
+
+Check: group by country. For the US group, what do `COUNT(*)` and `COUNT(DISTINCT user_id)` return, and why do they differ?
+
+<details>
+<summary>Answer</summary>
+
+`COUNT(*)` returns 6 and `COUNT(DISTINCT user_id)` returns 4: the US group has six sessions from four users, so two sessions are repeats.
+
+</details>

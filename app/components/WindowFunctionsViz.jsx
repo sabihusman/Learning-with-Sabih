@@ -96,11 +96,11 @@ export default function WindowFunctionsViz() {
   return (
     <Figure
       eyebrow="Window functions"
-      title="The query, and exactly what it returns"
+      title="The query, and what it returns"
       controls={controls}
       status={statusFor(rows, opts, activeFn)}
       readouts={readouts}
-      tryThis="Find the tied pair, events 2 and 3. Under RANGE their running totals are equal. Under ROWS they split, and which one is smaller is an order the SQL does not fix. Add the tie-break and watch the split disappear. Finally, turn on PARTITION BY and see every calculation restart for session 2."
+      tryThis="Find the tied pair, events 2 and 3, and switch the SUM frame between RANGE and ROWS. Then add the event_id tie-break. Finally, turn on PARTITION BY and watch where the numbers restart."
     >
       {/* content wider than the 656px column: break out on wide screens (topics/layout.module.css) */}
       <span hidden data-figure-wide />
@@ -242,8 +242,10 @@ export default function WindowFunctionsViz() {
       </pre>
 
       <p className={shared.caption}>
-        The printed SQL is the literal query behind the table, verified against a real SQL engine. A cell shown as &apos;a or
-        b&apos; is a value the SQL genuinely leaves open. It is not a rounding.
+        The table is the result of the printed SQL, run over the 10 events of sessions 1 and 2, with
+        each event&apos;s value (1, 2, or 3) set by the CASE inside the query; the test suite checks it against
+        SQLite. A cell shown as &apos;a or b&apos; lists every value a database could return where the SQL leaves
+        the order of tied rows open.
       </p>
     </Figure>
   )

@@ -8,9 +8,10 @@ export const metadata = {
 
 Relational data is split across tables on purpose. Facts about people live in a
 users table, and facts about what they did live in a sessions table, linked by a
-shared key like user_id. A join is how you put them back together: it matches rows
-from one table to rows in another using that key, so you can ask questions that
-span both, like "show each user alongside their sessions."
+shared key like user_id. A join, written in SQL (Structured Query Language), is how
+you put them back together. It matches rows from one table to rows in another using
+that key, so you can ask questions that span both, like "show each user alongside
+their sessions."
 
 ## Matching on a key
 
@@ -19,8 +20,9 @@ and pairs up the rows where they are equal. In the figure, users and sessions ar
 joined on user_id. Each red line is a match: a user whose id appears in a session.
 The result table below stitches each matched pair into a single wider row.
 
-The interesting part is what happens to rows that do not match, and that is exactly
-what the join type controls.
+The interesting part is what happens to rows that do not match, and that is what
+the join type controls. Before you switch: which join type will return the most
+rows, and which the fewest?
 
 <JoinsViz />
 
@@ -30,9 +32,7 @@ An INNER JOIN keeps only rows that match on both sides. A user with no session
 disappears, and so does a session whose user is missing. It is the strictest join
 and returns the fewest rows.
 
-This orphan can only exist because this demo leaves foreign-key enforcement off; with enforcement on, the database would have rejected the row when it was inserted.
-
-The outer joins keep unmatched rows instead of dropping them, filling the missing
+The outer joins keep unmatched rows instead of dropping them. They fill the missing
 side with NULL, which is SQL's marker for "no value here." A LEFT JOIN keeps every
 row from the left table, so every user appears even if they have no session. A
 RIGHT JOIN keeps every row from the right table, so every session appears even if
@@ -40,18 +40,27 @@ its user is missing. A FULL JOIN keeps unmatched rows from both sides at once.
 
 ## Reading the row count
 
-Switch the join type and watch the count. With one unmatched user and one
-unmatched session, INNER returns the fewest rows, LEFT and RIGHT each add back the
-unmatched rows from their side, and FULL adds back both. That is the practical
-lesson: the join type decides whether unmatched rows are dropped or kept as NULLs,
-and that directly changes how many rows you get. Picking the wrong one is a common
-way to silently lose or duplicate data.
+The figure has one unmatched user and one unmatched session. INNER returns the
+fewest rows, LEFT and RIGHT each add back the unmatched rows from their side, and
+FULL adds back both. The join type decides whether unmatched rows are dropped or
+kept as NULLs, and that directly changes how many rows you get. Picking the wrong
+one is a common way to silently lose or duplicate data.
 
-## What the demo shows
+## Summary and check
 
-The two tables at the top are a small slice of the shared dataset: a few users and
-a few sessions, joined on user_id. Red lines connect the matching rows. The toggle
-chooses the join type, the result table below rebuilds to match, NULLs fill the
-columns from the missing side on outer joins, and the SQL for the current join is
-shown underneath. The readouts give the row count for all four join types so you
-can compare them at a glance.
+A join pairs rows from two tables wherever their key columns are equal. INNER drops
+rows with no partner; LEFT, RIGHT, and FULL keep them from one or both sides and
+fill the gaps with NULL. The choice changes the row count, so it changes every
+number computed from the result.
+
+Check: which user disappears from the INNER JOIN result, and how many rows does the
+FULL JOIN return?
+
+<details>
+<summary>Answer</summary>
+
+User 47, who has no session, disappears from INNER, which returns 3 rows. FULL
+returns 5: the 3 matches, user 47 with NULL session columns, and session 2, whose
+user 31 is not in the left table.
+
+</details>

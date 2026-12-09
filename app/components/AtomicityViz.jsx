@@ -199,7 +199,7 @@ export default function AtomicityViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Run it with fail after debit off: step through BEGIN, the debit, the credit, and COMMIT. A drops to 60, B rises to 40, and the total briefly reads 60 between the debit and the credit before COMMIT settles it back to 100. Now turn fail after debit on and step again. The debit runs, then the failure hits before the credit, so the total briefly reads 60, money that has left A and reached no one. Watch ROLLBACK undo the debit and restore A to 100, with the total back to 100."
+      tryThis="Step through the transfer with fail after debit off, watching both balances and the total. Then turn fail after debit on and step again. Compare the total between the debit and the credit with the total at the end."
     >
       <div className={shared.group}>
         <span className={shared.groupLabel}>fail after debit</span>
@@ -255,10 +255,10 @@ export default function AtomicityViz() {
       </div>
 
       <p className={shared.caption}>
-        The transfer, the failure, and the rollback are real integer arithmetic on the fixed starting balances
-        (A = {A_START}, B = {B_START}, transfer {AMOUNT}). A rolled-back transaction restores A to {A_START} exactly, so
-        the total returns to {START_TOTAL}. The example is kept to one tiny two-step transfer to make the all-or-nothing
-        rule visible; real transactions can span many statements and tables, but the atomicity guarantee is the same.
+        The transfer, the failure, and the rollback are computed with integer arithmetic on fixed starting
+        balances (A = {A_START}, B = {B_START}, transfer {AMOUNT}). A rolled-back transaction restores A to{' '}
+        {A_START} exactly, so the total returns to {START_TOTAL}. The example is one two-step transfer; real
+        transactions can span many statements and tables, and the atomicity guarantee is the same.
       </p>
     </Figure>
   )

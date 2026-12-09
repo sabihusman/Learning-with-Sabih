@@ -219,7 +219,7 @@ export default function SqlNoSqlViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Set fetches to zero and watch the document side lose: with no single-user reads to win, its copies and cross-user digging are pure cost. Then raise fetches slowly and find the exact mix where the winner flips, and check it against the rule: documents win when twice the fetch share beats the price share plus twice the cross-user share."
+      tryThis="Trace each of the three operations and compare places opened on each side. Then set fetches to zero and see which shape the mix favors. Raise fetches slowly and find the mix where the winner flips."
     >
       {/* operation picker (in-body segmented control, keyboard-reachable buttons) */}
       <div className={shared.group}>
@@ -350,10 +350,10 @@ export default function SqlNoSqlViz() {
       </section>
 
       <p className={shared.caption}>
-        The same data in two shapes, with each operation&apos;s cost computed by running it over the data: fetch one
-        user 3 vs 1 places, change the plan price 1 vs 2 places with 2 copies rewritten, cross-user orders 1 vs 3. The
-        workload sliders average those prices over a mix you choose; at the default 60/10/30 mix the averages are 2.20
-        relational and 1.70 document. Neither score means anything without its mix.
+        Three users, two plans, and five orders, hand-set and stored in both shapes. Places opened and copies
+        written are counted by running each operation over that data, and the workload score averages them over
+        your slider mix. Places opened is this page&apos;s own measure, not an engine cost: it ignores rows read
+        inside a place and any secondary index a document store could add.
       </p>
     </Figure>
   )
