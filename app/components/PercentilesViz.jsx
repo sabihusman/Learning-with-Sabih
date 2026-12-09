@@ -79,11 +79,11 @@ export default function PercentilesViz() {
   return (
     <Figure
       eyebrow="Percentiles and tail latency"
-      title="The average is lying to you"
+      title="Mean, median, and the tail"
       controls={controls}
       status={`Drag the percentile handle (or use the slider below, arrow keys to nudge). p${p} = ${handleValue} ms: ${slower} of ${N} requests were slower than that.`}
       readouts={readouts}
-      tryThis="Drag slowly up from p50 and find where the latency stops creeping and leaps: the jump from the main cluster into the tail. Here it happens around p93, at 160 ms. That means the slowest 5 of these 60 requests live in the tail. Five users out of sixty sounds ignorable. Now imagine sixty million: the same fraction is five million people having the worst experience, all of them invisible in the mean."
+      tryThis="Drag the handle slowly up from p50 and watch the latency readout. Find the first percentile where it jumps out of the main cluster. Then compare where the mean marker sits with where most dots are."
     >
       <div className={shared.scroll}>
       <svg
@@ -170,11 +170,10 @@ export default function PercentilesViz() {
       </div>
 
       <p className={shared.caption}>
-        Percentiles here use the nearest-rank method on the sorted sample: pXX is the
-        value at rank ceil(XX/100 of {N}). Monitoring tools that interpolate between
-        ranks may report a slightly different number for the same data. The {N}-request
-        sample is fixed and hand-built to be instructive; every statistic above is
-        computed from it at runtime, not typed in.
+        The {N}-request sample is hand-built: a tight cluster, a short tail, and two outliers; real distributions are
+        rarely this tidy. Every statistic is computed from it by nearest rank: pXX is the value at rank
+        ceil(XX/100 of {N}) in the sorted sample. Monitoring tools that interpolate between ranks or estimate from
+        histograms can report slightly different values for the same data.
       </p>
     </Figure>
   )

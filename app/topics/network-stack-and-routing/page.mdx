@@ -9,10 +9,14 @@ export const metadata = {
 Send a message across a network and it does not travel as one lump. It gets
 wrapped, and each wrapper is addressed to a different distance.
 
+## Two headers, two distances
+
 The innermost part is the payload, the thing you actually meant to send. Around
-it goes a layer 3 header holding the address of the machine that should
-eventually receive it. Around that goes a layer 2 header holding the address of
-the next device on this one physical link, and nothing further.
+it goes a layer 3 header holding the IP (Internet Protocol) address of the
+machine that should eventually receive it. Payload plus layer 3 header is
+called a packet. Around the packet goes a layer 2 header holding the address of
+the next device on this one physical link, and nothing further. Packet plus
+layer 2 header is called a frame.
 
 Layer 2 is commonly called the link layer and layer 3 the network layer, but
 the numbers are enough to follow what happens next.
@@ -24,51 +28,79 @@ boundary.
 
 ## Walk a packet through
 
+The map has two small networks. Each has its own switch and its own block of
+addresses. One router sits between them, with a foot in each network and a
+separate address on each side.
+
+Before you step through: when Host A sends to Host C, how many different layer 2
+headers will the packet travel inside, and which device writes the second one?
+
 <NetworkStackViz />
 
 ## Two networks, two jobs
 
-The map below the headers has two small networks. Each has its own switch and
-its own block of addresses. One router sits between them, with a foot in each
-network and a separate address on each side.
+A packet from Host A to Host B never reaches the router. Both hosts sit in the
+same network, so the switch alone can finish the job. The switch reads the
+layer 2 header, looks the destination up in its forwarding table, and forwards
+the frame out of the port for that host. The layer 3 header is present the
+whole time and no device reads it.
 
-Send from Host A to Host B and the packet never reaches the router. Both hosts
-sit in the same network, so the switch alone can finish the job. It reads the layer 2 header, looks the destination up in its forwarding table, and forwards the frame out of the port for that host. The layer 3 header is present the whole time and nobody looks at it.
-
-That is the whole job of a switch. It moves traffic inside one network and it
-never needs to know that any other network exists.
+A switch moves frames inside one network. It never needs to know that any other
+network exists.
 
 ## The rewrite
 
-Send from Host A to Host C and the picture changes at one specific moment.
+A packet from Host A to Host C takes a different path.
 
 Host A wraps the payload as before, but the layer 2 header on the first leg is
 not addressed to Host C. It is addressed to the router's near-side interface,
-because that is the only device on this network that can help. Layer 3 still
-carries Host C's address, unchanged.
+because that is the only device on this network that can forward beyond it.
+Layer 3 still carries Host C's address, unchanged.
 
-The near switch forwards it to the router, reading layer 2 and nothing else.
+The near switch forwards the frame to the router, reading layer 2 and nothing
+else.
 
-Then the router does the thing this whole topic exists to show. It reads the
-layer 3 header to learn the final destination. It throws the layer 2 header
-away. It writes a brand new one, this time addressed from its own far-side
-interface to Host C. The layer 3 addresses are not touched.
+The router then does the step this topic exists to show. It reads the layer 3
+header to learn the final destination. It discards the layer 2 header. It
+writes a new one, addressed from its own far-side interface to Host C. The
+layer 3 addresses are not touched.
 
-Step to that hop and compare the two layer 2 boxes. The old one is struck
-through and gone. The new one carries different addresses on both sides. The
-layer 3 box inside it reads exactly what it read at the start.
+At the router hop the figure shows the old layer 2 box struck through. The new
+one carries different addresses on both sides. The layer 3 box inside it reads
+the same as it did at the start.
 
-The far switch then forwards the rewritten frame the same way the near switch
-did, and Host C strips both headers and reads the payload.
+The far switch forwards the rewritten frame the same way the near switch did,
+and Host C strips both headers and reads the payload.
 
 ## Why it is built this way
 
-A layer 2 (MAC) address is globally administered, assigned by the hardware maker so it is unique worldwide. It is only used on one link, though, because the router rewrites it at every hop. It gets thrown away the moment the packet leaves that link, and the worldwide uniqueness costs the networks nothing: it was arranged once, by the manufacturer, and each link only ever has to tell its own devices apart.
+On Ethernet and Wi-Fi the layer 2 address is a MAC (media access control)
+address. Manufacturers assign MAC addresses so that they are globally unique,
+but software can change them, and many phones randomize theirs on each network.
+That is acceptable because a MAC address only matters within one local network
+segment. The router replaces it at every hop, so each link only has to tell its
+own devices apart.
 
-The layer 3 address does the opposite. It stays fixed end to end, which means a
-sender only needs to know one address for a destination that might be twenty
-networks away, and every router along the path reads that same address to make
-its own local decision about where to send it next.
+The layer 3 address does the opposite. It stays fixed end to end. A sender only
+needs to know one address for a destination that might be twenty networks away.
+Every router along the path reads that same address to make its own local
+decision about where to send the packet next.
 
-Every boundary crossing is a fresh layer 2 header wrapped around a layer 3
-header that has not changed since it was written.
+## Summary and check
+
+A packet carries one layer 3 header from source to destination and is wrapped
+in a new layer 2 frame on every link. Switches forward on layer 2 inside one
+network; a router reads layer 3, discards the old layer 2 header, and writes a
+fresh one for the next network. The figure does not model how devices learn
+these addresses or routes.
+
+Check: on the trip from Host A to Host C, what layer 2 source and destination
+does the frame carry after the router?
+
+<details>
+<summary>Answer</summary>
+
+L2:R2 to L2:C: the router's far-side interface to Host C. The layer 3 header
+still reads 192.168.1.10 to 192.168.2.10.
+
+</details>

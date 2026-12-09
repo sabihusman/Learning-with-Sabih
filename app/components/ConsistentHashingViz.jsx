@@ -55,7 +55,7 @@ export default function ConsistentHashingViz() {
 
   const status = hasFourthNode
     ? `node-D joined. The ring remapped ${ringRemap} of ${KEYS.length} keys; hash mod n would have remapped ${modRemap}.`
-    : `${nodesCurrent.length} nodes hold ${KEYS.length} keys. Add node-D to see how few keys actually move.`
+    : `${nodesCurrent.length} nodes hold ${KEYS.length} keys. Add node-D and compare the two remap counts.`
 
   const readouts = [
     { label: 'nodes', value: nodesCurrent.length },
@@ -71,7 +71,7 @@ export default function ConsistentHashingViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis="Look at which node owns each key with three nodes. Add the fourth node and watch the two remap counts: the ring moves only the keys nearest the new node, while hash mod n would move almost all of them. Remove the node again and the ring returns to where it was."
+      tryThis="Note which node owns each key with three nodes. Add node-D and compare the ring remap count with the hash mod n count, and find the highlighted keys. Remove node-D and check that every key returns to its old owner."
     >
       <svg
         viewBox={`0 0 ${VB} ${VB}`}
@@ -136,10 +136,10 @@ export default function ConsistentHashingViz() {
       </svg>
 
       <p className={shared.caption}>
-        Every key and node position is the real FNV-1a hash of its name, taken mod
-        {` ${RING_SIZE}`}. Ownership walks clockwise from a key to the next node,
-        wrapping to the lowest-positioned node past the end. Highlighted keys are
-        the ones that actually changed owner when node-D joined.
+        Every key and node position is the 32-bit FNV-1a hash of its name, taken mod
+        {` ${RING_SIZE}`}; ownership and both remap counts are computed from those positions. The 14 keys are
+        hand-picked, and each node has one ring position, so the share of keys that moves varies more than it would
+        with the virtual nodes production systems use.
       </p>
     </Figure>
   )

@@ -133,7 +133,7 @@ export default function RaceConditionsViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Leave the lock off and run the interleaved order. Watch both threads read 100 and one increment disappear as the balance ends at 101. Now turn the lock on and run the same order. The second thread is forced to wait, and the balance ends at 102. Try to break it by stepping manually with the lock on, and notice the other thread's buttons are disabled while one thread holds the lock."
+      tryThis="With the lock off, auto-play the interleaved order and watch both registers and the final balance. Turn the lock on and play the same order again. Then step A and B by hand with the lock on and try to make both threads read before either writes."
     >
       <div className={shared.group}>
         <span className={shared.groupLabel}>lock</span>
@@ -180,11 +180,10 @@ export default function RaceConditionsViz() {
       )}
 
       <p className={shared.caption}>
-        The balance and each register are real state (start {START}, each thread adds 1, correct total {CORRECT}).
-        Every number above comes from actually folding READ/ADD/WRITE steps over that state in whatever order you
-        step or auto-play; the lock works by refusing a blocked thread&apos;s step, not by swapping in a different
-        animation. This models one shared variable and two threads; real races involve many threads, CPU caches,
-        and instruction reordering not shown here.
+        The balance (start {START}, correct total {CORRECT}) and each register are computed by applying the READ, ADD,
+        and WRITE steps in the order you step or auto-play; with the lock on, a blocked thread&apos;s step is refused.
+        The model has one shared variable and two threads; real races also involve many threads, CPU caches, and
+        instruction reordering.
       </p>
     </Figure>
   )

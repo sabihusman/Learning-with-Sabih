@@ -198,7 +198,7 @@ export default function DeadlockViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="In opposite-order mode, step A once, then B once, then keep stepping, and watch the wait-for graph close into a loop with a deadlock label. Notice both threads freeze and no step is allowed. Now switch to same-order mode and try the same thing. One thread waits on a single lock, the other finishes, and the loop never closes."
+      tryThis="In opposite-order mode, step A once, then B once, then keep stepping and watch the wait-for graph. Reset and find an order that finishes without a loop. Then switch to same-order mode and try to close the loop."
     >
       <div className={shared.group}>
         <span className={shared.groupLabel}>acquire order</span>
@@ -308,11 +308,10 @@ export default function DeadlockViz() {
       </svg>
 
       <p className={shared.caption}>
-        Lock ownership and each thread&apos;s waiting status are real state; deadlock is detected from that state as a
-        closed circular wait, not scripted. The wait-for graph above is drawn straight from the current lock and
-        thread state on every render: a held edge means the lock really is held by that thread, and a waiting edge
-        means that thread&apos;s next action really is blocked on that lock. This is the two-thread, two-lock case;
-        real deadlocks can involve many threads and resources.
+        Lock ownership and each thread&apos;s waiting status are computed by applying the acquire and release steps
+        in the order you choose; the graph is drawn from that state, and deadlock is detected as a closed circular
+        wait in it. This is the two-thread, two-lock case; production deadlocks can involve many threads and
+        resources.
       </p>
     </Figure>
   )

@@ -6,18 +6,51 @@ export const metadata = {
 
 # Load balancing
 
-One server can only do so much, so real systems run several and put a load balancer in front: one door, many servers. Every incoming request hits the balancer, and the balancer's whole job is a single repeated decision: which server gets this one? The figure runs the same 16 requests through two versions of that decision.
+One server can only do so much, so production systems run several and put a load balancer in front: one door, many servers. Every incoming request hits the balancer, and the balancer makes one repeated decision: which server gets this one? The figure runs the same 16 requests through two versions of that decision.
 
-Round robin is the obvious rule: deal requests out in a circle, one to each server in turn. It is simple, fair by count, and blind. It counts requests, not work. The stream here contains a few long requests among the quick ones, and watch what round robin does with them: by sheer rhythm the long jobs keep landing on the same server, whose queue climbs to four while its neighbors sit idle. Fair by count, absurd by load. The max server load readout is the number to watch; it is the imbalance made visible.
+## Time in ticks
 
-Least connections replaces blindness with one glance backward: send the request to the server currently holding the fewest. That single bit of feedback is enough. The same stream stays balanced, max load never passes two, and there is a bonus you can see in the tick counter: the whole batch finishes 8 ticks sooner. Nothing got faster; work just stopped queueing behind other work while capacity sat idle. Balance is not only about protecting servers, it is throughput.
+The figure measures time in ticks. A tick is one step of the simulation clock. On each tick, every running server does one unit of work on the request at the front of its queue, and one new request arrives at the balancer. A request's duration is the number of ticks of work it needs.
 
-Then break something, because that is the other half of a balancer's job. Kill a server mid-run and both policies immediately route around it; a down server simply stops being a choice. The requests it was holding are lost, and the figure shows them leaving as ghosts and counts them in dropped. Kill the buried round-robin server and the damage is worse for a reason worth noticing: it was holding more work, so blindness cost twice, first in imbalance, then in blast radius.
+## Round robin
 
-Least connections is not magic, only better informed. Its glance at queue depth is still a guess about the future; a burst of arrivals can still push it to two, and it cannot know a long request from a short one on arrival. Every policy is a bet placed with partial information, the same lesson the cache eviction policy taught two topics ago.
+Round robin is the obvious rule: deal requests out in a circle, one to each server in turn. It is simple and fair by count. It is also blind, because it counts requests, not work. The stream contains a few long requests among the quick ones, and round robin hands out the next request on rhythm regardless of what each server is already holding.
 
-Honesty notes. This simulation is deliberately simplified: each server works one request at a time so queues are visible, the stream and durations are hand-built so the two policies diverge on screen, and dropped means dropped, while real balancers health-check servers before sending, retry or drain requests off a dying one, and often add weights or hashing to the decision. The simulation itself is real: a deterministic tick function processes every request, and every readout is computed from its state.
+## Least connections
+
+Least connections adds one piece of feedback: send the request to the server currently holding the fewest requests, with ties going to the lowest server number. It looks at queue lengths before every decision.
+
+## When a server fails
+
+A balancer also has to cope with failure. A server marked down stops being a choice, so both policies route new requests around it. The requests it was holding are lost, and the figure counts them as dropped.
+
+Before you run them: which policy will finish the 16 requests first, and which will let one server's queue grow longest?
 
 ## Routing the same 16 requests
 
 <LoadBalancingViz />
+
+## What the two runs show
+
+Under round robin, the long requests land on server 1 because of where they fall in the stream's rhythm. Its queue climbs to 4 while the other servers sit near idle. The max load readout shows that imbalance directly.
+
+Under least connections, max load never passes 2, and the whole batch finishes in 17 ticks instead of 25: 8 ticks sooner. No request got faster. Work stopped queueing behind other work while capacity sat idle, so better balance also raised throughput.
+
+Killing a server shows the second cost of imbalance. Under round robin, server 1 holds the most work, so killing it at its peak drops more requests than any single kill under least connections can. The blind policy pays once in imbalance and again in how much a single failure loses.
+
+## The limits of least connections
+
+Least connections is better informed, not perfect. Queue length is still only a guess about future work. A burst of arrivals can still push a server to 2, and the balancer cannot tell a long request from a short one when it arrives. Every policy decides with partial information, the same lesson the cache eviction policies taught in the Caching topic.
+
+## Summary and check
+
+A load balancer picks a server for each request. Round robin rotates by count and ignores how much work each server holds; least connections sends each request to the shortest queue. The figure's servers work one request at a time and its failures drop work outright, which production balancers avoid with health checks and retries.
+
+Check: with no server killed, how many ticks does each policy take to finish all 16 requests?
+
+<details>
+<summary>Answer</summary>
+
+Round robin finishes in 25 ticks and least connections in 17, a difference of 8 ticks.
+
+</details>

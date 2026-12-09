@@ -36,7 +36,7 @@ export default function ShardingViz() {
       title="Which shard does a row live on?"
       status={status}
       readouts={readouts}
-      tryThis="Start on the id key and note how evenly the shards fill. Switch to country for a milder spread, then to plan and watch one shard swallow most of the rows. Change the shard count between 3 and 4 and see the placements recompute."
+      tryThis="Start on the id key and note the busiest and quietest shard counts. Switch to country, then to plan, and compare. Change the shard count between 3 and 4 and watch the placements recompute."
     >
       <div className={shared.group}>
         <span className={shared.groupLabel}>partition key</span>
@@ -96,10 +96,9 @@ export default function ShardingViz() {
       </div>
 
       <p className={shared.caption}>
-        Every placement above is the real FNV-1a hash of the selected key, taken mod
-        the shard count. The 14 rows here are hand-authored to make the skew easy to
-        see; a real shard holds millions of rows and a real deployment uses far more
-        than 3 or 4 shards.
+        Every placement is the 32-bit FNV-1a hash of the selected key, taken mod the shard count. The 14 rows are
+        hand-picked to show the range from even to hot; a production shard holds millions of rows and a deployment
+        uses far more than 3 or 4 shards.
       </p>
     </Figure>
   )

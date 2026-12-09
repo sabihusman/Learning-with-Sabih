@@ -17,32 +17,108 @@ sealed envelopes, and meetings in person.
 
 Public-key cryptography removes the shared secret. Each person holds a pair of
 keys that are mathematically linked: a public key they hand out freely, and a
-private key they never share. The pair is linked by mathematics, not by a shared secret: what the public key encrypts, only the private key can decrypt, and the private key can also produce signatures that the public key verifies. Those are two different operations, and this topic keeps them separate on purpose.
+private key they never share. What the public key encrypts, only the private
+key can decrypt. The private key can also produce signatures that the public
+key verifies. Those are two different operations, and this topic keeps them
+separate on purpose.
 
-To send Bob a message, you encrypt it so that only Bob's private key can recover it, using Bob's public key, which anyone may have. In practice the public key almost never encrypts the message itself. Your software generates a fresh random symmetric key, encrypts the message with that (symmetric encryption is fast), and uses Bob's public key to encrypt only the small session key. Bob's private key unwraps the session key, and the session key opens the message. This is envelope encryption, also called hybrid encryption, and it is what the figure's first mode does. Use the wrong private key, or let one byte of the ciphertext change in transit, and modern schemes do not hand you garbage: they refuse, with an integrity error. That refusal is a feature. It is how Bob knows the message was tampered with.
+To send Bob a message, you encrypt it with Bob's public key, which anyone may
+have, so that only Bob's private key can recover it. In practice the public key
+almost never encrypts the message itself. Your software generates a fresh
+random symmetric key, a single key used both to encrypt and to decrypt, and
+encrypts the message with it, because symmetric encryption is fast. Bob's
+public key then encrypts only that small session key. Bob's private key unwraps
+the session key, and the session key opens the message. This is envelope
+encryption, also called hybrid encryption, and it is what the figure's first
+mode does.
+
+Use the wrong private key, or let one byte of the ciphertext change in transit,
+and modern schemes do not hand you garbage. They refuse, with an integrity
+error. That refusal is how Bob knows the message was tampered with.
 
 ## The other operation: signatures
 
-A key pair supports a second operation that is not encryption run backwards: signing. Signing starts by hashing the message. A hash turns any message into a short, fixed-length fingerprint; change one character and the fingerprint changes completely. The signer runs the signing operation on that fingerprint with their private key, producing a signature that travels attached to the message, which stays fully readable.
+A key pair supports a second operation: signing. Signing starts by hashing the
+message. A hash turns any message into a short, fixed-length fingerprint;
+change one character and the fingerprint changes completely. The signer runs
+the signing operation on that fingerprint with their private key. The result is
+a signature that travels attached to the message, which stays fully readable.
 
-Anyone holding the signer's public key can verify. The verifier hashes the received message themselves, then checks the signature against that hash and the public key. The answer is yes or no. Nothing is opened and nothing is decrypted, because nothing was encrypted: the message travelled in plain sight, and the signature's job is proof, not secrecy. A yes proves two things: the holder of the private key signed it, and the message has not changed since. Sign with the wrong key, or change one character after signing, and verification fails.
+Anyone holding the signer's public key can verify. The verifier hashes the
+received message themselves, then checks the signature against that hash and
+the public key. The answer is yes or no. Nothing is decrypted, because nothing
+was encrypted: the message traveled in plain sight. A yes proves two things:
+the holder of the private key signed it, and the message has not changed
+since.
 
-One warning about a common shorthand. You will hear signing described as encrypting the hash with the private key. That loosely describes how one older algorithm, RSA, is built internally. It is not what signing is, and several modern signature schemes, such as Ed25519 and ECDSA, have no encryption-like operation at all. Keep the operations separate: encrypt for secrecy, sign for proof.
+One warning about a common shorthand. You will hear signing described as
+encrypting the hash with the private key. That loosely describes how one older
+algorithm, RSA (Rivest-Shamir-Adleman, named after its three inventors), is
+built internally. It is not what signing is. Several modern signature schemes,
+such as ECDSA (the Elliptic Curve Digital Signature Algorithm) and Ed25519 (a
+signature scheme on the elliptic curve Curve25519), have no encryption-like
+operation at all. Keep the operations separate: encrypt for secrecy, sign for
+proof.
 
-## Whose key is it anyway? Certificates
+## Whose key is it? Certificates
 
-Both operations assume you are holding the right person's public key. On an open channel that is not guaranteed: an attacker in the middle can hand you their own public key while claiming to be Bob. You would encrypt to the attacker, or accept the attacker's signatures as Bob's, and nothing in the mathematics so far would warn you.
+Both operations assume you are holding the right person's public key. On an
+open channel that is not guaranteed. An attacker in the middle can hand you
+their own public key while claiming to be Bob. You would encrypt to the
+attacker, or accept the attacker's signatures as Bob's, and nothing in the
+mathematics so far would warn you.
 
-Certificates close that hole. A certificate is a small signed statement from a certificate authority (CA), an organisation that browsers and operating systems are configured to trust, saying: this public key belongs to this name. The CA signs the certificate with its own private key, so anyone can check it with the CA's widely distributed public key, and a forged certificate fails that check, as the figure's third mode shows. When your browser shows a padlock for a website, this chain is what it verified. The cryptography proves that keys match messages; certificates are how you know whose key you are holding. The figure's demo CA signs directly; the real web adds a chain, where each certificate is vouched for by the one above it, up to a root authority your device already trusts.
+Certificates close that hole. A certificate is a small signed statement from a
+certificate authority (CA) saying: this public key belongs to this name. A CA is
+an organization that browsers and operating systems are configured to trust.
+The CA signs the certificate with its own private key, so anyone can check it
+with the CA's widely distributed public key, and a forged certificate fails
+that check. When your browser shows a padlock for a website, this check is part
+of what it verified. The cryptography proves that keys match messages;
+certificates are how you know whose key you are holding.
 
 ## What the demo shows
 
-The figure runs real cryptography in your browser, through the WebCrypto API, with fresh keys generated on every visit and nothing stored. It has three modes.
+The figure runs the encryption and signature algorithms in your browser, with
+fresh keys on every visit. It has three modes. Send a secret is envelope
+encryption to Bob. Sign and verify signs a message from Alice and checks the
+signature. Check the key shows the certificate that arrives with Bob's public
+key, in one of three versions: Bob's real certificate, a forgery made by an
+attacker named Mallory, or Mallory's own certificate, validly issued to
+Mallory.
 
-Send a secret is envelope encryption: a random session key encrypts your message, and the recipient's public key wraps only that key. Try the wrong private key, or flip a byte of the ciphertext, and the unwrap or the integrity check refuses, rather than showing garbage.
-
-Sign and verify hashes your message and signs the fingerprint. Verification answers yes or no against the signer's public key; try a signature from the wrong key, or edit the message after signing, and it fails.
-
-Check the key is the certificate mode. A demo CA has signed a certificate for the real Bob. The attacker's forged certificate fails the CA signature check, and the attacker's own genuine certificate fails the name check, because it certifies the attacker's name, not Bob's.
+Before you open Check the key: the figure checks two things, the CA's signature
+and the name on the certificate. Which check will each of Mallory's two
+certificates fail?
 
 <EncryptionViz />
+
+## Two ways a certificate fails
+
+Mallory's forgery claims to come from the CA, but Mallory does not hold the
+CA's private key, so the signature does not verify. Mallory's own certificate
+carries a valid CA signature, but it certifies Mallory's name, not Bob's, so
+the name check rejects it. Either failure alone is enough for Alice not to
+send. The figure's demo CA signs certificates directly. On the web, each
+certificate is usually vouched for by the one above it in a chain, up to a root
+authority your device already trusts.
+
+## Summary and check
+
+Public-key cryptography gives each person a key pair. Encryption to the public
+key keeps a message secret, and in practice wraps only a fast symmetric session
+key; a signature made with the private key proves who signed and that the
+message is unchanged. Neither helps unless the public key really belongs to the
+person you mean, which is what certificates from a trusted CA establish.
+
+Check: in Check the key, which check does Mallory's forgery fail, and which
+does Mallory's own certificate fail?
+
+<details>
+<summary>Answer</summary>
+
+The forgery fails Check 1: its signature does not verify against the CA's
+public key. Mallory's own certificate passes Check 1 but fails Check 2, because
+it is issued to mallory, not bob.
+
+</details>
