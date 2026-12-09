@@ -153,7 +153,7 @@ export default function HashTableViz() {
       controls={controls}
       status={statusFor(state, st)}
       readouts={readouts}
-      tryThis="Add owl, then cod, then jay: all three sum to a bucket of 2 and form a chain, a collision handled by chaining. Keep adding keys. The sixth takes the load factor to 6 / 7 = 0.86, over 0.75, and the table doubles to 14 buckets. Step the rehash: each key either keeps its bucket number or drops to the band below, because bucket b can only become b or b + 7. Then add dog and god. Same letters, same sum, so they share a bucket, and no resize ever separates them."
+      tryThis="Add owl, then cod, then jay, and watch their bucket grow a chain. Keep adding keys until the load factor passes 0.75, then press Rehash next key and follow each key to its new bucket. Add dog and god, and check whether any later resize separates them."
     >
       <div className={shared.group} role="group" aria-label="Add a preset key">
         {PRESETS.map((k) => (
@@ -289,11 +289,9 @@ export default function HashTableViz() {
       </div>
 
       <p className={shared.caption}>
-        The placement, the resize and every readout are computed live from the table. The hash is a simple teaching function (sum of character codes, mod the
-        number of buckets), which is why anagrams always collide; real hash functions are far more complex and scatter keys much more evenly. The table starts
-        at 7 buckets and doubles to 14, then 28, when the load factor goes over 0.75, the rule Java&apos;s HashMap uses. Real tables rehash every key inside the
-        insert that triggers the resize; the figure lets you step through it, and a key waiting in the old table is drawn in the cell of its old bucket number.
-        The figure stops at {MAX_KEYS} keys.
+        Every placement and readout is computed with a teaching hash, the sum of character codes mod the number of buckets; production hash
+        functions scatter keys far more evenly. The resize trigger (double when keys / buckets goes over 0.75) is the same one Java&apos;s HashMap uses.
+        A real table rehashes every key inside the insert that triggers the resize, while the figure lets you step through it and stops at {MAX_KEYS} keys.
       </p>
     </Figure>
   )

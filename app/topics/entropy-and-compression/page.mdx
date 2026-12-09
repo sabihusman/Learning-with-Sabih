@@ -6,16 +6,51 @@ export const metadata = {
 
 # Entropy and compression
 
-If you had to encode a stream of symbols as short a bit string as possible, how compact could you make it? The answer depends only on how often each symbol appears. Common symbols deserve short codes; rare ones can afford long ones. And there is a hard floor on how well you can do when each symbol is coded separately with a prefix-free code, independent of any cleverness in your encoder. That floor is Shannon entropy, and it is set entirely by the probabilities.
+Suppose you have to encode a stream of symbols as a bit string, as short as possible. How short can it get? It depends on how often each symbol appears: common symbols should get short codes, and rare ones can afford long ones.
 
-Watch the readouts. On the default distribution, symbol A shows up 40% of the time, B 30%, C 20%, D 10%. Shannon entropy comes out to 1.846 bits per symbol. That is the average number of bits per symbol that any encoder can hope to reach, computed from the formula H equals the negative sum of p times log base 2 of p over all symbols. It is the theoretical lower bound. Directly underneath it, the figure shows a real Huffman code built from these same probabilities, and the average length of that code, weighted by probability, comes out to 1.900 bits per symbol. Huffman is off by 0.054 bits per symbol from the entropy floor. The gap readout shows this directly, and it is never negative.
+## Shannon entropy
 
-Now change the distribution. Drag toward a set of probabilities that are exact powers of one-half, like 0.5, 0.25, 0.125, 0.125, and something clean happens: the gap closes to zero. Huffman meets entropy exactly, both landing at 1.750 bits per symbol. This is not luck. Huffman assigns integer-length codes, and when every probability is already 1 over some power of two, the ideal code lengths are integers to begin with, so Huffman can hit them precisely. Drag to uniform 0.25 each and you get another clean landing: both readouts settle at 2.000 bits, which is exactly log base 2 of 4, the cost of naming one option out of four with no information to exploit. Skew hard toward one symbol, say 0.7, 0.15, 0.10, 0.05, and entropy drops below 1.4 bits per symbol because the outcome is now much more predictable; Huffman rises past 1.4 to about 1.45, and the gap widens past 0.1. The three regimes cover the full picture: Huffman meets entropy when probabilities cooperate, sits above it when they do not, and the size of the gap depends on how far the probabilities are from powers of one-half.
+Shannon entropy measures the average information per symbol, in bits. For a set of symbols with probabilities p, it is `H = −Σ p·log2(p)`, summed over the symbols. A symbol with probability p carries −log2(p) bits, so a symbol that appears half the time carries 1 bit. Entropy is the average of those amounts, weighted by how often each symbol occurs.
 
-The line the gap traces is not a matter of finding a smarter per-symbol code. Huffman is already optimal in that category: no other code that assigns a fixed bit string per symbol can do better on average. What entropy is measuring is the information content of the distribution itself, in bits, and any per-symbol encoder is stuck rounding those bits up to the nearest integer. That rounding is the whole story of the gap. Compressors that appear to beat this bound do it by refusing to encode one symbol at a time: they code against the lower conditional entropy of a source whose symbols predict each other. Shannon's bound is not beaten; the bound itself is lower for a correlated source. They exploit context between symbols, or they encode long blocks with fractional bit costs. The floor for what you can see here, one symbol at a time with an integer number of bits, is the entropy of the symbol probabilities above.
+Entropy sets a floor. Suppose each symbol is coded on its own, in whole bits, with a prefix-free code: one in which no codeword is the beginning of another. No such code can average fewer than H bits per symbol.
 
-Honesty notes. The alphabet here is tiny and contrived, four symbols with hand-picked default probabilities. What is real is the math on top: Shannon entropy is computed live from the current probabilities, the Huffman code is built live by the standard algorithm of repeatedly merging the two lowest-probability nodes, and the average code length is a weighted sum over the code lengths the figure actually shows. Moving a slider renormalizes the others proportionally, using a tested function, so the table always sums to 1 without any display trick. And note the scope of the bound. Huffman is optimal among per-symbol prefix codes; the "you cannot beat entropy" limit shown here is the per-symbol limit, not an absolute floor on all compression. Real compressors do better by taking advantage of context and longer-range structure between symbols, which this figure does not model.
+## Building a Huffman code
 
-## Watching the gap close
+A Huffman code is the prefix-free code with the shortest average length for given symbol probabilities. To build one, start with one leaf per symbol, weighted by its probability. Then repeatedly merge the two lowest-weight trees under a new parent whose weight is their sum, until one tree is left.
+
+Each code is read from the root down to a symbol's leaf: 0 for a left branch, 1 for a right one. Rare symbols are merged early and end up deep in the tree, with long codes. Common symbols join late and stay near the root. Which child goes left is a convention, so other codes of the same lengths exist.
+
+## Decoding without separators
+
+Every symbol sits at a leaf, so no codeword can be the beginning of another, and the encoded bits need no separators. The decoder starts at the root and reads one bit at a time, going left on 0 and right on 1. At a leaf it emits that symbol and goes back to the root.
+
+## Comparing Huffman with entropy
+
+The figure starts at A 40%, B 30%, C 20%, D 10%. Before you move anything, predict whether the Huffman average will equal the entropy or sit above it, and which probabilities would close any gap.
 
 <EntropyCompressionViz />
+
+## Why the gap appears
+
+At the default probabilities the entropy is 1.846 bits per symbol and the Huffman average is 1.900, a gap of 0.054. The gap comes from rounding. The ideal length for a symbol of probability p is −log2(p) bits, which is usually not a whole number, and a per-symbol code has to use whole bits.
+
+When every probability is a power of one-half, such as 0.5, 0.25, 0.125, 0.125, the ideal lengths are already whole numbers. Huffman then meets entropy, and both read 1.750. With four equal probabilities both read 2.000, which is log2(4), the cost of naming one of four equally likely options. Skewed toward one symbol, as at 0.7, 0.15, 0.10, 0.05, entropy drops below 1.4 while the Huffman average is about 1.45, and the gap widens past 0.1.
+
+No other code that assigns a fixed bit string to each symbol can beat Huffman's average. The gap is the cost of whole bits, not a flaw in the algorithm.
+
+## What the bound covers
+
+The entropy in the figure is the floor for symbols coded independently of each other. Practical compressors go further in two ways. Coding long blocks of symbols together averages out the fractional bits, so the cost per symbol can approach the entropy. Using context can go lower. When symbols predict each other, the limit is the conditional entropy: the average information in a symbol given the symbols before it. For a correlated source it is lower, so Shannon's bound still holds but sits lower.
+
+## Summary and check
+
+Entropy, `H = −Σ p·log2(p)`, is the lowest average number of bits per symbol that any per-symbol prefix-free code can reach. Huffman builds the best such code by merging the two lightest trees until one remains, and its codes decode bit by bit without separators. It meets entropy only when every probability is a power of one-half; block coding and context are how compressors go further.
+
+Check: at the default probabilities, how many bits does the 20-symbol message take, and how many would a fixed 2-bit code take?
+
+<details>
+<summary>Answer</summary>
+
+The message takes 38 bits, against 40 for the fixed 2-bit code. That is 20 × 1.900, because the message has 8 A, 6 B, 4 C and 2 D, which match the probabilities exactly.
+
+</details>
