@@ -10,13 +10,13 @@ Some database operations only make sense if several steps happen together. Movin
 
 ## Transactions: commit and roll back
 
-A transaction is how a database groups steps together and treats them as one unit. You mark the start of the transaction, run the statements that belong together, then finish it. If everything worked, you commit the transaction. Commit means the changes are accepted and made permanent. If something goes wrong, you roll back the transaction. Roll back means the database undoes every change made inside the transaction and returns to how it was before the transaction started.
+A transaction is how a database groups steps together and treats them as one unit. You mark the start of the transaction, run the statements that belong together, then finish it. If everything worked, you commit the transaction. Commit means all of the transaction's changes take effect together. Keeping committed changes safe through a later crash is a separate guarantee, durability, the D in ACID. If something goes wrong, you roll back the transaction. Roll back means the database undoes every change made inside the transaction and returns to how it was before the transaction started.
 
 ## All or nothing
 
 Atomicity is the all-or-nothing rule for transactions. Either every step happens and the transaction commits, or something fails and the whole transaction rolls back as if it never started. There is no half-done version. A transfer cannot subtract from one account and then stop before adding to the other. The transaction is treated as one indivisible action.
 
-One precision: the guarantee is not only that the final state is whole. No other transaction ever gets to see the half-done state in the middle either. That invisibility is a separate promise, covered by the [Concurrency](/topics/concurrency/) and [Isolation Levels](/topics/isolation-levels/) topics.
+Atomicity is about failure, not about other users. It does not, on its own, hide the half-done state from other transactions running at the same time. Whether they can see it is the job of isolation, the I in ACID, covered by the [Concurrency](/topics/concurrency/) and [Isolation Levels](/topics/isolation-levels/) topics. The SQL standard even allows another transaction, at its weakest isolation level, to read a change that is later rolled back.
 
 ## Why failures make it matter
 

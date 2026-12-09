@@ -57,7 +57,7 @@ function buildFrames(failAfterDebit) {
         a: debited,
         b: credited,
         state: 'committed',
-        note: 'Both steps succeeded, so the transaction commits. The transfer is permanent and the total is still 100.',
+        note: 'Both steps succeeded, so the transaction commits. Both changes take effect together and the total is still 100.',
       },
     ]
   }
