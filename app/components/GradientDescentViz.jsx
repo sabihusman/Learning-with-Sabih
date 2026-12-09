@@ -160,11 +160,15 @@ function basinLabel(x) {
   return null
 }
 
-// One-line status shown in the figure header.
+// One-line status shown in the figure header. "Settled" is claimed only when the
+// run met its own settle test (|f'(x)| below SETTLE_SLOPE); a run that used up its
+// steps first says so, and a run that stopped on the flat ridge is named as such.
 function statusLabel(state, done) {
   if (state.diverged) return 'Diverged: the steps blew up and left the chart'
-  if (done) return basinLabel(state.history[state.history.length - 1]) ?? 'Stopped without converging'
-  return state.running ? 'Running' : 'Paused'
+  if (!done) return state.running ? 'Running' : 'Paused'
+  const x = state.history[state.history.length - 1]
+  if (!isSettled(x)) return 'Ran out of steps before settling'
+  return basinLabel(x) ?? 'Stopped on the ridge, where the slope is flat'
 }
 
 // Cursor for the drag handle (grab when idle, grabbing while dragging).

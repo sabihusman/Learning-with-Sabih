@@ -34,6 +34,10 @@ Two held-out sets do different jobs. A validation set is used while you choose t
 
 More complexity or longer training is therefore not always better. Regularization techniques exist to hold a model back from memorizing. Two common ones are a penalty on large coefficients, added to the training error, and early stopping, which ends training when validation error starts to rise.
 
+## Beyond the U-curve
+
+The U-shaped curve is the classical picture, and it fits models like these polynomials, where complexity is a handful of parameters and data is scarce. It is not the whole story for very large models. Neural networks with far more parameters than training examples can show double descent: as model size grows past the point where the model fits the training data exactly, held-out error rises and then falls again (Belkin et al., 2019; Nakkiran et al., 2020). The figure stops before that point. With 16 training points, a polynomial of degree 15 could pass through every one of them, and the slider ends at degree 14.
+
 ## Summary and check
 
 Training error falls as a model gets more complex, but held-out error falls and then rises once the model starts fitting noise. The best degree sits at the bottom of that U. With only 6 held-out points, the exact position of the minimum is itself noisy.

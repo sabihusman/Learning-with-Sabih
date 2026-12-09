@@ -90,12 +90,18 @@ settles at x ≈ -2.056, the global minimum.
 
 ## What the learning rate changes
 
-A step points downhill, but a large step can land uphill by overshooting the
-valley floor. Past the careful range of the slider the point starts to bounce,
-landing higher than it left. Further up, the bounces grow until the steps blow
-up and the status reads Diverged. At the highest rates the point can even be
-flung across the ridge it could never walk over. Smooth, guaranteed descent is
-a property of small steps, not of gradient descent itself.
+A step points downhill, but a large step can carry the point past the valley
+floor. As the learning rate rises, the point first starts to overshoot, crossing
+the floor and coming back, while the loss still falls at every step. Only at
+higher rates, from about 0.63 on the left start and 0.73 on the right, can a step
+land higher than it left. Further up, the swings usually grow until the steps
+blow up and the status reads Diverged, though not at every rate: near the top of
+the slider one rate can diverge while its neighbor does not, because the outcome
+depends on exactly where each step lands. At the highest rates the point can even
+be flung across the ridge it could never walk over, and at 1.52 from the right
+start a single step lands almost exactly on the ridge, where the slope is flat,
+and the run stops there. Smooth, guaranteed descent is a property of small steps,
+not of gradient descent itself.
 
 This is the central limitation the figure shows: gradient descent finds a
 minimum near where it begins, not necessarily the best minimum overall. It is
@@ -111,8 +117,8 @@ which jitters each step and can knock the point out of a shallow valley.
 
 Gradient descent repeatedly moves a parameter against the slope of the loss,
 scaled by the learning rate. With small steps it settles in whichever valley it
-starts in, so it can stop at a local minimum. Large steps overshoot, oscillate,
-and eventually diverge.
+starts in, so it can stop at a local minimum. Larger steps overshoot,
+and very large ones usually diverge.
 
 Check: start on the right at the default learning rate and let the run finish.
 At what value of x does the point stop, and is that the global minimum?
