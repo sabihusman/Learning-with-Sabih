@@ -290,7 +290,7 @@ export default function HashTableViz() {
 
       <p className={shared.caption}>
         Every placement and readout is computed with a teaching hash, the sum of character codes mod the number of buckets; production hash
-        functions scatter keys far more evenly. The resize rule (double when keys / buckets goes over 0.75) is the one Java&apos;s HashMap uses.
+        functions scatter keys far more evenly. The resize trigger (double when keys / buckets goes over 0.75) is the same one Java&apos;s HashMap uses.
         A real table rehashes every key inside the insert that triggers the resize, while the figure lets you step through it and stops at {MAX_KEYS} keys.
       </p>
     </Figure>

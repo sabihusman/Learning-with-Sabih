@@ -24,7 +24,7 @@ Different keys can hash to the same bucket. This is called a collision. Collisio
 
 As the table fills up, collisions become more likely. The load factor measures how full the table is: the number of keys divided by the number of buckets. When the load factor rises, chains tend to get longer, and lookup slows down because the table has to walk through the chain inside a bucket.
 
-Hash tables stay fast by resizing before they get too full. The figure follows the rule Java's HashMap uses. After each insert, if the load factor is over 0.75, the table doubles its number of buckets. It then rehashes every key: it computes each key's bucket again with the new bucket count.
+Hash tables stay fast by resizing before they get too full. The figure uses the same trigger as Java's HashMap: after each insert, if the load factor is over 0.75, the table doubles its number of buckets. (Java sizes its tables in powers of two rather than starting at 7.) It then rehashes every key: it computes each key's bucket again with the new bucket count.
 
 ## Inserting, colliding, and resizing
 
@@ -46,7 +46,7 @@ Not every shared bucket is an anagram. At 28 buckets owl and cod share bucket 2 
 
 ## The cost of resizing
 
-A resize is expensive: every key in the table is placed again. Doubling keeps the total cost bounded. Because the sizes double, the rehash work across all resizes adds up to less than 2n for n keys. Counting each key's own insert, that is fewer than 3 placements per key on average, however large the table grows. This is an amortized constant cost: an occasional expensive insert, spread over the many cheap ones, still averages out to a constant.
+A resize is expensive: every key in the table is placed again. Doubling keeps the total cost bounded. Because the sizes double, the rehash work across all resizes adds up to about 2n for n keys. Counting each key's own insert, that is at most about 3 placements per key on average, however large the table grows. This is an amortized constant cost: an occasional expensive insert, spread over the many cheap ones, still averages out to a constant.
 
 The placements readout shows this bound in practice. Add the eleven presets in order and it reads 2.00 per key just after the first resize and 2.55 after the second. Both are under 3, and neither is close to 1.
 
