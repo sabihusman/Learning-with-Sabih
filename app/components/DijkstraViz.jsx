@@ -7,74 +7,13 @@ import { INK, FADE, ACCENT, OK, OK_SOFT, AMBER_BG, PANEL, PAPER, LINE } from './
 import shared from './vizShared.module.css'
 import styles from './DijkstraViz.module.css'
 import { NODES, EDGES, NODE_IDS, nodePos, GRAPH_VIEWBOX } from './graphData'
+import { E, V, fmt, isStale, runDijkstra } from './dijkstraData'
 
 const PLAY_MS = 650
 const R = 18
 
-// Weighted adjacency built from the shared graph's edges (graphData.js is untouched).
-// Neighbours are kept in a fixed alphabetical order so relaxation, and therefore the
-// whole run, is deterministic.
-const ADJ = (() => {
-  const a = {}
-  NODE_IDS.forEach((id) => {
-    a[id] = []
-  })
-  for (const { from, to, weight } of EDGES) {
-    a[from].push({ to, w: weight })
-    a[to].push({ to: from, w: weight })
-  }
-  NODE_IDS.forEach((id) => a[id].sort((x, y) => (x.to < y.to ? -1 : 1)))
-  return a
-})()
-
 const edgeKey = (a, b) => (a < b ? `${a}-${b}` : `${b}-${a}`)
-const fmt = (d) => (d === Infinity ? '∞' : String(d))
-
-// Real, deterministic Dijkstra, run to completion from `source`. Emits one frame per
-// action: finalize the nearest unfinalized node (alphabetical tie-break), then relax
-// each of its unfinalized edges one at a time. The predecessor map is computed for the
-// final path highlight but never shown on screen as raw data.
-function buildDijkstra(source) {
-  const dist = new Map(NODE_IDS.map((id) => [id, id === source ? 0 : Infinity]))
-  const pred = new Map()
-  const finalized = new Set()
-  const snap = (current, relaxEdge, relaxResult, note) => ({
-    dist: new Map(dist),
-    finalized: new Set(finalized),
-    current,
-    relaxEdge,
-    relaxResult,
-    note,
-  })
-  const frames = [snap(null, null, null, `Source ${source} is 0, every other node is infinity. Step to run.`)]
-  while (finalized.size < NODE_IDS.length) {
-    let u = null
-    let best = Infinity
-    for (const id of NODE_IDS) {
-      if (!finalized.has(id) && dist.get(id) < best) {
-        best = dist.get(id)
-        u = id
-      }
-    }
-    if (u === null) break // remaining nodes unreachable (the shared graph is connected, so this will not happen)
-    finalized.add(u)
-    frames.push(snap(u, null, null, `Finalize ${u} at distance ${fmt(dist.get(u))} (the nearest unfinalized node).`))
-    for (const { to, w } of ADJ[u]) {
-      if (finalized.has(to)) continue
-      const nd = dist.get(u) + w
-      const prev = dist.get(to)
-      if (nd < prev) {
-        dist.set(to, nd)
-        pred.set(to, u)
-        frames.push(snap(u, [u, to], 'updated', `Relax ${u}-${to}: ${fmt(prev)} to ${nd}, a cheaper route through ${u}.`))
-      } else {
-        frames.push(snap(u, [u, to], 'nochange', `Relax ${u}-${to}: ${nd} is not cheaper, ${to} stays ${fmt(prev)}.`))
-      }
-    }
-  }
-  frames.push(snap(null, null, null, 'All nodes finalized. Click any node to trace its shortest path from the source.'))
-  return { frames, dist, pred }
-}
+const entryText = (e) => `(${e.d}, ${e.node})`
 
 export default function DijkstraViz() {
   const [source, setSource] = useState('A')
@@ -82,7 +21,7 @@ export default function DijkstraViz() {
   const [playing, setPlaying] = useState(false)
   const [target, setTarget] = useState(null)
 
-  const { frames, dist: finalDist, pred } = useMemo(() => buildDijkstra(source), [source])
+  const { frames, dist: finalDist, pred } = useMemo(() => runDijkstra(source), [source])
   const total = frames.length - 1
   const f = frames[step]
   const done = step >= total
@@ -152,6 +91,7 @@ export default function DijkstraViz() {
     { label: 'source', value: source },
     { label: 'finalized', value: `${finalizedCount} / ${NODE_IDS.length}` },
     { label: 'path cost', value: done && target ? fmt(finalDist.get(target)) : '-' },
+    { label: 'queue operations', value: `${f.pushes} pushes, ${f.pops} pops (${f.stale} stale)` },
   ]
   const status = done && target ? `Shortest path ${source} to ${target}: ${pathNodes.join(' → ')} (cost ${fmt(finalDist.get(target))})` : f.note
 
@@ -163,7 +103,7 @@ export default function DijkstraViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Pick a source, then step. Each step finalizes the nearest unfinalized node and relaxes its edges, lowering a neighbour's tentative distance only when a cheaper route is found. The finalized set grows from the source outward. When every node is finalized, click any node to trace its shortest path back to the source and read its total cost."
+      tryThis="Pick a source and step through the run, watching the queue: every step either pops its smallest entry or pushes a cheaper distance. Before H is finalized, predict which of its entries will come out first. When the run ends, click any node to trace its cheapest path."
     >
       <div className={shared.group}>
         <span className={shared.groupLabel}>source</span>
@@ -202,9 +142,38 @@ export default function DijkstraViz() {
         ))}
       </svg>
 
+      <section className={styles.pq} data-testid="dj-queue" data-size={f.heap.length}>
+        <div className={styles.pqHead}>Priority queue: a binary min-heap, shown in array order</div>
+        <div className={styles.pqRow}>
+          {f.heap.length === 0 && <span className={styles.pqEmpty}>empty</span>}
+          {f.heap.map((e, i) => {
+            const isPushed = f.pushed && e.d === f.pushed.d && e.node === f.pushed.node
+            return (
+              <span
+                key={`${i}-${e.d}-${e.node}`}
+                className={styles.pqCell}
+                data-top={i === 0 || undefined}
+                data-stale={isStale(e, f) || undefined}
+                data-pushed={isPushed || undefined}
+              >
+                <span className={styles.pqIdx}>{i}</span>
+                {entryText(e)}
+              </span>
+            )
+          })}
+        </div>
+        <p className={styles.pqNote}>
+          {f.popped ? `Just popped ${entryText(f.popped)}${f.staleEntry ? ', a stale entry' : ''}. ` : ''}
+          {f.heap.length ? `Next to pop: ${entryText(f.heap[0])}, the smallest, always at index 0.` : 'Nothing left to pop.'}
+        </p>
+      </section>
+
       <p className={shared.caption}>
-        Every tentative distance, the growing finalized set, and the final path are computed for real by Dijkstra on the same graph from Graph Traversal, now using its edge weights. The graph is kept small for clarity; real graphs,
-        like road networks, are far larger.
+        Dijkstra runs on the same 8-node, 11-edge graph as Graph Traversal, using its hand-set weights, with a real binary
+        min-heap as the queue; every distance, queue entry and path is computed by the run. Each push or pop costs
+        O(log n) in the heap, so the whole run is O((V + E) log V), here V = {V} and E = {E}. It needs non-negative
+        weights; with a negative edge, locking in the nearest node is no longer safe, and Bellman-Ford is the standard
+        alternative.
       </p>
     </Figure>
   )
