@@ -8,22 +8,55 @@ export const metadata = {
 
 Two topics back, in Graph Traversal, a graph edge was just a connection. The shortest path meant the path with the fewest hops. That works for some problems, but real connections often have costs. Roads have distances. Networks have delays. Routes have prices. In those cases, the shortest path means the cheapest total cost, not the fewest steps. A path with fewer hops can still be more expensive than a path with more hops.
 
-Plain breadth-first search is not enough for this job. BFS counts how many edges you cross. It does not add up the cost written on each edge. If every edge costs the same, that is fine. Once edges have different weights, BFS can choose a route that looks short by step count but is not actually cheapest. We need a method that tracks total cost.
+Plain breadth-first search (BFS) counts the edges you cross. It does not add up the cost, or weight, on each edge. Once weights differ, BFS can pick a route with few steps that costs more than a longer one.
 
-Dijkstra's algorithm does that by keeping a running best-known distance from the start to every node. At the beginning, the start node has distance zero, because you are already there. Every other node is unknown. The algorithm then repeats a careful process: pick the closest node whose distance is not final yet, lock in that distance, and check its neighbors.
+## Locking in the nearest node
 
-Checking a neighbor means asking, "Would it be cheaper to reach this neighbor by going through the node I just locked in?" If the answer is yes, update the neighbor's best-known distance. If not, leave it alone. Over time, more nodes get updated, then locked in, until every reachable node has its final cheapest distance from the start.
+Dijkstra's algorithm keeps a best-known distance from the start, called the source, to every node. The source starts at zero and every other node at infinity, meaning no route is known yet. The algorithm then repeats one step: take the nearest node whose distance is not final, lock in, or finalize, that distance, and check its neighbors.
 
-The key idea is the order. Dijkstra always locks in the closest remaining node first. Because of that, once a node is locked in, there is no cheaper path to it hiding somewhere else. Any other route would have to pass through a node that is at least as far away already, so it cannot improve the locked result. That is what makes the final distances trustworthy.
+Checking a neighbor is called relaxing the edge. If reaching the neighbor through the node just finalized is cheaper, its best-known distance drops to that total. If not, it stays.
 
-This trust depends on one rule: edge weights cannot be negative. If an edge could have a negative cost, a path through a node that looks farther away might still come out cheaper later, and the lock-in step would no longer be safe. Graphs with negative weights need a different algorithm.
+## Why the lock-in is safe
 
-Pick a start in the figure and step through it. Watch the distances settle from nearest outward as nodes get locked in, then pick any destination to light up the cheapest path to it.
+Suppose the nearest unfinalized node is at distance d. Any other route to it must leave the finalized nodes through some node whose best-known distance is already at least d. Every edge after that adds zero or more, so no other route costs less than d. That argument needs edge weights that are never negative. With a negative edge, a route through a farther node could come back cheaper, and the lock-in would no longer be safe.
 
-This is the same graph idea from the traversal topic, now with weights. The cheapest path is something the earlier fewest-hops methods could not find.
+## Finding the nearest node with a priority queue
 
-The figure runs a real Dijkstra on the small weighted graph, and every distance and the final path are computed for real. The graph is kept small so the steps are easy to follow.
+Dijkstra finds the nearest node with a priority queue, a structure that always gives back the waiting item with the smallest key. The usual choice is a binary min-heap: an array arranged as a tree in which every parent is no larger than its children, so the smallest entry sits at index 0. Each entry is a pair (distance, node).
 
-## Locking in shortest distances
+When a relaxation lowers a distance, the common approach is lazy deletion. The lowered distance goes in as a new entry, and the old entry stays. An entry popped for a node that is already finalized is stale, and the algorithm skips it. A node can have several entries at once, so pushes can outnumber nodes.
+
+## Running it on the shared graph
+
+Before you run it from A, predict the order in which the eight nodes will be finalized.
 
 <DijkstraViz />
+
+## Reading the run from A
+
+From source A, the nodes are finalized in the order A, D, B, E, F, C, H, G. The final distances are A 0, B 4, C 9, D 3, E 4, F 7, G 10 and H 9.
+
+When E is finalized at 4, the edge E-H of weight 8 pushes (12, H). When F is finalized at 7, the edge F-H of weight 2 gives 9, so (9, H) is pushed and (12, H) becomes stale. H is finalized from (9, H), and (12, H) is the last entry popped, then skipped. The run ends with 9 pushes and 9 pops, 1 of them stale, for 8 nodes.
+
+## What the run costs
+
+A push or pop on a binary heap costs O(log n) for n entries. With V nodes and E edges, there is at most one push per edge relaxation and one pop per push. The heap holds at most about E entries, and log E is at most 2 log V. So the whole run is O((V + E) log V). Scanning every unfinalized node for the minimum instead makes the run O(V²), which only competes when E is close to V².
+
+The alternative to lazy deletion is decrease-key, which lowers an entry in place and moves it up the heap. It keeps one entry per node but needs an index from each node to its slot in the array. The [Heaps and Priority Queues](/topics/heaps-and-priority-queues/) topic shows the mirror operation, increase-key, on a max-heap. With decrease-key, the run is still O((V + E) log V).
+
+## Negative weights
+
+For negative weights, the standard choice is the Bellman-Ford algorithm, which relaxes every edge V - 1 times for O(VE) and can detect a negative cycle. The figure cannot show a negative edge, because its graph is undirected. An undirected edge can be crossed back and forth, so a negative one is a negative cycle that lowers the cost without limit, and no shortest path exists.
+
+## Summary and check
+
+Dijkstra's algorithm finalizes the nearest unfinalized node and relaxes its edges until every reachable node has its cheapest distance from the source. A binary min-heap finds the nearest node, and lazy deletion pushes each lowered distance as a new entry and skips stale ones. The run costs O((V + E) log V) and needs non-negative weights; Bellman-Ford handles negative ones.
+
+Check: run the figure from source G. How many entries for E enter the queue, and how many pops are stale by the end?
+
+<details>
+<summary>Answer</summary>
+
+Three entries for E are pushed: (12, E), (9, E) and (8, E). E is finalized at 8, so the other two pop stale, and the run ends with 10 pushes and 10 pops, 2 of them stale.
+
+</details>

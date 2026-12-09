@@ -49,3 +49,71 @@
     transition: none;
   }
 }
+
+/* Priority-queue panel (item 33): the heap array, index 0 is the next pop. */
+.pq {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.pqHead {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fade);
+  margin-bottom: 8px;
+}
+
+.pqRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 34px;
+}
+
+.pqCell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #f4f2ec;
+  color: var(--ink);
+}
+
+.pqCell[data-top='true'] {
+  border: 2px solid #1f6f5c;
+}
+
+.pqCell[data-pushed='true'] {
+  background: #fbecea;
+  border-color: #c0392b;
+}
+
+.pqCell[data-stale='true'] {
+  color: var(--fade);
+  text-decoration: line-through;
+}
+
+.pqIdx {
+  font-size: 0.625rem;
+  font-weight: 400;
+  color: var(--fade);
+}
+
+.pqEmpty,
+.pqNote {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--fade);
+}
+
+.pqNote {
+  margin: 8px 0 0;
+}
