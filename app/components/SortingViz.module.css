@@ -1,5 +1,5 @@
-/* Sorting topic: an algorithm toggle, a row of value bars, a last-run memory line, and
-   an honesty caption. Bars glide via a CSS transform transition (flourish only; the
+/* Sorting topic: algorithm, input and pivot choices, value bars, a call-tree strip, a last-run line and
+   a caption. Bars glide via a CSS transform transition (flourish only; the
    step cadence is a timer in the component). The algorithm toggle uses the shared
    in-card button dialect (vizShared.module.css). */
 
@@ -39,4 +39,44 @@
   .bar {
     transition: none;
   }
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0 0 12px;
+}
+
+.tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  fill: var(--fade);
+}
+
+.tree {
+  margin-top: 10px;
+}
+
+.treeHead,
+.treeNone {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6875rem;
+  color: var(--fade);
+}
+
+.treeHead {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.treeNone {
+  margin: 10px 0 0;
+}
+
+.stability {
+  font-size: 0.8125rem;
+  color: var(--ink);
+  margin: 0.75rem 0 0;
 }

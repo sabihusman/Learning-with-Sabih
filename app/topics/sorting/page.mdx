@@ -6,18 +6,55 @@ export const metadata = {
 
 # Sorting
 
-Sorting means putting data into order: numbers from small to large, names alphabetically, dates from earlier to later. Ordered data is easier to work with. It is the basis for many other tasks, including fast searching. There are many ways to sort, and they do not all scale the same way.
+Sorting means putting data into order: numbers from small to large, names alphabetically, dates from earlier to later. Ordered data is the basis for many other tasks, including fast searching. There are many ways to sort, and they do not all scale the same way.
 
-Bubble sort is one of the simplest methods to understand. It repeatedly compares neighboring items and swaps them if they are out of order. After one pass, it starts another pass, then another, until it can pass over the list without making any swaps. The idea is clear, but it is slow because the number of comparisons grows with the square of the list size. As the list grows, the work grows much faster than the input.
+## Bubble sort and insertion sort
 
-Insertion sort builds a sorted section one item at a time. It takes the next item from the unsorted part and slides it backward into the correct place among the items already sorted. Like bubble sort, it is in the slower group for large random lists. But it can do very well when the data is already close to sorted, because most items do not need to move far. That is an important lesson: two algorithms in the same broad speed class can still behave differently on real inputs.
+Bubble sort compares neighboring items and swaps them if they are out of order. Each pass carries the largest remaining item to the end, and the sort stops after a pass with no swaps. Insertion sort builds a sorted section one item at a time, shifting each new item left past every larger one. On random lists, both make a number of comparisons that grows with the square of the list size: the quadratic case from the [Big-O and Time Complexity](/topics/big-o/) topic. Both work in place, with one temporary item as their only extra memory.
 
-Merge sort uses a different strategy. It splits the list in half, sorts each half, then merges the two sorted halves back together. The halves are sorted the same way, by splitting again and again until the pieces are simple to combine. This is recursion, the same idea from the recursion topic: solve a problem by solving smaller versions of itself. Because merge sort keeps splitting the work, it is much faster on large lists than the simple methods.
+## Merge sort
 
-On a small list, the methods may look close. As the list gets bigger, the gap opens quickly. Bubble sort is the quadratic case from Big-O, while merge sort is the n log n case shown earlier. Run two sorts on the same array in the figure and compare the counts.
+Merge sort splits the list in half, sorts each half the same way, then merges the two sorted halves. This is recursion, from the [Recursion and the Call Stack](/topics/recursion/) topic. A list of n items can be halved about log n times, and each level of merging handles every item once, so merge sort takes n log n time on every input. Each merge copies the two halves out to a separate buffer, then writes them back in order.
 
-Every sort in the figure is a real implementation and the counts are exact. The array is kept small so the steps are easy to watch, while real datasets are far larger.
+## Quicksort
 
-## Racing bubble and merge sort
+Quicksort picks one item, the pivot, and partitions the range around it: smaller items go to its left, the rest to its right. The pivot is then in its final place, and quicksort sorts each side the same way. The figure uses Lomuto partitioning, which takes the last item as the pivot and scans the range once, swapping each smaller item into a growing low side. When pivots land near the middle, quicksort averages n log n comparisons. It needs no buffer, only the call stack: the calls that have started but not finished.
+
+## Stable and unstable sorts
+
+A sort is stable if items with equal keys keep their original order. This matters when you sort by one field, then another: sort people by name, then stably by city, and names stay alphabetical within each city. The duplicates input holds each value twice, tagged a and b in their original order.
+
+## Four sorts on the same 14 items
+
+Before you run it, predict: on already sorted input, which sort makes the most comparisons? With duplicates, which sorts keep every a before its b?
 
 <SortingViz />
+
+## Quicksort's worst case
+
+On the shuffled bars, quicksort makes the fewest comparisons, 37 against bubble sort's 85. On already sorted input with the last-element pivot, it makes the most of any sort. Each pivot is the largest item in its range, so every partition leaves one side empty and the other only one item shorter. The call tree becomes a staircase 14 rows deep, and the stack peaks at 14 calls. The comparisons add up to 13 + 12 + ... + 1 = 91, which is n(n - 1)/2 for n = 14: the quadratic case.
+
+The middle-element pivot splits each sorted range near its middle. The same input then takes 31 comparisons and a stack depth of 4, though other orders can still force bad splits. Library sorts guard against this: introsort switches from quicksort to heapsort when the recursion gets too deep, and Timsort, a merge sort that uses insertion sort on short runs, has no pivot.
+
+## What merge sort pays for
+
+Merge sort's buffer peaks at 14 cells, the whole array, during the top merge. That is O(n) extra space: memory that grows in proportion to the list. Its work is also fixed: every merge writes its whole range back, so it makes 54 moves on all three inputs, sorted included. On sorted input, insertion sort makes 13 comparisons and 0 moves, one comparison per item after the first, so it does little work on nearly sorted data. Bubble sort matches it there, because it stops after one pass with no swaps.
+
+## Which sorts keep equal keys in order
+
+On the duplicates input, bubble, insertion and merge sort keep every a before its b. Each result follows from a rule in the code. Merge sort's tie rule takes from the left half when keys are equal (`left <= right`), and the left half holds the earlier copy. Bubble and insertion sort move an item only past a strictly greater one, so equal items never pass each other.
+
+Lomuto quicksort swaps items across long distances, so an item can jump past its equal twin. With the last-element pivot, the run ends with 1b before 1a, and the same reversal for 2, 3, 5 and 6. One run only shows that order was kept on that input; the code rule makes it hold on every input.
+
+## Summary and check
+
+Bubble and insertion sort are quadratic on random lists, though insertion sort does little work on nearly sorted data. Merge sort and quicksort divide the list and reach n log n, but merge sort needs an O(n) buffer, and quicksort turns quadratic when its pivots split badly. Bubble, insertion and merge sort are stable; Lomuto quicksort is not.
+
+Check: pick the input with duplicates and run Quicksort with the middle-element pivot. Which pairs of equal keys end in reversed order?
+
+<details>
+<summary>Answer</summary>
+
+Three pairs: 3b before 3a, 4b before 4a, and 6b before 6a. The 1, 2, 5 and 7 pairs keep their order, so the stability line reports that this sort is not stable.
+
+</details>

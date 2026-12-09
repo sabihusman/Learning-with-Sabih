@@ -2,238 +2,205 @@
 
 import { useMemo, useState } from 'react'
 import Figure from './Figure'
+import ChoiceGroup from './ChoiceGroup'
 import { usePacedInterval } from './usePacedInterval'
-import { ACCENT, BLUE, OK, OK_SOFT, RULE } from './vizPalette'
+import { ACCENT, AMBER, BLUE, FADE, LINE, OK, OK_SOFT, RULE } from './vizPalette'
 import shared from './vizShared.module.css'
 import styles from './SortingViz.module.css'
+import { ALGOS, INPUTS, PIVOTS, memoryNote, runSort, stabilityBreaks } from './sortingData'
 
-// Fixed, deterministic shuffled start: a permutation of 1..14, hardcoded (never
-// Math.random) so every visit is byte-for-byte identical and the three algorithms are
-// compared on exactly the same input. Distinct values keep each bar readable.
-const SEED = [8, 3, 11, 6, 14, 1, 9, 4, 13, 7, 2, 12, 5, 10]
 const PLAY_MS = 120
-
-// ── real, instrumented sorts ────────────────────────────────────────────────────────
-// Each builder runs the genuine algorithm and emits one frame per operation. A frame is
-// a full snapshot the view can render directly; counters are accumulated for real.
-const initFrame = (a) => ({ arr: [...a], compare: null, write: null, mergeRange: null, settledFrom: a.length, settledTo: 0, comparisons: 0, secondary: 0, note: 'Press Step or Play to sort' })
-const doneFrame = (a, c, s, label) => ({ arr: [...a], compare: null, write: null, mergeRange: null, settledFrom: 0, settledTo: a.length, comparisons: c, secondary: s, done: true, note: `Sorted: ${c} comparisons, ${s} ${label}` })
-
-function bubbleFrames(a0) {
-  const a = [...a0]
-  const n = a.length
-  const frames = [initFrame(a)]
-  let c = 0
-  let s = 0
-  for (let i = 0; i < n - 1; i += 1) {
-    let swappedThisPass = false
-    for (let j = 0; j < n - 1 - i; j += 1) {
-      c += 1
-      const swapped = a[j] > a[j + 1]
-      if (swapped) {
-        ;[a[j], a[j + 1]] = [a[j + 1], a[j]]
-        s += 1
-        swappedThisPass = true
-      }
-      frames.push({ arr: [...a], compare: [j, j + 1], write: null, mergeRange: null, settledFrom: n - i, settledTo: 0, comparisons: c, secondary: s, note: swapped ? `Swap positions ${j} and ${j + 1}` : `Compare positions ${j} and ${j + 1}` })
-    }
-    // standard early exit: a full pass with no swaps means the array is already sorted
-    if (!swappedThisPass) break
-  }
-  frames.push(doneFrame(a, c, s, 'swaps'))
-  return { frames, label: 'swaps' }
-}
-
-function insertionFrames(a0) {
-  const a = [...a0]
-  const n = a.length
-  const frames = [initFrame(a)]
-  let c = 0
-  let m = 0
-  for (let i = 1; i < n; i += 1) {
-    let j = i
-    while (j > 0) {
-      c += 1
-      const shift = a[j - 1] > a[j]
-      if (shift) {
-        ;[a[j - 1], a[j]] = [a[j], a[j - 1]]
-        m += 1
-      }
-      frames.push({ arr: [...a], compare: [j - 1, j], write: null, mergeRange: null, settledFrom: n, settledTo: i, comparisons: c, secondary: m, note: shift ? `Shift position ${j} left` : `Compare positions ${j - 1} and ${j}` })
-      if (!shift) break
-      j -= 1
-    }
-  }
-  frames.push(doneFrame(a, c, m, 'moves'))
-  return { frames, label: 'moves' }
-}
-
-function mergeFrames(a0) {
-  const a = [...a0]
-  const n = a.length
-  const frames = [initFrame(a)]
-  let c = 0
-  let m = 0
-  function mergeRange(lo, mid, hi) {
-    const left = a.slice(lo, mid + 1)
-    const right = a.slice(mid + 1, hi + 1)
-    let i = 0
-    let j = 0
-    let k = lo
-    const place = (val) => {
-      a[k] = val
-      m += 1
-      frames.push({ arr: [...a], compare: null, write: k, mergeRange: [lo, hi], settledFrom: n, settledTo: 0, comparisons: c, secondary: m, note: `Merge range ${lo}..${hi}` })
-      k += 1
-    }
-    while (i < left.length && j < right.length) {
-      c += 1
-      if (left[i] <= right[j]) place(left[i++])
-      else place(right[j++])
-    }
-    while (i < left.length) place(left[i++])
-    while (j < right.length) place(right[j++])
-  }
-  function sort(lo, hi) {
-    if (lo >= hi) return
-    const mid = (lo + hi) >> 1
-    sort(lo, mid)
-    sort(mid + 1, hi)
-    mergeRange(lo, mid, hi)
-  }
-  sort(0, n - 1)
-  frames.push(doneFrame(a, c, m, 'moves'))
-  return { frames, label: 'moves' }
-}
-
-const ALGOS = [
-  { key: 'bubble', name: 'Bubble sort', build: bubbleFrames },
-  { key: 'insertion', name: 'Insertion sort', build: insertionFrames },
-  { key: 'merge', name: 'Merge sort', build: mergeFrames },
-]
 
 // ── bar geometry ────────────────────────────────────────────────────────────────────
 const VB_W = 560
-const VB_H = 168
 const PAD = 8
 const PLOT_TOP = 12
 const PLOT_H = 134
 const BASE_Y = PLOT_TOP + PLOT_H
-const N = SEED.length
+const N = 14
 const PITCH = (VB_W - 2 * PAD) / N
 const BAR_W = PITCH - 7
-const MAX_VAL = N
+const TAG_H = 16
 
-const COLOR = { base: BLUE, compare: ACCENT, settled: OK_SOFT, done: OK }
+// ── call-tree strip: one row per recursion depth, each call drawn across the
+//    positions it covers, so it lines up with the bars above ──
+const ROW_H = 11
+const ROW_GAP = 3
+
+const COLOR = { base: BLUE, compare: ACCENT, pivot: AMBER, settled: OK_SOFT, done: OK }
 
 function barColor(i, f) {
   if (f.done) return COLOR.done
+  if (f.pivot === i) return COLOR.pivot
   if (f.compare && (i === f.compare[0] || i === f.compare[1])) return COLOR.compare
   if (f.write === i) return COLOR.compare
   if (i < f.settledTo || i >= f.settledFrom) return COLOR.settled
   return COLOR.base
 }
 
+function nodeStyle(state) {
+  if (state === 'active') return { fill: ACCENT, fillOpacity: 0.85, stroke: ACCENT }
+  if (state === 'done') return { fill: OK_SOFT, fillOpacity: 1, stroke: OK }
+  return { fill: 'none', fillOpacity: 1, stroke: FADE }
+}
+
+function stabilityLine(arr) {
+  const breaks = stabilityBreaks(arr)
+  if (breaks.length === 0) return 'Equal keys kept their original order: every a is still before its b. This sort is stable on this input.'
+  return `Equal keys swapped order: ${breaks.join(', ')}. This sort is not stable.`
+}
+
 export default function SortingViz() {
   const [algoKey, setAlgoKey] = useState('bubble')
+  const [inputId, setInputId] = useState('shuffled')
+  const [pivotRule, setPivotRule] = useState('last')
   const [step, setStep] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [lastRun, setLastRun] = useState(null)
 
-  const { frames, label } = useMemo(() => ALGOS.find((a) => a.key === algoKey).build(SEED), [algoKey])
+  const algo = ALGOS.find((a) => a.id === algoKey)
+  const input = INPUTS.find((i) => i.id === inputId)
+  const { frames, nodes } = useMemo(() => runSort(algoKey, inputId, pivotRule), [algoKey, inputId, pivotRule])
   const last = frames.length - 1
   const f = frames[step]
   const done = step >= last
   const isPlaying = playing && !done
-  const algoName = ALGOS.find((a) => a.key === algoKey).name
+  const recursive = nodes.length > 0
+  const rows = recursive ? Math.max(...nodes.map((n) => n.depth)) : 0
+  const runName = `${algo.label}${algoKey === 'quick' ? ` (${pivotRule} pivot)` : ''}, ${input.label}`
 
   // Auto-advance through the shared paced-interval hook (setInterval, never
-  // requestAnimationFrame): gated on playing until done, paced by the shared
-  // animation-speed multiplier. The tick closure always sees the current last
-  // step. Any bar glide is a CSS transition, not here.
+  // requestAnimationFrame), paced by the shared animation-speed multiplier.
   usePacedInterval(playing && !done, PLAY_MS, () => setStep((s) => Math.min(last, s + 1)))
 
-  // snapshot the current run into "last run" memory so two algorithms can be compared
+  // snapshot the current run into "last run" memory so two runs can be compared
   const snapshot = () => {
-    if (step > 0) setLastRun({ name: algoName, comparisons: f.comparisons, secondary: f.secondary, label, complete: done })
+    if (step > 0) setLastRun({ name: runName, comparisons: f.comparisons, secondary: f.secondary, label: algo.secondary, complete: done })
   }
-  const onStep = () => setStep((s) => Math.min(last, s + 1))
-  const reset = () => {
+  const restart = (change) => {
     snapshot()
     setPlaying(false)
     setStep(0)
+    change()
   }
-  const selectAlgo = (key) => {
-    if (key === algoKey) return
-    snapshot()
-    setPlaying(false)
-    setStep(0)
-    setAlgoKey(key)
-  }
+  const selectAlgo = (key) => key !== algoKey && restart(() => setAlgoKey(key))
 
   const controls = [
-    { label: 'Step', onClick: onStep, variant: 'primary', disabled: done },
+    { label: 'Step', onClick: () => setStep((s) => Math.min(last, s + 1)), variant: 'primary', disabled: done },
     { label: isPlaying ? 'Pause' : 'Play', onClick: () => setPlaying((p) => !p), disabled: done },
-    { label: 'Reset', onClick: reset, disabled: step === 0 },
+    { label: 'Reset', onClick: () => restart(() => {}), disabled: step === 0 },
   ]
 
   const readouts = [
     { label: 'comparisons', value: f.comparisons },
-    { label, value: f.secondary },
+    { label: algo.secondary, value: f.secondary },
+    { label: 'extra memory', value: memoryNote(algoKey, f) },
     { label: 'step', value: `${step} / ${last}` },
   ]
 
-  const mergeBand = f.mergeRange
-    ? { x: PAD + f.mergeRange[0] * PITCH + 1, w: (f.mergeRange[1] - f.mergeRange[0] + 1) * PITCH - 2 }
-    : null
+  const band = f.range ? { x: PAD + f.range[0] * PITCH + 1, w: (f.range[1] - f.range[0] + 1) * PITCH - 2 } : null
+  const showTags = inputId === 'duplicates'
+  const maxV = Math.max(...input.values) // bar height is relative to the largest value in this input
+  const barsH = BASE_Y + (showTags ? TAG_H : 6)
+  const treeH = rows * (ROW_H + ROW_GAP) + 4
 
   return (
     <Figure
       eyebrow="Sorting"
-      title="Sorting"
+      title="Four sorts on one array"
       controls={controls}
       speedControl
       status={f.note}
       readouts={readouts}
-      tryThis="Pick an algorithm and step or play through it. Watch the compared bars light up and the array settle into order. The teaching move: run Bubble sort to the end and note its comparisons, then switch to Merge sort (same starting bars) and compare. The slow sort does far more comparisons than the fast one on identical input."
+      tryThis="Run Bubble sort to the end, then Merge sort on the same bars, and compare the counts in the last-run line. Switch the input to already sorted and run Quicksort with the last-element pivot, then the middle-element pivot. Then pick the input with duplicates and check which sorts keep every a before its b."
     >
       <div className={shared.group} role="group" aria-label="Sorting algorithm">
         {ALGOS.map((a) => (
-          <button
-            key={a.key}
-            type="button"
-            className={shared.btn}
-            aria-pressed={a.key === algoKey}
-            onClick={() => selectAlgo(a.key)}
-          >
-            {a.name}
+          <button key={a.id} type="button" className={shared.btn} aria-pressed={a.id === algoKey} onClick={() => selectAlgo(a.id)} data-testid={`sort-algo-${a.id}`}>
+            {a.label}
           </button>
         ))}
       </div>
-
-      <svg viewBox={`0 0 ${VB_W} ${VB_H}`} className={styles.svg} role="img" aria-label={`${algoName} on a fixed array of ${N} bars`}>
-        {mergeBand && <rect x={mergeBand.x} y={PLOT_TOP - 4} width={mergeBand.w} height={PLOT_H + 8} rx={3} fill={ACCENT} fillOpacity={0.08} />}
-        {f.arr.map((v, i) => (
-          <rect
-            key={i}
-            className={styles.bar}
-            x={PAD + i * PITCH + (PITCH - BAR_W) / 2}
-            y={PLOT_TOP}
-            width={BAR_W}
-            height={PLOT_H}
-            rx={2}
-            fill={barColor(i, f)}
-            style={{ transform: `scaleY(${v / MAX_VAL})` }}
+      <div className={styles.choices}>
+        <ChoiceGroup
+          label="input"
+          options={INPUTS}
+          value={inputId}
+          onChange={(v) => v !== inputId && restart(() => setInputId(v))}
+          testPrefix="sort-input"
+        />
+        {algoKey === 'quick' && (
+          <ChoiceGroup
+            label="pivot"
+            options={PIVOTS}
+            value={pivotRule}
+            onChange={(v) => v !== pivotRule && restart(() => setPivotRule(v))}
+            testPrefix="sort-pivot"
           />
+        )}
+      </div>
+
+      <svg viewBox={`0 0 ${VB_W} ${barsH}`} className={styles.svg} role="img" aria-label={`${runName}, ${N} bars`} data-testid="sort-bars">
+        {band && <rect x={band.x} y={PLOT_TOP - 4} width={band.w} height={PLOT_H + 8} rx={3} fill={ACCENT} fillOpacity={0.08} />}
+        {f.arr.map((item, i) => (
+          <g key={i}>
+            <rect
+              className={styles.bar}
+              x={PAD + i * PITCH + (PITCH - BAR_W) / 2}
+              y={PLOT_TOP}
+              width={BAR_W}
+              height={PLOT_H}
+              rx={2}
+              fill={barColor(i, f)}
+              style={{ transform: `scaleY(${item.v / maxV})` }}
+            />
+            {showTags && (
+              <text x={PAD + i * PITCH + PITCH / 2} y={BASE_Y + 12} className={styles.tag} textAnchor="middle">
+                {item.tag}
+              </text>
+            )}
+          </g>
         ))}
         <line x1={PAD} y1={BASE_Y} x2={VB_W - PAD} y2={BASE_Y} stroke={RULE} strokeWidth={1} />
       </svg>
 
+      {recursive ? (
+        <div className={styles.tree}>
+          <div className={styles.treeHead}>Calls, one row per recursion depth</div>
+          <svg viewBox={`0 0 ${VB_W} ${treeH}`} className={styles.svg} role="img" aria-label={`${algo.label} call tree, ${rows} levels deep`} data-testid="sort-tree" data-rows={rows}>
+            {nodes.map((node) => {
+              const state = f.nodeState[node.id]
+              if (!state) return null
+              const s = nodeStyle(state)
+              const x = PAD + node.lo * PITCH + 1
+              const w = (node.hi - node.lo + 1) * PITCH - 2
+              const y = 2 + (node.depth - 1) * (ROW_H + ROW_GAP)
+              return (
+                <g key={node.id} data-testid={`sort-node-${node.lo}-${node.hi}`} data-state={state}>
+                  <rect x={x} y={y} width={w} height={ROW_H} rx={2} fill={s.fill} fillOpacity={s.fillOpacity} stroke={s.stroke} strokeWidth={1} />
+                  {algoKey === 'quick' && state === 'done' && node.pivot !== undefined && (
+                    <rect x={PAD + node.pivot * PITCH + PITCH / 2 - 3} y={y} width={6} height={ROW_H} fill={OK} />
+                  )}
+                </g>
+              )
+            })}
+          </svg>
+        </div>
+      ) : (
+        <p className={styles.treeNone}>{`${algo.label} is not recursive: it loops over the array, so there is no call tree and no stack to grow.`}</p>
+      )}
+
       <div className={shared.legend}>
         <span className={shared.legendItem}>
           <span className={shared.swatch} style={{ background: COLOR.compare }} />
-          comparing
+          comparing or writing
         </span>
+        {algoKey === 'quick' && (
+          <span className={shared.legendItem}>
+            <span className={shared.swatch} style={{ background: COLOR.pivot }} />
+            pivot
+          </span>
+        )}
         <span className={shared.legendItem}>
           <span className={shared.swatch} style={{ background: COLOR.settled }} />
           settled
@@ -242,7 +209,19 @@ export default function SortingViz() {
           <span className={shared.swatch} style={{ background: COLOR.done }} />
           done
         </span>
+        {recursive && (
+          <span className={shared.legendItem}>
+            <span className={shared.swatch} style={{ background: 'none', border: `1px solid ${LINE}` }} />
+            call waiting on its children
+          </span>
+        )}
       </div>
+
+      {showTags && done && (
+        <p className={styles.stability} data-testid="sort-stability">
+          {stabilityLine(f.arr)}
+        </p>
+      )}
 
       {lastRun && (
         <p className={styles.lastRun}>
@@ -252,9 +231,9 @@ export default function SortingViz() {
       )}
 
       <p className={shared.caption}>
-        All three sorts are real implementations running on the same fixed array, and every counter is computed live as
-        the algorithm runs. The array is kept small for clarity; real datasets are far larger, where the gap between a
-        slow sort and a fast one is enormous.
+        Four textbook sorts run on the same fixed 14-item arrays, and every counter, call and memory figure comes from
+        the run itself. Quicksort uses the Lomuto partition; real libraries pick pivots more carefully and switch to
+        insertion sort on small ranges, so their worst case is much harder to hit than the sorted-input case here.
       </p>
     </Figure>
   )
