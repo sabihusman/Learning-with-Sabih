@@ -32,7 +32,7 @@ A lock lets only one thread into the critical section, the stretch of code that 
 
 With the lock on, the interleaved order is no longer possible. Once one thread takes the lock, the other's steps are blocked until the first finishes, so the only orders left are the clean ones, and the balance ends at 102.
 
-The lock trades speed for correctness. While one thread holds it, the other does no work on the shared data.
+The lock trades speed for correctness, and the costs go further. While one thread holds it, the others wait, and under heavy contention a locked counter can run slower than one thread doing all the work. A lock protects only if every path that touches the data takes the same lock, and code that takes several locks risks deadlock, the next topic. For a single counter, an atomic increment does the read, add, and write as one indivisible step with no lock. Real hardware adds a wrinkle the figure leaves out: without a lock or an atomic, one core's write may not be visible to another core right away, and reads and writes can be reordered.
 
 Related: [Concurrency](/topics/concurrency/), in Databases, where the database's own machinery handles the same problem.
 

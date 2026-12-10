@@ -6,7 +6,7 @@ export const metadata = {
 
 # Consistent hashing
 
-The last topic ended with a problem. If you place rows with hash mod n, then adding a shard changes n, and most rows' hash mod n now points somewhere new. Most of your data has to move at once. For a cache or a database that means a stall or an outage. Consistent hashing is the standard fix in distributed caches and databases.
+The last topic ended with a problem. If you place rows with hash mod n, then adding a shard changes n, and most rows' hash mod n now points somewhere new. Most of your data has to move at once. For a cache or a database that means a stall or an outage. Consistent hashing is one widely used fix, especially in distributed caches and key-value stores. Not every system uses a ring: some partition by key range, some hash into a fixed set of buckets and move whole buckets, and some keep a lookup table.
 
 This page says node for each machine on the ring. A node plays the role a shard played in the Sharding topic: it holds some of the keys.
 
@@ -20,7 +20,7 @@ The same key always hashes to the same position, so it has the same owner every 
 
 Add a node to the ring and it lands at one position. The only keys that change owner are the ones between the new node and the node before it on the ring. Those keys used to walk clockwise past the new position to reach their old owner; now they stop at the new node. Every other key keeps its owner.
 
-The rough rule is that adding a node to a ring moves about 1/n of the keys, where n counts the nodes once the new one has joined. Plain hash mod n moves most of them, and nearly all once n is large. That difference lets a distributed system grow or shrink one node at a time without reshuffling all its data.
+The rough rule is that growing a ring from n nodes to n + 1 moves about 1/(n + 1) of the keys: the new node's fair share. Plain hash mod n moves most of them, and nearly all once n is large. That difference lets a distributed system grow or shrink one node at a time without reshuffling all its data.
 
 Before you add node-D: of the 14 keys, how many do you expect to change owner on the ring, and how many would hash mod n move for the same change from three nodes to four?
 
@@ -32,10 +32,10 @@ Before you add node-D: of the 14 keys, how many do you expect to change owner on
 
 Adding node-D moves 2 of the 14 keys on the ring, both of them keys that sat just behind node-D's new position. Hash mod n would have moved 12 of the 14 for the same change. Removing node-D puts the ring back as it was.
 
-The 1/n rule predicts about a quarter of the keys for a fourth node, and the figure moves fewer. With one ring point per node and only 14 keys, the share that moves depends on where node-D happens to land. Production systems give each physical node many positions on the ring, called virtual nodes, so keys spread more evenly and the moved share stays closer to 1/n.
+The rule predicts about a quarter of the keys for a fourth node, and the figure moves fewer. With one ring point per node and only 14 keys, the share that moves depends on where node-D happens to land. The bigger problem with one point per node is load: the gaps between nodes differ, so one node can own a far larger stretch of the ring than another. Production rings therefore give each physical node many positions, called virtual nodes, so keys spread more evenly and the moved share stays close to the fair share.
 
 Related: [Hash Tables](/topics/hash-tables/), where the same hashing idea maps keys to buckets on one machine.
 
 ## Summary
 
-Consistent hashing places nodes and keys on a ring by hash and gives each key to the next node clockwise. Adding a node only moves the keys between it and the node before it, while hash mod n reassigns most keys. With one point per node, the moved share varies with where the new node lands; virtual nodes even it out.
+Consistent hashing places nodes and keys on a ring by hash and gives each key to the next node clockwise. Adding a node only moves the keys between it and the node before it, while hash mod n reassigns most keys. With one point per node, both the load and the moved share vary with where nodes land; virtual nodes even them out.

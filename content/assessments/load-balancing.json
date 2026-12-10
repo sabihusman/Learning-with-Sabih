@@ -14,7 +14,7 @@
         "Under round robin, each tick spends extra work moving the pointer around"
       ],
       "answer": 0,
-      "explanation": "Requests arrive one per tick under both policies and each server works one request at a time, so the extra 8 ticks are pure waiting: under round robin, work sits behind other work on one server while capacity elsewhere goes unused. Least connections keeps the servers busy and finishes one tick after the last request arrives, so better balance raised throughput without shortening any request's work.",
+      "explanation": "In the figure, requests arrive one per tick under both policies and each server works one request at a time, so the extra 8 ticks are pure waiting: under round robin, work sits behind other work on one server while capacity elsewhere goes unused. Least connections keeps the servers busy and finishes one tick after the last request arrives, so better balance raised throughput without shortening any request's work.",
       "section": "What the two runs show"
     },
     {

@@ -14,7 +14,7 @@
         "Ana's profile, served by Redis, which the app filled after her read"
       ],
       "answer": 0,
-      "explanation": "A public response may be stored by the shared CDN, and the CDN keys its copies by URL alone, so it hands Ana's fresh copy to the next person who asks for `/api/me`. Ben's request never reaches the app, so how the app keys Redis cannot protect him.",
+      "explanation": "A public response may be stored by the shared CDN, and the figure's CDN keys its copies by URL alone, so it hands Ana's fresh copy to the next person who asks for `/api/me`. Ben's request never reaches the app, so how the app keys Redis cannot protect him.",
       "section": "The leak"
     },
     {
@@ -74,7 +74,7 @@
         "Leaks continue as before, since a CDN keeps copies for its own fixed time"
       ],
       "answer": 0,
-      "explanation": "A shorter max-age only shrinks how long each stored copy stays fresh, and a fresh copy in the shared CDN still goes to the next reader who asks; on a busy site someone almost always does. Only a header that keeps the CDN from storing the response, private or no-store, removes the leak.",
+      "explanation": "A shorter max-age only shrinks how long each stored copy stays fresh, and a fresh copy in the shared CDN still goes to the next reader who asks; on a busy site someone almost always does. In the figure, only a header that keeps the CDN from storing the response, private or no-store, removes the leak.",
       "section": "The leak"
     }
   ]

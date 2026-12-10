@@ -76,8 +76,10 @@ and Host C strips both headers and reads the payload.
 ## Why it is built this way
 
 On Ethernet and Wi-Fi the layer 2 address is a MAC (media access control)
-address. Manufacturers assign MAC addresses so that they are globally unique,
-but software can change them, and many phones randomize theirs on each network.
+address. Manufacturers assign MAC addresses from blocks meant to keep them
+unique, but that is a convention, not a guarantee: software can change a MAC,
+virtual machines are given made-up ones, duplicates do occur, and many phones
+randomize theirs on each network.
 That is acceptable because a MAC address only matters within one local network
 segment. The router replaces it at every hop, so each link only has to tell its
 own devices apart.
@@ -95,4 +97,6 @@ A packet keeps its layer 3 addresses from source to destination and is wrapped
 in a new layer 2 frame on every network it crosses. Switches forward on layer 2 inside one
 network; a router reads layer 3, discards the old layer 2 header, and writes a
 fresh one for the next network. The figure does not model how devices learn
-these addresses or routes.
+these addresses or routes, how a switch learns which port leads where and
+floods frames for destinations it has not seen yet, or layer 3 switches that
+also route.

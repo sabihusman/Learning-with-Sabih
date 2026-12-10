@@ -21,7 +21,7 @@
       "id": "sh-2",
       "kind": "core",
       "difficulty": "medium",
-      "prompt": "A table is sharded on a key with 3 distinct values, and one shard is hot. The team grows from 4 shards to 16 and keeps the same key. How many shards can now hold rows?",
+      "prompt": "A table is hash-sharded on a key with 3 distinct values, and one shard is hot. The team grows from 4 shards to 16 and keeps the same key. How many shards can now hold rows?",
       "options": [
         "At most 3, and fewer if two of the values hash to the same shard",
         "Exactly 3, because each distinct value is given a shard of its own",
@@ -66,7 +66,7 @@
       "id": "sh-5",
       "kind": "core",
       "difficulty": "easy",
-      "prompt": "Why can a sharded database find a row by its partition key without searching every shard?",
+      "prompt": "Under the page's hash-then-mod scheme, why can a database find a row by its partition key without searching every shard?",
       "options": [
         "The same key value always gives the same hash, so it names the same shard every time",
         "The hash sorts rows by key value, so each shard holds a range that is quick to search",

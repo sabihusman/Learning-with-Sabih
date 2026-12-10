@@ -10,9 +10,9 @@ When one database can't hold all your data or handle all your traffic, you split
 
 ## Hash, then mod
 
-The common answer is to pick one column as the partition key, hash its value, and use the hash to choose a shard. A hash function turns any value into a number. That number mod the shard count gives a shard, where mod means the remainder after dividing by the shard count. The remainder always falls between 0 and the shard count minus 1, so it names one shard.
+One common answer, and the one this page follows, is hash partitioning: pick one column as the partition key, hash its value, and use the hash to choose a shard. Other schemes are at least as common: range partitioning gives each shard a range of key values, a directory keeps a lookup table from key to shard, and consistent hashing, the next topic, places keys on a ring. A hash function turns any value into a number. That number mod the shard count gives a shard, where mod means the remainder after dividing by the shard count. The remainder always falls between 0 and the shard count minus 1, so it names one shard.
 
-The same key value always gives the same hash, so it always lands on the same shard. That is what lets you find a row later: hash the key, go straight to the shard, no searching.
+The same key value always gives the same hash, so it always lands on the same shard. That is what lets you find a row later: hash the key, go straight to the shard, no searching. The price is range queries. Hashing scatters neighboring values, so a query for a range of keys, such as every id from 1000 to 2000, has to ask every shard, while range partitioning keeps those rows together.
 
 The figure uses FNV-1a (Fowler-Noll-Vo), a fast, simple hash function that is not meant for security.
 
@@ -20,7 +20,7 @@ The figure uses FNV-1a (Fowler-Noll-Vo), a fast, simple hash function that is no
 
 A good partition key has many distinct values, so the rows spread out and no shard does much more work than the others. Even load is the goal.
 
-A bad key has few distinct values, and the trouble is structural. Every row with the same key value hashes to the same shard. A column with only a handful of values can therefore only ever reach a handful of shards, however many shards exist. A shard that receives far more than its share is called a hot shard, and it becomes the bottleneck for the whole system.
+A bad key has few distinct values, and under this simple scheme the trouble is structural. Every row with the same key value hashes to the same shard. A column with only a handful of values can therefore only ever reach a handful of shards, however many shards exist. A shard that receives far more than its share is called a hot shard, and it becomes the bottleneck for the whole system. Real systems escape the limit with composite keys, by salting a hot value with a suffix, or by splitting a hot partition.
 
 The table has three candidate keys: id (unique per row), country (seven values), and plan (only free or pro). Before you switch keys: at most how many shards can the plan key ever use?
 

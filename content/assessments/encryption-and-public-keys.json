@@ -68,13 +68,13 @@
       "difficulty": "hard",
       "prompt": "Alice holds Bob's certified public key. She wants her message kept secret from everyone but Bob, and she wants Bob to be sure it came from her unchanged. What should she do?",
       "options": [
-        "Encrypt it to Bob's public key and also sign it with her own private key",
+        "Encrypt it to Bob's public key and also sign it with her own private signing key",
         "Encrypt it to Bob's public key alone, since any tampering causes an integrity error",
         "Sign it with her own private key alone, since a valid signature also hides the message",
         "Encrypt it to Bob's public key alone, since Bob's certificate proves who the sender is"
       ],
       "answer": 0,
-      "explanation": "Anyone may hold Bob's public key, so Mallory can also seal an envelope that opens cleanly for Bob; the integrity check catches changes in transit but not who sealed it, so Alice adds a signature only her private key can make. A signature alone leaves the message readable, and Bob's certificate vouches for the recipient's key, not for the sender.",
+      "explanation": "Anyone may hold Bob's public key, so Mallory can also seal an envelope that opens cleanly for Bob; the integrity check catches changes in transit but not who sealed it, so Alice adds a signature only her private signing key can make, a separate key pair from Bob's encryption pair. A signature alone leaves the message readable, and Bob's certificate vouches for the recipient's key, not for the sender.",
       "section": "Two keys instead of one"
     }
   ]

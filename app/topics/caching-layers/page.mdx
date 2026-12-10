@@ -12,19 +12,19 @@ The Caching topic showed one cache making decisions: what to keep, what to evict
 
 The stack in the figure has four layers. The browser cache lives on the device itself. A CDN (content delivery network) holds copies on servers at the network edge, close to users. Redis, an in-memory key-value store, sits next to the application servers. At the bottom is the database, the source of truth, which always has the answer.
 
-A read falls through the stack. It checks the browser first, then the CDN, then Redis, and stops at the first layer that has a fresh copy. Only a miss everywhere reaches the database.
+A read falls through the stack. It checks the browser first, then the CDN, then Redis, and stops at the first layer that has a fresh copy. Only a miss everywhere reaches the database. This four-layer order is the figure's illustration; real stacks vary, and many leave a layer out or add others.
 
 ## Two kinds of cache in one stack
 
 On the way back, two different mechanisms decide what gets kept.
 
-The browser and the CDN are HTTP caches. HTTP (Hypertext Transfer Protocol) is the request and response protocol of the web. These caches store responses traveling back from the server, and only when the response's Cache-Control header allows it. A public response may be stored by any cache. A private one may be stored only by the reader's own browser. A no-store response is stored by nobody. The header's max-age field says how many seconds a stored copy stays fresh.
+The browser and the CDN are HTTP caches. HTTP (Hypertext Transfer Protocol) is the request and response protocol of the web. These caches store responses traveling back from the server, and only when the response's headers allow it. The figure models the Cache-Control header alone; the full rules (RFC 9111, the HTTP caching standard) also weigh the Authorization and Vary headers, s-maxage for shared caches, and revalidation. A public response may be stored by any cache. A private one may be stored only by a cache that serves a single user, such as the reader's own browser. A no-store response is stored by nobody. The header's max-age field says how many seconds a stored copy stays fresh.
 
-Redis is owned by the application, not by the HTTP path. The app fills it after a database read and gives each entry its own TTL (time to live), the number of seconds before the entry expires. Redis plays no part in what the browser and the CDN keep. Whether the app answered from Redis or from the database, its reply travels back over HTTP as an ordinary response, and the browser and the CDN store it or not according to its Cache-Control header alone.
+Redis is owned by the application, not by the HTTP path. The app fills it after a database read and gives each entry its own TTL (time to live), the number of seconds before the entry expires. Redis plays no part in what the browser and the CDN keep. Whether the app answered from Redis or from the database, its reply travels back over HTTP as an ordinary response, and the browser and the CDN store it or not according to its headers, not according to where the app found the data.
 
 ## Which layer may keep a copy
 
-Which layer may hold a copy is a safety question as well as a speed one. The CDN is shared by every reader and keys its copies by URL. Whatever it stores, it serves to the next person who asks for that URL.
+Which layer may hold a copy is a safety question as well as a speed one. The CDN is shared by every reader. In the figure it keys its copies by URL alone, as CDNs do by default; a real CDN can add request headers to the key when the response lists them in Vary. Whatever it stores, it serves to the next person who asks for that URL.
 
 Before you run it: if a personal response such as /api/me is marked public, what will Ben receive when he asks for his profile after Ana has asked for hers?
 
@@ -48,4 +48,4 @@ Each box's latency label is that layer's own lookup cost, measured from whatever
 
 ## Summary
 
-A read checks the browser, the CDN, Redis, and the database in that order and stops at the first fresh copy. The browser and the CDN store only what the Cache-Control header allows; Redis is filled by the application after a database read and has no say in what the HTTP caches store. The figure runs one hand-written stream of 24 reads, so its counts show the mechanism, not a production hit rate.
+A read checks the browser, the CDN, Redis, and the database in that order and stops at the first fresh copy. The browser and the CDN store only what the response headers allow; Redis is filled by the application after a database read and has no say in what the HTTP caches store. The figure runs one hand-written stream of 24 reads, so its counts show the mechanism, not a production hit rate.

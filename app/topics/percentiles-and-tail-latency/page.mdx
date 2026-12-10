@@ -34,9 +34,9 @@ Through the main cluster the handle crawls. Each percentile step barely moves in
 
 ## Why the tail matters at scale
 
-Five slow requests out of sixty is easy to shrug off. The same shape at sixty million requests a day is five million slow responses every day, each one a user waiting. One user action also often fans out into many internal requests, and when it waits for all of them in parallel, the slowest one sets the pace. A tail problem in one service then hits a much larger share of user actions than its own percentile suggests.
+Five slow requests out of sixty is easy to shrug off. The same shape at sixty million requests a day is five million slow responses every day, each one a user waiting. One user action also often fans out into many internal requests, and when it waits for all of them in parallel, the slowest one sets the pace (unless it hedges by sending duplicate requests, or returns a partial result). A tail problem in one service then hits a much larger share of user actions than its own percentile suggests.
 
-That is why teams set targets on p95 or p99 rather than on the mean. The mean can improve when you speed up requests that were already fast, while the slow ones stay slow.
+That is why teams set targets on p95 or p99 rather than on the mean. The mean moves with the tail too, but it blends both ends into one number: it can improve when you speed up requests that were already fast, while the slow ones stay slow.
 
 ## Summary
 
