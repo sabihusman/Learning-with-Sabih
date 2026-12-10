@@ -44,7 +44,7 @@
         "A wrong answer: it gives a five-digit number, since it drops one of the carries along the way"
       ],
       "answer": 0,
-      "explanation": "The blur grows with each digit's position and with the answer's length, so the leading digit keeps the best odds (60%) while by the fourth digit the true 0 has only 24% against 42% for a neighbor, and the model answers 998112. Lower confidence alone does not make a pick wrong; it goes wrong once a neighboring digit overtakes the true one, and the model side always produces one token per digit, so it does not lose a digit.",
+      "explanation": "The blur grows with each digit's position and with the answer's length, so the leading digit keeps the best odds (60%) while by the fourth digit the true 0 has only 24% against 42% for a neighbor, and the model answers 998112 where 999 × 999 = 998001. Lower confidence alone does not make a pick wrong; it goes wrong once a neighboring digit overtakes the true one, and the model side always produces one token per digit, so it does not lose a digit.",
       "section": "A guess and a procedure, side by side"
     },
     {

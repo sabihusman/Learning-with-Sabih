@@ -107,8 +107,8 @@ scaling and softmax, then blend the values into one output vector.
 
 ## Why it matters
 
-Before transformers, language models typically read text one word at a time and
-passed information forward step by step, so early words had to survive many steps
+Before transformers, many language models were recurrent: they read text one word
+at a time and passed information forward step by step, so early words had to survive many steps
 to influence later ones. Attention gives any word a direct path to any other word,
 however far apart. That direct path is what lets transformers relate words across
 long passages.
