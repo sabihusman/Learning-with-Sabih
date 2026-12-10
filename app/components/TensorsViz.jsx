@@ -82,7 +82,7 @@ export default function TensorsViz() {
   const selectedKey = picked === null ? null : picked.join(',')
 
   const controls = LADDER.map((rung_) => ({
-    label: `rank ${rung_.rank}`,
+    label: `${rung_.rank}D`,
     onClick: () => setRankAndClear(rung_.rank),
     active: rung_.rank === rank,
   }))
@@ -94,16 +94,16 @@ export default function TensorsViz() {
     pathHint = rank === 0 ? 'Click the cell to read its index.' : 'Click any cell to read its index path.'
   } else if (picked.length === 0) {
     pathValue = '[]'
-    pathHint = 'the whole scalar; a rank-0 tensor has no axes to index'
+    pathHint = 'the whole scalar; a tensor with no dimensions has no axes to index'
   } else {
     pathValue = indexString(picked)
     pathHint = `axis ${picked.map((v, d) => `${d}=${v}`).join(', ')}`
   }
 
-  const status = `Rank ${rank}: ${rung.label}, shape ${shapeString(shape)}, ${count} ${count === 1 ? 'element' : 'elements'}.`
+  const status = `${rank} ${rank === 1 ? 'dimension' : 'dimensions'}: ${rung.label}, shape ${shapeString(shape)}, ${count} ${count === 1 ? 'element' : 'elements'}.`
 
   const readouts = [
-    { label: 'rank', value: rank },
+    { label: 'dimensions', value: rank },
     { label: 'shape', value: shapeString(shape) },
     { label: 'elements', value: count },
   ]
@@ -115,7 +115,7 @@ export default function TensorsViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis="Step the rank from 0 to 4 and watch the shape and element-count readouts. At each rank, click a cell to read its index path. Check that the element count equals the shape multiplied out."
+      tryThis="Step from 0 to 4 dimensions and watch the shape and element-count readouts. At each step, click a cell to read its index path. Check that the element count equals the shape multiplied out."
     >
       <div className={styles.stage}>{renderArray(shape, [], 0, selectedKey, setPicked)}</div>
 
@@ -137,8 +137,8 @@ export default function TensorsViz() {
       </div>
 
       <p className={shared.caption}>
-        The shape, the element count, and every index path are computed from the rank you pick. The dimension sizes are
-        small so the array stays readable. Rank {MAX_RANK} is drawn as a row of stacks, which is a display choice, not a
+        The shape, the element count, and every index path are computed from the number of dimensions you pick. The dimension sizes are
+        small so the array stays readable. The {MAX_RANK}D tensor is drawn as a row of stacks, which is a display choice, not a
         property of the tensor.
       </p>
     </Figure>

@@ -1,0 +1,81 @@
+{
+  "topic": "quantization",
+  "version": 1,
+  "questions": [
+    {
+      "id": "qz-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "How many levels does the page's symmetric INT4 grid have, and why that number?",
+      "options": [
+        "15, because a grid symmetric about an exact zero runs from -7 to +7",
+        "16, because 4 bits can encode 2^4 distinct integer values",
+        "8, because one of the 4 bits is spent on the sign of the weight",
+        "7, because qmax = 2^(b-1) - 1 sets how many levels the grid has"
+      ],
+      "answer": 0,
+      "explanation": "With qmax = 7 the integers run from -7 through 0 to +7, which is 2 x 7 + 1 = 15 levels; the sixteenth code would break the symmetry, so this scheme leaves it unused. Four bits can encode 16 values, and formats that accept a lopsided range of -8 to 7, or shift the grid by a zero point, do use all 16; the 15 is a property of this symmetric scheme, not of INT4 itself.",
+      "section": "Snapping weights to a grid"
+    },
+    {
+      "id": "qz-2",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "A classmate says one extreme weight among 121 cannot matter much, since it is under 1% of the tensor. At INT4 per-tensor, what does the figure show when the outlier is switched on?",
+      "options": [
+        "The scale grows fourfold and the mean error about fourfold, ordinary weights included",
+        "Only the outlier's own error grows; the other 120 weights keep their old grid",
+        "The mean error rises by about 1%, in proportion to the one weight that was added",
+        "The outlier is clamped to the top level, so the scale and the errors stay the same"
+      ],
+      "answer": 0,
+      "explanation": "The scale is set by the largest weight, so the 2.68 outlier stretches it from 0.09571 to 0.38286 and every weight sharing it snaps to a grid four times coarser; mean error goes from 0.0234 to 0.0913. The outlier itself lands exactly on the outermost line with zero error, so the whole rise comes from the 120 ordinary weights, which is why its count understates its effect.",
+      "section": "Where it breaks"
+    },
+    {
+      "id": "qz-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "With no outlier, per-tensor INT4 shows a scale of 0.09571. Without reading the error readouts, what is the most any single weight can move when it is snapped?",
+      "options": [
+        "About 0.0479, half the scale, since each weight goes to the nearer line",
+        "About 0.0957, one full scale, since a weight can sit anywhere between lines",
+        "About 0.0064, the scale split across the 15 levels of the INT4 grid",
+        "About 0.67, the largest weight, since that weight sets the whole scale"
+      ],
+      "answer": 0,
+      "explanation": "Neighboring lines are one scale apart and every weight within range snaps to the nearest one, so no weight moves more than half the scale, 0.0479; the figure's max error readout, 0.0473, sits just under that bound. A full scale would be the bound only if weights were pushed to a fixed side, such as always rounding down, rather than to the nearest line.",
+      "section": "Snapping weights to a grid"
+    },
+    {
+      "id": "qz-4",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "At INT4 with the outlier on, the per-tensor mean error is 0.0913. With no outlier at all, the per-group mean error is 0.0199. What mean error do you get with the outlier on and per-group selected?",
+      "options": [
+        "0.0397, because three groups get their usual grids and only one stays coarse",
+        "0.0199, because separate scales remove the outlier's effect from every group",
+        "0.0913, because the outlier still sets the scale that every group shares",
+        "0.0228, because four scales divide the per-tensor error by the group count"
+      ],
+      "answer": 0,
+      "explanation": "Each group's scale comes from its own largest weight, so the three groups without the outlier get exactly the scales they have with no outlier, and only the outlier's group keeps the coarse 0.38286 grid; the mean drops to 0.0397. It does not fall all the way to 0.0199, because grouping contains the damage to one block rather than removing it.",
+      "section": "Splitting the scale"
+    },
+    {
+      "id": "qz-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A real INT4 format uses the page's per-group scheme, with one FP16 scale stored per group of 128 weights instead of the figure's groups of about 30. Counting weights and scales only, how large is a 7B model?",
+      "options": [
+        "3.61 GB, since each weight carries 2/128 of a byte of scale",
+        "3.50 GB, since the scales are too few to change the total",
+        "3.97 GB, since group scales add the same overhead at any size",
+        "4.38 GB, since each FP16 scale adds 16 bytes to its group"
+      ],
+      "answer": 0,
+      "explanation": "An FP16 scale is 2 bytes shared by 128 weights, so each weight costs 0.5 + 2/128 = 0.515625 bytes, and 7 billion of them take about 3.61 GB. The figure's 3.97 GB reflects groups of about 30, where each scale is spread over far fewer weights; overhead per weight shrinks as groups grow, though it never reaches zero.",
+      "section": "Splitting the scale"
+    }
+  ]
+}

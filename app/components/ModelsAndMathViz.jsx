@@ -198,7 +198,7 @@ export default function ModelsAndMathViz() {
         {/* COMPUTE SIDE (genuinely correct) */}
         <section className={`${styles.panel} ${styles.compute}`}>
           <header className={styles.panelHead}>
-            <span className={styles.panelTitle}>The addition algorithm, step by step</span>
+            <span className={styles.panelTitle}>The calculator, step by step</span>
             <span className={styles.panelSub}>runs the algorithm</span>
           </header>
 

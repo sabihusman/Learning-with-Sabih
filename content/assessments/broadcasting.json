@@ -1,0 +1,81 @@
+{
+  "topic": "broadcasting",
+  "version": 1,
+  "questions": [
+    {
+      "id": "br-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Adding a shape (3,) array to a (4, 3) array works, but adding a (4,) array to the same (4, 3) array fails. Why?",
+      "options": [
+        "The shapes line up from the right, so the 4 is paired with the size 3",
+        "The 4 lines up with the 4 rows, but then the 3 has nothing to pair with",
+        "A (4,) array holds more values than a row, and extra values are not allowed",
+        "The 4 lines up with the rows, and a row count larger than 1 cannot be reused"
+      ],
+      "answer": 0,
+      "explanation": "The (4,) array's only size meets the last size of (4, 3), which is 3; they differ and neither is 1, so the operation fails, while (3,) meets 3 and is reused across all 4 rows. The 4 is never paired with the rows at all, so the row count and the length of a row versus the array do not decide it; only the lined-up pair does.",
+      "section": "The rule"
+    },
+    {
+      "id": "br-2",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "In the figure, you select (7, 1, 5) as shape A and (8, 1, 6, 1) as shape B. What does the figure report?",
+      "options": [
+        "They broadcast to (8, 7, 6, 5), the size that is not 1 at each position",
+        "They broadcast to (8, 1, 6, 1), the shape of the larger tensor",
+        "They cannot broadcast, because the shapes have different numbers of dimensions",
+        "They cannot broadcast, because the 7 and the 8 are paired and differ"
+      ],
+      "answer": 0,
+      "explanation": "A is padded on the left to (1, 7, 1, 5), and each pair (1 and 8, 7 and 1, 1 and 6, 5 and 1) has a 1, so the result takes the size that is not 1 at each position: (8, 7, 6, 5). Both shapes stretch here, B's 1s up to 7 and 5 and A's 1s up to 8 and 6, so the result is not simply the larger tensor's shape, and pairing 7 with 8 would mean lining the shapes up from the left.",
+      "section": "Lining up two shapes"
+    },
+    {
+      "id": "br-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "A batch of outputs has shape (32, 10): 32 examples, each with 10 outputs. You want to add a bias, one learned constant for each of the 10 outputs, to every row. Which bias shape does that?",
+      "options": [
+        "(10,)",
+        "(32,)",
+        "(32, 1)",
+        "(10, 1)"
+      ],
+      "answer": 0,
+      "explanation": "A (10,) bias meets the 10 outputs and its missing leading dimension is treated as 1, so the same 10 constants are reused across all 32 rows. (32, 1) also broadcasts, but it gives one constant per example rather than per output, while (32,) and (10, 1) each put a 32 against a 10 and fail.",
+      "section": "Where it shows up"
+    },
+    {
+      "id": "br-4",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "A classmate expects a (2, 6) array plus a (3,) array to work, since 3 goes into 6 evenly. What does the page's rule say happens?",
+      "options": [
+        "It fails, because 6 and 3 are lined up, differ, and neither is 1",
+        "It gives (2, 6), with the 3 values repeated twice along each row",
+        "It gives (2, 6), with the 3 values padded by zeros to length 6",
+        "It gives (2, 6, 3), with the 3 values placed along a new last axis"
+      ],
+      "answer": 0,
+      "explanation": "Only a size-1 dimension is reused; two sizes larger than 1 must be equal, so 6 against 3 is an error even though 3 divides 6. Padding in the rule adds leading dimensions of size 1 to the shape, never extra values to the data, so neither tiling nor zero filling happens.",
+      "section": "Examples and failures"
+    },
+    {
+      "id": "br-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A model's predictions have shape (100, 1) and the targets have shape (100,). You compute predictions minus targets. Under the page's rule, what is the shape of the result?",
+      "options": [
+        "(100, 100), one difference for every prediction and target pair",
+        "(100,), one difference per example, since both hold 100 values",
+        "(100, 1), since the two 100s match and the column shape is kept",
+        "No result, since the two shapes have different numbers of dimensions"
+      ],
+      "answer": 0,
+      "explanation": "The targets are padded to (1, 100), so the predictions' size-1 dimension stretches across 100 columns and the targets' size-1 dimension stretches down 100 rows, giving a 100 by 100 grid with no error. The two 100s are never paired with each other, which is why holding the same number of values does not make the subtraction element by element.",
+      "section": "Where it shows up"
+    }
+  ]
+}

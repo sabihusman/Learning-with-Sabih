@@ -3,7 +3,7 @@
 // Two sides, deliberately asymmetric in honesty:
 //  - The COMPUTE side is genuinely correct: real arithmetic / a real letter count
 //    done in plain JS (computeSteps below). Nothing is hand-tuned here.
-//  - The PREDICT side never runs the math either way. For the multiplication
+//  - The PREDICT side is a stand-in that does no arithmetic either way. For the multiplication
 //    problem (R7) it is generated procedurally from the true answer's digits by
 //    a blur function tuned to demonstrate "larger numbers fail more often" (see
 //    below); for the letter-counting problem it is still hand-authored,

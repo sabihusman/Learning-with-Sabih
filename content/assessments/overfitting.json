@@ -1,0 +1,81 @@
+{
+  "topic": "overfitting",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ov-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, you drag the slider from degree 4 up to degree 14. How do the two error readouts at degree 14 compare with those at degree 4?",
+      "options": [
+        "Training error ends lower, and validation error ends higher",
+        "Both errors end lower, as the fit passes closer to every point",
+        "Both errors end higher, as the fit strays from the true trend",
+        "Training error ends higher, and validation error ends lower"
+      ],
+      "answer": 0,
+      "explanation": "Each added degree lets the fit bend toward more training points, so training error drops from 0.034 to 0.008, but those bends follow noise the held-out points do not share, so validation error climbs from 0.007 to 0.021. A curve that passes closer to the training points is not closer to new points, and the extra bends do not cost it anything on the data it was fitted to.",
+      "section": "Where the curves diverge"
+    },
+    {
+      "id": "ov-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "At degree 1 the figure shows a training error of 0.156 and a validation error of 0.126, the highest of any degree. What does this pair of errors say about the straight-line fit?",
+      "options": [
+        "It underfits: it is too simple for the curve, so it misses even the training points",
+        "It generalizes well: its two errors are close, so it has not memorized any noise",
+        "It overfits: its validation error is far above the 0.007 of the best degree",
+        "It fits well: its validation error is below its training error, so new data suits it"
+      ],
+      "answer": 0,
+      "explanation": "A model too simple for the pattern does poorly even on the data it was trained on, so a high training error is the mark of underfitting, while overfitting shows as low training error with higher held-out error. A small gap between the two errors only says the model is not memorizing; it does not say the model has captured the trend.",
+      "section": "Too simple and too complex"
+    },
+    {
+      "id": "ov-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "You choose degree 4 because its validation error, 0.007, is the lowest in the lower panel. A colleague wants a fair estimate of how the degree 4 model will do on new data. What should you report?",
+      "options": [
+        "Its error on a separate test set that played no part in choosing the degree",
+        "Its validation error of 0.007, since the fit never trained on those points",
+        "Its training error of 0.034, since it is measured on more points than validation",
+        "Its validation error after refitting on the training and validation points together"
+      ],
+      "answer": 0,
+      "explanation": "The validation points were used to pick the degree, so their error at the chosen degree is optimistic, and only data kept out of every choice gives an honest score. Not training on a point is not enough to keep it independent: using it to select the model counts too, and refitting on it makes its error a training error.",
+      "section": "Validation versus test"
+    },
+    {
+      "id": "ov-4",
+      "kind": "transfer",
+      "difficulty": "medium",
+      "prompt": "A neural network is trained for 50 passes over its training data. Training error falls on every pass. Validation error falls until pass 20, then rises steadily through pass 50. With early stopping, which weights do you keep?",
+      "options": [
+        "The weights from pass 20, where validation error was lowest",
+        "The weights from pass 50, where training error was lowest",
+        "The weights from the pass where the two errors were closest",
+        "The weights from pass 1, before any noise could be memorized"
+      ],
+      "answer": 0,
+      "explanation": "Longer training acts like added complexity: after pass 20 the falling training error comes from fitting noise, which the rising validation error reveals, so early stopping keeps the weights from where validation error was lowest. Stopping at pass 1 swings to the other extreme, a model that has not yet learned the trend and underfits.",
+      "section": "Validation versus test"
+    },
+    {
+      "id": "ov-5",
+      "kind": "misconception",
+      "difficulty": "hard",
+      "prompt": "In the lower panel, validation error falls from 0.023 at degree 10 to 0.021 at degree 13. A classmate says this is double descent. Which response matches the page?",
+      "options": [
+        "No: the slider stops at 14, short of degree 15, where a fit could pass through all 16 points",
+        "Yes: held-out error falling again after it has risen is what double descent describes",
+        "Yes: training error has leveled off near 0.008, which marks the point of an exact fit",
+        "No: once held-out error starts rising, more complexity can never bring it back down"
+      ],
+      "answer": 0,
+      "explanation": "Double descent is a second fall in held-out error past the point where the model fits every training point exactly; with 16 points that takes degree 15, so a training error of 0.008 is small but not an exact fit, and a dip this size on 6 held-out points is noise. The opposite rule fails too: for very large models, held-out error can fall again once they pass that point.",
+      "section": "Beyond the U-curve"
+    }
+  ]
+}

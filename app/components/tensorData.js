@@ -34,7 +34,7 @@ export const LADDER = [
     shape: [2, 3, 4],
     kind: '3D tensor',
     label: 'a 3D tensor',
-    example: 'an RGB-style image (channels, height, width)',
+    example: 'a two-channel image (channels, height, width)',
   },
   {
     rank: 4,

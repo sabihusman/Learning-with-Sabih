@@ -1,0 +1,81 @@
+{
+  "topic": "rlhf",
+  "version": 1,
+  "questions": [
+    {
+      "id": "rl-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "In the usual assistant pipeline the page describes, people supply data for two stages before reinforcement learning begins. What does each of those stages train on?",
+      "options": [
+        "SFT on instructions paired with answers people wrote; the reward model on people's choices between candidate responses",
+        "SFT on people's choices between candidate responses; the reward model on instructions paired with answers people wrote",
+        "SFT on the large general corpus the base model saw; the reward model on people's choices between candidate responses",
+        "SFT on instructions paired with answers people wrote; the reward model on a score people gave each response on its own"
+      ],
+      "answer": 0,
+      "explanation": "In the pipeline the page describes, SFT imitates written example answers, and the reward model learns from comparisons in which people choose the better of two or more responses. The score is what the reward model learns to output, not what people write down, and the large general corpus belongs to base training, not to SFT.",
+      "section": "Fine-tuning and SFT"
+    },
+    {
+      "id": "rl-2",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "In the RLHF loop the page describes, what job does the reward model do once it has been trained?",
+      "options": [
+        "It scores new responses during training, standing in for people so no one has to judge every output",
+        "It writes the candidate responses that people compare, since it has learned what they tend to prefer",
+        "It measures how good a response truly is, removing the noise and disagreement in human comparisons",
+        "It replaces supervised fine-tuning, so the pipeline no longer needs answers written by people"
+      ],
+      "answer": 0,
+      "explanation": "The language model generates responses, the reward model predicts how people would rank them, and the language model is fine-tuned to score well under that prediction. The reward model is a learned prediction of human judgment, not an exact measure of quality, and it plays no part in writing the responses or the SFT examples.",
+      "section": "The RLHF loop"
+    },
+    {
+      "id": "rl-3",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the RLHF figure, you pick the response tagged \"mostly concise\" in every round. After a few rounds, what do the three offered candidates look like?",
+      "options": [
+        "One is mostly concise every round, and the other two vary among the remaining traits",
+        "All three are mostly concise, because generation now produces only the preferred trait",
+        "They follow the same pattern as before, because picks move the meters but not generation",
+        "Concise stops appearing, because the preference model has already learned that trait"
+      ],
+      "answer": 0,
+      "explanation": "Each pick raises the Concise weight, and the figure uses the current weights to choose which traits the next candidates lead with, so a concise response keeps its place in the offer. The three candidates in a round always lead with three different traits, so the other two slots keep rotating rather than all turning concise.",
+      "section": "Picking the better response"
+    },
+    {
+      "id": "rl-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "In the fine-tuning figure, the domain answers change while the two general-knowledge answers stay exactly the same. A classmate concludes that fine-tuning never affects what the base model already knew. Which correction matches the page?",
+      "options": [
+        "The figure is hand-built; careful fine-tuning keeps most general knowledge, but long training on narrow data can erode it",
+        "Fine-tuning always erases general knowledge; the figure simply stops before the general answers have had time to change",
+        "General knowledge is safe because fine-tuning adds new facts alongside the old ones without changing what was learned",
+        "General knowledge is safe because the general prompts were left out of the data, so training cannot touch those answers"
+      ],
+      "answer": 0,
+      "explanation": "The figure's answers are written by hand to show the typical result of careful fine-tuning, and the page warns that training too long on narrow data can erode general knowledge. Fine-tuning keeps training the same model, so prompts that were never in the data can still be affected; leaving them out does not protect them.",
+      "section": "Fine-tuning for a domain"
+    },
+    {
+      "id": "rl-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A team's raters tended to pick the longer of two responses, even when the extra length added nothing. The reward model is trained on their comparisons, and the language model is then fine-tuned hard against it. What should the team expect?",
+      "options": [
+        "Responses grow longer, including where the extra length adds nothing, because length is what scores well",
+        "Responses grow more helpful but not longer, because the reward model predicts what people truly want",
+        "Responses keep about the same length, because the reward model learned from comparisons, not lengths",
+        "Responses grow longer only on the prompts the raters compared, because the reward model saw only those"
+      ],
+      "answer": 0,
+      "explanation": "The reward model learns whatever won the comparisons, length included, and the language model is pushed toward whatever that model scores highly, so the bias is learned and then amplified. The reward model scores new prompts as well, which is its whole purpose, so the effect is not confined to the prompts the raters saw.",
+      "section": "The RLHF loop"
+    }
+  ]
+}

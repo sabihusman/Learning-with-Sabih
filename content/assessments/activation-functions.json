@@ -1,0 +1,81 @@
+{
+  "topic": "activation-functions",
+  "version": 1,
+  "questions": [
+    {
+      "id": "act-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, you turn the activation off and drag the hidden-units slider from 1 up to 8. What does the accuracy readout do?",
+      "options": [
+        "It stays at 56%, because the layers still reduce to one straight-line map",
+        "It climbs slowly, because each added unit contributes one more straight line",
+        "It reaches 100% by 8 units, because enough units can trace any boundary",
+        "It drops below 56%, because extra units make the network harder to train"
+      ],
+      "answer": 0,
+      "explanation": "With no activation, a network of 8 units computes the same kind of map as a network of 1, a weighted sum plus a bias, so the best it can draw is the same straight line and the readout stays at 56% for every unit count. Extra units add weights, not new shapes: the lines they would draw add together into one line.",
+      "section": "Toggling the activation"
+    },
+    {
+      "id": "act-2",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "A network with no activation has one input `x`. Its first layer computes `h = 2x + 1` and its second layer computes `out = 3h - 4`. Which single layer computes exactly the same output?",
+      "options": [
+        "`out = 6x - 1`",
+        "`out = 6x - 4`",
+        "`out = 5x - 3`",
+        "No single layer, since two layers can compute more"
+      ],
+      "answer": 0,
+      "explanation": "Substituting gives `3(2x + 1) - 4 = 6x + 3 - 4 = 6x - 1`, one weighted sum plus one bias, so the second layer adds nothing a single layer could not do. The tempting `6x - 4` forgets that the first layer's bias of 1 is also multiplied by the second layer's weight of 3.",
+      "section": "What a layer does without one"
+    },
+    {
+      "id": "act-3",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What property of ReLU, `max(0, x)`, is what lets a network with ReLU units draw a boundary that is not a straight line?",
+      "options": [
+        "It follows one straight line for negative inputs and a different one for positive inputs",
+        "It squeezes every output into the range 0 to 1, which curves the line the network draws",
+        "It throws away the negative values, which leaves the network fewer numbers to fit",
+        "It adds an extra weight to each neuron, which gives every layer more parameters"
+      ],
+      "answer": 0,
+      "explanation": "ReLU is flat at zero for negative inputs and passes positive inputs unchanged, so it has a bend at zero and is not a single straight line; bends like that are what stop the layers from reducing to one straight-line map. ReLU does not squeeze outputs into 0 to 1 (positive values pass through at full size), and it adds no weights at all.",
+      "section": "ReLU: one bend per unit"
+    },
+    {
+      "id": "act-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "With ReLU on, the figure's accuracy reaches 100% at 4 hidden units and stays there up to 8. A classmate concludes that adding ReLU units always gives a better boundary. Which response fits the page?",
+      "options": [
+        "More units allow more bends, but this small fixed dataset cannot show how many a real task needs or that training will use them",
+        "That holds as long as ReLU is on, because a ReLU unit always contributes a bend however its weights end up after training",
+        "That fails here, because once ReLU is on the number of hidden units no longer changes the accuracy the network reaches",
+        "That fails here, because extra ReLU units cancel each other's bends, so accuracy drops once there are more than 4"
+      ],
+      "answer": 0,
+      "explanation": "Each unit adds a possible bend, which raises what the network can represent, but the figure shows only that a curved boundary is reachable on 140 fixed points, not that more units always help or that gradient descent will find the shape. A ReLU unit whose weighted sum is negative on every point outputs zero everywhere and contributes no bend at all, so a unit being present does not mean it is used.",
+      "section": "ReLU: one bend per unit"
+    },
+    {
+      "id": "act-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "You replace ReLU in the figure's network with a different function applied to each hidden unit. Which replacement would still let the boundary bend around the inner class?",
+      "options": [
+        "`max(0.1x, x)`",
+        "`max(x, x - 1)`",
+        "`x + 1`",
+        "`0.5x`"
+      ],
+      "answer": 0,
+      "explanation": "`max(0.1x, x)` gives `x` for positive inputs and `0.1x` for negative ones, so like ReLU it has a bend at zero. `max(x, x - 1)` looks like ReLU but always picks `x`, so it is a straight line in disguise, and `x + 1` and `0.5x` are straight-line operations too, which leave the whole network a single weighted sum plus a bias.",
+      "section": "ReLU: one bend per unit"
+    }
+  ]
+}

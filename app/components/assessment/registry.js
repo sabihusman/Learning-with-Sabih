@@ -35,6 +35,16 @@ export const ASSESSMENTS = {
   'race-conditions': () => import('../../../content/assessments/race-conditions.json'),
   deadlock: () => import('../../../content/assessments/deadlock.json'),
   'encryption-and-public-keys': () => import('../../../content/assessments/encryption-and-public-keys.json'),
+  'activation-functions': () => import('../../../content/assessments/activation-functions.json'),
+  overfitting: () => import('../../../content/assessments/overfitting.json'),
+  'confusion-matrix': () => import('../../../content/assessments/confusion-matrix.json'),
+  tokenization: () => import('../../../content/assessments/tokenization.json'),
+  'why-models-struggle-with-math': () => import('../../../content/assessments/why-models-struggle-with-math.json'),
+  tensors: () => import('../../../content/assessments/tensors.json'),
+  broadcasting: () => import('../../../content/assessments/broadcasting.json'),
+  attention: () => import('../../../content/assessments/attention.json'),
+  rlhf: () => import('../../../content/assessments/rlhf.json'),
+  quantization: () => import('../../../content/assessments/quantization.json'),
 }
 
 export const hasAssessment = (slug) => Object.prototype.hasOwnProperty.call(ASSESSMENTS, slug)

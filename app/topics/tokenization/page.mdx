@@ -10,13 +10,13 @@ Before a language model can do anything with text, it has to chop the text into 
 
 ## From text to IDs
 
-Each token is mapped to an integer ID. The model never sees letters or words directly. It sees a sequence like `[314, 9271, 18, 502]`, where each number stands for one token. This sets up the next step, embeddings: each token ID becomes a vector, a fixed-length list of numbers the model can compute with.
+Each token is mapped to an integer ID. The model does not receive letters or words as such. It receives a sequence like `[314, 9271, 18, 502]`, where each number stands for one token. The numbers are only labels: two tokens with nearby IDs are not related in meaning. This sets up the next step, embeddings: each token ID becomes a vector, a fixed-length list of numbers the model can compute with.
 
-Real models learn their vocabulary from data, typically tens of thousands of tokens. A common method is byte-pair encoding, which starts from single characters or bytes and repeatedly merges the most frequent adjacent pair into a new token.
+Real models learn their vocabulary from data, typically tens of thousands of tokens. A common method is byte-pair encoding, which starts from single characters or bytes and repeatedly merges the most frequent adjacent pair into a new token. Because merges follow frequency, real pieces often do not line up with prefixes or suffixes; the neat splits in the demo below are hand-made, and a real tokenizer would split a rare word it has never seen into pieces rather than keep it whole.
 
 ## What tokens hide
 
-Tokenization changes what the model can directly see. Since the model operates on tokens, not characters, it can struggle with tasks that need letter-level detail. Spelling a word backwards, counting the letters in a word, or making rhymes can be harder than you expect. If a whole word is swallowed into a single token, the model has no direct view of the letters inside it.
+Tokenization changes what the model can directly see. Since the model operates on tokens, not characters, it can struggle with tasks that need letter-level detail. Spelling a word backwards, counting the letters in a word, or making rhymes can be harder than you expect. If a whole word is swallowed into a single token, its letters are not in the model's input; the model can only know them from what it learned in training, which makes letter-level tasks harder, not impossible.
 
 Real tokenizers vary here. Many split a word like "strawberry" into several pieces, and byte-level tokenizers keep a path back to the letters, which softens the problem without removing it.
 
@@ -28,15 +28,6 @@ Before you type: will a sentence usually have more tokens than words, or fewer?
 
 <TokenizerViz />
 
-## Summary and check
+## Summary
 
-A tokenizer turns text into a sequence of integer IDs, keeping common words whole and splitting rarer ones into subword pieces. The model computes on those IDs, so letters inside a single token are invisible to it. The tokenizer in the figure is a small fixed lookup, not a learned vocabulary.
-
-Check: press Spelling example. How many tokens does "strawberry" become in this tokenizer?
-
-<details>
-<summary>Answer</summary>
-
-One token. The model receives a single ID for the whole word and has no direct view of the three r's inside it.
-
-</details>
+A tokenizer turns text into a sequence of integer IDs, keeping common words whole and splitting rarer ones into subword pieces. The model computes on the vectors those IDs are turned into, so letters inside a single token are not directly in its input. The tokenizer in the figure is a small fixed lookup, not a learned vocabulary: it splits only words with a known prefix or suffix, gives other unknown words a single fallback ID, and ignores case.

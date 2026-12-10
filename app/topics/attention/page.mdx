@@ -11,9 +11,12 @@ To understand a sentence, a model has to work out how the words relate. Read
 the sentence "the animal didn't cross the street because it was tired." What does
 "it" refer to? Almost certainly the animal, not the street, because streets do
 not get tired. You resolved that by letting "it" look back at the other words and
-deciding which one matters. Attention is the mechanism that does the same job in
-a transformer, the neural network architecture that large language models are
-built on. It was introduced in "Attention Is All You Need" (Vaswani et al., 2017).
+deciding which one matters. Attention gives a transformer, the neural network
+architecture that large language models are built on, a way to do something
+similar: each word's new representation becomes a weighted mix of information from
+the other words. The transformer and its scaled dot-product attention were
+introduced in "Attention Is All You Need" (Vaswani et al., 2017), building on
+earlier attention for translation (Bahdanau et al., 2015).
 
 ## Every word looks at every other word
 
@@ -22,9 +25,12 @@ weight should each word in the sentence get? The answer is a set of weights, one
 word. A high weight means the other word contributes a lot to this word's new
 representation; a low weight means it contributes little.
 
-Every word does this for every other word in a single step. Distance does not
-matter, so "it" can link to "animal" across the intervening words. Only the match
-between the words decides the weight.
+Every word does this for every other word in a single step. Nothing in the score
+itself depends on distance, so "it" can link to "animal" across the intervening
+words. In a real transformer each word's vectors also carry its position (see
+Positional encoding), so position can still shape the match; the figure leaves
+that out. This is self-attention as an encoder uses it; a decoder that generates
+text lets each word look only at the words before it (see Encoders and decoders).
 
 ## Query, key, and softmax
 
@@ -41,8 +47,9 @@ Raw scores are not weights yet. First, each score is divided by the square root 
 d, the length of the vectors. This scaling keeps the scores from growing large,
 which would make the next step too extreme. Then softmax, a function that turns a
 list of scores into positive weights that add up to 1, converts each word's row of
-scaled scores into weights. Softmax also widens the gaps: a slightly higher score
-becomes a clearly higher weight, so the strongest match stands out.
+scaled scores into weights. Softmax also exponentiates the scores, so a clear lead
+in score becomes a much larger lead in weight while a small gap stays small, and the
+strongest match stands out.
 
 ```
 weight = softmax(query · key / √d)
@@ -63,7 +70,9 @@ word's row at once.
 With "it" selected, most of its weight lands on "animal" (0.41). The next largest
 weight in the lab row is 0.08, on "it" itself. The top-links readout skips a word's
 weight on itself, so it lists "the" at 0.07 next. The link from "it" to "animal"
-comes from the arithmetic on the vectors; no rule placed it there.
+comes from the arithmetic on the vectors; no rule placed it there. A weight is a
+share in a blend, not an explanation: a high weight does not by itself show that
+the word caused the model's output.
 
 Raising one word's score raises its weight and lowers every other weight in the row,
 because softmax always divides by the row's total. Without the scaling, the weights
@@ -98,26 +107,16 @@ scaling and softmax, then blend the values into one output vector.
 
 ## Why it matters
 
-Before attention, language models typically read text one word at a time and
+Before transformers, language models typically read text one word at a time and
 passed information forward step by step, so early words had to survive many steps
 to influence later ones. Attention gives any word a direct path to any other word,
 however far apart. That direct path is what lets transformers relate words across
 long passages.
 
-## Summary and check
+## Summary
 
 Attention scores every pair of words by a query-key dot product, divides by the
 square root of the vector length, and applies softmax so each word's weights are
 positive and sum to 1. Each word's output is the weighted sum of the values. The
 vectors in both figures are hand-set, so the figures show the mechanism, not what
 a trained model attends to.
-
-Check: in the Softmax Lab with "it" selected, what weight does "animal" get with
-scaling on, and what does it become with scaling off?
-
-<details>
-<summary>Answer</summary>
-
-0.41 with scaling on. With scaling off the row sharpens and "animal" rises to 0.91.
-
-</details>

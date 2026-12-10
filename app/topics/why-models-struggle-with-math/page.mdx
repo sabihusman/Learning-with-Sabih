@@ -20,7 +20,7 @@ Tokenization adds friction. Because numbers and words are chopped into tokens, t
 
 ## When it looks right
 
-Models can still answer many math questions correctly, because common problems appeared often in training, so the most likely next tokens match the correct answer. Errors become more likely with larger numbers, unusual examples, or problems unlike the training data. How often a given model errs depends on the model and the problem; this page does not measure any real model.
+Models can still answer many math questions correctly. Common problems appeared often in training, and larger models also pick up general patterns of arithmetic that carry over to problems they have not seen, so the most likely next tokens often match the correct answer. Errors become more likely with larger numbers, unusual examples, or problems unlike the training data. How often a given model errs depends on the model and the problem; this page does not measure any real model.
 
 ## Writing the steps out
 
@@ -34,15 +34,6 @@ Before you step through it: with the default operands, 27 and 14, will the model
 
 <ModelsAndMathViz />
 
-## Summary and check
+## Summary
 
-The calculator side runs an algorithm and is correct for any operands. The model side predicts the answer's tokens directly, without written steps, so its answer is only as good as its probabilities. In the figure, those probabilities blur more for later digits and larger answers, so big products go wrong first.
-
-Check: press count "s" and step to the end. Which answer does the model side pick, with what probability, and what is the true count?
-
-<details>
-<summary>Answer</summary>
-
-The model picks 3, its most likely candidate at 52%. The calculator side finds 4 s's in "mississippi".
-
-</details>
+The calculator side runs an algorithm and is correct for any operands in its range. The model side predicts the answer's tokens directly, without written steps, so its answer is only as good as its probabilities. In the figure, those probabilities blur more for later digits and larger answers, so big products go wrong first.

@@ -13,15 +13,15 @@ A base language model can produce fluent text, but fluency alone does not make i
 
 That further training is called fine-tuning: taking a model already trained on a large, general corpus and training it a little more on a smaller, specialized dataset. It shifts the model's behavior toward a particular style, domain, or set of preferences without starting over. It needs far less data and compute than training from the beginning, because the base model already knows grammar and many facts.
 
-Following instructions is not part of that base training. It is taught first by supervised fine-tuning (SFT): training on example instructions paired with good answers written by people. The usual pipeline for an assistant is SFT, then a reward model trained on human comparisons, then reinforcement learning against that reward model, starting from the SFT model rather than the raw base model.
+Following instructions is not part of that base training. It is taught first by supervised fine-tuning (SFT): training on example instructions paired with good answers written by people. The usual pipeline for an assistant is SFT, then a reward model trained on human comparisons, then reinforcement learning against that reward model, starting from the SFT model rather than the raw base model. This is the classic recipe (Ouyang et al. 2022). Many recent models instead use preference-optimization methods such as DPO, which train on the comparisons directly, without a separate reward model or a reinforcement learning loop.
 
 ## The RLHF loop
 
 RLHF, reinforcement learning from human feedback, is that last stage. Given a prompt, the model generates several candidate responses. People compare them and choose which is better. Those comparisons become training data that pushes the model toward responses people prefer.
 
-The comparisons have to become something a model can optimize. First, they train a separate reward model: it takes a prompt and a response and outputs a score predicting how a person would rank it. Then the language model is fine-tuned to produce responses that score well under that reward model. The reward model stands in for people during training, so no one has to judge every new output.
+In RLHF, the comparisons are turned into something a model can optimize. First, they train a separate reward model: it takes a prompt and a response and outputs a score predicting how a person would rank it. Then the language model is fine-tuned with reinforcement learning (PPO in the original recipes) to produce responses that score well under that reward model. The reward model stands in for people during training, so no one has to judge every new output.
 
-Over many rounds, the model produces more of the traits that win comparisons, like clearer, more on-topic, and more careful answers. It produces less of the traits that lose, like evasive, unsafe, or misleading ones.
+Over many training steps, the model produces more of whatever won the comparisons. When people favor clearer, more on-topic, and more careful answers, those traits grow, and evasive, unsafe, or misleading ones shrink. The reward model is only a learned stand-in for people, though, so optimizing hard against it can also amplify its mistakes, such as a taste for longer answers. The classic recipe therefore penalizes the model for drifting too far from the SFT model during this stage.
 
 Before you start picking: if you always choose the same kind of response, what should happen to the candidates you are offered?
 
@@ -37,15 +37,6 @@ The figure below uses AcmeCloud, a made-up cloud product, as the domain. Before 
 
 <FineTuningViz />
 
-## Summary and check
+## Summary
 
 Fine-tuning trains an existing model further on a small, specialized dataset. SFT teaches instruction following from written examples, and RLHF then trains a reward model on human comparisons and fine-tunes the language model to score well under it. Both figures are hand-built stand-ins that show the direction of these changes, not a real training run.
-
-Check: in the RLHF figure, pick the response tagged "mostly concise" in each of the first five rounds. What does the leaning toward readout show, and which meters end below zero?
-
-<details>
-<summary>Answer</summary>
-
-It shows Concise, with a weight of 0.77. The other three traits, Helpful, Honest, and Enthusiastic, all end below zero.
-
-</details>

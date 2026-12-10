@@ -25,11 +25,13 @@ Precision asks: when the filter says "spam," how often is it right? Precision = 
 
 Recall asks: out of all the spam that exists, how much did the filter catch? Recall = TP / (TP + FN). High recall means little spam slips through.
 
+Recall depends only on the spam itself, but precision also depends on how common spam is: run the same filter on a mailbox with less spam and its false alarms make up a larger share of what it flags, so precision falls while recall holds. Neither measure uses the true negatives, the wanted emails correctly left alone, so neither says how well the filter treats wanted mail overall, and neither compares the filter with guessing. When the filter flags nothing at all, precision has nothing to divide by, which is why the figure shows it as n/a.
+
 ## The threshold trade-off
 
-Most filters output a score for each email, a number from 0 to 1 that estimates how likely it is to be spam. You pick a threshold, and every email scoring at or above it is marked spam. Raise the threshold and you flag fewer emails. False positives drop, so precision tends to rise, though not at every step. False negatives climb, so recall falls, and recall never rises as the threshold goes up. Lower the threshold and the reverse happens.
+Most filters output a score for each email, a number from 0 to 1, where higher means the filter is more confident the email is spam. You pick a threshold, and every email scoring at or above it is marked spam. Raise the threshold and you flag fewer emails. False positives drop, so precision tends to rise, though not at every step. False negatives climb, so recall falls, and recall never rises as the threshold goes up. Lower the threshold and the reverse happens.
 
-There is no setting that makes both perfect when spam and wanted mail overlap in score. Choosing the threshold means choosing which mistake you can live with. A spam filter would rather let some spam through than bury your wanted mail. A cancer screen makes the opposite choice: catch every true case, even at the cost of false alarms.
+There is no setting that makes both perfect when spam and wanted mail overlap in score. Choosing the threshold means choosing which mistake you can live with. For a spam filter, losing a wanted email usually costs more than seeing some spam, so it leans toward precision. A cancer screen usually weighs the costs the other way and leans toward recall, accepting more false alarms to miss fewer cases. Those are judgments about the cost of each mistake and how common each class is; the matrix itself only counts the outcomes.
 
 Before you drag it: as the threshold moves right, which cell of the matrix grows, and which measure does it pull down?
 
@@ -37,15 +39,6 @@ Before you drag it: as the threshold moves right, which cell of the matrix grows
 
 <ConfusionMatrixViz />
 
-## Summary and check
+## Summary
 
-A confusion matrix sorts every prediction into true or false positives and negatives. Precision and recall are ratios of those counts, and moving the threshold trades one against the other. The dataset is small and synthetic, so the exact values matter less than the direction of the trade.
-
-Check: at the starting threshold of 0.50, how many spam emails slip through, and what is the recall?
-
-<details>
-<summary>Answer</summary>
-
-8 spam emails are false negatives, so recall is 16 / (16 + 8) = 0.667.
-
-</details>
+A confusion matrix sorts every prediction into true or false positives and negatives. Precision and recall are ratios of those counts, and moving the threshold generally trades one against the other. The dataset is small and synthetic, so the exact values matter less than the direction of the trade.

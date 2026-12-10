@@ -10,7 +10,7 @@ A trained model is a large pile of numbers. Each weight is stored at some precis
 
 ## Snapping weights to a grid
 
-Weights are usually trained in floating point, for example FP16, a 16-bit floating-point format. Quantizing to INT8 stores each weight as an 8-bit integer instead; INT4 uses 4 bits, and so on. Each integer stands for one line on an evenly spaced grid, and each weight snaps to the nearest line. The distance it moves is the rounding error you are trading away.
+Weights are usually trained in floating point, for example BF16 or FP16, 16-bit floating-point formats. Quantizing to INT8 stores each weight as an 8-bit integer instead; INT4 uses 4 bits, and so on. Each integer stands for one line on an evenly spaced grid, and each weight snaps to the nearest line. The distance it moves is the rounding error you are trading away.
 
 The scheme here is symmetric: the grid is centered on an exact zero and spreads evenly in both directions. For b bits, the grid spacing, called the scale, is set so the largest weight lands on the outermost line:
 
@@ -21,7 +21,7 @@ q     = round(w / scale), clamped to [-qmax, +qmax]
 w'    = q * scale
 ```
 
-Keeping zero exact costs one level, so b bits give 2^b - 1 usable levels rather than 2^b. At two bits that leaves three: negative, zero, positive.
+Making the grid symmetric around an exact zero costs one level, so in this scheme b bits give 2^b - 1 levels rather than 2^b. At two bits that leaves three: negative, zero, positive. Many real formats use all 2^b codes instead, either with a lopsided range such as -128 to 127 or with an affine scheme that shifts the grid by a zero point.
 
 Before you change the bit width: how many levels does INT4 have, and what happens to the grid when one weight is far larger than the rest?
 
@@ -29,25 +29,18 @@ Before you change the bit width: how many levels does INT4 have, and what happen
 
 ## Where it breaks
 
-With the outlier on, one weight sits far out past the others, and the scale has to stretch to reach it. Every ordinary weight now lands on a much coarser grid, and the error climbs sharply. Nothing about those weights changed; the shared scale did.
+With the outlier on, one weight sits far out past the others, and because this scheme sets the scale from the largest weight, the scale stretches to reach it. (Clipping the outlier instead is a common alternative.) Every ordinary weight now lands on a much coarser grid, and the error climbs sharply. Nothing about those weights changed; the shared scale did.
 
-This is why outliers matter more in quantization than their count suggests. A single value can degrade every value that shares its scale.
+This is why outliers matter more in quantization than their count suggests. A single value can degrade every value that shares its scale. In large language models the most damaging outliers often sit in the activations, a few feature dimensions with very large values, and other fixes exist alongside smaller groups, such as keeping those dimensions at higher precision (LLM.int8()).
 
 ## Splitting the scale
 
 Per-group quantization cuts the weights into four blocks and gives each block its own scale. The three blocks without the outlier get the same grids they would have with no outlier at all, and only the block containing it stays coarse. Grouping does not remove the damage; it contains it to one block.
 
-Grouping also costs storage. Each block stores its own scale alongside it, so the bytes per weight sit above the number the bit width suggests. The size readout applies that format to a 7B model, one with 7 billion weights.
+Grouping also costs storage. Each block stores its own scale alongside it, so the bytes per weight sit above the number the bit width suggests. The size readout applies that format to a 7B model, one with 7 billion weights. The figure's groups hold about 30 weights each, small enough to see; real formats often use 64 or 128, which spreads each scale over more weights and shrinks the overhead.
 
-## Summary and check
+This figure rounds each weight independently. Methods such as GPTQ quantize weights one at a time and adjust the remaining ones to compensate, so at 3 or 4 bits they lose much less than plain rounding suggests.
+
+## Summary
 
 Quantization stores each weight as a small integer times a shared scale, set by the largest weight in the tensor or group. Fewer bits mean a coarser grid and larger rounding error, and one outlier coarsens the grid for every weight that shares its scale. Per-group scales contain that damage at the cost of storing more scales.
-
-Check: at INT4 with the outlier on, what is the mean error per-tensor, and what does it become when you switch to per-group?
-
-<details>
-<summary>Answer</summary>
-
-Per-tensor the mean error is 0.0913; per-group it drops to 0.0397. The bytes per weight rise from 0.5000 to 0.5661 to pay for the extra FP16 scales.
-
-</details>
