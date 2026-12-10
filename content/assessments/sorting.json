@@ -1,0 +1,81 @@
+{
+  "topic": "sorting",
+  "version": 1,
+  "questions": [
+    {
+      "id": "srt-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, you switch the input to already sorted and run each sort to the end. Which run makes the most comparisons?",
+      "options": [
+        "Quicksort with the last-element pivot",
+        "Quicksort with the middle-element pivot",
+        "Merge sort",
+        "Bubble sort"
+      ],
+      "answer": 0,
+      "explanation": "Each last-element pivot is the largest item in its range, so the comparisons add up to 13 + 12 + ... + 1 = 91, against 31 with the middle-element pivot. Bubble sort, the slowest on the shuffled bars, stops after one pass with no swaps (13 comparisons), and merge sort makes 54 moves but only 29 comparisons.",
+      "section": "Quicksort's worst case"
+    },
+    {
+      "id": "srt-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "On already sorted input, insertion sort makes 0 moves, while merge sort makes 54. What explains the gap?",
+      "options": [
+        "Insertion sort moves an item only past a larger one; every merge writes its whole range back",
+        "Insertion sort first checks whether the list is sorted; merge sort skips that check and sorts anyway",
+        "Insertion sort works in place, and a sort that works in place never moves items already in order",
+        "Merge sort makes more comparisons than insertion sort, and each of its comparisons forces one move"
+      ],
+      "answer": 0,
+      "explanation": "On sorted input each new item is compared once with its left neighbor, finds nothing larger, and stays put, while merge sort copies every range to its buffer and writes all of it back whatever the order. Insertion sort has no separate check for sorted input: its 13 comparisons are the ordinary one per item that finds nothing to shift.",
+      "section": "What merge sort pays for"
+    },
+    {
+      "id": "srt-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says Lomuto quicksort uses no extra memory that grows with the list, since it sorts in place with no buffer. Which statement about its extra memory matches the page?",
+      "options": [
+        "Its call stack is extra memory, and on sorted input with the last-element pivot it reaches 14 calls",
+        "Like bubble sort, it needs one temporary item for its swaps and no memory beyond that",
+        "Its stack stays about log n deep on every input, because each call splits its range into two sides",
+        "It copies each partition out to a buffer, which peaks at the whole array as merge sort's buffer does"
+      ],
+      "answer": 0,
+      "explanation": "Each call waits on the call stack until both of its sides are sorted, so on sorted input with the last-element pivot the stack peaks at 14 calls, memory in proportion to the list. The stack stays shallow only when pivots split ranges near the middle; a split that leaves one side empty still counts as a split.",
+      "section": "Quicksort's worst case"
+    },
+    {
+      "id": "srt-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "On the duplicates input, Lomuto quicksort reverses some pairs of equal keys, while bubble sort reverses none. What makes the difference?",
+      "options": [
+        "Its partition swaps items across long distances, so an item can jump past its equal twin",
+        "It is recursive, and splitting a list into parts loses the original order of equal keys",
+        "Its ties always go to the high side, so it reverses every pair of equal keys it meets",
+        "It skips comparisons the slower sorts make, so some equal keys are never checked at all"
+      ],
+      "answer": 0,
+      "explanation": "Lomuto partitioning swaps the scanned item into the low side, which can carry it past an equal key in between, while bubble sort only swaps neighbors that are strictly out of order. Recursion is not the cause, since merge sort also splits and recurses yet keeps every a before its b, and with the last-element pivot the 4 and 7 pairs keep their order, so not every pair reverses.",
+      "section": "Which sorts keep equal keys in order"
+    },
+    {
+      "id": "srt-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "Suppose merge sort's tie rule were changed from `left <= right` to `left < right`, so a tie takes from the right half. What would the duplicates input end as?",
+      "options": [
+        "Sorted by value, with every b before its a",
+        "Sorted by value, with every a before its b",
+        "Sorted by value, with only some pairs reversed",
+        "Out of order, because ties are now mishandled"
+      ],
+      "answer": 0,
+      "explanation": "Every pair of equal keys is split across two halves at some merge, with the earlier copy in the left half, so taking from the right on a tie puts b first, and later merges keep the order within each half: all seven pairs reverse. The tie rule only decides which equal item goes first, so the values still end sorted, and the reversal is systematic rather than scattered as in quicksort.",
+      "section": "Which sorts keep equal keys in order"
+    }
+  ]
+}

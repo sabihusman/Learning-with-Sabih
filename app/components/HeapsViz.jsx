@@ -303,9 +303,9 @@ export default function HeapsViz() {
                 <tr key={r.n}>
                   <td>{r.n}</td>
                   <td>{r.heapify}</td>
-                  <td>{(r.heapify / r.n).toFixed(2)}</td>
+                  <td>{(r.heapify / r.n).toFixed(3)}</td>
                   <td>{r.insert}</td>
-                  <td>{(r.insert / r.n).toFixed(2)}</td>
+                  <td>{(r.insert / r.n).toFixed(3)}</td>
                 </tr>
               ))}
             </tbody>

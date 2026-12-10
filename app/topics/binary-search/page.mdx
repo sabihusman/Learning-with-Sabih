@@ -6,7 +6,7 @@ export const metadata = {
 
 # Binary search
 
-Binary search works when the collection is sorted. That one requirement matters. The values have to be in order, like names alphabetically or numbers from smallest to largest. The ordering is what lets the algorithm rule out large chunks at once instead of checking items one by one.
+Binary search needs two things. The collection must be sorted, and the search must be able to jump straight to the middle item in one step. That is why it runs on arrays: on a linked list, reaching the middle means walking there one item at a time, and the advantage is gone. The values have to be in order, like names alphabetically or numbers from smallest to largest. The ordering is what lets the algorithm rule out large chunks at once instead of checking items one by one.
 
 ## Halving the range
 
@@ -14,7 +14,7 @@ The core move is simple: check the middle item. If the middle item is the target
 
 ## Why halving is fast
 
-Halving again and again makes the work grow very slowly as the data grows. Doubling the amount of data adds only one more comparison. This is logarithmic growth, the O(log n) lane in the Big-O figure. The number of comparisons grows with log2(n), the number of times n items can be halved before one is left.
+Halving again and again makes the work grow very slowly as the data grows. Doubling the amount of data adds exactly one comparison to the worst case. This is logarithmic growth, the O(log n) lane in the Big-O figure. The number of comparisons grows with log2(n), the number of times n items can be halved before none are left.
 
 Compare that with a linear scan, which checks items from the start one after another. A bigger collection means more items to check. If the data is unsorted, you are usually stuck with that kind of scan, because there is no order you can use to skip ahead safely.
 
@@ -28,15 +28,6 @@ The list in the figure holds 15 sorted values. Before you step through it, predi
 
 <BinarySearchViz />
 
-## Summary and check
+## Summary
 
-Binary search compares the target with the middle of the remaining range and discards the half that cannot contain it. The number of comparisons grows with log2(n), so doubling the data adds one comparison. It only works on sorted data, and sorting has its own cost.
-
-Check: search for the missing value 50. How many comparisons does binary search make before it reports that 50 is not in the list, and what does the linear-scan readout show?
-
-<details>
-<summary>Answer</summary>
-
-Binary search makes 4 comparisons; the linear scan would check all 15 values. Four is also the most any search in this list needs, because 15 values can be halved only four times before none are left.
-
-</details>
+Binary search compares the target with the middle of the remaining range and discards the half that cannot contain it. The number of comparisons grows with log2(n), so doubling the data adds one comparison to the worst case. It only works on sorted data, and sorting has its own cost.

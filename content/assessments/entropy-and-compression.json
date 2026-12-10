@@ -1,0 +1,81 @@
+{
+  "topic": "entropy-and-compression",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ent-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "The figure starts at A 40%, B 30%, C 20%, D 10%. Before you build the tree, predict which symbols end up with the longest codes, and how long those codes are.",
+      "options": [
+        "C and D, 3 bits each, with A at 1 bit and B at 2",
+        "D alone, 4 bits, one more bit for each rarer symbol",
+        "B, C and D, 2 bits each, with A alone at 1 bit",
+        "All four, 2 bits each, the same as a fixed code"
+      ],
+      "answer": 0,
+      "explanation": "D and C are the two lightest trees, so the first merge joins them, and they share the deepest level of the finished tree: A is `0`, B is `10`, and D and C are `110` and `111`. Each merge adds one level for everything beneath it, not one bit per symbol in rank order, so D and C tie at 3 bits rather than D reaching 4.",
+      "section": "Building a Huffman code"
+    },
+    {
+      "id": "ent-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "At the default probabilities the entropy is 1.846 bits per symbol, but the Huffman average is 1.900. Where does the gap of 0.054 bits come from?",
+      "options": [
+        "The ideal lengths, such as 1.32 bits for A, are not whole numbers, but each code uses whole bits",
+        "Merging the two lightest trees is greedy, and it misses a tree that would average 1.846 bits",
+        "B ties with the merged 30% node, and breaking that tie gives one symbol a longer code than needed",
+        "The 20-symbol message is too short for the symbol counts to match the probabilities exactly"
+      ],
+      "answer": 0,
+      "explanation": "A symbol of probability p ideally takes −log2(p) bits, and for A that is about 1.32, but a codeword has a whole number of bits, so every length rounds and the average lands above the entropy. Both readouts are computed from the probabilities, not from the message, and the tie only decides which child goes left, which never changes the code lengths.",
+      "section": "Why the gap appears"
+    },
+    {
+      "id": "ent-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "For the default probabilities, a classmate proposes the code A `0`, B `1`, C `10`, D `11`. It averages 1.3 bits per symbol, below both Huffman's 1.900 and the entropy of 1.846. What is wrong with it?",
+      "options": [
+        "Some codewords begin others, so a string such as `10` could be C, or B followed by A",
+        "Nothing is wrong: it is a shorter code, which shows Huffman is not optimal for these values",
+        "Nothing is wrong: entropy is a floor only for Huffman codes, and this code is not one",
+        "Its average is miscounted: C and D take 2 bits each, which lifts it above 1.900"
+      ],
+      "answer": 0,
+      "explanation": "B's codeword `1` is the beginning of C's `10` and D's `11`, so without separators the decoder cannot tell where one symbol ends, and the floor of 1.846 applies to every prefix-free code, not only Huffman's. The average really is 1.3 bits (0.4 + 0.3 + 0.4 + 0.2); it is short precisely because it gives up being decodable.",
+      "section": "Decoding without separators"
+    },
+    {
+      "id": "ent-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "A compressor for English text averages fewer bits per letter than the entropy computed from single-letter frequencies, and it restores the text exactly. How does that fit with Shannon's bound?",
+      "options": [
+        "Letters predict the letters that follow, so its limit is the conditional entropy, which is lower",
+        "It cannot fit: a code that beats the entropy must be discarding some of the text it stores",
+        "The letter frequencies must be wrong, since a correctly measured entropy is never beaten",
+        "Rounding each code to whole bits sometimes lands below the ideal length and saves bits"
+      ],
+      "answer": 0,
+      "explanation": "The single-letter entropy is the floor only for letters coded independently of each other; when earlier letters make the next one more predictable, the limit is the conditional entropy, which is lower for a correlated source like English. Whole-bit rounding never helps on average: it is what puts a per-symbol code above the entropy, not below it.",
+      "section": "What the bound covers"
+    },
+    {
+      "id": "ent-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A source emits X with probability 0.9 and Y with probability 0.1, each symbol independent of the ones before it. Its entropy is about 0.47 bits per symbol. What does a per-symbol Huffman code average here, and can a compressor do better?",
+      "options": [
+        "1 bit per symbol; coding blocks of symbols together can bring the cost toward 0.47",
+        "About 0.47 bits per symbol, since Huffman gives the common X a code under one bit",
+        "1 bit per symbol, and nothing does better, since no code can beat Huffman's average",
+        "1 bit per symbol; using context from earlier symbols can bring the cost well below 0.47"
+      ],
+      "answer": 0,
+      "explanation": "With two symbols Huffman makes one merge, so each gets a 1-bit code, and no code can use less than a whole bit per symbol; coding long blocks together averages out the fractional bits and lets the cost per symbol approach the entropy. Huffman is optimal only among prefix-free codes that give each symbol its own bit string, and context cannot help here because independent symbols do not predict each other.",
+      "section": "What the bound covers"
+    }
+  ]
+}

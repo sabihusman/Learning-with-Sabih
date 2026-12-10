@@ -10,6 +10,13 @@ export const ASSESSMENTS = {
   joins: () => import('../../../content/assessments/joins.json'),
   'cap-theorem': () => import('../../../content/assessments/cap-theorem.json'),
   encapsulation: () => import('../../../content/assessments/encapsulation.json'),
+  'binary-search': () => import('../../../content/assessments/binary-search.json'),
+  recursion: () => import('../../../content/assessments/recursion.json'),
+  sorting: () => import('../../../content/assessments/sorting.json'),
+  'graph-traversal': () => import('../../../content/assessments/graph-traversal.json'),
+  'heaps-and-priority-queues': () => import('../../../content/assessments/heaps-and-priority-queues.json'),
+  dijkstra: () => import('../../../content/assessments/dijkstra.json'),
+  'entropy-and-compression': () => import('../../../content/assessments/entropy-and-compression.json'),
 }
 
 export const hasAssessment = (slug) => Object.prototype.hasOwnProperty.call(ASSESSMENTS, slug)

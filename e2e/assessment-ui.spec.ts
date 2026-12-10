@@ -10,7 +10,12 @@ type Q = { id: string; answer: number; options: string[]; section: string; promp
 const questions = (slug: string): Q[] =>
   JSON.parse(readFileSync(join(process.cwd(), 'content', 'assessments', `${slug}.json`), 'utf8')).questions
 
-const PILOT = ['gradient-descent', 'hash-tables', 'joins', 'cap-theorem', 'encapsulation']
+// every topic the registry lists (so each chapter rollout is checked automatically)
+const LIVE = [
+  ...readFileSync(join(process.cwd(), 'app', 'components', 'assessment', 'registry.js'), 'utf8').matchAll(
+    /^\s*'?([a-z0-9-]+)'?\s*:\s*\(\)\s*=>\s*import\(/gm,
+  ),
+].map((m) => m[1])
 
 async function open(page: Page, slug: string) {
   await page.goto(`/topics/${slug}/`)
@@ -37,8 +42,9 @@ async function answerAll(page: Page, qs: Q[], pick: (q: Q) => number) {
 }
 
 test.describe('assessment button placement', () => {
-  test('the five pilot topics have the button; others do not and keep their static check', async ({ page }) => {
-    for (const slug of PILOT) {
+  test('every registered topic has the button and no static check; others keep theirs', async ({ page }) => {
+    expect(LIVE.length).toBeGreaterThanOrEqual(5)
+    for (const slug of LIVE) {
       await page.goto(`/topics/${slug}/`)
       await expect(page.getByTestId('assessment-button')).toBeVisible()
       await expect(page.locator('article')).not.toContainText('Check:')

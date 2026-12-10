@@ -6,7 +6,7 @@ export const metadata = {
 
 # Recursion and the call stack
 
-Recursion is when a function solves a problem by calling itself on a smaller version of the same problem. It keeps doing that until it reaches a case small enough to solve directly. That stopping point is called the base case. Without a base case, the function would keep calling itself forever.
+Recursion is when a function solves a problem by calling itself on a smaller version of the same problem. It keeps doing that until it reaches a case small enough to solve directly. That stopping point is called the base case. Without a base case, the function would keep calling itself until the call stack runs out of space and the program fails with a stack overflow.
 
 ## The call stack
 
@@ -18,7 +18,9 @@ Towers of Hanoi is a classic recursion example. The goal is to move a tower of d
 
 ## What recursion costs
 
-The stack matters because every unfinished call takes space. Deeper recursion means a taller stack, and that memory is not free. For small problems this is fine, but very deep recursion can use a lot of memory. The work can also grow quickly as the problem gets bigger.
+The stack matters because every unfinished call takes space. Deeper recursion means a taller stack, and that memory is not free. For small problems this is fine, but very deep recursion can use a lot of memory. Some languages can reuse a frame when the recursive call is the very last thing a function does, called tail-call optimization; most JavaScript engines do not, and the figure counts every frame.
+
+Memory and time grow separately. The stack's depth sets the memory, and the total number of calls sets the time. For Towers of Hanoi with n disks the depth is only n, while the solve makes `2^n − 1` calls, one per move.
 
 ## Watching the stack grow
 
@@ -26,15 +28,6 @@ Before you change the disk count, predict how the total number of moves changes 
 
 <RecursionViz />
 
-## Summary and check
+## Summary
 
-A recursive function calls itself on a smaller problem until it reaches a base case, and the call stack holds every call that has not finished yet. For Towers of Hanoi with n disks, the stack never gets deeper than n, and the solve takes exactly `2^n − 1` moves. Each added disk doubles the work, plus one move.
-
-Check: set the disk count to 5 and run the solve. How many moves does it take, and what is the largest stack depth you see?
-
-<details>
-<summary>Answer</summary>
-
-It takes 31 moves, which is `2^5 − 1`. The deepest the stack gets is 5, the disk count.
-
-</details>
+A recursive function calls itself on a smaller problem until it reaches a base case, and the call stack holds every call that has not finished yet. For Towers of Hanoi with n disks, the stack never gets deeper than n, and the solve takes exactly `2^n − 1` moves, the fewest any strategy can manage. Each added disk doubles the work, plus one move.

@@ -6,39 +6,11 @@ import { usePacedInterval } from './usePacedInterval'
 import { INK, FADE, ACCENT, OK, AMBER, AMBER_BG, LINE, PANEL } from './vizPalette'
 import shared from './vizShared.module.css'
 import styles from './GraphTraversalViz.module.css'
-import { NODES, EDGES, nodePos, buildAdjacency, GRAPH_VIEWBOX } from './graphData'
+import { NODES, EDGES, nodePos, GRAPH_VIEWBOX } from './graphData'
+import { buildTrace } from './graphTraversalData'
 
 const PLAY_MS = 700
-const ADJ = buildAdjacency()
 
-// Real, deterministic BFS/DFS over the shared graph. Both use the SAME loop. The
-// algorithmic difference is the frontier data structure: BFS dequeues the front (FIFO
-// queue), DFS pops the top (LIFO stack). DFS additionally scans each node's neighbours in
-// reverse, which is presentational, not algorithmic: under LIFO, reversing the push order
-// makes nodes come OFF the frontier alphabetically, so DFS descends into a node's first
-// neighbour rather than its last. Neighbours come from buildAdjacency() in fixed
-// alphabetical order and each node is discovered once, so every run is reproducible.
-// Returns one frame per step: frame 0 has just the start in the frontier; frame k is the
-// state after k visits.
-function buildTrace(algo, start) {
-  const discovered = new Set([start])
-  const frontier = [start]
-  const order = new Map()
-  const frames = [{ order: new Map(), current: null, frontier: [...frontier] }]
-  while (frontier.length) {
-    const node = algo === 'bfs' ? frontier.shift() : frontier.pop()
-    order.set(node, order.size + 1)
-    const neighbours = algo === 'bfs' ? ADJ[node] : [...ADJ[node]].reverse()
-    for (const nb of neighbours) {
-      if (!discovered.has(nb)) {
-        discovered.add(nb)
-        frontier.push(nb)
-      }
-    }
-    frames.push({ order: new Map(order), current: node, frontier: [...frontier] })
-  }
-  return frames
-}
 
 // ── static code panel ───────────────────────────────────────────────────────────────
 // A written-out version of the loop above. Its ONLY input is `algo`: it never reads
@@ -52,19 +24,18 @@ function codeListing(algo) {
   const bfs = algo === 'bfs'
   return [
     { text: 'const frontier = [start]' },
-    { text: 'const discovered = new Set([start])' },
+    { text: 'const visited = new Set()' },
     { text: '' },
     { text: 'while (frontier.length) {' },
     { text: bfs ? '  const node = frontier.shift()' : '  const node = frontier.pop()', mark: 'primary' },
+    { text: '  if (visited.has(node)) continue' },
+    { text: '  visited.add(node)' },
     { text: '  visit(node)' },
     {
       text: bfs ? '  for (const nb of neighbours(node)) {' : '  for (const nb of [...neighbours(node)].reverse()) {',
       mark: 'secondary',
     },
-    { text: '    if (!discovered.has(nb)) {' },
-    { text: '      discovered.add(nb)' },
-    { text: '      frontier.push(nb)' },
-    { text: '    }' },
+    { text: '    if (!visited.has(nb)) frontier.push(nb)' },
     { text: '  }' },
     { text: '}' },
   ]
@@ -81,7 +52,7 @@ export default function GraphTraversalViz() {
   const [playing, setPlaying] = useState(false)
 
   const frames = useMemo(() => buildTrace(algo, start), [algo, start])
-  const total = frames.length - 1 // number of visits
+  const total = frames.length - 1 // steps: every node taken off the frontier, visited or skipped
   const f = frames[step]
   const done = step >= total
   const isPlaying = playing && !done
@@ -128,14 +99,14 @@ export default function GraphTraversalViz() {
 
   const readouts = [
     { label: 'algorithm', value: algo === 'bfs' ? 'BFS (queue)' : 'DFS (stack)' },
-    { label: 'step', value: `${visitedCount} / ${total}` },
+    { label: 'step', value: `${step} / ${total}` },
+    { label: 'visited', value: `${visitedCount} / ${NODES.length}` },
     { label: 'frontier', value: frontier.length },
   ]
 
-  const status =
-    visitedCount === 0
-      ? `Start at ${start}. Step to run ${algo === 'bfs' ? 'breadth-first' : 'depth-first'} search.`
-      : `Visited: ${sequence.join(', ')}${done ? ' (done)' : ''}`
+  let status = `Visited: ${sequence.join(', ')}${done ? ' (done)' : ''}`
+  if (step === 0) status = `Start at ${start}. Step to run ${algo === 'bfs' ? 'breadth-first' : 'depth-first'} search.`
+  else if (f.skipped) status = `${f.skipped} came off the frontier again but is already visited, so this copy is skipped.`
 
   const isStack = algo === 'dfs'
   // for the panel: queue shows front-first; stack shows top-first (top = last pushed)
@@ -193,7 +164,11 @@ export default function GraphTraversalViz() {
               <div className={styles.frontierEmpty}>empty</div>
             ) : (
               panelItems.map((id, i) => (
-                <div key={id} className={`${styles.frontierItem} ${i === 0 ? styles.frontierHead : ''}`}>
+                <div
+                  key={`${id}-${i}`}
+                  className={`${styles.frontierItem} ${i === 0 ? styles.frontierHead : ''} ${order.has(id) ? styles.frontierStale : ''}`}
+                  title={order.has(id) ? `${id} is already visited; this copy will be skipped` : undefined}
+                >
                   {id}
                   {i === 0 && <span className={styles.headTag}>{isStack ? 'top' : 'front'}</span>}
                 </div>

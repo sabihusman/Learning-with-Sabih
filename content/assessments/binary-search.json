@@ -1,0 +1,81 @@
+{
+  "topic": "binary-search",
+  "version": 1,
+  "questions": [
+    {
+      "id": "bs-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, you search for the missing value 50 and step until the search ends. What do the binary-search and linear-scan readouts show?",
+      "options": [
+        "Binary search: 4 comparisons; linear scan: 15 comparisons",
+        "Binary search: 3 comparisons; linear scan: 15 comparisons",
+        "Binary search: 5 comparisons; linear scan: 15 comparisons",
+        "Binary search: 15 comparisons; linear scan: 15 comparisons"
+      ],
+      "answer": 0,
+      "explanation": "Each comparison discards the half that cannot hold 50, so the range shrinks from 15 values to 7, 3, 1 and then none, and the fourth comparison (with 55) rules 50 out, while the scan must check all 15. A missing value does not force binary search to visit every item, and once the range is empty no extra comparison is needed to confirm it.",
+      "section": "Watching the range shrink"
+    },
+    {
+      "id": "bs-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "No search in the figure's list of 15 sorted values needs more than 4 comparisons. If the list held 30 sorted values instead, what is the most comparisons a search could need?",
+      "options": [
+        "5, one more than the list of 15 needs",
+        "8, twice as many as the list of 15 needs",
+        "4, the same as the list of 15 needs",
+        "15, half of the values in the longer list"
+      ],
+      "answer": 0,
+      "explanation": "The first comparison cuts 30 values down to at most 15, and from there the search needs at most the 4 it needed before, so 5 in all. The work does not double with the data; doubling adds only one more halving, and binary search never checks half the items one by one.",
+      "section": "Why halving is fast"
+    },
+    {
+      "id": "bs-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Your data arrives unsorted. When does it pay to sort it once and then use binary search, rather than doing a linear scan for each lookup?",
+      "options": [
+        "When the same data is searched many times, so the sort cost is spread out",
+        "Whenever the data is large, since log2(n) lookups beat a scan at any size",
+        "Only when the data is small, since sorting large data costs more than it saves",
+        "When the data changes often, since sorted data makes each update cheaper"
+      ],
+      "answer": 0,
+      "explanation": "Sorting is extra work that a single scan never does, so it pays off only when many fast lookups share that one-time cost. Fast lookups alone do not settle it, because for a single search the sort costs more than the scan it replaces, and data that changes often adds the cost of keeping it sorted.",
+      "section": "The cost of sorting"
+    },
+    {
+      "id": "bs-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate runs binary search on an unsorted list and says the only drawback is speed: it will still find any value that is in the list. What actually happens?",
+      "options": [
+        "It can report a value as missing, because a discarded half may hold it",
+        "It finds the value, but needs as many comparisons as a linear scan",
+        "It stops with an error, because it notices the values are out of order",
+        "It sorts the list first, so it finds the value but takes extra time"
+      ],
+      "answer": 0,
+      "explanation": "Discarding half the range is safe only because order guarantees the target cannot be in that half; without order, the target can sit in the half that was thrown away, and the search ends saying it is absent. The algorithm only ever compares the target with a middle value, so it never checks the order and nothing warns that the answer is wrong.",
+      "section": "Why halving is fast"
+    },
+    {
+      "id": "bs-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A friend picks a whole number from 1 to 100, and after each guess says higher, lower, or correct. If you always guess the middle of the numbers still possible, how many guesses might you need in the worst case?",
+      "options": [
+        "7, since each guess leaves at most half of the numbers still possible",
+        "6, since log2(100) is about 6.6 and a partial halving does not count",
+        "27, since the figure needs 4 for 15 values and 100 is about 6.7 times 15",
+        "50, since each guess rules out half and the other half must be checked"
+      ],
+      "answer": 0,
+      "explanation": "Guessing the middle leaves at most 50, then 25, 12, 6, 3 and 1 numbers, and the seventh guess names that last one. Six halvings only narrow the possibilities to one number; you still need a guess to say it, and the count grows with log2(n), not in proportion to n.",
+      "section": "Why halving is fast"
+    }
+  ]
+}

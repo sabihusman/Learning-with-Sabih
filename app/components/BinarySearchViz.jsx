@@ -8,7 +8,7 @@ import styles from './BinarySearchViz.module.css'
 import shared from './vizShared.module.css'
 
 // Fixed, deterministic sorted set. 15 cells so the worst case is exactly
-// ceil(log2(15)) = 4 comparisons (a perfect-tree size; 16 would need 5).
+// ceil(log2(15 + 1)) = 4 comparisons (a perfect-tree size; 16 values would need ceil(log2(17)) = 5).
 const ARR = [2, 5, 9, 13, 18, 24, 31, 37, 42, 48, 55, 61, 68, 74, 81]
 const DEFAULT_TARGET = 48 // found in 3 comparisons (not the first probe)
 const ABSENT_TARGET = 50 // sits between 48 and 55, so it is not in the list

@@ -1,0 +1,81 @@
+{
+  "topic": "recursion",
+  "version": 1,
+  "questions": [
+    {
+      "id": "rec-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "The figure solves 5 disks in 31 moves. Before you add a sixth disk, how many moves should you expect the solve to take?",
+      "options": [
+        "63",
+        "62",
+        "64",
+        "32"
+      ],
+      "answer": 0,
+      "explanation": "A 6-disk solve moves the 5-disk tower twice and the largest disk once, so it takes 31 + 1 + 31 = 63 moves, which is `2^6 - 1`. Doubling alone gives 62 because it forgets the one move of the largest disk, and 64 forgets the minus one in `2^n - 1`.",
+      "section": "Towers of Hanoi"
+    },
+    {
+      "id": "rec-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "A tower of 4 disks starts on peg A and must end on peg C. Just before disk 4, the largest, makes its one move from A to C, where are disks 1 to 3?",
+      "options": [
+        "All on peg B, stacked with disk 3 at the bottom",
+        "Split between B and C, so that peg A is clear",
+        "All on peg C, to be moved back after disk 4",
+        "All on peg B, in whatever order the moves left them"
+      ],
+      "answer": 0,
+      "explanation": "Disk 4 can only leave A with nothing on top of it and can only land on C if C is empty, since every other disk is smaller, so all three smaller disks must sit on B, and the size rule forces disk 3 to the bottom. Clearing peg A is not enough: any disk left on C would end up under the largest disk.",
+      "section": "Towers of Hanoi"
+    },
+    {
+      "id": "rec-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A 4-disk solve begins with the call `hanoi(4)`. When does that first call finish?",
+      "options": [
+        "Last, after every call it started has returned",
+        "First, since the call made first is the first to return",
+        "At the middle of the solve, as soon as it moves disk 4",
+        "Once the base case is reached, where recursion stops"
+      ],
+      "answer": 0,
+      "explanation": "The call stack is last in, first out, so the first call sits at the bottom and is popped last; `hanoi(4)` stays unfinished until the smaller tower it moves after disk 4 has also been moved. Neither moving disk 4 nor reaching a base case ends it: the base case only ends that one small call, and what still needs to happen afterward is saved with each waiting call.",
+      "section": "The call stack"
+    },
+    {
+      "id": "rec-4",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "In the figure with 4 disks, move 8 of 15 moves disk 4 from A to C. What does the stack depth readout show at that move?",
+      "options": [
+        "1, because the first `hanoi(3)` call has returned and the second has not started",
+        "4, because moving the largest disk needs the deepest recursion of the solve",
+        "8, because the stack holds one frame for each move made so far in the solve",
+        "0, because the first half of the solve has finished and its calls were popped"
+      ],
+      "answer": 0,
+      "explanation": "Disk 4 is moved by `hanoi(4)` itself, between its two `hanoi(3)` calls, so it is the only unfinished call and the depth is 1. The stack is deepest, at 4, when disk 1 moves, since that needs the chain from `hanoi(4)` all the way down to the base case.",
+      "section": "Watching the stack grow"
+    },
+    {
+      "id": "rec-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A function `count(n)` returns at once when n is 1; otherwise it calls `count(n - 1)` twice, one call after the other, and then returns. For `count(20)`, how deep does the call stack get, and about how many calls are made in all?",
+      "options": [
+        "Depth 20, with about a million calls made in all",
+        "Depth 40, since each level puts two calls on the stack",
+        "Depth 20, with 39 calls made in all, two per level",
+        "Depth of about a million, since every call adds a frame"
+      ],
+      "answer": 0,
+      "explanation": "The second `count(n - 1)` starts only after the first has returned and been popped, so the stack holds one chain from 20 down to 1, never more than 20 deep; but each call below the top branches into two, giving `2^20 - 1`, about a million calls. Total calls set the time, depth sets the memory, and the two grow at very different rates.",
+      "section": "What recursion costs"
+    }
+  ]
+}
