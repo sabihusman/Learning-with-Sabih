@@ -14,7 +14,7 @@ The relational model stores data as relations, which a database shows as tables 
 
 ## Primary keys and foreign keys
 
-Keys are how tables connect. A primary key (PK) uniquely identifies each row in a table. For example, `user_id` is the primary key of `users`, and `session_id` is the primary key of `sessions`.
+Keys are how tables connect. A primary key (PK) uniquely identifies each row in a table. For example, `user_id` is the primary key of `users`, and `session_id` is the primary key of `sessions`. SQL does not force a table to have one. Without one, a table can hold duplicate rows, and SQL tables also allow `NULL` for missing values; the strict relational model allows neither, which is one reason well-designed tables nearly always declare a primary key.
 
 A foreign key (FK) is a column in one table that points to a unique key in another. The target is usually the primary key, but any column guaranteed to be unique (a candidate key) can serve. Here, `sessions.user_id` is a foreign key pointing to `users.user_id`. That link encodes "this session belongs to this user."
 

@@ -22,6 +22,8 @@ Atomicity is about failure, not about other users. It does not, on its own, hide
 
 That matters because real systems fail in messy ways. A statement can hit an error. A server can crash. A connection can drop. Without atomicity, any of those failures could leave data stuck in a broken in-between state. With atomicity, the money is either fully moved or not moved at all. It is never destroyed in the middle.
 
+Two limits remain. If the connection drops while a `COMMIT` is in flight, the application may not learn whether the transaction committed, and has to check before retrying. And a rollback undoes only the database's own changes: an email sent or a payment made through another system during the transaction stays done.
+
 ## Running the transfer
 
 Before you step through it: does the total of the two accounts stay the same at every moment of a successful transfer?

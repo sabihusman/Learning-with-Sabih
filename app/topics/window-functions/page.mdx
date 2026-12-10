@@ -28,11 +28,13 @@ Add a tie-breaker, a unique column such as `event_id`, and every number becomes 
 
 Another use is running totals. `SUM(value) OVER (ORDER BY occurred_at)` adds values as you go down the rows, so each row shows a "so far" total next to it.
 
-What "so far" means depends on the frame, the set of rows the sum covers. When you write `ORDER BY` and no frame, SQL uses `RANGE`. `RANGE` treats rows that tie on the `ORDER BY` value as one step. Both tied rows show the same total, and that sum includes both of them.
+What "so far" means depends on the frame, the set of rows the sum covers. When you write `ORDER BY` and no frame, SQL uses `RANGE`, from the start of the partition up to the current row. With no `ORDER BY` inside `OVER` at all, the default frame is the whole partition, so every row shows the grand total, not a running one. `RANGE` treats rows that tie on the `ORDER BY` value as one step. Both tied rows show the same total, and that sum includes both of them.
 
 The alternative frame, `ROWS`, counts physical rows one at a time. Tied rows can then show different totals, depending on which one the engine happens to read first. Changing that one word changes the totals only on rows that tie.
 
 ## PARTITION BY restarts the calculation
+
+The `ORDER BY` inside `OVER` orders only the calculation. The rows come back in no guaranteed order unless the query ends with its own `ORDER BY`.
 
 `PARTITION BY` splits the rows into groups and restarts the calculation within each group. `SUM(...) OVER (PARTITION BY session_id ORDER BY occurred_at)` gives each session its own running total instead of one total across the whole table. The same applies to ranking: you can number rows within each session, user, or any grouping key.
 

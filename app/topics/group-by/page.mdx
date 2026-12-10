@@ -16,7 +16,7 @@ The summary numbers per group come from aggregate functions. `COUNT` counts how 
 
 A common source of mistakes is `COUNT(*)` versus `COUNT(DISTINCT col)`. `COUNT(*)` counts all rows in the group, including several sessions from the same user. `COUNT(DISTINCT user_id)` counts unique users. If you ask "how many users" but write `COUNT(*)`, you may count sessions instead of people.
 
-One more trap involves `NULL`, SQL's marker for a missing value. `COUNT(col)`, `SUM`, and `AVG` quietly skip rows where the value is `NULL`. `COUNT(*)` counts every row, `NULL`s included.
+One more trap involves `NULL`, SQL's marker for a missing value. `COUNT(col)`, `SUM`, and `AVG` quietly skip rows where the value is `NULL`. `COUNT(*)` counts every row, `NULL`s included. Over no rows, or rows that are all `NULL`, `SUM` and `AVG` return `NULL`, not 0; only the counts return 0. And when the grouping column itself is `NULL`, all those rows fall into one group together.
 
 ## WHERE before grouping, HAVING after
 

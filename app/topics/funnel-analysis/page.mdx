@@ -14,7 +14,7 @@ In SQL (Structured Query Language), a funnel is built from an events table. Each
 
 The counting rule is what makes it a funnel rather than three separate totals: a session counts at a step only if it fired the earlier steps first, in order. A session that completes a topic without ever opening one has not travelled the funnel, whatever its events say.
 
-Order alone is not enough, either. The steps must also happen inside a time window that starts at the session's first step. Without one, a session that opens a topic in January and completes one in June counts as a conversion nobody made.
+Order alone is not enough, either. The steps must also happen inside a time window that starts at the session's first step. Without one, a session that opens a topic in January and completes one in June counts as a conversion nobody made. Here the window starts at the session's first topic open, so a session that leaves, comes back hours later, and then opens a topic again and finishes quickly is still not counted: its clock started at the first open. Events with exactly the same timestamp count as in order, by this page's convention (the SQL compares with `>=`).
 
 Distinct counting still matters. One session can fire the same event many times, and you are counting sessions, not raw events.
 
@@ -24,7 +24,7 @@ The funnel's percentages all use the same base: the sessions that entered at ste
 
 ## Where to look first
 
-The biggest drop between two steps is usually the best place to investigate. If many sessions open a topic but few use the interactive, the interactive might be hard to find or slow to load. If usage is high but completion is low, the content might be too long or confusing.
+The biggest drop between two steps shows where sessions leave, not why, which makes it a good place to start investigating. If many sessions open a topic but few use the interactive, the interactive might be hard to find or slow to load. If usage is high but completion is low, the content might be too long or confusing.
 
 ## The SQL behind the funnel
 

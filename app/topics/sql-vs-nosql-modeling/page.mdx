@@ -34,13 +34,15 @@ List all orders over 25. The relational side opens 1 place, the orders table, th
 
 The three costs point in different directions, so neither shape wins until you say how often each operation runs. The workload sliders set that mix. At the default mix, 60 percent fetches, 10 percent price changes, and 30 percent cross-user queries, the relational side averages 2.20 places opened per operation and the document side 1.70. Documents are cheaper for that workload, and the copies count stays visible beside the score.
 
-The break-even has a simple rule, which the figure's tests check at every mix. Documents win exactly when twice the fetch share is more than the price-change share plus twice the cross-user share. Fetches carry double weight toward documents because the fetch is where the 3-to-1 gap is. Cross-user queries carry the same double weight toward tables, and price changes count toward tables with single weight.
+Inside the figure's model, the break-even has a simple rule, which the figure's tests check at every mix. It is exact only for these three operations and this places-opened measure; real costs also depend on rows read, indexes, and the network. Documents win exactly when twice the fetch share is more than the price-change share plus twice the cross-user share. Fetches carry double weight toward documents because the fetch is where the 3-to-1 gap is. Cross-user queries carry the same double weight toward tables, and price changes count toward tables with single weight.
 
 ## Choosing a shape
 
 A document layout stores data pre-assembled for one question. That question becomes cheap, while questions that cut across the assembly, or updates to a fact held in many copies, become expensive. Normalized tables pre-assemble nothing. Every fact lives in one place and every cross-cutting question stays reachable, at the price of join work on every read.
 
 So the modeling question is what this data will be asked most often, and by whom. Read-heavy access to one self-contained entity at a time leans toward documents. Shared facts, frequent updates, and cross-entity questions lean relational. Many systems use both, one as the source of truth and the other as a shaped copy.
+
+An embedded copy is not always a defect. A price stored in an order as the price paid at purchase is a correct snapshot and should not change when the plan's price does. The document model's real weak points are many-to-many relationships, which have no natural place to nest, and nested arrays that grow without bound. And the wider SQL versus NoSQL divide is less about shape than scaling: many NoSQL stores were built to partition data across machines, often weakening consistency guarantees to do it. This page compares data shapes only.
 
 ## Summary
 
