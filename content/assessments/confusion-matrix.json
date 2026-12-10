@@ -1,0 +1,81 @@
+{
+  "topic": "confusion-matrix",
+  "version": 1,
+  "questions": [
+    {
+      "id": "cm-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "At the starting threshold of 0.50, the figure's matrix shows TP 16, FP 5, FN 8, and TN 21. What is the recall?",
+      "options": [
+        "0.667, from 16 / (16 + 8)",
+        "0.762, from 16 / (16 + 5)",
+        "0.740, from (16 + 21) / 50",
+        "0.333, from 8 / (16 + 8)"
+      ],
+      "answer": 0,
+      "explanation": "Recall divides the spam the filter caught by all the spam there is, TP + FN = 24, so 16 / 24 = 0.667. Dividing by TP + FP instead gives 0.762, which is precision: it asks how many flagged emails were spam, not how much spam was caught.",
+      "section": "Choosing a threshold"
+    },
+    {
+      "id": "cm-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Drag the figure's threshold down to 0.00, so the filter flags all 50 emails as spam. What do the readouts show?",
+      "options": [
+        "Recall 1.000 and precision 0.480: all spam is caught, but most flags are false alarms",
+        "Recall 1.000 and precision 1.000: nothing slips through, so the filter makes no mistakes",
+        "Recall 0.480 and precision 1.000: every flag is right, but most of the spam is missed",
+        "Recall 1.000 and precision n/a: no email is left over to count as a false positive"
+      ],
+      "answer": 0,
+      "explanation": "Flagging everything leaves no false negatives, so recall is 24 / 24 = 1.000, but all 26 wanted emails become false positives and precision is 24 / 50 = 0.480. Recall never counts false positives, so a perfect recall can hide a filter that buries all your wanted mail.",
+      "section": "Precision and recall"
+    },
+    {
+      "id": "cm-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Wherever you set the figure's threshold, precision and recall never both reach 1.000. What makes that impossible on this dataset?",
+      "options": [
+        "Some wanted emails score higher than some spam, so every cut misplaces at least one",
+        "Precision and recall are defined so that one must fall whenever the other one rises",
+        "The slider moves in steps of 0.01, which is too coarse to land between the two classes",
+        "There are 26 wanted emails and only 24 spam, so the two classes can never balance out"
+      ],
+      "answer": 0,
+      "explanation": "Both measures reach 1 only at a threshold with every spam email at or above it and every wanted email below it, and here a wanted email scores 0.714 while a spam email scores 0.095, so no such threshold exists. The trade-off comes from that overlap in score, not from the formulas: if the classes were cleanly separated, one threshold would make both perfect.",
+      "section": "The threshold trade-off"
+    },
+    {
+      "id": "cm-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says raising the threshold always raises precision, because a stricter filter makes fewer false alarms. Which statement is correct?",
+      "options": [
+        "Precision usually rises, but it falls when a step removes a true positive and no false positive",
+        "Precision always rises, because a higher threshold can only remove false positives",
+        "Precision can fall, but only when a step adds a new false positive to the flagged set",
+        "Precision rises by exactly as much as recall falls, so the two always sum to a constant"
+      ],
+      "answer": 0,
+      "explanation": "Raising the threshold only moves emails out of the flagged set; when the one that leaves is spam, TP drops while FP stays, so precision falls, as it does in the figure from 0.51 to 0.52 (0.800 to 0.789). Spam leaves the flagged set as well as wanted mail, and since no email ever enters it, a raise can never add a false positive.",
+      "section": "The threshold trade-off"
+    },
+    {
+      "id": "cm-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "At 0.50 the filter catches 16 of 24 spam and flags 5 of 26 wanted emails. The same filter now reads a mailbox with 12 spam and 26 wanted emails, and it treats each kind as before: it catches 8 of the 12 spam and flags 5 wanted emails. What happens to precision and recall?",
+      "options": [
+        "Recall stays at 0.667, and precision falls to about 0.615",
+        "Both stay as they were, since the filter and threshold are unchanged",
+        "Precision stays at 0.762, and recall falls to about 0.333",
+        "Recall stays at 0.667, and precision rises, since spam is rarer"
+      ],
+      "answer": 0,
+      "explanation": "Recall compares caught spam only with all spam, 8 / 12, so it holds at 0.667; precision compares caught spam with everything flagged, and the same 5 false alarms now sit beside only 8 true positives, giving 8 / 13, about 0.615. The filter has not changed, but precision depends on how common spam is in the mail it sees, so rarer spam lowers it.",
+      "section": "Precision and recall"
+    }
+  ]
+}

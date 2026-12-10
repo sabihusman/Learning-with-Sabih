@@ -17,6 +17,17 @@ const LIVE = [
   ),
 ].map((m) => m[1])
 
+// every topic slug (last field of each topicList row), and those without an assessment
+const ALL = [
+  ...readFileSync(join(process.cwd(), 'app', 'topicList.js'), 'utf8').matchAll(
+    /^[^|\n]+\|\d+\|[^|\n]*\|[^|\n]*\|([a-z0-9-]+)\r?$/gm,
+  ),
+].map((m) => m[1])
+const OTHERS = ALL.filter((slug) => !LIVE.includes(slug))
+const OTHERS_WITH_CHECK = OTHERS.filter((slug) =>
+  /^Check:/m.test(readFileSync(join(process.cwd(), 'app', 'topics', slug, 'page.mdx'), 'utf8')),
+)
+
 async function open(page: Page, slug: string) {
   await page.goto(`/topics/${slug}/`)
   const button = page.getByTestId('assessment-button')
@@ -49,10 +60,17 @@ test.describe('assessment button placement', () => {
       await expect(page.getByTestId('assessment-button')).toBeVisible()
       await expect(page.locator('article')).not.toContainText('Check:')
     }
-    await page.goto('/topics/attention/')
+    // a topic without an assessment shows no button; any that still has a static
+    // check keeps it (D4). Both lists come from the repo, so rollouts need no edit here.
+    expect(OTHERS.length).toBeGreaterThan(0)
+    await page.goto(`/topics/${OTHERS[0]}/`)
     await expect(page.locator('nav[aria-label="Topic navigation"]')).toBeVisible()
     await expect(page.getByTestId('assessment-button')).toHaveCount(0)
-    await expect(page.locator('article')).toContainText('Check:')
+    for (const slug of OTHERS_WITH_CHECK.slice(0, 3)) {
+      await page.goto(`/topics/${slug}/`)
+      await expect(page.getByTestId('assessment-button')).toHaveCount(0)
+      await expect(page.locator('article')).toContainText('Check:')
+    }
   })
 })
 

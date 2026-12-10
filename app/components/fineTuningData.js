@@ -13,8 +13,8 @@ export const DATASET = [
 
 // Test prompts. Domain prompts specialize as fine-tuning runs (each flips once the
 // progress passes its threshold, so the shift is staggered and legible). General
-// prompts are retained: their good answers do not change, showing that specializing
-// does not erase the base model's general knowledge.
+// prompts are retained: their good answers do not change, showing the typical result
+// of careful fine-tuning; longer training on narrow data can erode general knowledge.
 export const PROMPTS = [
   {
     id: 'pw',

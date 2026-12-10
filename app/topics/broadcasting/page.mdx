@@ -8,16 +8,16 @@ export const metadata = {
 
 Often you want to combine two tensors that do not have the same shape. You might add a small array to a bigger one, or apply one set of values across many rows. Broadcasting is the set of rules that lets this work without writing loops and, in the usual case, without copying the smaller data over and over.
 
-The intuition is that the smaller array is "stretched" to fit the larger one. That stretching is conceptual: the computer does not usually make a full expanded copy in memory. Broadcasting is a rule for lining shapes up so the operation knows which values to reuse.
+The intuition is that the smaller array is "stretched" to fit the larger one. That stretching is conceptual: libraries usually read the reused values in place instead of building a full expanded copy, though some operations and frameworks do make one. Broadcasting is a rule for lining shapes up so the operation knows which values to reuse.
 
 ## The rule
 
-The rule below is the one NumPy, the standard Python library for numerical arrays, uses; most machine learning libraries follow it.
+The rule below is the one NumPy, the standard Python library for numerical arrays, uses; most machine learning libraries follow it. The rule applies to element-wise operations such as addition and multiplication. Matrix multiplication is different: it broadcasts only the leading batch dimensions, and its last two dimensions follow the matrix product rule.
 
 1. Line the shapes up from the right. If one shape has fewer dimensions, pad it on the left with dimensions of size 1.
 2. Two lined-up dimensions fit if they are the same size, or if one of them is 1. A size-1 dimension is reused across the larger size.
 3. If any pair is unequal and neither side is 1, the shapes do not fit and the operation fails with an error.
-4. When every pair fits, the result takes the larger size at each position.
+4. When every pair fits, the result takes, at each position, the size that is not 1 (or 1 if both are 1).
 
 ## Examples and failures
 
@@ -33,15 +33,6 @@ Before you pick shapes: what result shape do you expect from (7, 1, 5) and (8, 1
 
 <BroadcastingViz />
 
-## Summary and check
+## Summary
 
 Broadcasting aligns two shapes from the right, pads the shorter one with 1s on the left, and lets a size-1 dimension be reused across a larger one. Any other mismatch is an error. The figure checks shapes only; it does not compute the values of the combined tensors.
-
-Check: select (7, 1, 5) and (8, 1, 6, 1). Do they broadcast, and to what shape?
-
-<details>
-<summary>Answer</summary>
-
-Yes. The shorter shape is padded to (1, 7, 1, 5), every pair fits, and the result is (8, 7, 6, 5).
-
-</details>

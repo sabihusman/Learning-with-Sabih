@@ -1,0 +1,81 @@
+{
+  "topic": "tokenization",
+  "version": 1,
+  "questions": [
+    {
+      "id": "tok-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "Press Spelling example. What does `strawberry` become in this tokenizer, and what does that mean for a question about its r's?",
+      "options": [
+        "One token with one ID, so its letters are not directly part of the input",
+        "Ten tokens, one per letter, so each r reaches the model as its own ID",
+        "Two tokens, straw and berry, so the r's are spread across two IDs",
+        "One token per syllable, so the r's fall into separate IDs"
+      ],
+      "answer": 0,
+      "explanation": "The figure shows strawberry as a single chip with one ID, so the model receives one number for the whole word, and any knowledge of its three r's has to come from what it learned, not from its input. A real tokenizer might split strawberry into a few subword pieces, but those pieces are still not single letters, so the same problem remains.",
+      "section": "What tokens hide"
+    },
+    {
+      "id": "tok-2",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "You type the made-up word `unflurbable` into the figure. What does the tokenizer do with it?",
+      "options": [
+        "Splits it into un, flurb, and able, so known pieces carry most of it",
+        "Rejects it, since a model can only read words that are in its vocabulary",
+        "Adds it to the vocabulary as a new whole-word token with its own ID",
+        "Splits it into eleven single letters, since none of it is a known word"
+      ],
+      "answer": 0,
+      "explanation": "The tokenizer peels the known prefix un and the known suffix able, and the leftover stem flurb becomes a piece of its own, so a word never seen before is still written as a short sequence of pieces. That is the point of subword tokens: the vocabulary stays fixed, and new words are covered by combining pieces rather than by rejecting them or growing the vocabulary.",
+      "section": "The demo tokenizer"
+    },
+    {
+      "id": "tok-3",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Passage A is 500 words of everyday conversation. Passage B is 500 words full of long, rare technical terms. Which is likely to use more of a model's context window?",
+      "options": [
+        "Passage B, since its rare words tend to cost several tokens each",
+        "Neither, since both have 500 words and the window counts words",
+        "Passage A, since short common words are read one letter at a time",
+        "Neither, since every word is mapped to exactly one token ID"
+      ],
+      "answer": 0,
+      "explanation": "The context window is counted in tokens, the unit the model processes, and long or rare words are the ones that break into several tokens, so B needs more tokens for the same word count. Common words tend to stay whole, which is why everyday text costs closer to one token per word.",
+      "section": "What tokens hide"
+    },
+    {
+      "id": "tok-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "In the figure, `cat` has ID 132 and `apple` has ID 134. A classmate concludes that the model treats cat and apple as close in meaning because their IDs are close. What is the right correction?",
+      "options": [
+        "The IDs are labels from a lookup; the model computes with the vector each ID becomes",
+        "None needed, since the tokenizer gives nearby IDs to tokens with related meanings",
+        "None needed, since the model does arithmetic on the IDs, so 132 and 134 are close inputs",
+        "The IDs follow the alphabet rather than meaning, so the closeness reflects spelling"
+      ],
+      "answer": 0,
+      "explanation": "An ID only names a token, here by its place in a small fixed list, and the next step turns each ID into a vector, so the model never does arithmetic on the ID itself and closeness between two IDs means nothing. Nor is the list alphabetical: cat comes before apple in it.",
+      "section": "From text to IDs"
+    },
+    {
+      "id": "tok-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "Byte-pair encoding is trained on text whose words are `hug` 3 times, `pug` 2 times, and `hum` once. Pairs are counted inside words, and each step merges the most frequent adjacent pair. Which two merges come first, in order?",
+      "options": [
+        "u with g into ug, then h with ug into hug",
+        "u with g into ug, then h with u into hu",
+        "h with u into hu, then hu with g into hug",
+        "hug as a whole word first, then pug next"
+      ],
+      "answer": 0,
+      "explanation": "u followed by g occurs 5 times (hug 3, pug 2) and h followed by u only 4 times (hug 3, hum 1), so ug merges first; after that the u in hug is part of ug, leaving h followed by ug, 3 times, as the most frequent pair. Choosing hu second forgets that a merge changes the pieces being counted, and byte-pair encoding never starts from whole words: it builds them up from characters.",
+      "section": "From text to IDs"
+    }
+  ]
+}

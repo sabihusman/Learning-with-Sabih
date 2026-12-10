@@ -1,0 +1,81 @@
+{
+  "topic": "attention",
+  "version": 1,
+  "questions": [
+    {
+      "id": "att-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the Softmax Lab with \"it\" selected and Divide by √d on, \"animal\" gets a weight of 0.41. You switch the scaling off. What happens to the row?",
+      "options": [
+        "\"animal\" rises to 0.91, the other weights shrink, and the row still sums to 1",
+        "\"animal\" stays at 0.41, because softmax rescales the row to sum to 1 either way",
+        "\"animal\" falls and the row flattens, because unscaled scores are less extreme",
+        "\"animal\" rises to 0.91, and the row now sums to more than 1 without the division"
+      ],
+      "answer": 0,
+      "explanation": "Without the division by √6 the scores are about 2.45 times larger, and softmax turns larger gaps between scores into a sharper row, so \"animal\" takes 0.91 and every other word gets 0.02 or less. The scaling is not what makes the row sum to 1; it only sets how extreme the weights get.",
+      "section": "Reading the figure"
+    },
+    {
+      "id": "att-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "With \"it\" selected in the Softmax Lab, you use the nudge slider to add 2 to the raw score of \"street\", leaving every other score as it was. What happens to the weight on \"animal\"?",
+      "options": [
+        "It falls, because every weight is a share of the row's total, which has grown",
+        "It stays at 0.41, because the score of \"animal\" itself has not changed at all",
+        "It stays at 0.41 until the weight on \"street\" passes it, and only then drops",
+        "It falls by exactly as much as the weight on \"street\" rises, and no other moves"
+      ],
+      "answer": 0,
+      "explanation": "Softmax divides by the row's total, so raising one score takes share from every other word: \"street\" rises from 0.06 to 0.13 while \"animal\" falls from 0.41 to 0.38 and each remaining word loses a little too. A weight depends on the whole row, not on the word's own score alone, so the top word pays only part of the cost.",
+      "section": "Reading the figure"
+    },
+    {
+      "id": "att-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "In the figure, \"tired\" gives its largest weight, 0.26, to \"it\". What weight does \"it\" give to \"tired\"?",
+      "options": [
+        "0.06, because this direction uses the query of \"it\" with the key of \"tired\"",
+        "0.26, because a dot product between two words gives the same score both ways",
+        "0.74, because the two weights between a pair of words must add up to 1",
+        "0.00, because the raw score of \"it\" against \"tired\" is 0, which gets no weight"
+      ],
+      "answer": 0,
+      "explanation": "The score from one word to another is the first word's query dotted with the second word's key, so the reverse direction uses two different vectors: the query of \"it\" against the key of \"tired\" scores 0, while the query of \"tired\" against the key of \"it\" scores 2.88. A score of 0 still gets a small positive weight, 0.06, because softmax makes every weight positive, and it is each row, not each pair, that sums to 1.",
+      "section": "Query, key, and softmax"
+    },
+    {
+      "id": "att-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate sees the weight of 0.41 from \"it\" to \"animal\" in the Softmax Lab and says it shows the figure has worked out what \"it\" means. Which response fits the page?",
+      "options": [
+        "They are wrong: the weight comes from hand-set vectors, so it shows the mechanism only",
+        "They are right: no rule placed the link, so the vectors must have been learned from data",
+        "They are right: a high weight shows which word caused the output, so it settles the meaning",
+        "They are wrong: the weights were typed in by hand, not computed from any vectors"
+      ],
+      "answer": 0,
+      "explanation": "The query and key vectors are hand-set, and the weight is the real formula applied to them, so the 0.41 shows how attention computes a weight, not what any trained model concludes about \"it\". Even in a trained model a weight is only the share of a word's value in the blend, so a high weight does not by itself show that the word caused the output.",
+      "section": "Reading the figure"
+    },
+    {
+      "id": "att-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "In the query, key, and value figure, suppose all four words had the same value vector v, while their queries and keys stayed as they are. What would the output for \"it\" be?",
+      "options": [
+        "Exactly v, whatever the weights are, because the weights always add up to 1",
+        "4 times v, because the output adds one value vector for each of the words",
+        "0.40 times v, because \"animal\" gets the largest share of the weights, 0.40",
+        "v shifted toward the key of \"animal\", because \"animal\" has the top weight"
+      ],
+      "answer": 0,
+      "explanation": "The output is each value times its weight, added together, so with every value equal to v it is v times the sum of the weights, which is 1. The weights decide how much each word's value counts, but when every value is the same, how they are shared cannot change the blend; keys only set the weights and never enter the output.",
+      "section": "Value: what each word passes along"
+    }
+  ]
+}

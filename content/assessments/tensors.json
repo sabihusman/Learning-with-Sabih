@@ -1,0 +1,81 @@
+{
+  "topic": "tensors",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ten-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, the tensor with three dimensions has shape (2, 3, 4) and 24 elements. The next step adds a fourth dimension of size 3, giving shape (2, 3, 4, 3). How many elements does that tensor hold?",
+      "options": [
+        "72",
+        "27",
+        "12",
+        "96"
+      ],
+      "answer": 0,
+      "explanation": "The element count is the product of the sizes in the shape, so the new dimension multiplies the old count: 24 × 3 = 72. Adding 3 to get 27 treats the new dimension as a few extra cells, when in fact every position of the old tensor now holds a row of 3 values.",
+      "section": "Growing the tensor"
+    },
+    {
+      "id": "ten-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Two tensors each store six numbers: one has shape (6,) and the other has shape (2, 3). How do they compare?",
+      "options": [
+        "Same element count, but one has 1 dimension and the other has 2",
+        "Both have 2 dimensions, since a row of six numbers is a one-row grid",
+        "Same element count and 1 dimension each, since both hold one list of six",
+        "Different element counts, 6 and 5, from adding up the sizes in each shape"
+      ],
+      "answer": 0,
+      "explanation": "A shape lists one size per dimension, so (6,) has 1 dimension and (2, 3) has 2, while the products 6 and 2 × 3 both give 6 elements. How a vector is drawn on screen does not add a dimension; the number of sizes in the shape decides it, and with it how many coordinates locate one element.",
+      "section": "Rank and shape"
+    },
+    {
+      "id": "ten-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "The figure labels its largest tensor, shape (2, 3, 4, 3), as a batch of images in the order (batch, channels, height, width). How many images does it hold, and how many numbers make up each one?",
+      "options": [
+        "2 images of 36 numbers each",
+        "2 images of 12 numbers each",
+        "3 images of 24 numbers each",
+        "2 images of 72 numbers each"
+      ],
+      "answer": 0,
+      "explanation": "The first size is the batch, so there are 2 images, and each image is everything that follows: 3 channels of a 4 × 3 grid, or 3 × 4 × 3 = 36 numbers. Counting 4 × 3 = 12 measures one channel's grid and leaves out the other two channels, which are part of the same image.",
+      "section": "From a scalar to a batch"
+    },
+    {
+      "id": "ten-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A 3 × 3 matrix has a nonzero first row, and its second and third rows are multiples of the first. What are its number of dimensions (often called rank or ndim in ML libraries) and its rank in the linear-algebra sense?",
+      "options": [
+        "2 dimensions; linear-algebra rank 1, since only one row is independent",
+        "2 dimensions; linear-algebra rank 2, since the two counts always agree",
+        "2 dimensions; linear-algebra rank 3, since the matrix has three rows",
+        "3 dimensions, one per row; linear-algebra rank 1, since the rows repeat"
+      ],
+      "answer": 0,
+      "explanation": "A matrix always has two dimensions, rows and columns, however many rows it holds, while linear-algebra rank counts linearly independent rows, and here every row is a multiple of the first, so that rank is 1. The two meanings only share a name: a 3 × 3 matrix always has 2 dimensions, but its linear-algebra rank can be anywhere from 0 to 3.",
+      "section": "Rank and shape"
+    },
+    {
+      "id": "ten-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A single color image is stored with shape (3, 64, 64), channels first. To feed it to a model that expects a batch, it is given shape (1, 3, 64, 64), a batch of one image. What changes?",
+      "options": [
+        "It has 4 dimensions instead of 3, and still holds 12,288 numbers",
+        "It has 4 dimensions instead of 3, and holds more numbers than before",
+        "It still has 3 dimensions, because a size of 1 adds no new numbers",
+        "It still holds 12,288 numbers, and locating one now takes 1 coordinate"
+      ],
+      "answer": 0,
+      "explanation": "The shape now lists four sizes, so the tensor has 4 dimensions and needs 4 coordinates per value, but multiplying by a size of 1 leaves the product at 3 × 64 × 64 = 12,288. The number of dimensions and the element count are separate facts: a new dimension grows the tensor only when its size is above 1, even though every step in the figure happens to grow it.",
+      "section": "From a scalar to a batch"
+    }
+  ]
+}

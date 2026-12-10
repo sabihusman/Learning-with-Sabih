@@ -10,7 +10,7 @@ The previous topic showed a small network learning to separate two groups of poi
 
 ## What a layer does without one
 
-An activation function is a small nonlinear step applied to each neuron's output. Without it, each neuron only takes inputs, multiplies them by weights, adds them up, and passes the result forward. That is a straight-line operation. Strictly, a weighted sum plus a bias is an affine map, and a stack of affine maps can always be collapsed into one affine map. No matter how many layers or neurons you add, the network can only draw a straight boundary. Depth adds nothing.
+An activation function is a small nonlinear operation applied to each neuron's output. Without it, each neuron only takes inputs, multiplies them by weights, adds them up, and passes the result forward. That is a straight-line operation. Strictly, a weighted sum plus a bias is an affine map, and a stack of affine maps can always be collapsed into one affine map. No matter how many layers or neurons you add, the network can only draw a straight boundary. Depth adds nothing.
 
 That is a problem because lots of data cannot be split by a straight line. Imagine one group of points sitting inside a ring, with another group surrounding it. No single straight line can separate the inside from the outside. A network with no activation is stuck trying to solve a curved problem with a straight ruler.
 
@@ -22,7 +22,7 @@ ReLU, the rectified linear unit, is one common activation function:
 ReLU(x) = max(0, x)
 ```
 
-It passes positive values through unchanged and turns negative values into zero. That small bend is enough to change what the network can represent. Once each neuron can bend its output, the network can combine many small bends into a boundary that curves around the data. Each ReLU unit adds another possible bend, so more hidden units let the boundary take on a more complex shape.
+It passes positive values through unchanged and turns negative values into zero. That small bend is enough to change what the network can represent. Once each neuron can bend its output, the network can combine many small bends into a boundary that curves around the data. Each ReLU unit adds another possible bend, so more hidden units let the boundary take on a more complex shape. One unit's bend alone leaves the boundary straight; it takes the bends of several units combined to curve it. More units raise what the network can represent, but they do not guarantee that training finds the shape, and a unit whose weighted sum is negative on every point outputs zero and adds no bend at all.
 
 Before you try it: with the activation off, should adding hidden units change the boundary at all?
 
@@ -30,15 +30,6 @@ Before you try it: with the activation off, should adding hidden units change th
 
 <ActivationViz />
 
-## Summary and check
+## Summary
 
-Without an activation function, every layer is an affine map, and any stack of them collapses into one, so the boundary stays a straight line. ReLU, `max(0, x)`, adds one bend per hidden unit, and enough bends can wrap a curved class. The dataset here is small and fixed, so it shows the principle, not how many units a real task needs.
-
-Check: with the activation off, what accuracy does the readout show, and does it change as you move the hidden-units slider?
-
-<details>
-<summary>Answer</summary>
-
-It shows 56%, and it stays at 56% for every unit count from 1 to 8, because the boundary is a straight line whatever the width.
-
-</details>
+Without an activation function, every layer is an affine map, and any stack of them collapses into one, so the boundary stays a straight line. ReLU, `max(0, x)`, gives each hidden unit a bend, and the bends of several units combine into a boundary that can wrap a curved class. The dataset here is small and fixed, so it shows the principle, not how many units a real task needs.

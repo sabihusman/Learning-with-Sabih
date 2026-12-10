@@ -82,7 +82,7 @@ export default function ActivationViz() {
   ]
 
   const status = useRelu
-    ? 'ReLU on: the boundary bends into a piecewise shape and can wrap the inner class.'
+    ? 'ReLU on: each unit adds a bend, and with enough units the boundary bends into a piecewise shape that can wrap the inner class.'
     : 'Activation off: the network is linear, so the boundary is a straight line and cannot separate the ring.'
 
   return (

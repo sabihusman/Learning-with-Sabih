@@ -6,7 +6,7 @@ export const metadata = {
 
 # Tensors
 
-In machine learning, a tensor is an array of numbers with some number of dimensions. It is the basic container for almost everything a model works with: inputs, weights, embeddings, scores, and outputs usually live in tensors. Once you see them all as arrays with a rank and a shape, the rest of a model becomes easier to reason about.
+In machine learning, a tensor is an array of numbers with some number of dimensions. It is the basic container for almost everything a model works with: inputs, weights, embeddings, scores, and outputs usually live in tensors. Once you see them all as arrays with a number of dimensions and a shape, the rest of a model becomes easier to reason about.
 
 ## From a scalar to a batch
 
@@ -18,29 +18,20 @@ Add another dimension and you get a stack of grids. A color image fits this idea
 
 ## Rank and shape
 
-Two words show up constantly with tensors: rank and shape. The rank is how many dimensions the tensor has. The shape gives the size along each dimension. Multiply the sizes in the shape and you get the total number of elements stored inside the tensor.
+Two ideas show up constantly with tensors: the number of dimensions and the shape. ML libraries often call the number of dimensions the rank (NumPy calls it `ndim`), and mathematicians call it the order. The shape gives the size along each dimension. Multiply the sizes in the shape and you get the total number of elements stored inside the tensor.
 
-Rank here is not the same as the rank of a matrix in linear algebra, which counts linearly independent rows. In this sense, every matrix has rank 2, because it has two dimensions.
+That use of rank is a library convention, not the mathematical one. In linear algebra, the rank of a matrix is the largest number of linearly independent rows it has, so a 3 × 3 matrix always has two dimensions but can have rank anywhere from 0 to 3. In mathematics, the rank of a tensor is a different property again, about how the tensor breaks into simpler pieces. To avoid the clash, this page says number of dimensions. A dimension of size 1 still counts as a dimension, but multiplying by 1 leaves the element count unchanged.
 
 ## Indexing
 
 Indexing is how you point to one element inside a tensor. For a vector, you give one position. For a matrix, you give a row position and a column position. For higher-dimensional tensors, you give one position for each dimension, so more dimensions means more coordinates to locate one element.
 
-Before you click: how many coordinates will it take to locate one cell at rank 4?
+Before you click: how many coordinates will it take to locate one cell in the tensor with four dimensions?
 
 ## Growing the tensor
 
 <TensorsViz />
 
-## Summary and check
+## Summary
 
-A tensor is an array of numbers; its rank is the number of dimensions and its shape is the size of each one. The element count is the product of the shape, and locating one element takes one index per dimension. The sizes in the figure are small for display; real tensors have the same structure at much larger sizes.
-
-Check: at rank 4, what shape does the figure show, and how many elements does the tensor hold?
-
-<details>
-<summary>Answer</summary>
-
-The shape is (2, 3, 4, 3), so it holds 2 × 3 × 4 × 3 = 72 elements.
-
-</details>
+A tensor is an array of numbers; it has a number of dimensions (often called its rank in ML libraries), and its shape is the size of each one. The element count is the product of the shape, and locating one element takes one index per dimension. The sizes in the figure are small for display; real tensors have the same structure at much larger sizes.

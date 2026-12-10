@@ -1,0 +1,81 @@
+{
+  "topic": "why-models-struggle-with-math",
+  "version": 1,
+  "questions": [
+    {
+      "id": "mm-1",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "A classmate says a language model cannot really do arithmetic, because it only predicts tokens and so never computes anything. Which correction matches the page?",
+      "options": [
+        "It often gets products right, but answering in one go, nothing guarantees the answer, and larger numbers fail more",
+        "None is needed: its arithmetic answers are only guesses, so they are usually wrong for any product",
+        "Its network runs long multiplication internally, digit by digit with carries, only with more slips than a calculator",
+        "It is exact on any product that appeared in its training data and only guesses on products it has never seen"
+      ],
+      "answer": 0,
+      "explanation": "Picking each token is itself a computation by the network, and common problems often come out right; what one-go prediction lacks is a guarantee, so errors grow with larger or unusual numbers. Overcorrecting fails too: answering in one go, the model predicts the product's digits directly rather than working digit by digit with carries, and training data makes common answers likely, not certain.",
+      "section": "Next-token prediction"
+    },
+    {
+      "id": "mm-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "A model writes fluent English but miscounts the letter s in \"mississippi\". Which explanation does the page give for this kind of slip?",
+      "options": [
+        "It sees the word as a few multi-letter tokens, so the single letters being counted are not what it works with",
+        "It saw this word too rarely in training to have learned the patterns that hold for its exact spelling",
+        "It reads the word one letter at a time, as we do, but loses track of the count after a few letters",
+        "It picks its answer at random, so every count from 2 to 5 is about as likely as the true count of 4"
+      ],
+      "answer": 0,
+      "explanation": "Tokenization chops words into pieces that do not line up with individual characters, so position-sensitive work like counting letters gets harder. The model does not read letter by letter as we do, and its pick is not random: in the figure it chooses its most likely token, 3, at 52%, over 4 at 31%.",
+      "section": "Why tokens make it harder"
+    },
+    {
+      "id": "mm-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "In the figure, you enter 999 and 999 (true product 998001) and step until both sides finish. What does the model side answer?",
+      "options": [
+        "A wrong answer: its first three digits match 998001, and each later digit is off by one",
+        "A wrong answer: its leading digit is off, since the largest place value is the hardest to predict",
+        "The right answer: each correct digit stays the most likely token, only with a lower probability",
+        "A wrong answer: it gives a five-digit number, since it drops one of the carries along the way"
+      ],
+      "answer": 0,
+      "explanation": "The blur grows with each digit's position and with the answer's length, so the leading digit keeps the best odds (60%) while by the fourth digit the true 0 has only 24% against 42% for a neighbor, and the model answers 998112. Lower confidence alone does not make a pick wrong; it goes wrong once a neighboring digit overtakes the true one, and the model side always produces one token per digit, so it does not lose a digit.",
+      "section": "A guess and a procedure, side by side"
+    },
+    {
+      "id": "mm-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "A model is prompted with chain-of-thought to write out each partial product of a long multiplication before its final answer. According to the page, what does this change?",
+      "options": [
+        "Multi-step arithmetic becomes far more reliable, though each written step is a prediction that can still slip",
+        "The answer becomes exact, because writing out the steps makes the model follow the calculator's procedure",
+        "Very little changes, because each written step is still only a token prediction from the same patterns",
+        "Reliability improves, because the model hands each partial product to a calculator tool as it writes it"
+      ],
+      "answer": 0,
+      "explanation": "Written steps let the model carry out long multiplication in its own output: each step is a small prediction with the earlier steps in front of it as context, which is far more reliable than predicting a long product in one go. Being made of predictions does not cancel that gain, but it does mean the result is not guaranteed, and no tool is involved unless one is given.",
+      "section": "Writing the steps out"
+    },
+    {
+      "id": "mm-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A shop's app uses a language model to total orders of up to 40 items, and the total must be exact every time. Following the page, which design meets that requirement?",
+      "options": [
+        "The model writes the sum as an expression, and a calculator tool computes the total",
+        "The model is prompted to add the items one at a time before stating the total",
+        "A larger model, trained on many past orders, predicts the total in a single answer",
+        "The model answers three times, and the app keeps the total given most often"
+      ],
+      "answer": 0,
+      "explanation": "Only the tool design takes the arithmetic out of prediction: the tool runs an exact procedure, so the total is right for any order. The other three each end in a predicted answer, so they can make errors rarer but cannot rule them out, and three predictions can agree on the same wrong total.",
+      "section": "Writing the steps out"
+    }
+  ]
+}
