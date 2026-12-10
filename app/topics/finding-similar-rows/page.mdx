@@ -22,7 +22,7 @@ PostgreSQL stores them in a column type called `vector`, added by an extension n
 
 The query under the table takes the embedding of one customer, C04, and orders every other customer by distance from it. Two details in that query matter.
 
-The first is the operator between the vectors. `<->` measures L2 distance, the straight-line (Euclidean) distance between the points. `<=>` measures cosine distance: the angle between the vectors, ignoring how long they are. They answer different questions, and on some queries they disagree.
+The first is the operator between the vectors. `<->` measures L2 distance, the straight-line (Euclidean) distance between the points. `<=>` measures cosine distance: one minus the cosine of the angle between the vectors, so it compares their direction and ignores how long they are. They answer different questions, and on some queries they disagree.
 
 The second is the shape of the query: order by the distance, then `LIMIT`. Nothing is filtered by equality first. The database ranks the whole table by closeness and returns the top of the ranking.
 
@@ -36,9 +36,9 @@ Before you look at the ranking: which contract type do you expect C04's nearest 
 
 The default view asks for C04's five nearest neighbors by L2 distance: C03 at 0.067, C01 at 0.081, C05 at 0.132, C02 at 0.153, and C14 at 0.385. All five are month-to-month customers, like C04. Most two-year customers sit past 1.2. The exception is C16, a two-year customer whose vector sits between the groups: it is tied for sixth with the one-year C15 at 0.679.
 
-Distance is not a score with a passing mark. It means something only relative to the other distances in the same query: 0.067 is near because the far rows are at 1.4, not because 0.067 is small in itself. A different table, or vectors of a different length, would put the same relationships at different numbers.
+Distance is not a score with a passing mark. It means something only relative to the other distances in the same query: 0.067 is near because the far rows are past 1.2, not because 0.067 is small in itself. A different table, or vectors of a different length, would put the same relationships at different numbers.
 
-Exact SQL also has a "no match" result, and nearest-neighbor search does not. Ask for five neighbors and you always get five rows back, even if the fifth is barely related. C14 makes the default list at 0.385, roughly six times farther than C03. Whether it counts as similar is a decision the query leaves to you.
+Exact SQL also has a "no match" result, and nearest-neighbor search does not. With an exact scan, ask for five neighbors and you always get five rows back, even if the fifth is barely related. C14 makes the default list at 0.385, roughly six times farther than C03. Whether it counts as similar is a decision the query leaves to you.
 
 ## L2 versus cosine distance
 
@@ -70,15 +70,6 @@ IBM added a version of this to Db2 13 for z/OS (IBM's mainframe database) in 202
 
 Related: [Embeddings](/topics/embeddings/), the topic that builds the vectors this one searches.
 
-## Summary and check
+## Summary
 
 Embeddings give each row a position, and a nearest-neighbor query orders the table by distance from one row and keeps the top results. L2 distance measures how far apart points are and cosine distance measures direction only, so they can rank the same rows differently. An approximate index such as IVFFlat searches part of the table and can miss true neighbors, and the ranking can only reflect what the embedding encodes.
-
-Check: query C11 with the IVFFlat index and probes set to 1. How many rows come back, and what recall does the readout report?
-
-<details>
-<summary>Answer</summary>
-
-Only 2 rows come back, C12 and C13, and recall against the exact scan is 40%. The probed list holds no more rows, and the index misses C15, C10, and C08.
-
-</details>

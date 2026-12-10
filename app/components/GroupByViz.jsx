@@ -82,7 +82,8 @@ export default function GroupByViz() {
     { label: 'groups shown', value: `${visible.length} of ${placed.length}` },
     { label: 'source rows', value: ROWS.length },
   ]
-  const status = `${ROWS.length} rows collapse into ${visible.length} group${visible.length === 1 ? '' : 's'}`
+  const kept = placed.length === visible.length ? '' : `; HAVING keeps ${visible.length}`
+  const status = `${ROWS.length} rows collapse into ${placed.length} group${placed.length === 1 ? '' : 's'}${kept}`
 
   return (
     <Figure

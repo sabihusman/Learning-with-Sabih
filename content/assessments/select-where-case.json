@@ -1,0 +1,81 @@
+{
+  "topic": "select-where-case",
+  "version": 1,
+  "questions": [
+    {
+      "id": "swc-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, you choose `WHERE country = 'GB'` and turn the tier column on. What does the result show?",
+      "options": [
+        "3 rows remain, and 1 of them is labeled paid.",
+        "3 rows remain, and 2 of them are labeled paid.",
+        "8 rows remain, and 3 of them are labeled paid.",
+        "1 row remains, and that row is labeled paid."
+      ],
+      "answer": 0,
+      "explanation": "WHERE keeps users 1, 3, and 4, the GB rows, and the CASE then labels each kept row, so only user 1, on the pro plan, is paid. Turning on the tier column adds a label to every kept row; it does not filter the rows down to the paid ones.",
+      "section": "Shaping a query"
+    },
+    {
+      "id": "swc-2",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "On the figure's eight users, what does `SELECT user_id, country FROM users WHERE plan = 'pro'` return?",
+      "options": [
+        "3 rows, each showing only user_id and country.",
+        "3 rows, each showing user_id, country, and plan.",
+        "8 rows, since the filter needs plan to be selected.",
+        "No rows, since WHERE cannot test an unselected column."
+      ],
+      "answer": 0,
+      "explanation": "WHERE picks rows and SELECT picks columns independently, so the filter on plan keeps the three pro users while the output shows only the two named columns. Testing a column in WHERE does not add it to the result, and leaving it out of SELECT does not disable the filter.",
+      "section": "WHERE picks rows"
+    },
+    {
+      "id": "swc-3",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "You run `SELECT user_id, CASE WHEN plan = 'pro' THEN 'paid' ELSE 'free' END AS tier FROM users`. What happens to the stored users table?",
+      "options": [
+        "Nothing; tier exists only in this query's result.",
+        "It gains a tier column holding 'paid' or 'free'.",
+        "Its plan values are replaced by 'paid' or 'free'.",
+        "It gains a tier column, filled in only for pro users."
+      ],
+      "answer": 0,
+      "explanation": "CASE computes a value on the fly for each row of the result and writes nothing back, so the table keeps its original columns and plan values. Running the query again recomputes tier from plan each time.",
+      "section": "CASE adds a derived column"
+    },
+    {
+      "id": "swc-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "With no WHERE clause, what does `SELECT plan FROM users` return for the figure's eight users?",
+      "options": [
+        "8 rows, each holding one user's plan value.",
+        "2 rows, one for each different plan value.",
+        "3 rows, one for each user on the pro plan.",
+        "1 row, holding all eight plan values together."
+      ],
+      "answer": 0,
+      "explanation": "SELECT shapes the columns and leaves the rows alone, so every one of the eight users comes back with its plan, repeated values included. Collapsing repeats into one row per value is not something a plain SELECT does.",
+      "section": "SELECT picks columns"
+    },
+    {
+      "id": "swc-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A users table has five rows whose plan values are 'pro', 'free', 'team' (a new paid plan), NULL, and 'free'. A query adds `CASE WHEN plan = 'pro' THEN 'paid' WHEN plan = 'free' THEN 'free' ELSE 'unknown' END AS tier`. What does the tier column show?",
+      "options": [
+        "Two rows are labeled unknown: the team row and the NULL row.",
+        "One row is labeled unknown, and the NULL row gets a NULL tier.",
+        "One row is labeled unknown, and the NULL row is dropped entirely.",
+        "One row is labeled unknown, and the team row is labeled paid."
+      ],
+      "answer": 0,
+      "explanation": "Neither 'team' nor a NULL plan satisfies either WHEN test, so both fall through to the ELSE and are labeled unknown, which is the point of the guard. CASE follows the conditions as written, not what a plan means to the business, and it labels rows without removing any.",
+      "section": "CASE adds a derived column"
+    }
+  ]
+}

@@ -181,7 +181,7 @@ export default function FunnelViz() {
 
       <p className={shared.caption}>
         Counts, rates, and SQL are computed from the site&apos;s seed events table for the chosen cohort and
-        window, and every percentage divides by the sessions that opened a topic (143 for all users). The five
+        window, and every percentage divides by the sessions that opened a topic (143 for all users, 146 with the messy sessions added). The five
         messy sessions are hand-written; the seed data itself fires every step in order.
       </p>
     </Figure>

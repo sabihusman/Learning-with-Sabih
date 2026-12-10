@@ -122,7 +122,7 @@ export default function RelationalModelViz() {
       eyebrow="Data model"
       title="Two tables linked by a key"
       readouts={readouts}
-      tryThis="Hover or click a user row to light up the sessions that carry its key. Then click a session to see the one user it points to. Watch the linked sessions readout as you go."
+      tryThis="Hover or click a user row to light up the sessions that carry its key. Then click a session to see the user it points to, along with that user's other sessions. Watch the linked sessions readout as you go."
     >
       <div className={shared.scroll}>
       <svg

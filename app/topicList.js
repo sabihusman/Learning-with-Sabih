@@ -46,9 +46,9 @@ Databases and SQL|38|Indexes|Run the same query with the index off then on, and 
 Databases and SQL|39|Query Planning|Slide selectivity to watch the planner flip between an index and a full scan, then compare a good and a bad join order|query-planning
 Databases and SQL|40|Funnel Analysis|Count distinct sessions through each step and watch where users drop off|funnel-analysis
 Databases and SQL|41|SQL vs NoSQL Modeling|Model the same users, plans, and orders as normalized tables and as one document per user, then run three queries and watch which shape touches fewer places as the access pattern changes|sql-vs-nosql-modeling
-Databases and SQL|42|Atomicity|Transfer money between two accounts as one transaction, trigger a failure between the debit and the credit, and watch the rollback restore the balances so the total never changes|atomicity
-Databases and SQL|43|Concurrency|Run two transactions that both add to one balance, watch a stale read make an update vanish, then switch on locking so the second waits and the total comes out right|concurrency
-Databases and SQL|44|Isolation Levels|Turn the isolation dial and pick a concurrency phenomenon, then watch a two-transaction timeline show whether PostgreSQL lets it happen or prevents it|isolation-levels
+Databases and SQL|42|Atomicity: All or Nothing|Transfer money between two accounts as one transaction, trigger a failure between the debit and the credit, and watch the rollback restore the balances so the total never changes|atomicity
+Databases and SQL|43|Concurrency and the Lost Update|Run two transactions that both add to one balance, watch a stale read make an update vanish, then switch on locking so the second waits and the total comes out right|concurrency
+Databases and SQL|44|Isolation Levels: What Transactions See|Turn the isolation dial and pick a concurrency phenomenon, then watch a two-transaction timeline show whether PostgreSQL lets it happen or prevents it|isolation-levels
 Databases and SQL|45|Finding Similar Rows|Turn each row into a bag of values and ask which rows sit closest|finding-similar-rows
 Systems and Networking|46|Network Stack and Routing|Walk a packet through two switched networks joined by a router and watch the layer 2 header get rewritten at the crossing while the layer 3 addresses ride through unchanged|network-stack-and-routing
 Systems and Networking|47|Replication|One primary, two lagging replicas, and what a failover loses|replication

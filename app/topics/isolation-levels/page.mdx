@@ -1,10 +1,10 @@
 import IsolationLevelsViz from '@/app/components/IsolationLevelsViz'
 
 export const metadata = {
-  title: 'Isolation levels - Learn with Sabih',
+  title: 'Isolation levels: what transactions see - Learn with Sabih',
 }
 
-# Isolation levels
+# Isolation levels: what transactions see
 
 A transaction is a unit of work: a group of database steps that should be treated together. Atomicity keeps one transaction from finishing halfway. Concurrency is what happens when many transactions run at the same time and touch the same data. The isolation level controls how much those transactions are allowed to affect each other. Stricter isolation means fewer surprises, but usually less speed.
 
@@ -29,3 +29,7 @@ The figure is a scripted, hand-authored walkthrough of two transactions, not a l
 ## Stepping through the timeline
 
 <IsolationLevelsViz />
+
+## Where this fits
+
+The database chapter has three topics on transactions, each about a different way things go wrong. [Atomicity: All or Nothing](/topics/atomicity/) covers one transaction that fails partway through. [Concurrency and the Lost Update](/topics/concurrency/) covers two transactions that write the same row, so one update is lost. This topic covers what concurrent transactions can see of each other's unfinished work.

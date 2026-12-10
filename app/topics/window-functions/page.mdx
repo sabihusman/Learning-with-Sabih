@@ -30,7 +30,7 @@ Another use is running totals. `SUM(value) OVER (ORDER BY occurred_at)` adds val
 
 What "so far" means depends on the frame, the set of rows the sum covers. When you write `ORDER BY` and no frame, SQL uses `RANGE`. `RANGE` treats rows that tie on the `ORDER BY` value as one step. Both tied rows show the same total, and that sum includes both of them.
 
-The alternative frame, `ROWS`, counts physical rows one at a time. Tied rows then show different totals, in whichever order the engine happens to read them. Changing that one word changes the totals only on rows that tie.
+The alternative frame, `ROWS`, counts physical rows one at a time. Tied rows can then show different totals, depending on which one the engine happens to read first. Changing that one word changes the totals only on rows that tie.
 
 ## PARTITION BY restarts the calculation
 
@@ -42,15 +42,6 @@ In the figure, events 2 and 3 share a timestamp. Before you switch the frame: un
 
 <WindowFunctionsViz />
 
-## Summary and check
+## Summary
 
 A window function adds a computed column to every row without collapsing rows. On tied rows, `ROW_NUMBER()` is not determined by the query, `RANK()` and `DENSE_RANK()` give peers the same number, and a running total depends on whether the frame is `RANGE` or `ROWS`. A unique tie-breaker in `ORDER BY` fixes every value.
-
-Check: with no tie-break, what running total do events 2 and 3 show under `RANGE`, and what can event 2 show under `ROWS`?
-
-<details>
-<summary>Answer</summary>
-
-Under `RANGE` both show 4. Under `ROWS` event 2 shows "2 or 4", because SQL does not fix which of the two tied rows is read first.
-
-</details>

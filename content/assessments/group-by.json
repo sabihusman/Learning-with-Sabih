@@ -1,0 +1,81 @@
+{
+  "topic": "group-by",
+  "version": 1,
+  "questions": [
+    {
+      "id": "gb-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, group by country and look at the US group. What do `COUNT(*)` and `COUNT(DISTINCT user_id)` return for it?",
+      "options": [
+        "6 and 4, since two US sessions repeat a user already counted",
+        "6 and 2, since only two US users have a single session",
+        "4 and 4, since COUNT(*) also counts each user only once",
+        "18 and 4, since COUNT(*) adds up the group's events"
+      ],
+      "answer": 0,
+      "explanation": "The US group holds six session rows and `COUNT(*)` counts every row, while users 5 and 20 each appear twice, so `COUNT(DISTINCT user_id)` finds four users. DISTINCT keeps one copy of each repeated user rather than dropping repeated users altogether, and 18 is `SUM(events)`, not a count.",
+      "section": "COUNT(*) versus COUNT(DISTINCT)"
+    },
+    {
+      "id": "gb-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "From `session_stats`, grouped by country, you want each country's total events, counting only free-plan sessions and keeping only countries whose total is above 7. Where does each condition go?",
+      "options": [
+        "`plan = 'free'` in WHERE and `SUM(events) > 7` in HAVING",
+        "Both in WHERE, since each one decides which rows are kept",
+        "Both in HAVING, since each one applies to the grouped result",
+        "`SUM(events) > 7` in WHERE and `plan = 'free'` in HAVING"
+      ],
+      "answer": 0,
+      "explanation": "The plan test is about one row at a time, so it belongs in WHERE, while a country's total does not exist until its rows are grouped, so the test on it belongs in HAVING. An aggregate in WHERE is an error, and once rows are grouped by country a group has no single plan value left to test.",
+      "section": "WHERE before grouping, HAVING after"
+    },
+    {
+      "id": "gb-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Over the figure's 16 rows, what does this query return? `SELECT country, COUNT(*) FROM session_stats WHERE plan = 'pro' GROUP BY country HAVING COUNT(*) > 1`",
+      "options": [
+        "One row: US with 3, since only pro sessions are counted",
+        "One row: US with 6, since the count is taken before WHERE",
+        "Three rows: US 3, FR 1, and GB 1, since each has a pro session",
+        "An error, since one query cannot use both WHERE and HAVING"
+      ],
+      "answer": 0,
+      "explanation": "WHERE runs first, so the groups are built from the five pro sessions alone: US gets three and FR and GB one each, and HAVING then keeps only the group whose count is above 1. A count that included the free sessions would require WHERE to run after grouping, and a query may use both clauses because they filter at different stages.",
+      "section": "WHERE before grouping, HAVING after"
+    },
+    {
+      "id": "gb-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A group has four rows whose `score` values are 4, 2, `NULL`, and `NULL`. What do `COUNT(*)`, `COUNT(score)`, and `AVG(score)` return for it?",
+      "options": [
+        "4, 2, and 3",
+        "4, 4, and 1.5",
+        "2, 2, and 3",
+        "4, 2, and 1.5"
+      ],
+      "answer": 0,
+      "explanation": "`COUNT(*)` counts all four rows, but `COUNT(score)` and `AVG` skip the two NULLs, so the average is 6 divided by 2, which is 3. Getting 1.5 means treating the NULLs as zeros, or dividing the sum by `COUNT(*)`; neither happens, because a NULL is a missing value, not a 0.",
+      "section": "COUNT(*) versus COUNT(DISTINCT)"
+    },
+    {
+      "id": "gb-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A table has one row per session for a full year. Query A groups by month and returns `COUNT(DISTINCT user_id)` for each month, and you add up the twelve results. Query B returns `COUNT(DISTINCT user_id)` over the whole year. How do the two numbers compare?",
+      "options": [
+        "A's sum can exceed B, since a user active in several months counts once in each",
+        "A's sum always equals B, since DISTINCT removes every repeated user in the table",
+        "A's sum equals the year's COUNT(*), since each month counts its own sessions",
+        "A's sum can fall below B, since a user's sessions are split across the months"
+      ],
+      "answer": 0,
+      "explanation": "COUNT(DISTINCT) removes repeats only inside each group, so a user active in March and May is one of the distinct users of both months and is counted twice in the sum. The sum can never fall below B, because every user active that year appears in at least one month; it equals B only when no user spans two groups, as in the figure, where each user has one country.",
+      "section": "COUNT(*) versus COUNT(DISTINCT)"
+    }
+  ]
+}

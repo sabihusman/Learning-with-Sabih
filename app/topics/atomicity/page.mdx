@@ -1,10 +1,10 @@
 import AtomicityViz from '@/app/components/AtomicityViz'
 
 export const metadata = {
-  title: 'Atomicity - Learn with Sabih',
+  title: 'Atomicity: all or nothing - Learn with Sabih',
 }
 
-# Atomicity
+# Atomicity: all or nothing
 
 Some database operations only make sense if several steps happen together. Moving money between two accounts is the classic example. The database has to subtract money from one account and add it to another. If the first step happens and the second step fails, the money has simply vanished. Nothing about that state is valid. The database has been left half-finished, with one piece of the operation applied and the other missing.
 
@@ -14,7 +14,7 @@ A transaction is how a database groups steps together and treats them as one uni
 
 ## All or nothing
 
-Atomicity is the all-or-nothing rule for transactions. Either every step happens and the transaction commits, or something fails and the whole transaction rolls back as if it never started. There is no half-done version. A transfer cannot subtract from one account and then stop before adding to the other. The transaction is treated as one indivisible action.
+Atomicity is the all-or-nothing rule for transactions. Either every step happens and the transaction commits, or something fails and the whole transaction rolls back as if it never started. How a database treats one failed statement varies: PostgreSQL marks the whole transaction failed until it is rolled back, while MySQL by default undoes only the failed statement, so the application must roll back the rest. There is no half-done version. A transfer cannot subtract from one account and then stop before adding to the other. The transaction is treated as one indivisible action.
 
 Atomicity is about failure, not about other users. It does not, on its own, hide the half-done state from other transactions running at the same time. Whether they can see it is the job of isolation, the I in ACID, covered by the [Concurrency](/topics/concurrency/) and [Isolation Levels](/topics/isolation-levels/) topics. The SQL standard even allows another transaction, at its weakest isolation level, to read a change that is later rolled back.
 
@@ -30,19 +30,14 @@ Before you step through it: does the total of the two accounts stay the same at 
 
 ## The total at commit
 
-During the transfer, the total dips out of balance for a moment between the debit and the credit. That in-between state is what atomicity will not let you commit. When the failure hits after the debit, the transaction rolls back, the debit is undone, and the total is whole again. Atomicity guarantees the total at commit, not at every instant during the transfer.
+During the transfer, the total dips out of balance for a moment between the debit and the credit. That in-between state is what atomicity will not let you commit. When the failure hits after the debit, the transaction rolls back, the debit is undone, and the total is whole again. Atomicity guarantees that the debit and the credit commit together, not that the total is balanced at every instant during the transfer. That the total is right at commit also depends on the transfer's statements being correct, which is consistency, the C in ACID.
 
 Atomicity is the A in ACID (atomicity, consistency, isolation, durability), the set of guarantees a database transaction provides. What happens when two transactions run at the same time, and how databases keep them from corrupting each other, are the next two topics.
 
-## Summary and check
+## Where this fits
+
+The database chapter has three topics on transactions, each about a different way things go wrong. This topic covers one transaction that fails partway through. [Concurrency and the Lost Update](/topics/concurrency/) covers two transactions that write the same row, so one update is lost. [Isolation Levels: What Transactions See](/topics/isolation-levels/) covers what concurrent transactions can see of each other's unfinished work.
+
+## Summary
 
 A transaction groups statements into one unit that either commits as a whole or rolls back as a whole. Atomicity means no half-finished transfer is ever committed. It does not promise that the total is balanced at every instant inside the transaction, only at commit.
-
-Check: with fail after debit on, what does the total read after the debit runs, and what does it read after the rollback?
-
-<details>
-<summary>Answer</summary>
-
-After the debit the total reads 60: A has dropped to 60 and B is still 0. After the rollback A is back to 100, and the total is 100 again.
-
-</details>

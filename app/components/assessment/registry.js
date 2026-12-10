@@ -17,6 +17,15 @@ export const ASSESSMENTS = {
   'heaps-and-priority-queues': () => import('../../../content/assessments/heaps-and-priority-queues.json'),
   dijkstra: () => import('../../../content/assessments/dijkstra.json'),
   'entropy-and-compression': () => import('../../../content/assessments/entropy-and-compression.json'),
+  'relational-model': () => import('../../../content/assessments/relational-model.json'),
+  'select-where-case': () => import('../../../content/assessments/select-where-case.json'),
+  'group-by': () => import('../../../content/assessments/group-by.json'),
+  'window-functions': () => import('../../../content/assessments/window-functions.json'),
+  'funnel-analysis': () => import('../../../content/assessments/funnel-analysis.json'),
+  'sql-vs-nosql-modeling': () => import('../../../content/assessments/sql-vs-nosql-modeling.json'),
+  atomicity: () => import('../../../content/assessments/atomicity.json'),
+  concurrency: () => import('../../../content/assessments/concurrency.json'),
+  'finding-similar-rows': () => import('../../../content/assessments/finding-similar-rows.json'),
 }
 
 export const hasAssessment = (slug) => Object.prototype.hasOwnProperty.call(ASSESSMENTS, slug)

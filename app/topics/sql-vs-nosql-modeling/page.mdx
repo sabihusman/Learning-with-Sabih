@@ -6,7 +6,7 @@ export const metadata = {
 
 # SQL vs NoSQL modeling
 
-The Normalization topic split one wide table into three and noted the cost: joins to reassemble what one row used to show. This topic looks at the other side of that trade. Relational databases are queried with SQL (Structured Query Language). NoSQL ("not only SQL") is the umbrella name for databases that store data in other shapes: documents, key-value pairs, wide columns, or graphs. This page covers one of them, the document model.
+The Normalization topic split one wide table into three and noted the cost: joins to reassemble what one row used to show. This topic looks at the other side of that trade. Relational databases are queried with SQL (Structured Query Language). NoSQL (often glossed as "not only SQL") is the umbrella name for databases that store data in other shapes: documents, key-value pairs, wide columns, or graphs. This page covers one of them, the document model.
 
 ## Two shapes for the same data
 
@@ -26,7 +26,7 @@ Before you trace them: for each of the three operations, which shape do you expe
 
 Fetch everything about one user. The relational side opens 3 places, users, plans, and orders, and joins them. The document side opens 1, because everything about that user is stored together. This is the premise of the document model: data that is read together should be stored together.
 
-Change the pro plan's price. The relational side opens 1 place and changes one cell, and no other copy exists to disagree with it. The document side opens 2 places and rewrites 2 copies, because the price is embedded in every pro user's document. This is the update anomaly from the Normalization topic, reintroduced on purpose. Embedding is denormalization: it makes the fetch cheap by copying facts, and copies can drift apart.
+Change the pro plan's price. The relational side opens 1 place and changes one cell, and no other copy exists to disagree with it. The document side rewrites 2 copies, because the price is embedded in every pro user's document. It opens 2 places if it can find the pro users' documents directly, through an index on the embedded plan; without one it would open all 3. This is the update anomaly from the Normalization topic, reintroduced on purpose. Embedding is denormalization: it makes the fetch cheap by copying facts, and copies can drift apart.
 
 List all orders over 25. The relational side opens 1 place, the orders table, though it still reads all 5 order rows inside it. Places opened and rows read are different counts, and which one matters depends on the question. The document side opens 3 places, one document per user, and searches each nested array. A document store can reduce this cost with secondary indexes, but that is an engine feature, not a property of the shape.
 
@@ -42,15 +42,6 @@ A document layout stores data pre-assembled for one question. That question beco
 
 So the modeling question is what this data will be asked most often, and by whom. Read-heavy access to one self-contained entity at a time leans toward documents. Shared facts, frequent updates, and cross-entity questions lean relational. Many systems use both, one as the source of truth and the other as a shaped copy.
 
-## Summary and check
+## Summary
 
 The document model stores data that is read together in one place, so single-entity reads open fewer places. The cost is copied facts that every update must rewrite, and questions across entities that must open every document. Which shape is cheaper depends on the workload mix, not on the shapes alone.
-
-Check: set the fetch slider to zero and leave the other two at their defaults. Which shape opens fewer places per operation, and what are the two averages?
-
-<details>
-<summary>Answer</summary>
-
-The relational shape wins, 1.00 places per operation against 2.75 for documents. With no fetches, the mix is 25 percent price changes and 75 percent cross-user queries, and both favor tables.
-
-</details>
