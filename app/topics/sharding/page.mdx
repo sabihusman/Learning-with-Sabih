@@ -6,13 +6,13 @@ export const metadata = {
 
 # Sharding
 
-When one database can't hold all your data or handle all your traffic, you split the rows across several machines. Each machine is a shard. The question sharding answers is simple to ask and easy to get wrong: given a row, which shard does it live on?
+When one database can't hold all your data or handle all your traffic, you split the rows across several machines. Each part is a shard, and one machine may hold one shard or several. The question sharding answers is simple to ask and easy to get wrong: given a row, which shard does it live on?
 
 ## Hash, then mod
 
-The common answer is to pick one column as the partition key, hash its value, and use the hash to choose a shard. A hash function turns any value into a number. That number mod the shard count gives a shard, where mod means the remainder after dividing by the shard count. The remainder always falls between 0 and the shard count minus 1, so it names one shard.
+One common answer, and the one this page follows, is hash partitioning: pick one column as the partition key, hash its value, and use the hash to choose a shard. Other schemes are at least as common: range partitioning gives each shard a range of key values, a directory keeps a lookup table from key to shard, and consistent hashing, the next topic, places keys on a ring. A hash function turns any value into a number. That number mod the shard count gives a shard, where mod means the remainder after dividing by the shard count. The remainder always falls between 0 and the shard count minus 1, so it names one shard.
 
-The same key value always gives the same hash, so it always lands on the same shard. That is what lets you find a row later: hash the key, go straight to the shard, no searching.
+The same key value always gives the same hash, so it always lands on the same shard. That is what lets you find a row later: hash the key, go straight to the shard, no searching. The price is range queries. Hashing scatters neighboring values, so a query for a range of keys, such as every id from 1000 to 2000, has to ask every shard, while range partitioning keeps those rows together.
 
 The figure uses FNV-1a (Fowler-Noll-Vo), a fast, simple hash function that is not meant for security.
 
@@ -20,7 +20,7 @@ The figure uses FNV-1a (Fowler-Noll-Vo), a fast, simple hash function that is no
 
 A good partition key has many distinct values, so the rows spread out and no shard does much more work than the others. Even load is the goal.
 
-A bad key has few distinct values, and the trouble is structural. Every row with the same key value hashes to the same shard. A column with only a handful of values can therefore only ever reach a handful of shards, however many shards exist. A shard that receives far more than its share is called a hot shard, and it becomes the bottleneck for the whole system.
+A bad key has few distinct values, and under this simple scheme the trouble is structural. Every row with the same key value hashes to the same shard. A column with only a handful of values can therefore only ever reach a handful of shards, however many shards exist. A shard that receives far more than its share is called a hot shard, and it becomes the bottleneck for the whole system. Real systems escape the limit with composite keys, by salting a hot value with a suffix, or by splitting a hot partition.
 
 The table has three candidate keys: id (unique per row), country (seven values), and plan (only free or pro). Before you switch keys: at most how many shards can the plan key ever use?
 
@@ -30,7 +30,7 @@ The table has three candidate keys: id (unique per row), country (seven values),
 
 ## What the three keys show
 
-With id as the key at 4 shards, the shards hold 3, 4, 3, and 4 rows. Country spreads less evenly but stays livable. Plan has two values, so it can reach at most two shards. At 4 shards one shard takes 11 of the 14 rows and two shards receive none. At 3 shards both plan values happen to hash to the same shard, which then holds all 14.
+With id as the key at 4 shards, the shards hold 3, 4, 3, and 4 rows. Country spreads less evenly but stays livable. With only 14 rows these comparisons are rough: at 3 shards, country happens to spread more evenly than id. Plan has two values, so it can reach at most two shards. At 4 shards one shard takes 11 of the 14 rows and two shards receive none. At 3 shards both plan values happen to hash to the same shard, which then holds all 14.
 
 Many distinct values still do not guarantee even load. If one key value, such as a celebrity account, gets far more traffic than the rest, its single shard becomes hot.
 
@@ -40,15 +40,6 @@ Adding shards does not help if your key can't spread rows across them. Choosing 
 
 Hashing with mod n works until n changes. Add a shard and most rows' hash mod n gives a different answer, so most of the data has to move. The next topic, consistent hashing, is how systems avoid that.
 
-## Summary and check
+## Summary
 
-A sharded database hashes each row's partition key and takes the result mod the shard count to choose a shard. A key with few distinct values can only reach that many shards, so its rows pile onto a hot shard. The figure uses 14 hand-picked rows and 3 or 4 shards, far fewer than a production system.
-
-Check: with the plan key and 4 shards, how many rows does the busiest shard hold, and how many shards hold none?
-
-<details>
-<summary>Answer</summary>
-
-The busiest shard holds 11 of the 14 rows, and two shards hold none.
-
-</details>
+In hash sharding, the database hashes each row's partition key and takes the result mod the shard count to choose a shard. A key with few distinct values can only reach that many shards, so its rows pile onto a hot shard. The figure uses 14 hand-picked rows and 3 or 4 shards, far fewer than a production system.

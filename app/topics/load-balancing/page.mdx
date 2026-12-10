@@ -18,11 +18,11 @@ Round robin is the obvious rule: deal requests out in a circle, one to each serv
 
 ## Least connections
 
-Least connections adds one piece of feedback: send the request to the server currently holding the fewest requests, with ties going to the lowest server number. It looks at queue lengths before every decision.
+Least connections adds one piece of feedback: send the request to the server currently holding the fewest requests, with ties going to the lowest server number. It looks at queue lengths before every decision. In the figure a connection is one queued request, so the count is of requests, not of work; real servers also run many connections at once.
 
 ## When a server fails
 
-A balancer also has to cope with failure. A server marked down stops being a choice, so both policies route new requests around it. The requests it was holding are lost, and the figure counts them as dropped.
+A balancer also has to cope with failure. A server marked down stops being a choice, so both policies route new requests around it. In the figure a kill is noticed instantly, and the requests the server was holding are lost and counted as dropped. A production balancer learns of a failure through health checks, after some delay, and the requests in flight may be retried elsewhere or drained.
 
 Before you run them: which policy will finish the 16 requests first, and which will let one server's queue grow longest?
 
@@ -32,25 +32,16 @@ Before you run them: which policy will finish the 16 requests first, and which w
 
 ## What the two runs show
 
-Under round robin, the long requests land on server 1 because of where they fall in the stream's rhythm. Its queue climbs to 4 while the other servers sit near idle. The max load readout shows that imbalance directly.
+Under round robin, the long requests land on server 1 because of where they fall in the stream's rhythm; a different stream could spread them out. Its queue climbs to 4 while the other servers sit near idle. The max load readout shows that imbalance directly.
 
-Under least connections, max load never passes 2, and the whole batch finishes in 17 ticks instead of 25: 8 ticks sooner. No request got faster. Work stopped queueing behind other work while capacity sat idle, so better balance also raised throughput.
+Under least connections, max load never passes 2, and the whole batch finishes in 17 ticks instead of 25: 8 ticks sooner. No request needed less work. Work stopped queueing behind other work while capacity sat idle, so better balance also raised throughput.
 
 Killing a server shows the second cost of imbalance. Under round robin, server 1 holds the most work, so killing it at its peak drops more requests than any single kill under least connections can. The blind policy pays once in imbalance and again in how much a single failure loses.
 
 ## The limits of least connections
 
-Least connections is better informed, not perfect. Queue length is still only a guess about future work. A burst of arrivals can still push a server to 2, and the balancer cannot tell a long request from a short one when it arrives. Every policy decides with partial information, the same lesson the cache eviction policies taught in the Caching topic.
+Least connections is better informed, not perfect. Queue length is still only a guess about future work. When every server is busy, a new arrival can still push one to 2, and the balancer cannot tell a long request from a short one when it arrives. Every policy decides with partial information, the same lesson the cache eviction policies taught in the Caching topic.
 
-## Summary and check
+## Summary
 
 A load balancer picks a server for each request. Round robin rotates by count and ignores how much work each server holds; least connections sends each request to the shortest queue. The figure's servers work one request at a time and its failures drop work outright, which production balancers avoid with health checks and retries.
-
-Check: with no server killed, how many ticks does each policy take to finish all 16 requests?
-
-<details>
-<summary>Answer</summary>
-
-Round robin finishes in 25 ticks and least connections in 17, a difference of 8 ticks.
-
-</details>

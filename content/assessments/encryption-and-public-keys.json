@@ -1,0 +1,81 @@
+{
+  "topic": "encryption-and-public-keys",
+  "version": 1,
+  "questions": [
+    {
+      "id": "enc-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In Check the key, the figure runs Check 1 (is the certificate signed by the trusted CA?) and Check 2 (is it issued to bob?). Which check does each of Mallory's two certificates fail?",
+      "options": [
+        "The forgery fails Check 1; Mallory's own certificate fails Check 2",
+        "The forgery fails Check 2; Mallory's own certificate fails Check 1",
+        "Both certificates fail Check 1, since neither one came from Bob",
+        "Both certificates fail Check 2, since both carry Mallory's key"
+      ],
+      "answer": 0,
+      "explanation": "The forgery names bob but was signed by Mallory, who does not hold the CA's private key, so its signature does not verify; Mallory's own certificate carries a valid CA signature but is issued to mallory. The name check reads the name on the certificate, not whose key is inside, which is why the forgery passes it.",
+      "section": "Two ways a certificate fails"
+    },
+    {
+      "id": "enc-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "You send Bob a long message using his public key. In practice, what does Bob's public key actually encrypt, and why?",
+      "options": [
+        "Only a fresh symmetric session key, because symmetric encryption handles a long message fast",
+        "The whole message, because only Bob's private key should be able to read any of it",
+        "The message's hash, because the hash lets Bob confirm the message was not changed",
+        "Only a fresh symmetric session key, because a public key cannot encrypt message text"
+      ],
+      "answer": 0,
+      "explanation": "Your software encrypts the message with a fresh symmetric session key because symmetric encryption is fast, and Bob's public key wraps only that small key, which Bob's private key later unwraps. The public key could in principle encrypt data directly, so the reason is speed, not impossibility; hashing belongs to signatures, not to keeping a message secret.",
+      "section": "Two keys instead of one"
+    },
+    {
+      "id": "enc-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Mallory takes Alice's exact message, signs it with Mallory's own private key, and sends both. The verifier hashes the message and checks the signature against Alice's public key. What is the result?",
+      "options": [
+        "It fails, because the signature was not made with Alice's private key",
+        "It passes, because the message and its hash are exactly what Alice wrote",
+        "It fails, because Mallory's signature changes the hash of the message",
+        "It passes, but it reports that the signer was Mallory instead of Alice"
+      ],
+      "answer": 0,
+      "explanation": "A signature checks out only against the public key that matches the private key that made it, so Alice's public key rejects Mallory's signature even though the message and its hash are unchanged. Signing leaves the message and its hash alone, and a failed check against Alice's key does not go on to name who did sign.",
+      "section": "The other operation: signatures"
+    },
+    {
+      "id": "enc-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says verifying a signature means decrypting it with the signer's public key to get the hash back. Which correction matches the page?",
+      "options": [
+        "The verifier checks the signature against a fresh hash of the message and gets only yes or no",
+        "The verifier decrypts the signature with the signer's private key, since only it can decrypt",
+        "The verifier decrypts the message itself, since signing encrypted it with the private key",
+        "The classmate is right for every scheme, since ECDSA and Ed25519 also encrypt the hash"
+      ],
+      "answer": 0,
+      "explanation": "Verification is its own operation: the verifier hashes what arrived and checks the signature against that hash and the public key, getting only yes or no. The decrypt-the-hash picture loosely matches the arithmetic inside RSA alone; ECDSA and Ed25519 have no such step.",
+      "section": "The other operation: signatures"
+    },
+    {
+      "id": "enc-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "Alice holds Bob's certified public key. She wants her message kept secret from everyone but Bob, and she wants Bob to be sure it came from her unchanged. What should she do?",
+      "options": [
+        "Encrypt it to Bob's public key and also sign it with her own private signing key",
+        "Encrypt it to Bob's public key alone, since any tampering causes an integrity error",
+        "Sign it with her own private key alone, since a valid signature also hides the message",
+        "Encrypt it to Bob's public key alone, since Bob's certificate proves who the sender is"
+      ],
+      "answer": 0,
+      "explanation": "Anyone may hold Bob's public key, so Mallory can also seal an envelope that opens cleanly for Bob; the integrity check catches changes in transit but not who sealed it, so Alice adds a signature only her private signing key can make, a separate key pair from Bob's encryption pair. A signature alone leaves the message readable, and Bob's certificate vouches for the recipient's key, not for the sender.",
+      "section": "Two keys instead of one"
+    }
+  ]
+}

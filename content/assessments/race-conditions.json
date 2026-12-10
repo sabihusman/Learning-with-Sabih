@@ -1,0 +1,81 @@
+{
+  "topic": "race-conditions",
+  "version": 1,
+  "questions": [
+    {
+      "id": "rc-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, with the lock off, you auto-play the interleaved order (A, B, A, B, A, B) from a balance of 100. What does each register hold just before its write, and what is the final balance?",
+      "options": [
+        "Both registers hold 101, and the final balance is 101",
+        "A's register holds 101, B's holds 102, and the final balance is 102",
+        "Both registers hold 101, and the final balance is 102",
+        "Both registers hold 100, and the final balance is 101"
+      ],
+      "answer": 0,
+      "explanation": "Both threads read 100 before either wrote, so each adds 1 in its own register to get 101, and the second write of 101 simply overwrites the first. B never sees A's work, because B read the balance before A's write existed.",
+      "section": "The lost update"
+    },
+    {
+      "id": "rc-2",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "With the lock off, you step the threads by hand in this order: A reads, A adds, B reads, A writes, B adds, B writes. Starting from 100, where does the balance end?",
+      "options": [
+        "101, because B read 100 before A wrote its result",
+        "102, because A finished its write before B wrote",
+        "102, because the steps did not strictly alternate",
+        "102, because B added 1 after A's write had landed"
+      ],
+      "answer": 0,
+      "explanation": "What matters is whether a thread reads before the other thread writes: B copied 100 into its register, so its add and write produce 101 no matter what A wrote in between. B's add works on its own register, not on the shared balance, so A's write never reaches it.",
+      "section": "Stepping through the interleaving"
+    },
+    {
+      "id": "rc-3",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Why does turning the lock on guarantee a final balance of 102, whatever order the threads try to step in?",
+      "options": [
+        "Whichever thread reads first must finish its add and write before the other can read",
+        "Each write must wait its turn, so the two writes can no longer land at the same moment",
+        "Thread A always runs first, so the two threads follow the same fixed order on every run",
+        "Each thread rereads the balance just before writing, so a stale value is caught and fixed"
+      ],
+      "answer": 0,
+      "explanation": "The lock covers the whole critical section, read, add, and write, so the second thread cannot even read until the first has written back, which leaves only the clean orders. Spacing out the writes alone would not help, because a thread that read before the other wrote still writes back a stale result.",
+      "section": "The fix: a lock"
+    },
+    {
+      "id": "rc-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A developer runs the two-thread increment without a lock 1,000 times, and every run ends at 102. What can the developer conclude?",
+      "options": [
+        "The race is still there; the order that loses an update just never happened in those runs",
+        "The code is safe, since a race that could lose an update would have shown up in 1,000 runs",
+        "The code is safe, since each thread's read, add, and write is correct when run on its own",
+        "The race is gone on this machine, since the result depends on its hardware and not on the code"
+      ],
+      "answer": 0,
+      "explanation": "The same code gives 101 or 102 depending on how its steps interleave, and that timing is not under the code's control, so passing runs only show the bad order did not occur. Each thread being correct on its own is exactly what the lost update does not rule out, because the bug lives in the ordering between threads.",
+      "section": "The lost update"
+    },
+    {
+      "id": "rc-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "Change the example so thread A adds 1 and thread B adds 5, still with no lock and a balance starting at 100. If both threads read before either writes, what can the final balance be?",
+      "options": [
+        "101 or 105, depending on which thread writes last",
+        "106, since both additions still reach the balance",
+        "105 every time, since the larger write replaces the smaller",
+        "101 or 105, depending on which thread reads first"
+      ],
+      "answer": 0,
+      "explanation": "Both registers start from 100, so A writes 101 and B writes 105, and each write replaces the balance outright; whichever lands second is the final value, and the other update is lost. Read order cannot decide it, because both threads read the same 100.",
+      "section": "The lost update"
+    }
+  ]
+}

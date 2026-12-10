@@ -1,0 +1,81 @@
+{
+  "topic": "caching-layers",
+  "version": 1,
+  "questions": [
+    {
+      "id": "cl-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "With `/api/me` marked public, Ana reads her profile and then Ben asks for `/api/me`. What does Ben receive?",
+      "options": [
+        "Ana's profile, served by the CDN, which keys its copies by URL",
+        "His own profile, served by the CDN, which keeps one copy per reader",
+        "His own profile, served by Redis, which the app keys by reader",
+        "Ana's profile, served by Redis, which the app filled after her read"
+      ],
+      "answer": 0,
+      "explanation": "A public response may be stored by the shared CDN, and the figure's CDN keys its copies by URL alone, so it hands Ana's fresh copy to the next person who asks for `/api/me`. Ben's request never reaches the app, so how the app keys Redis cannot protect him.",
+      "section": "The leak"
+    },
+    {
+      "id": "cl-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "With the default headers, `/api/prices` is marked no-store, yet only 4 of its 8 reads in the stream reach the database. What answers the other 4?",
+      "options": [
+        "Redis, which the app fills after a database read whatever the header says",
+        "The CDN, which may hold a no-store response briefly for readers who share it",
+        "The browser, since no-store keeps a response out of shared caches only",
+        "Redis, because the no-store header tells the app to keep a copy there instead"
+      ],
+      "answer": 0,
+      "explanation": "Cache-Control governs only the HTTP caches, the browser and the CDN, and no-store forbids both of them; Redis belongs to the application, which fills it after each database read with its own TTL. The header neither sends data to Redis nor keeps it out.",
+      "section": "Two kinds of cache in one stack"
+    },
+    {
+      "id": "cl-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "Set `/api/prices` to private and step to read 5, where Ben asks for `/api/prices` and Redis answers with the copy Ana's earlier read left there. Which layers newly store a copy of the response Ben receives?",
+      "options": [
+        "Ben's browser only, since a private response may be kept by the reader's own browser",
+        "No layer, since a reply the app answered from Redis is never stored by an HTTP cache",
+        "Ben's browser and the CDN, since a response with max-age=60 may be kept by either",
+        "Redis only, since reading an entry restarts its 30 second TTL in the app's cache"
+      ],
+      "answer": 0,
+      "explanation": "The app's reply travels back as an ordinary HTTP response, and its private header lets Ben's browser keep it while the shared CDN may not. Where the app found the data, Redis or the database, plays no part in what the HTTP caches store.",
+      "section": "Two kinds of cache in one stack"
+    },
+    {
+      "id": "cl-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "The figure labels Redis ~0.2-2 ms and the CDN ~5-30 ms. A classmate concludes that a read answered by Redis reaches the user faster than one answered by the CDN. What is wrong with that reasoning?",
+      "options": [
+        "The Redis label is measured from the app server, so a Redis-served read also pays the trip from user to app",
+        "Nothing is wrong; Redis keeps its data in memory, so every read it answers arrives before a CDN hit would",
+        "The labels are reversed in practice, since an in-memory store answers more slowly than an edge server",
+        "A Redis hit must also refresh the CDN's copy on the way back, which adds the CDN's cost to the read"
+      ],
+      "answer": 0,
+      "explanation": "Each label is that layer's own lookup cost from whatever asks it: the CDN's is a round trip from the user to the edge, while Redis's is a lookup from the app server beside it. A read that Redis answers must first travel from the user to the application, so the two labels do not compare whole reads.",
+      "section": "Reading the latency labels"
+    },
+    {
+      "id": "cl-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "On a busy site where many readers request `/api/me` every second, a team keeps the response marked public but cuts max-age from 60 seconds to 2. What happens?",
+      "options": [
+        "Readers who ask within 2 seconds of a stored copy still get another user's profile",
+        "The leak stops, since each copy expires before a different reader asks for it",
+        "The leak stops, since a response with a short max-age is kept by browsers only",
+        "Leaks continue as before, since a CDN keeps copies for its own fixed time"
+      ],
+      "answer": 0,
+      "explanation": "A shorter max-age only shrinks how long each stored copy stays fresh, and a fresh copy in the shared CDN still goes to the next reader who asks; on a busy site someone almost always does. In the figure, only a header that keeps the CDN from storing the response, private or no-store, removes the leak.",
+      "section": "The leak"
+    }
+  ]
+}

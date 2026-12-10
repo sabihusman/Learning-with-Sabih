@@ -193,12 +193,12 @@ export default function DeadlockViz() {
   return (
     <Figure
       eyebrow="Deadlock"
-      title="Two threads, two locks, a wait-for graph"
+      title="Two threads, two locks, a resource-allocation graph"
       controls={controls}
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="In opposite-order mode, step A once, then B once, then keep stepping and watch the wait-for graph. Reset and find an order that finishes without a loop. Then switch to same-order mode and try to close the loop."
+      tryThis="In opposite-order mode, step A once, then B once, then keep stepping and watch the graph. Reset and find an order that finishes without a loop. Then switch to same-order mode and try to close the loop."
     >
       <div className={shared.group}>
         <span className={shared.groupLabel}>acquire order</span>
@@ -225,7 +225,7 @@ export default function DeadlockViz() {
         viewBox={`0 0 ${VB_W} ${VB_H}`}
         className={styles.svg}
         role="img"
-        aria-label={`Wait-for graph. Lock 1 ${state.locks[1] === null ? 'free' : `held by ${state.locks[1]}`}, lock 2 ${state.locks[2] === null ? 'free' : `held by ${state.locks[2]}`}. Thread A ${describeThread(state, 'A')}. Thread B ${describeThread(state, 'B')}. ${status}`}
+        aria-label={`Resource-allocation graph. Lock 1 ${state.locks[1] === null ? 'free' : `held by ${state.locks[1]}`}, lock 2 ${state.locks[2] === null ? 'free' : `held by ${state.locks[2]}`}. Thread A ${describeThread(state, 'A')}. Thread B ${describeThread(state, 'B')}. ${status}`}
       >
         <defs>
           <marker id="dl-held" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">

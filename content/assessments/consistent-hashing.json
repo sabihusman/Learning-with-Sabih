@@ -1,0 +1,81 @@
+{
+  "topic": "consistent-hashing",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ch-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "The ring has positions 0 to 1023. With the three original nodes, node-B sits at position 390, node-C at 793, and node-A at 1011. A key hashes to position 1020. Which node owns it?",
+      "options": [
+        "node-B, reached by walking clockwise past 1023 and around to 390",
+        "node-A, because it is the nearest node, only 9 positions away",
+        "node-A, because a key belongs to the last node before its position",
+        "No node, because no node sits at position 1020 or higher"
+      ],
+      "answer": 0,
+      "explanation": "A key belongs to the first node reached going clockwise, and because the positions form a circle, a walk that passes 1023 continues from 0 and first reaches node-B at 390. Distance does not decide ownership: node-A is closer, but the walk has already passed it.",
+      "section": "Hashing onto a ring"
+    },
+    {
+      "id": "ch-2",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "Going clockwise, the three original nodes sit in the order node-B, node-C, node-A, and node-D lands between node-A and node-B. Which keys change owner when node-D joins?",
+      "options": [
+        "Only keys node-B held, since node-B is the next node clockwise of node-D",
+        "Only keys node-A held, since node-A is the node just before node-D",
+        "Keys from both neighbors, node-A and node-B, split between the two",
+        "Some keys from each of the three nodes, so that the load evens out"
+      ],
+      "answer": 0,
+      "explanation": "The keys node-D gains lie between node-A and node-D, and before node-D joined their clockwise walk carried on past that spot to node-B. node-A's own keys sit before node-A's position, so node-D never comes first on their walk, and node-C is not involved at all.",
+      "section": "What happens when a node joins"
+    },
+    {
+      "id": "ch-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "For the same change from three nodes to four, why does adding node-D change far fewer owners on the ring than hash mod n does?",
+      "options": [
+        "Ring positions do not depend on the node count, so only keys in node-D's new stretch move",
+        "The ring's hash spreads keys more evenly, so fewer of them collide when a node joins",
+        "The ring stores each key's owner in a table, so existing keys keep their old entries",
+        "The ring moves a key only when it is next read, so most keys are never moved at all"
+      ],
+      "answer": 0,
+      "explanation": "Hash mod n puts n into every key's placement, so changing n from 3 to 4 changes the result for most keys, while a key's ring position comes from its own hash alone and its owner changes only if node-D now comes first on its walk. A more even hash would not help hash mod n, and the ring needs no table because the owner is recomputed from the positions every time.",
+      "section": "What happens when a node joins"
+    },
+    {
+      "id": "ch-4",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "Before adding node-D, a classmate predicts the ring will move a quarter of the 14 keys, since node-D is the fourth node. What does the figure show?",
+      "options": [
+        "Fewer than a quarter, since with one position per node the share depends on where node-D lands",
+        "Exactly a quarter, since every node owns an equal quarter of the ring once node-D joins",
+        "Most of the keys, since adding a node changes n and so nearly every key changes owner",
+        "More than a quarter, since node-D takes keys from all three nodes to even out the load"
+      ],
+      "answer": 0,
+      "explanation": "The ring moves 2 of the 14 keys, fewer than the 3 or 4 a quarter would give, because node-D takes only the stretch between it and the node before it, and with one position per node that stretch is whatever size the hash makes it. A quarter is a rough expectation, not a guarantee, and moving nearly every key is what hash mod n does (12 of 14 here), not the ring.",
+      "section": "Reading the two counts"
+    },
+    {
+      "id": "ch-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A system gives every node 100 positions on the ring (virtual nodes) instead of one. A new node joins with its own 100 positions. Which keys does it take?",
+      "options": [
+        "Small batches from many existing nodes, since its positions are scattered among theirs",
+        "All of them from one existing node, the node next to the new node's lowest position",
+        "About 100 times what one position would take, since every new position takes a full share",
+        "None from existing nodes, since virtual positions only receive keys that are added later"
+      ],
+      "answer": 0,
+      "explanation": "Each new position takes only the keys in the short stretch of ring just behind it, and with 100 positions spread around the ring those stretches border many different nodes, so each loses a little. The total stays near one node's fair share rather than growing 100 times, because each stretch is correspondingly short, and existing keys do move, since ownership is always recomputed from positions.",
+      "section": "Reading the two counts"
+    }
+  ]
+}
