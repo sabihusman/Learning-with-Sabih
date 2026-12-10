@@ -119,7 +119,7 @@ export default function ConcurrencyViz() {
   else status = `Both transactions add ${INC} to a balance of ${START}, so the right answer is ${CORRECT}. Choose the order yourself with Step T1 and Step T2, or press Play.`
   if (done) {
     status = correct
-      ? `Both committed. Final balance ${state.committed.balance}: both increments applied${retries ? `, after ${retries} retry` : ''}.`
+      ? `Both committed. Final balance ${state.committed.balance}: both increments applied${retries ? `, after ${retries} ${retries === 1 ? 'retry' : 'retries'}` : ''}.`
       : `Both committed. Final balance ${state.committed.balance}, not ${CORRECT}: one update was lost, and no error was raised.`
   }
 

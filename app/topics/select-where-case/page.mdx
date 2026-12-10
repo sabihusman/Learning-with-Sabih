@@ -10,19 +10,19 @@ export const metadata = {
 
 ## SELECT picks columns
 
-`SELECT` chooses which columns you get back. Write `SELECT *` and you get every column; name columns, like `SELECT country, plan`, and you get only those. `SELECT` controls the shape of the result, not which rows are included.
+`SELECT` chooses which columns you get back. Write `SELECT *` and you get every column; name columns, like `SELECT country, plan`, and you get only those. A plain `SELECT` list controls the shape of the result, not which rows are included.
 
 ## WHERE picks rows
 
-`WHERE` filters which rows you get back. It keeps only rows that meet a condition and drops the rest. For example, `WHERE plan = 'pro'` keeps only paid users, and `WHERE country = 'US'` keeps only users in the US. This is the key split: `SELECT` picks columns, `WHERE` picks rows.
+`WHERE` filters which rows you get back. It keeps only the rows where its condition is true; a row where the condition is unknown, because a compared value is `NULL`, is dropped as well. It keeps only rows that meet a condition and drops the rest. For example, `WHERE plan = 'pro'` keeps only paid users, and `WHERE country = 'US'` keeps only users in the US. This is the key split: `SELECT` picks columns, `WHERE` picks rows.
 
 ## CASE adds a derived column
 
 `CASE` creates a new derived column by labeling or bucketing rows with conditions. The pattern is `CASE WHEN ... THEN ... ELSE ... END`. For example, you can compute a label called `tier`: return `'paid'` when `plan = 'pro'`, otherwise `'free'`. Or you can bucket a number into `'low'`, `'medium'`, or `'high'`. `CASE` does not change the stored data; it computes a value on the fly for the result.
 
-One habit to avoid: the `ELSE` here labels anything that is not `'pro'` as `'free'`. That includes a typo like `'Pro'` and a `NULL` plan (`NULL` is SQL's marker for a missing value). A safer pattern ends with `ELSE 'unknown'`, so bad data shows up as unknown instead of silently joining a valid bucket.
+One habit to avoid: the `ELSE` here labels anything that is not `'pro'` as `'free'`. That includes a typo like `'por'` and a `NULL` plan (`NULL` is SQL's marker for a missing value). A safer pattern ends with `ELSE 'unknown'`, so bad data shows up as unknown instead of silently joining a valid bucket. A `CASE` with no `ELSE` at all gives `NULL` to a row that matches no `WHEN`.
 
-These three show up in everyday SQL. Most queries start by choosing columns with `SELECT`, filtering rows with `WHERE`, and sometimes adding a `CASE` label, before any joining or grouping happens.
+These three show up in everyday SQL. Most queries combine choosing columns with `SELECT`, filtering rows with `WHERE`, and sometimes a `CASE` label. When a query also joins or groups, the database joins first, then applies `WHERE`, then groups, and computes the `SELECT` list, `CASE` included, last.
 
 ## Shaping a query
 
@@ -30,15 +30,6 @@ Before you filter: of the eight users shown, how many will `WHERE plan = 'pro'` 
 
 <SelectWhereCaseViz />
 
-## Summary and check
+## Summary
 
 `SELECT` decides which columns come back, `WHERE` decides which rows come back, and `CASE` computes a new column from conditions on each row. None of them change the stored table. A `CASE` with a catch-all `ELSE` hides unexpected values inside a valid bucket.
-
-Check: choose `WHERE country = 'GB'` and turn on the tier column. How many rows remain, and how many are labeled paid?
-
-<details>
-<summary>Answer</summary>
-
-Three of the eight rows remain (users 1, 3, and 4), and one of them, user 1 on the pro plan, is labeled paid.
-
-</details>

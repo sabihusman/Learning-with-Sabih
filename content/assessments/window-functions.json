@@ -1,0 +1,81 @@
+{
+  "topic": "window-functions",
+  "version": 1,
+  "questions": [
+    {
+      "id": "wf-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, event 1 (value 1) comes first, then events 2 and 3 share a timestamp, with values 1 and 2. With no tie-break and the default `RANGE` frame, what running total do events 2 and 3 show?",
+      "options": [
+        "Both show 4, because the frame takes in both tied rows at once",
+        "Event 2 shows 2 and event 3 shows 4, following event_id order",
+        "Both show 1, because tied rows are left out until the tie ends",
+        "Their totals can change between runs, by which row is read first"
+      ],
+      "answer": 0,
+      "explanation": "`RANGE` treats rows that tie on the `ORDER BY` value as one step, so both rows get the sum through the whole tie: 1 + 1 + 2 = 4. Totals that depend on which tied row is read first come from `ROWS`, which stops at each physical row; under `RANGE` every peer gets the same total whatever the order.",
+      "section": "Running totals: RANGE versus ROWS"
+    },
+    {
+      "id": "wf-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Five rows are ordered by score from highest to lowest: 90, 85, 85, 85, 80. What do `RANK()` and `DENSE_RANK()` give the row with 80?",
+      "options": [
+        "`RANK()` gives 5 and `DENSE_RANK()` gives 3",
+        "`RANK()` gives 4 and `DENSE_RANK()` gives 3",
+        "`RANK()` gives 3 and `DENSE_RANK()` gives 3",
+        "`RANK()` gives 3 and `DENSE_RANK()` gives 5"
+      ],
+      "answer": 0,
+      "explanation": "`RANK()` gives the three tied rows 2 and then skips the positions they fill, so the next row gets 5, while `DENSE_RANK()` moves on to the next number, 3. The gap after a tie is not always one: `RANK()` counts every row ahead of the current one, so the gap grows with the size of the tie.",
+      "section": "Ranking and ties"
+    },
+    {
+      "id": "wf-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A query numbers events with `ROW_NUMBER() OVER (ORDER BY occurred_at)`, and events 2 and 3 share a timestamp. A classmate says event 2 always gets 2, since it has the lower event_id. Which statement is correct?",
+      "options": [
+        "Either event can get 2, and the engine may choose differently between runs",
+        "Both events get 2, since `ROW_NUMBER()` gives tied rows the same number",
+        "Event 2 always gets 2, since rows are numbered in the order they were stored",
+        "The query is rejected, since `ROW_NUMBER()` needs a unique `ORDER BY` key"
+      ],
+      "answer": 0,
+      "explanation": "The SQL promises the tied rows the numbers 2 and 3 but not which row gets which, and event_id plays no part unless it is written into the `ORDER BY`. Giving tied rows the same number is what `RANK()` and `DENSE_RANK()` do; `ROW_NUMBER()` always hands out distinct numbers.",
+      "section": "ROW_NUMBER on tied rows is not fixed"
+    },
+    {
+      "id": "wf-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "The figure's 10 events come from two sessions: session 1 has values 1, 1, 2, 2, 3, 3 and session 2 has values 1, 1, 2, 2. What does `SUM(value) OVER (PARTITION BY session_id ORDER BY occurred_at)` return?",
+      "options": [
+        "10 rows, and event 10, the last row of session 2, shows 6",
+        "2 rows, one per session, holding the totals 12 and 6",
+        "10 rows, and event 10, the last row of session 2, shows 18",
+        "10 rows, and every row of session 2 shows its total, 6"
+      ],
+      "answer": 0,
+      "explanation": "A window function keeps every row, and `PARTITION BY` restarts the running total at each session, so session 2 builds up 1, 2, 4, 6 row by row. One row per session is what `GROUP BY` returns, and 18 is what the last row would show if the sum carried on from session 1.",
+      "section": "PARTITION BY restarts the calculation"
+    },
+    {
+      "id": "wf-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A ledger computes a balance with `SUM(amount) OVER (ORDER BY day)`, and some days have several rows. You want the balance to count the rows of a day one at a time, in order of the unique `id` column, with the same result on every run. Which change does that?",
+      "options": [
+        "Add `id` to the `ORDER BY`, after `day`",
+        "Change the frame from `RANGE` to `ROWS`",
+        "Add `PARTITION BY day` to the window",
+        "Leave the query as it is written now"
+      ],
+      "answer": 0,
+      "explanation": "With `id` in the `ORDER BY`, no two rows tie, so the default `RANGE` frame has no peers to group and adds one row at a time in `id` order. `ROWS` alone does stop at each row, but SQL does not fix which of a day's rows is read first, so the balances can differ between runs.",
+      "section": "Running totals: RANGE versus ROWS"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ PostgreSQL stores them in a column type called `vector`, added by an extension n
 
 The query under the table takes the embedding of one customer, C04, and orders every other customer by distance from it. Two details in that query matter.
 
-The first is the operator between the vectors. `<->` measures L2 distance, the straight-line (Euclidean) distance between the points. `<=>` measures cosine distance: the angle between the vectors, ignoring how long they are. They answer different questions, and on some queries they disagree.
+The first is the operator between the vectors. `<->` measures L2 distance, the straight-line (Euclidean) distance between the points. `<=>` measures cosine distance: one minus the cosine of the angle between the vectors, so it compares their direction and ignores how long they are. They answer different questions, and on some queries they disagree.
 
 The second is the shape of the query: order by the distance, then `LIMIT`. Nothing is filtered by equality first. The database ranks the whole table by closeness and returns the top of the ranking.
 
@@ -36,15 +36,15 @@ Before you look at the ranking: which contract type do you expect C04's nearest 
 
 The default view asks for C04's five nearest neighbors by L2 distance: C03 at 0.067, C01 at 0.081, C05 at 0.132, C02 at 0.153, and C14 at 0.385. All five are month-to-month customers, like C04. Most two-year customers sit past 1.2. The exception is C16, a two-year customer whose vector sits between the groups: it is tied for sixth with the one-year C15 at 0.679.
 
-Distance is not a score with a passing mark. It means something only relative to the other distances in the same query: 0.067 is near because the far rows are at 1.4, not because 0.067 is small in itself. A different table, or vectors of a different length, would put the same relationships at different numbers.
+Distance is not a score with a passing mark. It means something only relative to the other distances in the same query: 0.067 is near because the far rows are past 1.2, not because 0.067 is small in itself. A different table, or vectors of a different length, would put the same relationships at different numbers.
 
-Exact SQL also has a "no match" result, and nearest-neighbor search does not. Ask for five neighbors and you always get five rows back, even if the fifth is barely related. C14 makes the default list at 0.385, roughly six times farther than C03. Whether it counts as similar is a decision the query leaves to you.
+Exact SQL also has a "no match" result, and nearest-neighbor search does not. With an exact scan, ask for five neighbors and you always get five rows back, even if the fifth is barely related. An approximate index combined with a `WHERE` filter can return fewer, because the index picks its candidates first and the filter then removes some. C14 makes the default list at 0.385, roughly six times farther than C03. Whether it counts as similar is a decision the query leaves to you.
 
 ## L2 versus cosine distance
 
 L2 distance depends on length: a vector that points the same way as the query but is much longer is far away by `<->`. Cosine distance ignores length and compares only direction.
 
-With C06 as the query, the long vector C09 is seventh under `<->`, at 0.640, outside the `LIMIT 5` list. Under `<=>`, C09 comes first, at 0.001, because its direction is almost the same as C06's. Neither answer is wrong. One answers "how far" and the other "which way", and choosing the operator is choosing which of those "similar" means for you.
+With C06 as the query, the long vector C09 is seventh under `<->`, at 0.640, outside the `LIMIT 5` list. Under `<=>`, C09 comes first, at 0.001, because its direction is almost the same as C06's. Neither answer is wrong. One answers "how far" and the other "which way", and choosing the operator is choosing which of those "similar" means for you. In practice the embedding model mostly settles it: a model is trained with one measure in mind, and many models output vectors of length 1, for which L2 and cosine rank rows identically. The figure's hand-set vectors have different lengths, which is what lets the two disagree here.
 
 The two operators' numbers cannot be compared with each other. A cosine distance of 0.001 and an L2 distance of 0.067 do not measure the same thing. Only rankings within one operator, on one query, carry meaning.
 
@@ -54,11 +54,11 @@ With no index, the database computes the distance to every row and sorts: an exa
 
 IVFFlat (inverted file index with flat lists) splits the vectors into lists when the index is built, using k-means clustering. A query then searches only the lists nearest to it, and the `probes` setting says how many. Recall is the share of the true nearest neighbors the search found. With probes set to 1 and C11 as the query, the search reaches a single list and misses neighbors in the others, so recall falls below 100 percent. Raising probes brings recall back to the exact result, at the cost of searching more of the table.
 
-HNSW (hierarchical navigable small world graph), the other index pgvector offers, builds a layered graph of neighbor links and walks it toward the query. It usually gives a better trade of speed against recall, with no training step, and costs more build time and memory. The figure names it but does not simulate it.
+HNSW (hierarchical navigable small world graph), the other index pgvector offers, builds a layered graph of neighbor links and walks it toward the query. It often gives a better trade of speed against recall, depending on the parameters each index is built and searched with, with no training step, and costs more build time and memory. The figure names it but does not simulate it.
 
 ## The representation decides
 
-The panel titled "How it worked before embeddings" shows an older method. It turns C04 into a bag of its own column values and weights how often values share a row using PPMI (positive pointwise mutual information). Its three nearest neighbors are C01, C02, and C05, all tied at a cosine of 0.925, so it cannot separate them. The embedding ranking puts the same three in its top four in a definite order, with C03 ahead of all of them.
+The panel titled "How it worked before embeddings" shows an older method, in a simplified version this page built for comparison rather than any one product's implementation. It turns C04 into a bag of its own column values and weights how often values share a row using PPMI (positive pointwise mutual information). Its three nearest neighbors are C01, C02, and C05, all tied at a cosine of 0.925, so it cannot separate them. The embedding ranking puts the same three in its top four in a definite order, with C03 ahead of all of them.
 
 The limit is the same in both methods. The older method's answer depends on which columns you turned into tokens. The embedding's answer depends on what the model was trained on. If the embedding was built from contract and tenure, it cannot rank by anything else. Similarity is a property of the rows as represented, and the representation is a choice someone made.
 
@@ -70,15 +70,6 @@ IBM added a version of this to Db2 13 for z/OS (IBM's mainframe database) in 202
 
 Related: [Embeddings](/topics/embeddings/), the topic that builds the vectors this one searches.
 
-## Summary and check
+## Summary
 
 Embeddings give each row a position, and a nearest-neighbor query orders the table by distance from one row and keeps the top results. L2 distance measures how far apart points are and cosine distance measures direction only, so they can rank the same rows differently. An approximate index such as IVFFlat searches part of the table and can miss true neighbors, and the ranking can only reflect what the embedding encodes.
-
-Check: query C11 with the IVFFlat index and probes set to 1. How many rows come back, and what recall does the readout report?
-
-<details>
-<summary>Answer</summary>
-
-Only 2 rows come back, C12 and C13, and recall against the exact scan is 40%. The probed list holds no more rows, and the index misses C15, C10, and C08.
-
-</details>

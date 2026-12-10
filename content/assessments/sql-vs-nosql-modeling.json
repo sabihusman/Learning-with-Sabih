@@ -1,0 +1,81 @@
+{
+  "topic": "sql-vs-nosql-modeling",
+  "version": 1,
+  "questions": [
+    {
+      "id": "snq-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Fetching everything about one user opens 3 places in the relational shape but only 1 in the document shape. What accounts for the difference?",
+      "options": [
+        "The user's plan and orders are stored inside that user's document, while the tables keep them in three separate places",
+        "The document store keeps an index on each user, while the relational shape has to scan every row of every table",
+        "The document holds less data than the tables do, since it stores only the user's own fields and not the plan or orders",
+        "The relational shape copies the plan into every user row, so it has to open each copy to assemble the answer"
+      ],
+      "answer": 0,
+      "explanation": "The document shape stores data that is read together in one place, so the whole answer sits in one document, while the normalized tables split it across users, plans, and orders and must join them. An index is an engine feature, not a property of the shape, and places opened counts containers, not rows scanned.",
+      "section": "What each operation costs"
+    },
+    {
+      "id": "snq-2",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "To list all orders over 25, the relational shape opens just 1 place, the orders table. How many order rows does it read inside that table?",
+      "options": [
+        "All 5, because every row has to be checked against the threshold",
+        "3, because only the orders over 25 are touched once the table is open",
+        "1, because opening one place means reading one row from it",
+        "3, one per user, because the orders are grouped under each user"
+      ],
+      "answer": 0,
+      "explanation": "Opening one table still means checking each of its 5 rows to find the 3 that exceed 25, so places opened and rows read are different counts. Only 3 rows end up in the answer, but the matches are not known until every row has been read.",
+      "section": "What each operation costs"
+    },
+    {
+      "id": "snq-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "In the figure's workload mix, you set the fetch slider to zero and leave the other two sliders at their defaults. Which shape opens fewer places per operation, and what are the two averages?",
+      "options": [
+        "Relational, 1.00 against 2.75 for documents",
+        "Relational, 1.00 against 2.50 for documents",
+        "Relational, 0.40 against 1.10 for documents",
+        "Documents, 2.75 against 4.00 for relational"
+      ],
+      "answer": 0,
+      "explanation": "With no fetches the remaining weights rescale to 25 percent price changes and 75 percent cross-user queries, so relational averages 0.25 of 1 plus 0.75 of 1, which is 1.00, and documents 0.25 of 2 plus 0.75 of 3, which is 2.75. Keeping the old 10 and 30 percent without rescaling gives 0.40 and 1.10, and counting the 5 order rows read instead of places opened gives 4.00 for relational.",
+      "section": "The workload decides"
+    },
+    {
+      "id": "snq-4",
+      "kind": "core",
+      "difficulty": "hard",
+      "prompt": "Starting from the default mix (fetch 6, price change 1, cross-user query 3), you lower the fetch slider to 3. Which shape now opens fewer places per operation?",
+      "options": [
+        "Relational, because twice the fetch share is now less than the price-change share plus twice the cross-user share",
+        "Neither, because fetches and cross-user queries now have equal shares and carry the same double weight",
+        "Documents, because fetches are still tied for the largest share of the mix with cross-user queries",
+        "Documents, because each fetch saves 2 places while each price change costs documents only 1 extra place"
+      ],
+      "answer": 0,
+      "explanation": "In weights, twice the fetches is 6 while price changes plus twice the cross-user queries is 1 + 6 = 7, so tables win, averaging 1.86 places per operation against 2.00 for documents. The equal fetch and cross-user weights do cancel, which is why a tie is tempting, but the price changes still count toward tables and tip the balance.",
+      "section": "The workload decides"
+    },
+    {
+      "id": "snq-5",
+      "kind": "transfer",
+      "difficulty": "medium",
+      "prompt": "A shop stores each product as a document with its category's shipping fee embedded, the way this page's documents embed the plan price. 400 products are in the Garden category. Changing Garden's fee writes how many copies in that document layout, and how many in a normalized design that keeps each fee once in a categories table?",
+      "options": [
+        "400 in the documents and 1 in the categories table",
+        "1 in the documents and 1 in the categories table",
+        "400 in the documents and 400 in the product rows",
+        "1 in the documents and 400 in the product rows"
+      ],
+      "answer": 0,
+      "explanation": "Embedding copies the fee into every Garden product's document, so each of the 400 copies must be rewritten, while the normalized product rows only refer to their category and the fee itself lives in one row. One fact does not mean one write once it has been copied, and that gap grows with the number of copies.",
+      "section": "What each operation costs"
+    }
+  ]
+}

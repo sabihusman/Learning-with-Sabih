@@ -1,0 +1,81 @@
+{
+  "topic": "finding-similar-rows",
+  "version": 1,
+  "questions": [
+    {
+      "id": "sim-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Under `<=>`, C09 is 0.001 from C06. Under `<->`, C03 is 0.067 from C04. What do these two numbers tell you about which pair is more similar?",
+      "options": [
+        "Nothing: the two operators measure different things on different scales",
+        "C09 and C06 are the closer pair, because 0.001 is the smaller distance",
+        "C03 and C04 are the closer pair, because L2 is the true distance between rows",
+        "The pairs are equally close, because each pair is first in its own ranking"
+      ],
+      "answer": 0,
+      "explanation": "A cosine distance and an L2 distance are different quantities, so setting 0.001 beside 0.067 compares nothing; only a ranking within one operator, on one query, carries meaning. Being first in two different queries does not make two pairs equally close either, since each first place is relative to its own query's other rows.",
+      "section": "L2 versus cosine distance"
+    },
+    {
+      "id": "sim-2",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "A customers table with an embedding column has no vector index. You ask for one customer's five nearest neighbors by `<->` with `LIMIT 5`, but only two other customers are anywhere near it. What does the query return?",
+      "options": [
+        "Five rows, ordered by distance; the last three are the next closest, however far",
+        "Two rows, because the other customers are too far away to count as a match",
+        "Two rows, because the database drops any row whose distance is too large",
+        "Five rows: the two close ones by distance, then three more in table order"
+      ],
+      "answer": 0,
+      "explanation": "The query ranks every row by distance and keeps the top five, so with no index it always fills the `LIMIT`, and deciding whether the third, fourth, and fifth count as similar is left to you. Distance has no passing mark, so there is no cutoff that could turn a far row into a non-match.",
+      "section": "Reading the result"
+    },
+    {
+      "id": "sim-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "A model computes each customer's embedding from contract type and tenure alone. Two customers have the same contract type and the same tenure but pay by different methods. If you query with one, where does the other land?",
+      "options": [
+        "At distance 0, because their vectors are identical and payment never enters them",
+        "Close but not at 0, because the different payment methods add a small distance",
+        "Far away, because the model knows payment method matters and pulls them apart",
+        "At no predictable distance, because a model's vectors cannot be traced to its inputs"
+      ],
+      "answer": 0,
+      "explanation": "The model sees only contract type and tenure, so equal inputs give equal vectors and a distance of 0; the ranking cannot tell these two customers apart however different their payments are. Similarity is a property of the rows as represented, and a column left out of the representation adds no distance at all, small or large.",
+      "section": "The representation decides"
+    },
+    {
+      "id": "sim-4",
+      "kind": "predict",
+      "difficulty": "hard",
+      "prompt": "Query C11 with IVFFlat and probes = 1 under `<->` with `LIMIT 5`: only C12 and C13 come back, and recall is 40%. You raise probes to 2, and the readout now shows 5 of 5 rows returned. What recall does it report?",
+      "options": [
+        "60%, because the second list fills the LIMIT but two of its rows are not true neighbors",
+        "100%, because all five rows came back, so the LIMIT is filled and nothing is missing",
+        "100%, because the second-nearest list holds all three neighbors the first list missed",
+        "80%, because only C08, the farthest of the true five, still sits in an unsearched list"
+      ],
+      "answer": 0,
+      "explanation": "The second probed list holds C14, C15, and C16: C15 is a true neighbor, but C16 and C14 take the last two places while C10 and C08 sit in a list that is still not searched, so 3 of the 5 match the exact scan. A full LIMIT only shows that enough rows were reachable, not that they are the right ones.",
+      "section": "Approximate indexes"
+    },
+    {
+      "id": "sim-5",
+      "kind": "transfer",
+      "difficulty": "medium",
+      "prompt": "Suppose the table gained a row C17 with the embedding [0.20, 1.84, 1.48, 0.24], exactly twice C06's [0.10, 0.92, 0.74, 0.12]. Querying with C06 and `LIMIT 5`, where does C17 rank under each operator?",
+      "options": [
+        "First under `<=>`, at a distance of 0, and outside the top five under `<->`",
+        "First under both operators, because it points exactly the same way as C06",
+        "First under `<->`, but outside the top five under `<=>`, because it is longer",
+        "Outside the top five under both operators, because it is twice as long as C06"
+      ],
+      "answer": 0,
+      "explanation": "Doubling a vector keeps its direction, so the cosine distance to C06 is 0 and C17 comes first under `<=>`, ahead even of C09; but the L2 distance is C06's own length, about 1.19, far past the fifth row at 0.546. Pointing the same way decides only the cosine ranking, because L2 also counts how far apart the two points are.",
+      "section": "L2 versus cosine distance"
+    }
+  ]
+}

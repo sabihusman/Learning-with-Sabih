@@ -16,7 +16,7 @@ The summary numbers per group come from aggregate functions. `COUNT` counts how 
 
 A common source of mistakes is `COUNT(*)` versus `COUNT(DISTINCT col)`. `COUNT(*)` counts all rows in the group, including several sessions from the same user. `COUNT(DISTINCT user_id)` counts unique users. If you ask "how many users" but write `COUNT(*)`, you may count sessions instead of people.
 
-One more trap involves `NULL`, SQL's marker for a missing value. `COUNT(col)`, `SUM`, and `AVG` quietly skip rows where the value is `NULL`. `COUNT(*)` is the only form that counts every row, `NULL`s included.
+One more trap involves `NULL`, SQL's marker for a missing value. `COUNT(col)`, `SUM`, and `AVG` quietly skip rows where the value is `NULL`. `COUNT(*)` counts every row, `NULL`s included. Over no rows, or rows that are all `NULL`, `SUM` and `AVG` return `NULL`, not 0; only the counts return 0. And when the grouping column itself is `NULL`, all those rows fall into one group together.
 
 ## WHERE before grouping, HAVING after
 
@@ -28,15 +28,6 @@ Before you drag the `HAVING` slider with the rows grouped by country: which coun
 
 <GroupByViz />
 
-## Summary and check
+## Summary
 
-`GROUP BY` collapses rows that share a value into one row per group, and aggregate functions compute one number from each group's rows. `WHERE` filters rows before grouping, and `HAVING` filters groups after. `COUNT(*)` counts rows, so it overstates people whenever one user has several rows.
-
-Check: group by country. For the US group, what do `COUNT(*)` and `COUNT(DISTINCT user_id)` return, and why do they differ?
-
-<details>
-<summary>Answer</summary>
-
-`COUNT(*)` returns 6 and `COUNT(DISTINCT user_id)` returns 4: the US group has six sessions from four users, so two sessions are repeats.
-
-</details>
+`GROUP BY` collapses rows that share a value into one row per group, and aggregate functions compute one number from each group's rows. `WHERE` filters rows before grouping, and `HAVING` filters groups after. `COUNT(*)` counts rows, so it overstates people whenever one user has several rows in the same group.

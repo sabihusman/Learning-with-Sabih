@@ -1,0 +1,81 @@
+{
+  "topic": "funnel-analysis",
+  "version": 1,
+  "questions": [
+    {
+      "id": "fn-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "With all users and the window set to 1 minute, how many sessions complete a topic, and what completion rate does the figure report?",
+      "options": [
+        "5 sessions, a completion rate of 3.5%",
+        "5 sessions, a completion rate of 8.5%",
+        "45 sessions, a completion rate of 31.5%",
+        "59 sessions, a completion rate of 41.3%"
+      ],
+      "answer": 0,
+      "explanation": "At 1 minute only 5 sessions complete in time, and the completion rate divides by the 143 sessions that opened a topic, which gives 3.5%. Dividing by the 59 sessions that used the interactive gives 8.5%, a step-to-step rate rather than the completion rate.",
+      "section": "One base for every rate"
+    },
+    {
+      "id": "fn-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "In the ordered 30-minute funnel, a session fires `interactive_used` at 10:00, `topic_opened` at 10:01, and `topic_completed` at 10:03. At which steps is it counted?",
+      "options": [
+        "At topic_opened only, since nothing it did after opening came in step order",
+        "At all three steps, since all three events fall inside the 30-minute window",
+        "At topic_opened and topic_completed, skipping the step it did out of order",
+        "At no step at all, since the session began with interactive_used instead"
+      ],
+      "answer": 0,
+      "explanation": "The session opened a topic, so it counts at step one, but its only interactive_used came before that open, so it never reached step two in order, and no session reaches step three without step two. An event before the first open is ignored rather than disqualifying the open, and fitting inside the window does not make up for the wrong order.",
+      "section": "Counting in order, inside a window"
+    },
+    {
+      "id": "fn-3",
+      "kind": "predict",
+      "difficulty": "hard",
+      "prompt": "In the figure, with the five messy sessions added, the ordered funnel at 30 minutes shows 146, 79, and 45. You change the window to no limit. What does `topic_completed` show?",
+      "options": [
+        "46",
+        "45",
+        "48",
+        "50"
+      ],
+      "answer": 0,
+      "explanation": "Session 9004 is the only messy session held back by the window alone: it opened, used the interactive, and completed three hours after opening, so removing the limit adds it. The other messy sessions fail on order or never open a topic, which no window can repair; only counting each step on its own lets them in.",
+      "section": "What the old counting gets wrong"
+    },
+    {
+      "id": "fn-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "On the seed data, the old way of counting each step on its own gives 143, 77, and 45, the same as the ordered 30-minute funnel. A classmate concludes the longer ordered SQL adds nothing for this app. Which reply is correct?",
+      "options": [
+        "The match comes from the clean seed data; sessions with missing or out-of-order steps would count at steps never reached.",
+        "They are right, because the DISTINCT in each step's count already keeps every session's steps in order, so the two queries always agree.",
+        "They are right for any window, because the old way applies the same time window to each step that it counts on its own.",
+        "The ordered SQL is still needed, because the old way divides each step by the step before it instead of by the sessions that opened."
+      ],
+      "answer": 0,
+      "explanation": "Every seed session fires its steps in order and in time, so the two methods happen to agree; with out-of-order or partial sessions the old way counts journeys that never happened. DISTINCT only stops one session from being counted twice at a step; it says nothing about the order of steps, and the old way ignores the window entirely.",
+      "section": "The SQL behind the funnel"
+    },
+    {
+      "id": "fn-5",
+      "kind": "transfer",
+      "difficulty": "medium",
+      "prompt": "A hiring team builds an ordered funnel with the steps applied, interviewed, and offered, and a 30-day window. A candidate applies on day 0, interviews on day 20, and gets an offer on day 40. At which steps is the candidate counted?",
+      "options": [
+        "At applied and interviewed, since the offer came more than 30 days after applying",
+        "At all three steps, since each step came within 30 days of the step before it",
+        "At applied only, since a journey that misses the window counts at no later step",
+        "At no step at all, since the whole journey did not finish inside the window"
+      ],
+      "answer": 0,
+      "explanation": "The window starts at the first step, so the interview on day 20 counts and the offer on day 40 falls outside it, even though it came only 20 days after the interview. A funnel counts each step a session reached in time, so missing the last step does not erase the steps already reached.",
+      "section": "Counting in order, inside a window"
+    }
+  ]
+}

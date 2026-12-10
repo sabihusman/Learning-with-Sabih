@@ -1,0 +1,81 @@
+{
+  "topic": "relational-model",
+  "version": 1,
+  "questions": [
+    {
+      "id": "rm-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, you click user 5, then click session 2. Which rows are highlighted now?",
+      "options": [
+        "User 31 and sessions 2 and 14, since every row with user_id 31 lights up",
+        "User 31 and session 2 only, since a session points to exactly one user",
+        "Session 2 only, since session_id is the key of the row that was clicked",
+        "Users 31 and 14 and their sessions, since both of those users are in JP"
+      ],
+      "answer": 0,
+      "explanation": "Clicking a session follows its foreign key, user_id 31, and the figure then highlights every row in both tables that carries that key, so the user and both of its sessions light up. The session does point to one user, but that user's other session carries the same key, and a shared country is not a key at all.",
+      "section": "Linking rows with keys"
+    },
+    {
+      "id": "rm-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Why could `sessions.user_id` not serve as the primary key of `sessions`?",
+      "options": [
+        "User 31 appears in two session rows, so the value does not pick out one row",
+        "It is already a foreign key, and one column cannot be both kinds of key",
+        "Its values are not in order, and a primary key must rise from row to row",
+        "Its values also appear in `users`, and a primary key must be unique everywhere"
+      ],
+      "answer": 0,
+      "explanation": "A primary key must identify each row uniquely, and a user with several sessions repeats the same user_id, so it cannot. Being a foreign key is not what rules it out; uniqueness within its own table is the test, and order or appearance in other tables does not matter.",
+      "section": "Primary keys and foreign keys"
+    },
+    {
+      "id": "rm-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Suppose the figure's data were kept as one combined table, with one row per session holding the session's columns plus its user's `country` and `plan`. User 31, who has two sessions, moves from JP to US. How many rows must change in the combined table, and how many in the figure's split design?",
+      "options": [
+        "Two rows in the combined table, and one row in the split design",
+        "One row in the combined table, and one row in the split design",
+        "Five rows in the combined table, and one row in the split design",
+        "Two rows in the combined table, and three rows in the split design"
+      ],
+      "answer": 0,
+      "explanation": "The combined table repeats user 31's country on each of its two session rows, so both must change, while the split design stores it once in `users`. The sessions in the split design hold only user_id, which does not change, so they need no update.",
+      "section": "Splitting data into focused tables"
+    },
+    {
+      "id": "rm-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate argues that because each user's `country` is stored once, in `users`, recombining the figure's tables can show each user's country only once. If you pair each of the five sessions with its user's country, how many result rows show JP?",
+      "options": [
+        "3, one for each session whose user is in JP",
+        "2, one for each user whose country is JP",
+        "4, two sessions for each user who is in JP",
+        "1, since JP is stored once in the users table"
+      ],
+      "answer": 0,
+      "explanation": "Sessions 2 and 14 belong to user 31 and session 3 to user 14, both in JP, so pairing by key gives three JP rows. Storing a value once does not limit how often a join shows it: it appears once for every row that links to it.",
+      "section": "Why splitting leads to joins"
+    },
+    {
+      "id": "rm-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A library keeps a `members` table (primary key `member_id`) and a `loans` table (primary key `loan_id`). Each loan is made by one member, and a member can have many loans at once. How should the two tables be linked?",
+      "options": [
+        "Give `loans` a `member_id` column as a foreign key to `members.member_id`",
+        "Give `members` a `loan_id` column as a foreign key to `loans.loan_id`",
+        "Give `members` a column that lists each member's loan ids, such as 3, 8, 12",
+        "Give each table a foreign key to the other, so the link works both ways"
+      ],
+      "answer": 0,
+      "explanation": "The foreign key goes on the side with many rows per link, as `sessions.user_id` does, because each loan row has room for exactly one member. A `loan_id` in `members` could hold only one loan per member, and one foreign key is enough to follow the link in both directions, just as the figure goes from a user to its sessions.",
+      "section": "Primary keys and foreign keys"
+    }
+  ]
+}

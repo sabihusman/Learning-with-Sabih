@@ -1,0 +1,81 @@
+{
+  "topic": "concurrency",
+  "version": 1,
+  "questions": [
+    {
+      "id": "cc-1",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "A developer runs the read, then write code 1,000 times in testing, one request at a time, and every run ends with the right balance. What does that show about the lost update?",
+      "options": [
+        "Little, because a lost update needs two transactions to overlap, and one at a time they never do.",
+        "The code is safe, because a lost update would have appeared in at least some of 1,000 runs.",
+        "The code is safe, because the database would have raised an error had an update been lost.",
+        "The code is safe, because the read and the write already run inside a single transaction."
+      ],
+      "answer": 0,
+      "explanation": "The bug needs the overlap as well as the gap, and requests run one at a time never overlap, so 1,000 correct runs say nothing about it; in the figure, T1 first and then T2 ends at 200 even in read, then write mode. Being in a transaction is not enough either: each lane in the figure runs between BEGIN and COMMIT, and the overlap still loses an update without any error.",
+      "section": "Why timing hides it"
+    },
+    {
+      "id": "cc-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "In version check mode, both transactions read before either writes, and T1 commits first. What happens to T2's first UPDATE?",
+      "options": [
+        "It affects 0 rows, because the version has moved, and T2 starts again from its SELECT.",
+        "It waits for T1's row lock at its SELECT, then reads the committed 150 and adds to it.",
+        "It writes 150 over T1's change, and the higher version number records that a clash occurred.",
+        "It fails with an error, and the balance is left at the 150 that T1 committed."
+      ],
+      "answer": 0,
+      "explanation": "T2 read version 1, T1's commit moved the row to version 2, so the WHERE clause matches no rows; T2 rolls back, reads 150 at version 2, and its retry ends the balance at 200. The clash is detected and answered with a retry, not an error or a silent overwrite, and waiting at the read is what SELECT ... FOR UPDATE does, not the version check.",
+      "section": "Three fixes"
+    },
+    {
+      "id": "cc-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "In read, then write mode, you press Step T1 twice, so T1 has run its UPDATE to 150 but has not committed. You then press Step T2. What does T2's SELECT read, and how can the run end?",
+      "options": [
+        "It reads 100, the committed balance, so every order from here ends at 150.",
+        "It reads 150, T1's write, so T2 adds 50 to that and the run ends at 200.",
+        "It waits for T1's row lock, reads 150 once T1 commits, and the run ends at 200.",
+        "It reads 100, but T1's commit then updates that value to 150, so the run ends at 200."
+      ],
+      "answer": 0,
+      "explanation": "A plain SELECT sees only committed data, and T1's 150 is not committed yet, so T2 reads 100 even though it runs after T1's UPDATE, and its later write is 100 + 50 = 150 in every order. The value T2 read is its own copy, so T1's commit does not refresh it, and a plain SELECT takes no row lock, so it has nothing to wait for.",
+      "section": "The lost update in action"
+    },
+    {
+      "id": "cc-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "With the transactions overlapping, T2's UPDATE waits for T1's row lock in read, then write mode and in one UPDATE statement mode alike. Why does only one UPDATE statement end at 200?",
+      "options": [
+        "It computes balance + 50 after the wait, from the balance that T1 has just committed.",
+        "It checks that the balance is unchanged since T2 read it, and runs again if it has moved.",
+        "It takes the row lock at T2's read, so T2 never reads a balance that is about to change.",
+        "Its T2 waits until T1 commits, while read, then write's T2 waits only until T1 writes."
+      ],
+      "answer": 0,
+      "explanation": "In one UPDATE statement the read happens inside the write, so once T2 gets the lock it computes 150 + 50 = 200 from the committed value, whereas read, then write computed 100 + 50 from its earlier read, and waiting cannot change a value already computed. The statement has no version check and no lock at an earlier read, and in both modes T1 keeps the row lock until it commits.",
+      "section": "What the overlap shows"
+    },
+    {
+      "id": "cc-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A row holds `seats_left` = 10 and `version` = 1. Three bookings each subtract 1 using the version check, and all three read 10 at version 1 before any of them writes. Bookings that clash then retry one at a time, each finishing before the next starts. How does it end?",
+      "options": [
+        "7 seats left, after 2 retries in total",
+        "7 seats left, after 1 retry in total",
+        "7 seats left, after 3 retries in total",
+        "9 seats left, after 0 retries in total"
+      ],
+      "answer": 0,
+      "explanation": "Exactly one booking writes first and matches version 1; each of the other two finds the version moved, affects 0 rows, and retries once from a fresh read, so there are 2 retries and all three bookings apply, leaving 10 minus 3 = 7. The first writer never retries, and a failed check leads to a retry rather than a dropped booking, so no decrement is lost.",
+      "section": "Three fixes"
+    }
+  ]
+}

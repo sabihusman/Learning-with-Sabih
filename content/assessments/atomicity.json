@@ -1,0 +1,81 @@
+{
+  "topic": "atomicity",
+  "version": 1,
+  "questions": [
+    {
+      "id": "at-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, with fail after debit on, you step through to the end. What does the figure show after the debit runs, and then after the rollback?",
+      "options": [
+        "Total 60 after the debit; then A back at 100 and the total at 100",
+        "Total 100 after the debit; then A back at 100 and the total at 100",
+        "Total 60 after the debit; then A still at 60 and the total at 60",
+        "Total 60 after the debit; then B credited 40 and the total at 100"
+      ],
+      "answer": 0,
+      "explanation": "The debit really runs inside the transaction, so A reads 60 and the total reads 60 until the failure; the rollback then undoes that debit and restores A to 100. A rollback neither stops at the failed step, leaving the debit in place, nor finishes the transfer by crediting B: it undoes every change the transaction made.",
+      "section": "Running the transfer"
+    },
+    {
+      "id": "at-2",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "In a transfer that succeeds, the total is out of balance for a moment, after the debit has run and before the credit has. What does atomicity say about that moment?",
+      "options": [
+        "It is allowed inside the transaction, as long as that state is never committed",
+        "It breaks atomicity, which requires a balanced total after every statement",
+        "It breaks atomicity unless the debit and the credit run as a single statement",
+        "It is allowed, since atomicity only applies to transactions that end in failure"
+      ],
+      "answer": 0,
+      "explanation": "Atomicity forbids committing a half-done transfer, not passing through one: the two statements still run one after the other, and the guarantee is that they commit together or not at all. That guarantee covers a successful transaction too, since commit makes all of its changes take effect together rather than some of them.",
+      "section": "The total at commit"
+    },
+    {
+      "id": "at-3",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Suppose the debit and the credit each ran as its own transaction, and the debit committed before the credit started. The credit then hits an error. What is left in the accounts?",
+      "options": [
+        "The debit stays without the credit, so 40 is missing from the total",
+        "Neither change stays, since the failed credit rolls back the debit too",
+        "Both changes stay, since the database retries the failed credit itself",
+        "Neither change stays, since a debit waits for its credit to commit"
+      ],
+      "answer": 0,
+      "explanation": "A rollback undoes only the changes made inside its own transaction, and the debit was already committed in a separate one, so the money has left A and reached no one. Atomicity protects only the steps grouped into one transaction, which is why both halves of a transfer must sit in the same one.",
+      "section": "Transactions: commit and roll back"
+    },
+    {
+      "id": "at-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says that because the transfer is atomic, other transactions can never see A at 60 before the commit, and the committed transfer will survive any later crash. Which correction matches the page?",
+      "options": [
+        "Neither is atomicity: hiding A at 60 is isolation, and surviving a crash is durability",
+        "Both are atomicity: all or nothing means a half-done state is never seen or lost",
+        "Only hiding A at 60 is atomicity; surviving a crash after commit is durability",
+        "Only surviving a crash is atomicity; hiding A at 60 from others is isolation"
+      ],
+      "answer": 0,
+      "explanation": "Atomicity is about failure: the transfer commits whole or rolls back whole, while whether others can see the half-done state is isolation, the I in ACID, and keeping committed changes through a later crash is durability, the D. The page notes that at the weakest isolation level another transaction may even read a change that is later rolled back, so atomicity alone hides nothing.",
+      "section": "All or nothing"
+    },
+    {
+      "id": "at-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "An online shop places an order in one transaction: insert the order row, then subtract 1 from the item's stock. Both statements run without error, but the server crashes before COMMIT. After the restart, what does the database hold?",
+      "options": [
+        "Neither change: there is no new order row, and the stock is unchanged",
+        "Both changes, since both statements had finished before the crash",
+        "Both changes, held as pending until the application sends COMMIT",
+        "Whichever change reached the disk first, since the crash cut off the rest"
+      ],
+      "answer": 0,
+      "explanation": "The transaction never committed, so on restart the database rolls it back as a whole, as if it never started. A statement finishing is not the transaction committing: only COMMIT makes the changes take effect, and recovery does not keep unfinished work waiting for the application to come back.",
+      "section": "Why failures make it matter"
+    }
+  ]
+}
