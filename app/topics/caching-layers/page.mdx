@@ -12,7 +12,7 @@ The Caching topic showed one cache making decisions: what to keep, what to evict
 
 The stack in the figure has four layers. The browser cache lives on the device itself. A CDN (content delivery network) holds copies on servers at the network edge, close to users. Redis, an in-memory key-value store, sits next to the application servers. At the bottom is the database, the source of truth, which always has the answer.
 
-A read falls through the stack. It checks the browser first, then the CDN, then Redis, and stops at the first layer that has a copy. Only a miss everywhere reaches the database.
+A read falls through the stack. It checks the browser first, then the CDN, then Redis, and stops at the first layer that has a fresh copy. Only a miss everywhere reaches the database.
 
 ## Two kinds of cache in one stack
 
@@ -46,15 +46,6 @@ This is why production systems mark personal data private or no-store even thoug
 
 Each box's latency label is that layer's own lookup cost, measured from whatever asks it. The CDN's label is a network round trip from the user to the edge. The Redis label is a lookup from the app server sitting next to it. That is why Redis shows a smaller number than the CDN above it. A read answered by Redis still pays the trip from the user to the application first.
 
-## Summary and check
+## Summary
 
-A read checks the browser, the CDN, Redis, and the database in that order and stops at the first fresh copy. The browser and the CDN store only what the Cache-Control header allows; Redis is filled by the application after a database read and never feeds the HTTP caches. The figure runs one hand-written stream of 24 reads, so its counts show the mechanism, not a production hit rate.
-
-Check: with the default headers, play all 24 reads. How many reads reach the database, and what is the final hit rate?
-
-<details>
-<summary>Answer</summary>
-
-10 reads reach the database, so 14 of 24 are served from a cache and the hit rate reads 58%.
-
-</details>
+A read checks the browser, the CDN, Redis, and the database in that order and stops at the first fresh copy. The browser and the CDN store only what the Cache-Control header allows; Redis is filled by the application after a database read and has no say in what the HTTP caches store. The figure runs one hand-written stream of 24 reads, so its counts show the mechanism, not a production hit rate.

@@ -1,0 +1,81 @@
+{
+  "topic": "sharding",
+  "version": 1,
+  "questions": [
+    {
+      "id": "sh-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, 11 of the 14 rows have plan `free` and 3 have plan `pro`. With plan as the partition key and 4 shards, what does the figure show?",
+      "options": [
+        "One shard holds 11 rows, another holds 3, and two shards are empty",
+        "Two shards hold 7 rows each, and the other two shards are empty",
+        "One shard holds 11 rows, and the 3 pro rows spread over the other three",
+        "Every shard holds 3 or 4 rows, because the hash spreads the rows evenly"
+      ],
+      "answer": 0,
+      "explanation": "Every row with the same key value gets the same hash, so all 11 free rows share one shard and all 3 pro rows share another, leaving two shards with nothing. The hash scatters distinct values, not the rows that share a value, so it cannot split the 11 free rows or even out the two groups.",
+      "section": "What the three keys show"
+    },
+    {
+      "id": "sh-2",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "A table is sharded on a key with 3 distinct values, and one shard is hot. The team grows from 4 shards to 16 and keeps the same key. How many shards can now hold rows?",
+      "options": [
+        "At most 3, and fewer if two of the values hash to the same shard",
+        "Exactly 3, because each distinct value is given a shard of its own",
+        "All 16, because more shards give the hash more places to put rows",
+        "All 16, with about 5 shards sharing the rows of each of the 3 values"
+      ],
+      "answer": 0,
+      "explanation": "Each key value maps to a single shard, so 3 values can reach at most 3 shards however many exist, and nothing stops two values from landing together, as both plan values do at 3 shards in the figure. Adding shards adds empty shards, not spread; only a key with more distinct values fixes the hot shard.",
+      "section": "What makes a key good or bad"
+    },
+    {
+      "id": "sh-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A social app shards its users table by user id, which is unique per row, and the rows spread evenly across the shards. Can one shard still become hot?",
+      "options": [
+        "Yes, if one user gets far more traffic than the rest, that user's shard becomes hot",
+        "Yes, ids that share a prefix, like u-10, hash to the same shard and pile up there",
+        "No, an even share of the rows gives each shard an even share of the traffic too",
+        "No, a hot shard needs a key with few distinct values, and every id is distinct"
+      ],
+      "answer": 0,
+      "explanation": "Even rows do not guarantee even load: all of one user's traffic goes to the one shard that holds that user, so a celebrity account can make that shard the bottleneck. Few distinct values is one cause of a hot shard, not the only one, and a good hash scatters similar ids, as the figure's u-1001 to u-1014 show.",
+      "section": "What the three keys show"
+    },
+    {
+      "id": "sh-4",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A users table is sharded by user id, and the system keeps no other index or lookup table. A query asks for the user with a given email address. Where must the system look?",
+      "options": [
+        "On every shard, because rows were placed by id and the email does not name a shard",
+        "On one shard, found by hashing the email and taking it mod the shard count",
+        "On one shard, the one holding that user, because each row lives on a single shard",
+        "Nowhere, because a sharded table can only be searched by its partition key"
+      ],
+      "answer": 0,
+      "explanation": "Only the partition key's hash names a shard, and the email is not the key, so the row could be on any shard and each one must be searched. Hashing the email gives a shard number, but rows were never placed by that number, and knowing the row sits on one shard does not tell you which.",
+      "section": "Hash, then mod"
+    },
+    {
+      "id": "sh-5",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Why can a sharded database find a row by its partition key without searching every shard?",
+      "options": [
+        "The same key value always gives the same hash, so it names the same shard every time",
+        "The hash sorts rows by key value, so each shard holds a range that is quick to search",
+        "The hash spreads rows evenly, so the row is equally likely to be on any one shard",
+        "Each shard keeps a copy of every key, so whichever shard is asked can answer"
+      ],
+      "answer": 0,
+      "explanation": "Placement is a fixed calculation, hash the key and take it mod the shard count, so repeating it on lookup points straight back to the shard where the row was put. Even spread is about balancing load, not about finding rows; a spread with no fixed rule would leave you searching everywhere.",
+      "section": "Hash, then mod"
+    }
+  ]
+}

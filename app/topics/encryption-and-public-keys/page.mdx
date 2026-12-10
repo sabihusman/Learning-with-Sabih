@@ -33,13 +33,16 @@ encryption, also called hybrid encryption, and it is what the figure's first
 mode does.
 
 Use the wrong private key, or let one byte of the ciphertext change in transit,
-and modern schemes do not hand you garbage. They refuse, with an integrity
-error. That refusal is how Bob knows the message was tampered with.
+and modern schemes do not hand you garbage. They refuse: the wrong key fails to
+unwrap the session key, and a changed byte fails the integrity check. That
+refusal is how Bob knows something went wrong in transit. It does not tell him
+who sent the message, since anyone holding his public key can seal an envelope
+that opens cleanly. Proving the sender takes the next operation.
 
 ## The other operation: signatures
 
-A key pair supports a second operation: signing. Signing starts by hashing the
-message. A hash turns any message into a short, fixed-length fingerprint;
+A key pair supports a second operation: signing. Signing typically starts by
+hashing the message. A hash turns any message into a short, fixed-length fingerprint;
 change one character and the fingerprint changes completely. The signer runs
 the signing operation on that fingerprint with their private key. The result is
 a signature that travels attached to the message, which stays fully readable.
@@ -56,7 +59,8 @@ encrypting the hash with the private key. That loosely describes how one older
 algorithm, RSA (Rivest-Shamir-Adleman, named after its three inventors), is
 built internally. It is not what signing is. Several modern signature schemes,
 such as ECDSA (the Elliptic Curve Digital Signature Algorithm) and Ed25519 (a
-signature scheme on the elliptic curve Curve25519), have no encryption-like
+signature scheme on the Edwards form of the elliptic curve Curve25519, which
+does its own hashing inside the algorithm), have no encryption-like
 operation at all. Keep the operations separate: encrypt for secrecy, sign for
 proof.
 
@@ -103,22 +107,10 @@ send. The figure's demo CA signs certificates directly. On the web, each
 certificate is usually vouched for by the one above it in a chain, up to a root
 authority your device already trusts.
 
-## Summary and check
+## Summary
 
 Public-key cryptography gives each person a key pair. Encryption to the public
 key keeps a message secret, and in practice wraps only a fast symmetric session
 key; a signature made with the private key proves who signed and that the
 message is unchanged. Neither helps unless the public key really belongs to the
 person you mean, which is what certificates from a trusted CA establish.
-
-Check: in Check the key, which check does Mallory's forgery fail, and which
-does Mallory's own certificate fail?
-
-<details>
-<summary>Answer</summary>
-
-The forgery fails Check 1: its signature does not verify against the CA's
-public key. Mallory's own certificate passes Check 1 but fails Check 2, because
-it is issued to mallory, not bob.
-
-</details>

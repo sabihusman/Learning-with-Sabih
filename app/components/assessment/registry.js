@@ -26,6 +26,15 @@ export const ASSESSMENTS = {
   atomicity: () => import('../../../content/assessments/atomicity.json'),
   concurrency: () => import('../../../content/assessments/concurrency.json'),
   'finding-similar-rows': () => import('../../../content/assessments/finding-similar-rows.json'),
+  'network-stack-and-routing': () => import('../../../content/assessments/network-stack-and-routing.json'),
+  'caching-layers': () => import('../../../content/assessments/caching-layers.json'),
+  'percentiles-and-tail-latency': () => import('../../../content/assessments/percentiles-and-tail-latency.json'),
+  'load-balancing': () => import('../../../content/assessments/load-balancing.json'),
+  sharding: () => import('../../../content/assessments/sharding.json'),
+  'consistent-hashing': () => import('../../../content/assessments/consistent-hashing.json'),
+  'race-conditions': () => import('../../../content/assessments/race-conditions.json'),
+  deadlock: () => import('../../../content/assessments/deadlock.json'),
+  'encryption-and-public-keys': () => import('../../../content/assessments/encryption-and-public-keys.json'),
 }
 
 export const hasAssessment = (slug) => Object.prototype.hasOwnProperty.call(ASSESSMENTS, slug)

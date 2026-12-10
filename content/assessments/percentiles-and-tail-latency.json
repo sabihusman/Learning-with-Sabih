@@ -1,0 +1,81 @@
+{
+  "topic": "percentiles-and-tail-latency",
+  "version": 1,
+  "questions": [
+    {
+      "id": "pt-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, you drag the handle up from p50 one step at a time. At which percentile does the latency readout first leave the main cluster, and what does it show?",
+      "options": [
+        "p92, showing 160 ms",
+        "p91, showing 80 ms",
+        "p95, showing 220 ms",
+        "p97, showing 880 ms"
+      ],
+      "answer": 0,
+      "explanation": "Up to p91 the readout stays inside the cluster, which tops out at 80 ms, and at p92 it lands on the first tail request, 160 ms. The p95 marker and the later leap to 880 ms are both further out in the tail, not the point where the readout first leaves the cluster.",
+      "section": "Why the slider jumps"
+    },
+    {
+      "id": "pt-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Most requests in the sample finish between 20 and 80 ms, yet the mean is about 81 ms. Why does the mean land there?",
+      "options": [
+        "A few very slow requests raise the total so much that the mean passes almost every request",
+        "The mean is read from the middle of the sorted list, so it lands on a typical request",
+        "Nearest rank rounds the mean up to the next request that exists in the sorted list",
+        "The logarithmic axis stretches the fast requests apart, which pushes the mean marker right"
+      ],
+      "answer": 0,
+      "explanation": "The mean adds every duration and divides by 60, so the five slow requests, two of them near a second, pull it above 55 of the 60 requests. Reading the middle of the sorted list gives the median, 39 ms, and neither the rank method nor the axis changes the mean, which is computed from the data alone.",
+      "section": "What the sample shows"
+    },
+    {
+      "id": "pt-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Suppose the slowest request in the sample took 2000 ms instead of 1080 ms, and nothing else changed. What happens to the mean, p50, and p95?",
+      "options": [
+        "The mean rises to about 96 ms; p50 stays at 39 ms and p95 stays at 220 ms",
+        "The mean rises to about 96 ms, and p50 and p95 rise with it, as every request counts",
+        "The mean stays near 81 ms, since one request out of 60 barely moves an average",
+        "The mean rises to about 96 ms, and p95 rises too, since the tail percentiles track the slowest value"
+      ],
+      "answer": 0,
+      "explanation": "The extra 920 ms is spread over 60 requests, adding about 15 ms to the mean, but p50 and p95 read the requests at ranks 30 and 57, and the slowdown does not change which requests sit there. A percentile depends only on the request at its rank, so a change to the single slowest value moves only the percentiles that land on that request.",
+      "section": "What a percentile is"
+    },
+    {
+      "id": "pt-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A release halves every request of 80 ms or less and leaves the five slower requests unchanged. The mean falls from about 81 ms to about 62 ms. What happens to p99?",
+      "options": [
+        "It stays at 1080 ms, because the request it lands on did not change",
+        "It falls by about the same share as the mean, to roughly 830 ms",
+        "It halves to 540 ms, because the release halved most of the requests",
+        "It cannot be known without new data, because p99 depends on every request"
+      ],
+      "answer": 0,
+      "explanation": "The sorted order is unchanged and p99 at this sample size is the request at rank 60, the 1080 ms request the release did not touch. A better mean does not mean a better tail: speeding up requests that were already fast lowers the average while the slow ones stay slow.",
+      "section": "Why the tail matters at scale"
+    },
+    {
+      "id": "pt-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A larger sample has 200 requests, all with different durations. Using the page's nearest-rank method, which request is p99, and how many requests are slower than it?",
+      "options": [
+        "The request at rank 198, with 2 requests slower",
+        "The request at rank 199, with 1 request slower",
+        "The request at rank 200, the slowest, with none slower",
+        "A value halfway between ranks 198 and 199, with 2 slower"
+      ],
+      "answer": 0,
+      "explanation": "The rank is ceil(0.99 × 200) = 198 exactly, so nothing rounds up, and the 2 requests above it are the slowest 1 percent of 200. Nearest rank always picks a request that exists rather than averaging two, and p99 collapses onto the slowest request only when the sample has fewer than 100 requests, as it does with 60.",
+      "section": "What the sample shows"
+    }
+  ]
+}

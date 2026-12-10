@@ -1,0 +1,81 @@
+{
+  "topic": "load-balancing",
+  "version": 1,
+  "questions": [
+    {
+      "id": "lb-1",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Least connections finishes the 16 requests in 17 ticks and round robin in 25, yet every request needs the same number of ticks of work under both. Where do the extra 8 ticks come from?",
+      "options": [
+        "Under round robin, work queues on one server while the other servers sit idle",
+        "Under least connections, a busy server can work on two requests at once",
+        "Under least connections, requests arrive sooner because no rotation is kept",
+        "Under round robin, each tick spends extra work moving the pointer around"
+      ],
+      "answer": 0,
+      "explanation": "Requests arrive one per tick under both policies and each server works one request at a time, so the extra 8 ticks are pure waiting: under round robin, work sits behind other work on one server while capacity elsewhere goes unused. Least connections keeps the servers busy and finishes one tick after the last request arrives, so better balance raised throughput without shortening any request's work.",
+      "section": "What the two runs show"
+    },
+    {
+      "id": "lb-2",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "A classmate says round robin balances load well, because every server gets the same number of requests. Which correction matches the page?",
+      "options": [
+        "Equal counts are not equal work, so the long requests can all land on one server",
+        "Equal counts hold only while no server has failed, so a failure unbalances them",
+        "Round robin balances work as well, but checking every server makes it slower",
+        "Round robin already looks at each queue, so its counts track the work as well"
+      ],
+      "answer": 0,
+      "explanation": "Round robin counts requests, not work, so in the figure the long requests fall on server 1's turn and its queue climbs to 4 while the other servers sit near idle. It does no checking at all, which is exactly why it cannot see what each server is already holding.",
+      "section": "Round robin"
+    },
+    {
+      "id": "lb-3",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "Under round robin, server 1's queue reaches 4 at tick 16, and you kill server 1 at that moment. What happens to those 4 requests in the figure?",
+      "options": [
+        "All 4 are lost, and the dropped readout rises by 4",
+        "All 4 move to servers 2 and 3, and none are dropped",
+        "Only the one in progress is lost; the 3 waiting move on",
+        "All 4 wait on server 1 and resume when it is revived"
+      ],
+      "answer": 0,
+      "explanation": "Marking a server down removes it as a choice for new requests, but the figure does not retry what it held: everything in its queue is lost and counted as dropped, and a revived server comes back empty. Moving that work elsewhere is what production retries and draining do, which the figure deliberately leaves out.",
+      "section": "When a server fails"
+    },
+    {
+      "id": "lb-4",
+      "kind": "transfer",
+      "difficulty": "medium",
+      "prompt": "At a supermarket you join the checkout line with the fewest customers, the way least connections picks a server. Line A has one customer with a full cart; line B has two customers with a few items each. What does the rule do?",
+      "options": [
+        "It picks line A, even though line B may well clear first",
+        "It picks line B, because B holds less shopping in total",
+        "It picks line A, because the fewest customers clear first",
+        "It picks whichever line is next in turn, as in a rotation"
+      ],
+      "answer": 0,
+      "explanation": "Least connections counts how many are in each queue, not how long each one will take, so one full cart counts as less than two small baskets. Queue length is only a guess about future work, so the shortest line by count need not be the one that clears first.",
+      "section": "The limits of least connections"
+    },
+    {
+      "id": "lb-5",
+      "kind": "core",
+      "difficulty": "hard",
+      "prompt": "Suppose the figure's stream is changed so that all 16 requests take 3 ticks each, still arriving one per tick at three servers. How do the two policies now compare?",
+      "options": [
+        "They finish in the same number of ticks, with the same max load",
+        "Least connections still finishes sooner, since feedback always helps",
+        "Round robin now finishes sooner, since least connections favors server 1",
+        "Round robin still lets one queue grow, since it ignores queue lengths"
+      ],
+      "answer": 0,
+      "explanation": "With every request 3 ticks long, each server finishes its request just as its next turn comes around, so round robin's equal counts are equal work, no queue grows past 1, and least connections makes exactly the same choices. Round robin's blindness costs something only when durations vary; feedback helps when there is an imbalance to see.",
+      "section": "Round robin"
+    }
+  ]
+}

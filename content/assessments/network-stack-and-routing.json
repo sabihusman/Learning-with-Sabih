@@ -1,0 +1,81 @@
+{
+  "topic": "network-stack-and-routing",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ns-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, Host A sends to Host C. Once the router has handled the packet, what layer 2 source and destination does the frame carry?",
+      "options": [
+        "`L2:R2` to `L2:C`",
+        "`L2:A` to `L2:C`",
+        "`L2:R1` to `L2:C`",
+        "`L2:A` to `L2:R1`"
+      ],
+      "answer": 0,
+      "explanation": "The router discards the old layer 2 header and writes a new one from its far-side interface, `L2:R2`, to Host C, while the layer 3 addresses still read 192.168.1.10 to 192.168.2.10. Host A's layer 2 address does not survive the router hop, because a layer 2 header only names devices on the network the frame is crossing.",
+      "section": "The rewrite"
+    },
+    {
+      "id": "ns-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Host A sends a packet to Host B, which sits in the same network. Which statement describes the trip?",
+      "options": [
+        "Switch 1 forwards it using the layer 2 header, and the router never sees it",
+        "Switch 1 reads the layer 3 header to find the port that leads to Host B",
+        "The router receives it and sends it back into Network 1 toward Host B",
+        "Switch 1 writes a new layer 2 header before it hands the frame to Host B"
+      ],
+      "answer": 0,
+      "explanation": "Inside one network the switch alone finishes the job: it looks up the layer 2 destination in its forwarding table and sends the frame out of that port, so the path is Host A, Switch 1, Host B. The layer 3 header rides along unread, and the switch passes the frame on without rewriting anything.",
+      "section": "Two networks, two jobs"
+    },
+    {
+      "id": "ns-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Host D sends a packet to Host A. What layer 2 source and destination does the frame carry on the first leg, before it reaches the router?",
+      "options": [
+        "`L2:D` to `L2:R2`",
+        "`L2:D` to `L2:A`",
+        "`L2:D` to `L2:R1`",
+        "`L2:R1` to `L2:A`"
+      ],
+      "answer": 0,
+      "explanation": "Layer 2 can only name a device on the sender's own network, and the router's interface on Network 2, `L2:R2`, is the only device there that can forward beyond it. Host A's layer 2 address belongs on the last leg only; its final destination travels in the layer 3 header as 192.168.1.10.",
+      "section": "The rewrite"
+    },
+    {
+      "id": "ns-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "Many phones pick a new random MAC address on each network they join. Why does this not stop a server many networks away from sending replies to the phone?",
+      "options": [
+        "Replies are routed by the phone's layer 3 address; its MAC matters only on its own network",
+        "The server reads the phone's new MAC from each frame and addresses its reply frames to it",
+        "Routers share a global table that links each random MAC to the phone that is using it",
+        "A random MAC is still globally unique, so the routers can deliver replies by the MAC alone"
+      ],
+      "answer": 0,
+      "explanation": "Every router along the way decides where to send the packet next by reading the layer 3 address, and the MAC is used only for the final link onto the phone's own network, where it just has to differ from its neighbors. The server never sees the phone's MAC at all, because each router replaces the layer 2 header before the frame travels on.",
+      "section": "Why it is built this way"
+    },
+    {
+      "id": "ns-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "An organization's private network has four networks joined in a chain by three routers. A packet goes from a host in the first network to a host in the last. How many different layer 2 headers does it travel inside, and what happens to its layer 3 addresses?",
+      "options": [
+        "4 layer 2 headers; the layer 3 addresses are never rewritten",
+        "3 layer 2 headers; the layer 3 addresses are never rewritten",
+        "1 layer 2 header; the layer 3 addresses are rewritten 3 times",
+        "4 layer 2 headers; the layer 3 addresses are rewritten 3 times"
+      ],
+      "answer": 0,
+      "explanation": "The sender writes the first layer 2 header and each of the three routers writes a fresh one for the next network, giving 4, one per network crossed. Counting only the routers misses the sender's own header, and the layer 3 addresses stay fixed: each router reads them to choose the next hop but does not rewrite them, and inside one private network no NAT changes them.",
+      "section": "Two headers, two distances"
+    }
+  ]
+}

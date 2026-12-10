@@ -6,7 +6,7 @@ export const metadata = {
 
 # Consistent hashing
 
-The last topic ended with a problem. If you place rows with hash mod n, then adding a shard changes n, and almost every row's hash mod n now points somewhere new. Nearly all your data has to move at once. For a cache or a database that means a stall or an outage. Consistent hashing is the standard fix in distributed caches and databases.
+The last topic ended with a problem. If you place rows with hash mod n, then adding a shard changes n, and most rows' hash mod n now points somewhere new. Most of your data has to move at once. For a cache or a database that means a stall or an outage. Consistent hashing is the standard fix in distributed caches and databases.
 
 This page says node for each machine on the ring. A node plays the role a shard played in the Sharding topic: it holds some of the keys.
 
@@ -20,7 +20,7 @@ The same key always hashes to the same position, so it has the same owner every 
 
 Add a node to the ring and it lands at one position. The only keys that change owner are the ones between the new node and the node before it on the ring. Those keys used to walk clockwise past the new position to reach their old owner; now they stop at the new node. Every other key keeps its owner.
 
-The rough rule is that adding one node to a ring of n nodes moves about 1/n of the keys. Plain hash mod n moves nearly all of them. That difference lets a distributed system grow or shrink one node at a time without reshuffling all its data.
+The rough rule is that adding a node to a ring moves about 1/n of the keys, where n counts the nodes once the new one has joined. Plain hash mod n moves most of them, and nearly all once n is large. That difference lets a distributed system grow or shrink one node at a time without reshuffling all its data.
 
 Before you add node-D: of the 14 keys, how many do you expect to change owner on the ring, and how many would hash mod n move for the same change from three nodes to four?
 
@@ -36,15 +36,6 @@ The 1/n rule predicts about a quarter of the keys for a fourth node, and the fig
 
 Related: [Hash Tables](/topics/hash-tables/), where the same hashing idea maps keys to buckets on one machine.
 
-## Summary and check
+## Summary
 
-Consistent hashing places nodes and keys on a ring by hash and gives each key to the next node clockwise. Adding a node only moves the keys between it and the node before it, while hash mod n reassigns almost every key. With one point per node, the moved share varies with where the new node lands; virtual nodes even it out.
-
-Check: after you add node-D, how many keys does the ring remap, and how many would hash mod n remap?
-
-<details>
-<summary>Answer</summary>
-
-The ring remaps 2 of the 14 keys (user:1001 and cart:5001, both previously on node-B); hash mod n would remap 12.
-
-</details>
+Consistent hashing places nodes and keys on a ring by hash and gives each key to the next node clockwise. Adding a node only moves the keys between it and the node before it, while hash mod n reassigns most keys. With one point per node, the moved share varies with where the new node lands; virtual nodes even it out.

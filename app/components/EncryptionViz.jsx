@@ -333,7 +333,7 @@ export default function EncryptionViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis="In Send a secret, open the message with Eve's private key, then flip one byte of the ciphertext. In Sign and verify, change one character after signing. In Check the key, try all three certificates and note which check each one fails."
+      tryThis="In Send a secret, open the message with Eve's private key, then flip one bit of the ciphertext. In Sign and verify, change one character after signing. In Check the key, try all three certificates and note which check each one fails."
     >
       <div className={styles.wrap}>
         <label className={styles.msgLabel} htmlFor="enc-message">

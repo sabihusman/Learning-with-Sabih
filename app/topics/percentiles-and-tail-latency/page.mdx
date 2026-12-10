@@ -22,7 +22,7 @@ Before you drag the handle: will the mean sit near the typical request or somewh
 
 ## What the sample shows
 
-The mean is about 81 ms. Yet 55 of the 60 requests finish faster than that, most of them between 20 and 80 ms. Five slow requests pull the average up into a region where few requests are.
+The mean is about 81 ms. Yet 55 of the 60 requests finish faster than that, all of them between 20 and 80 ms. Five slow requests pull the average up into a region where few requests are.
 
 The percentiles describe the same sample without that distortion. The median, p50, is 39 ms: half the requests finished at or under it. At p95 the value is 220 ms, and 3 of the 60 requests are slower.
 
@@ -34,19 +34,10 @@ Through the main cluster the handle crawls. Each percentile step barely moves in
 
 ## Why the tail matters at scale
 
-Five slow requests out of sixty is easy to shrug off. The same shape at sixty million requests a day is five million slow responses every day, each one a user waiting. One user action also often fans out into many internal requests, and the slowest one sets the pace. A tail problem in one service then hits a much larger share of user actions than its own percentile suggests.
+Five slow requests out of sixty is easy to shrug off. The same shape at sixty million requests a day is five million slow responses every day, each one a user waiting. One user action also often fans out into many internal requests, and when it waits for all of them in parallel, the slowest one sets the pace. A tail problem in one service then hits a much larger share of user actions than its own percentile suggests.
 
 That is why teams set targets on p95 or p99 rather than on the mean. The mean can improve when you speed up requests that were already fast, while the slow ones stay slow.
 
-## Summary and check
+## Summary
 
 A percentile sorts the requests and reads off the value at a given rank, so it reports what a share of requests actually experienced. The mean mixes the tail into every request and can land where few requests are. With nearest rank and only 60 requests, the highest percentiles collapse onto the few slowest values.
-
-Check: dragging up from p50, at which percentile does the latency first leave the main cluster, and what value does it show?
-
-<details>
-<summary>Answer</summary>
-
-At p92 the latency reads 160 ms; one step earlier, p91 reads 80 ms.
-
-</details>

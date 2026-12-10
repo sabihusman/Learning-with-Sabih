@@ -6,7 +6,7 @@ export const metadata = {
 
 # Deadlock
 
-The last topic used a lock to stop two threads from corrupting shared data. A thread is one sequence of instructions running inside a program, and several threads can run at once over the same memory. Locks fix races, but they introduce a new way to get stuck. If a thread needs more than one lock, and two threads reach for the same locks in different orders, they can end up waiting on each other forever. That is deadlock.
+The last topic used a lock to stop two threads from corrupting shared data. A thread is one sequence of instructions running inside a program, and several threads can run at once over the same memory. Locks prevent races on the data they guard, but they introduce a new way to get stuck. If a thread needs more than one lock, and two threads reach for the same locks in different orders, they can end up waiting on each other forever. That is deadlock.
 
 ## Two threads, two locks
 
@@ -25,13 +25,13 @@ A deadlock needs four conditions at once, and this setup has all of them:
 
 Remove any one condition and deadlock cannot happen. The fix on this page targets the last one.
 
-## The wait-for graph
+## The resource-allocation graph
 
-The figure draws the state as a wait-for graph. Each lock and each thread is a node. A solid line shows a lock held by a thread. An arrow shows a thread waiting for a lock. A circular wait appears as a closed loop in this graph.
+The figure draws the state as a resource-allocation graph. Each lock and each thread is a node. A solid arrow from a lock to a thread shows the thread holding that lock. A dashed arrow from a thread to a lock shows the thread waiting for it. A circular wait appears as a closed loop in this graph.
 
 Before you step: in opposite-order mode, does every interleaving deadlock, or only some? And can same-order mode ever close the loop?
 
-## Watching the wait-for graph
+## Watching the graph
 
 <DeadlockViz />
 
@@ -41,19 +41,10 @@ In opposite-order mode the loop closes when each thread takes its first lock bef
 
 ## The fix: lock ordering
 
-The fix is lock ordering: every thread acquires locks in the same order, always lock 1 then lock 2. In same-order mode, if both threads want lock 1 first, one gets it and the other waits for that one lock. The holder of lock 1 can still take lock 2, finish, and release both. The waiting thread then proceeds. No thread ever holds lock 2 while waiting for lock 1, so the loop cannot form.
+The fix is lock ordering: every thread acquires locks in the same order, always lock 1 then lock 2. In same-order mode, if both threads want lock 1 first, one gets it and the other waits for that one lock. The holder of lock 1 can still take lock 2 and finish, and once lock 1 is free the waiting thread takes it. A thread can still hold lock 1 while it waits for lock 2, so hold and wait remains. But no thread ever holds lock 2 while waiting for lock 1, so the loop cannot form.
 
-Lock ordering is a rule agreed before any thread runs. It removes circular wait by design instead of detecting deadlock after it happens.
+Lock ordering is a rule agreed before any thread runs. It removes circular wait by design instead of detecting deadlock after it happens. It works only if every code path follows the same order, and it covers waiting for locks, not other waits such as one thread waiting for another to finish.
 
-## Summary and check
+## Summary
 
 Deadlock needs mutual exclusion, hold and wait, no preemption, and a circular wait together. Two threads taking the same two locks in opposite orders can reach the circular wait, though only under some interleavings. Acquiring locks in one global order removes the circular wait. The figure shows two threads and two locks; production deadlocks can span many threads and resources.
-
-Check: in opposite-order mode, step A once and then B once. After one more step each, which lock is each thread waiting for, and who holds it?
-
-<details>
-<summary>Answer</summary>
-
-A waits for lock 2, which B holds, and B waits for lock 1, which A holds: the loop is closed and neither thread can step.
-
-</details>

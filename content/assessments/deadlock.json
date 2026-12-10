@@ -1,0 +1,81 @@
+{
+  "topic": "deadlock",
+  "version": 1,
+  "questions": [
+    {
+      "id": "dl-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In opposite-order mode, you step A, then B, then A, then B. What state does the figure show after the fourth step?",
+      "options": [
+        "A waits for lock 2, held by B, and B waits for lock 1, held by A",
+        "A takes lock 2 and finishes, and then B takes both locks and finishes",
+        "A waits for lock 2, and B takes lock 1 because A is no longer active",
+        "B waits for lock 1, and A takes lock 2 because A asked for a lock first"
+      ],
+      "answer": 0,
+      "explanation": "After the first two steps A holds lock 1 and B holds lock 2, so each thread's next acquire hits a lock the other holds, and the loop closes. Waiting does not release anything and arriving first earns no claim on a lock, so neither thread can get past its second acquire.",
+      "section": "Two threads, two locks"
+    },
+    {
+      "id": "dl-2",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Suppose the runtime could take lock 1 away from thread A while A waits for lock 2, and hand it to thread B. Which of the four conditions would this break?",
+      "options": [
+        "No preemption",
+        "Hold and wait",
+        "Circular wait",
+        "Mutual exclusion"
+      ],
+      "answer": 0,
+      "explanation": "No preemption says a lock cannot be taken from a thread and only its holder can release it, and here something other than the holder releases it. A itself still keeps its lock while waiting, so hold and wait describes A unchanged, and lock 1 is still held by one thread at a time, so mutual exclusion stands.",
+      "section": "The four conditions"
+    },
+    {
+      "id": "dl-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "In same-order mode a thread can still hold lock 1 while it waits for lock 2, yet the loop never closes. Why not?",
+      "options": [
+        "No thread ever holds lock 2 while waiting for lock 1, so no wait points back",
+        "A thread that is waiting for a lock never holds any other lock at that time",
+        "The second thread is blocked until the first has finished and freed both locks",
+        "A lock is taken from its holder as soon as another thread starts waiting for it"
+      ],
+      "answer": 0,
+      "explanation": "Closing the loop needs a thread holding lock 2 to wait for lock 1, and with every thread taking lock 1 first that state never arises, so circular wait is removed. Hold and wait still occurs, as the question says, so the fix is not that waiting threads hold nothing, and the second thread can take lock 1 as soon as it is released, before the first thread has finished.",
+      "section": "The fix: lock ordering"
+    },
+    {
+      "id": "dl-4",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "A program has thread A take lock 1 then lock 2 and thread B take lock 2 then lock 1. It passes many test runs without ever hanging. Which conclusion is sound?",
+      "options": [
+        "It can still deadlock, because the loop closes only under some interleavings",
+        "It is safe, because opposite-order locking deadlocks on every run or never",
+        "It is safe, because a deadlock would have crashed the program during testing",
+        "It can deadlock only once a third thread starts taking the same two locks"
+      ],
+      "answer": 0,
+      "explanation": "The loop closes only when each thread takes its first lock before the other takes its second, so the tests may simply never have hit that timing. A deadlock does not crash anything; the program just stops making progress, and two threads are enough to produce one.",
+      "section": "Only some interleavings deadlock"
+    },
+    {
+      "id": "dl-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "Three threads each take two locks. T1 takes L1 then L2, T2 takes L2 then L3, and T3 takes L3 then L1. No two threads take the same pair of locks. Can these threads deadlock?",
+      "options": [
+        "Yes: if each takes its first lock, each then waits for a lock the next one holds",
+        "No: no two threads take the same two locks in opposite orders, so no loop forms",
+        "No: some thread always gets both of its locks first and frees them for the rest",
+        "Yes, but only if two of the threads manage to hold the same lock at the same time"
+      ],
+      "answer": 0,
+      "explanation": "T1 can hold L1 and wait for L2, T2 hold L2 and wait for L3, and T3 hold L3 and wait for L1: a closed chain of three threads, which is a circular wait just as much as the two-thread loop. Checking pairs of threads for opposite orders misses longer chains; one global order for all three locks would have T3 take L1 before L3 and rule the chain out.",
+      "section": "The four conditions"
+    }
+  ]
+}

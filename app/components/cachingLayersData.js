@@ -179,7 +179,7 @@ export function statusFor(state) {
   const parts = [`${who} reads ${path}: served by ${served}.`]
   if (state.leakedFrom) parts.push(`That copy is ${READER_NAME[state.leakedFrom]}'s data: a per-reader response marked public was shared by the CDN.`)
   if (state.stored.includes('redis')) parts.push('The app writes the result into Redis.')
-  if (state.servedBy === 'redis') parts.push('A Redis hit does not copy anything upward by itself.')
+  if (state.servedBy === 'redis') parts.push('Where the app found the data does not decide what the HTTP caches keep; the response headers do.')
   if (storedHttp.length) parts.push(`${storedHttp.join(' and ')} stored the response (${headerFor(state.policy)}).`)
   else if (state.refused.length) parts.push(`No HTTP cache stored it (${headerFor(state.policy)}).`)
   return parts.join(' ')

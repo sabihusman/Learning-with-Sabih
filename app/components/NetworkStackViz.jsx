@@ -117,7 +117,7 @@ export default function NetworkStackViz() {
           <div className={styles.panelTitle}>What is wrapped around the payload right now</div>
           {headers.rewritten && (
             <div className={styles.rewriteBadge} data-testid="rewrite-badge">
-              Layer 2 header replaced. Layer 3 unchanged.
+              Layer 2 header replaced. Layer 3 addresses unchanged.
             </div>
           )}
           <div className={styles.encapRow}>
@@ -136,7 +136,7 @@ export default function NetworkStackViz() {
               <div className={styles.headerLabel}>{headers.rewritten ? 'new layer 2 (just written)' : 'layer 2'}</div>
               <div className={styles.headerFields}>{headers.l2.src} to {headers.l2.dst}</div>
               <div className={`${styles.headerBox} ${styles.l3Box} ${reads === 'l3' ? styles.reading : ''}`} data-testid="l3-header">
-                <div className={styles.headerLabel}>layer 3{headers.rewritten ? ' (unchanged)' : ''}</div>
+                <div className={styles.headerLabel}>layer 3{headers.rewritten ? ' (addresses unchanged)' : ''}</div>
                 <div className={styles.headerFields}>{headers.l3.src} to {headers.l3.dst}</div>
                 <div className={`${styles.headerBox} ${styles.payloadBox} ${reads === 'payload' ? styles.reading : ''}`}>
                   <div className={styles.headerLabel}>payload</div>

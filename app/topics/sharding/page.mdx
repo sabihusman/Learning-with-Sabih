@@ -6,7 +6,7 @@ export const metadata = {
 
 # Sharding
 
-When one database can't hold all your data or handle all your traffic, you split the rows across several machines. Each machine is a shard. The question sharding answers is simple to ask and easy to get wrong: given a row, which shard does it live on?
+When one database can't hold all your data or handle all your traffic, you split the rows across several machines. Each part is a shard, and one machine may hold one shard or several. The question sharding answers is simple to ask and easy to get wrong: given a row, which shard does it live on?
 
 ## Hash, then mod
 
@@ -30,7 +30,7 @@ The table has three candidate keys: id (unique per row), country (seven values),
 
 ## What the three keys show
 
-With id as the key at 4 shards, the shards hold 3, 4, 3, and 4 rows. Country spreads less evenly but stays livable. Plan has two values, so it can reach at most two shards. At 4 shards one shard takes 11 of the 14 rows and two shards receive none. At 3 shards both plan values happen to hash to the same shard, which then holds all 14.
+With id as the key at 4 shards, the shards hold 3, 4, 3, and 4 rows. Country spreads less evenly but stays livable. With only 14 rows these comparisons are rough: at 3 shards, country happens to spread more evenly than id. Plan has two values, so it can reach at most two shards. At 4 shards one shard takes 11 of the 14 rows and two shards receive none. At 3 shards both plan values happen to hash to the same shard, which then holds all 14.
 
 Many distinct values still do not guarantee even load. If one key value, such as a celebrity account, gets far more traffic than the rest, its single shard becomes hot.
 
@@ -40,15 +40,6 @@ Adding shards does not help if your key can't spread rows across them. Choosing 
 
 Hashing with mod n works until n changes. Add a shard and most rows' hash mod n gives a different answer, so most of the data has to move. The next topic, consistent hashing, is how systems avoid that.
 
-## Summary and check
+## Summary
 
-A sharded database hashes each row's partition key and takes the result mod the shard count to choose a shard. A key with few distinct values can only reach that many shards, so its rows pile onto a hot shard. The figure uses 14 hand-picked rows and 3 or 4 shards, far fewer than a production system.
-
-Check: with the plan key and 4 shards, how many rows does the busiest shard hold, and how many shards hold none?
-
-<details>
-<summary>Answer</summary>
-
-The busiest shard holds 11 of the 14 rows, and two shards hold none.
-
-</details>
+In hash sharding, the database hashes each row's partition key and takes the result mod the shard count to choose a shard. A key with few distinct values can only reach that many shards, so its rows pile onto a hot shard. The figure uses 14 hand-picked rows and 3 or 4 shards, far fewer than a production system.

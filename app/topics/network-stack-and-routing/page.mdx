@@ -15,7 +15,8 @@ The innermost part is the payload, the thing you actually meant to send. Around
 it goes a layer 3 header holding the IP (Internet Protocol) address of the
 machine that should eventually receive it. Payload plus layer 3 header is
 called a packet. Around the packet goes a layer 2 header holding the address of
-the next device on this one physical link, and nothing further. Packet plus
+the next device on this network that will handle it, the destination itself
+or a router, and nothing further. Packet plus
 layer 2 header is called a frame.
 
 Layer 2 is commonly called the link layer and layer 3 the network layer, but
@@ -81,26 +82,17 @@ That is acceptable because a MAC address only matters within one local network
 segment. The router replaces it at every hop, so each link only has to tell its
 own devices apart.
 
-The layer 3 address does the opposite. It stays fixed end to end. A sender only
+The layer 3 address does the opposite. It stays fixed end to end, with one
+common exception: network address translation (NAT) at the edge of a home or
+office network rewrites private addresses like the figure's 192.168 ones. A sender only
 needs to know one address for a destination that might be twenty networks away.
 Every router along the path reads that same address to make its own local
 decision about where to send the packet next.
 
-## Summary and check
+## Summary
 
-A packet carries one layer 3 header from source to destination and is wrapped
-in a new layer 2 frame on every link. Switches forward on layer 2 inside one
+A packet keeps its layer 3 addresses from source to destination and is wrapped
+in a new layer 2 frame on every network it crosses. Switches forward on layer 2 inside one
 network; a router reads layer 3, discards the old layer 2 header, and writes a
 fresh one for the next network. The figure does not model how devices learn
 these addresses or routes.
-
-Check: on the trip from Host A to Host C, what layer 2 source and destination
-does the frame carry after the router?
-
-<details>
-<summary>Answer</summary>
-
-L2:R2 to L2:C: the router's far-side interface to Host C. The layer 3 header
-still reads 192.168.1.10 to 192.168.2.10.
-
-</details>
