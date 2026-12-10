@@ -33,11 +33,13 @@ export function permutation(n, rand = Math.random) {
 const sameOrder = (a, b) => Boolean(a && b && a.length === b.length && a.every((x, i) => x === b[i]))
 
 // A display order for one question's options. If it repeats the order this reader
-// saw last time, roll again (so a Retake visibly reshuffles); a second repeat is
-// accepted rather than looping.
+// saw last time, roll again (so a Retake visibly reshuffles); if the second roll
+// repeats too, rotate it by one place, which always differs, so no loop is needed.
 export function optionOrder(previous, rand = Math.random) {
   const first = permutation(OPTIONS_PER_QUESTION, rand)
-  return sameOrder(first, previous) ? permutation(OPTIONS_PER_QUESTION, rand) : first
+  if (!sameOrder(first, previous)) return first
+  const second = permutation(OPTIONS_PER_QUESTION, rand)
+  return sameOrder(second, previous) ? [...second.slice(1), second[0]] : second
 }
 
 // ── the attempt ──────────────────────────────────────────────────────────────────

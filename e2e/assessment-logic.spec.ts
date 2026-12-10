@@ -42,6 +42,8 @@ test.describe('assessment logic', () => {
     const rand = seq(0.99, 0.99, 0.99, 0.0, 0.0, 0.0) // first roll [0,1,2,3], second [1,2,3,0]
     expect(optionOrder([0, 1, 2, 3], rand)).not.toEqual([0, 1, 2, 3])
     expect(optionOrder([3, 2, 1, 0], seq(0.99, 0.99, 0.99))).toEqual([0, 1, 2, 3])
+    // both rolls repeat the previous order: rotated by one, never the same again
+    expect(optionOrder([0, 1, 2, 3], () => 0.99)).toEqual([1, 2, 3, 0])
   })
 
   test('an attempt runs select, check, next through 5 questions to results', () => {
