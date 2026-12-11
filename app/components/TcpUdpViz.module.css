@@ -27,3 +27,59 @@
   display: block;
   margin: 0 auto;
 }
+
+/* byte stream versus datagrams: three labeled rows of letter chips */
+.rows {
+  display: grid;
+  gap: 14px;
+  margin: 6px 0 14px;
+}
+
+.row {
+  display: grid;
+  gap: 6px;
+}
+
+.rowLabel {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fade);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.byte {
+  display: inline-block;
+  width: 1.35rem;
+  padding: 3px 0;
+  border-radius: 3px;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.chipNote {
+  margin: 0 5px 0 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6875rem;
+  color: var(--accent);
+}

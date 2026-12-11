@@ -1,4 +1,5 @@
 import TcpUdpViz from '@/app/components/TcpUdpViz'
+import ByteStreamViz from '@/app/components/ByteStreamViz'
 
 export const metadata = {
   title: 'TCP and UDP - Learn with Sabih',
@@ -6,55 +7,58 @@ export const metadata = {
 
 # TCP and UDP
 
-Two programs on different machines need to exchange data, and the
-network between them is allowed to lose things. That is not a flaw to
-fix, it is the condition every protocol is built on top of. TCP and UDP
-are two answers to the same question, and they answer it oppositely.
+Two programs on different machines need to exchange data, and the network between them is allowed to lose packets. That is not a fault waiting to be fixed; it is the condition every transport protocol is built on. TCP, UDP, and the newer QUIC are three answers to the same question: what should happen when a packet does not arrive?
 
-The figure sends eight numbered packets across a lossy channel. The
-loss slider sets how likely each one is to vanish, and a fixed seed
-means both protocols face the exact same drops at the same setting:
-same network, different rules. Set loss to zero and the two are
-indistinguishable, all eight arrive in order either way. The difference
-only appears once the network starts failing.
+## UDP: send and move on
 
-UDP sends and forgets. Every packet is fired once; the ones the channel
-drops are simply gone. At 25 percent loss the receiver ends up with
-five of eight: packets 1, 3, 5, 6, and 8 arrive, and the holes where 2,
-4, and 7 should be are permanent. No one asks for them again, no one
-waits. What arrived, arrived, and the run is over in eight ticks. That
-is the whole deal UDP offers: no recovery, no waiting, minimum delay.
+UDP (User Datagram Protocol) sends each message once, as a self-contained packet called a datagram. If the network drops it, nobody is told and nothing is sent again. Datagrams that do arrive are handed to the application as they come, in whatever order that is. There is no connection to set up and nothing to wait for.
 
-TCP refuses to lose anything. A dropped packet is detected and sent
-again, so the sent counter climbs past eight while the retransmits
-accumulate. And delivery is strictly in order: when packet 3 arrives
-while 2 is still missing, the receiver does not hand it over, it holds
-it in a buffer until the gap ahead is filled, then releases the run of
-them at once. Watch packet 2 get lost and resent; the moment its
-retransmit lands, the packets that were waiting behind it flush through
-together. The end state is perfect, all eight delivered in order, and
-the cost is written in the readouts: eleven sends instead of eight, and
-eleven ticks instead of eight. Completeness takes time and takes
-bandwidth.
+## TCP: complete and in order
 
-That is the tradeoff, not a winner. TCP's guarantees are exactly what a
-file transfer, a web page, or a database connection needs, where a
-single missing byte ruins everything. UDP's speed is exactly what live
-video, a phone call, or a game needs, where a packet that arrives late
-is more useless than one that never arrives, and where the next frame
-matters more than the last one. A dropped syllable is better than a
-frozen call. The right protocol is a question about what your data can
-tolerate, not about which is better engineered.
+TCP (Transmission Control Protocol) sets up a connection and promises that the receiving application gets every byte, in the order it was sent. The receiver acknowledges what arrives, and the sender resends anything that goes unacknowledged. Data that arrives ahead of a gap is held back until the gap is filled, because handing it over would break the order.
 
-Honesty notes. This model is heavily simplified: there is no connection
-handshake, no congestion control, no windowing or flow control, and the
-retransmit here always succeeds rather than modeling real
-acknowledgment and timeout timing. The packet loss is pseudo-random
-with a fixed seed so every run is reproducible; real networks lose
-packets in messier bursts. The simulation underneath is real, though: a
-seeded generator decides the drops and a deterministic tick function
-drives every packet, with all the readouts computed from its state.
+That holding has a name: head-of-line blocking. One lost packet delays everything behind it, even data that arrived safely.
 
-## Simulating packet loss with a fixed seed
+## QUIC: reliability per stream
+
+QUIC is a newer transport, built on top of UDP and used by HTTP/3. It resends lost data as TCP does, but one QUIC connection carries several independent streams, and order is enforced within each stream separately. A lost packet holds back only the stream it belongs to. A web page that fetches many files over one connection no longer stalls all of them when one packet goes missing.
+
+Before you run the three: at 25 percent loss the channel drops packets 2, 4, and 7 of the 8. After the eighth send, how many packets will the application have received under each protocol?
 
 <TcpUdpViz />
+
+## Reading the three runs
+
+All three protocols face the same drops. UDP finishes in 8 ticks with 5 of 8 delivered; packets 2, 4, and 7 are gone for good. TCP and QUIC each send 11 times, 8 originals and 3 resends, and take 11 ticks to deliver all 8.
+
+The difference between TCP and QUIC is in what the application has while it waits. After the eighth send, TCP has released only packet 1: packets 3, 5, 6, and 8 have all arrived, but they sit behind the missing packet 2. QUIC has released 1, 3, and 5, the first three packets of stream A, because stream A is missing nothing; only stream B waits for packet 2.
+
+At 10 percent loss a single packet is dropped, packet 4, which belongs to stream B. After eight sends TCP has released 3 packets and QUIC 5, including all four of stream A.
+
+## Bytes, not packets
+
+The figure numbers its packets, which suits UDP and QUIC but hides something about TCP. TCP does not deliver packets or messages to the application at all. It delivers a stream of bytes. The sender's writes are joined end to end, and the receiver reads however many bytes it asks for. Where one write stopped and the next began is not recorded anywhere.
+
+UDP is the opposite. Each datagram is delivered whole or not at all, and one read returns exactly one datagram.
+
+Before you change the read size: the sender writes HELLO, HI, and BYE. If the receiver reads 4 bytes at a time from a byte stream, what will its first three reads return?
+
+<ByteStreamViz />
+
+## Marking the boundaries
+
+Reading 4 bytes at a time, the byte stream returns HELL, OHIB, and YE: none of the reads matches a message, and the middle one holds pieces of all three. Reading 16 at a time returns everything as one run, HELLOHIBYE. The datagram reads return one message each at every size. When the buffer is too small, as at 4 bytes for HELLO, the read returns HELL and the rest of that datagram is thrown away.
+
+So an application that sends messages over TCP has to mark the boundaries itself. The two usual ways are to send each message's length before the message, or to end each message with a marker that cannot appear inside it.
+
+## What each one costs
+
+UDP is not faster on the wire: its packets travel exactly as TCP's do. What it saves is waiting. There is no connection setup, no pause for a resend, and no head-of-line blocking. That suits a phone call, a game, or live video, where data that arrives late is useless and the next moment matters more than the last one. Applications that need some reliability over UDP build it themselves, which is what QUIC does.
+
+TCP's promise is narrower than "nothing is ever lost". It delivers the bytes in order with no gaps, or it reports an error. If the network stays broken, the connection times out or is reset, and the application is left with whatever arrived before that. The figure's resends always arrive; a real connection can fail.
+
+Reliability also costs time and bandwidth: 11 sends and 11 ticks here, where UDP used 8. A file transfer, a web page, or a database connection pays that price because a missing byte would ruin the result.
+
+## Summary
+
+UDP sends each datagram once and delivers whatever arrives, with gaps and no waiting. TCP resends what is lost and delivers one stream of bytes in order, so data behind a gap waits, and message boundaries are left to the application. QUIC runs over UDP and resends lost data too, but it orders each stream separately, so a loss holds back only its own stream. TCP delivers in order or reports failure; it does not promise that a connection survives.

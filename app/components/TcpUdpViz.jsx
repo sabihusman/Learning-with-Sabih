@@ -24,6 +24,7 @@ import {
   isInOrder,
   heldSeqs,
   totalTicks,
+  streamOf,
 } from './tcpUdpData'
 import styles from './TcpUdpViz.module.css'
 
@@ -38,7 +39,7 @@ const PANEL_BG = PANEL
 
 // ── SVG geometry ────────────────────────────────────────────────────────────────
 const VB_W = 460
-const VB_H = 172
+const VB_H = 184
 // smallest raw font (the two uppercase labels); sets the mobile scroll floor
 const MIN_FONT = 8.5
 const SVG_MIN_WIDTH = Math.min(600, Math.ceil((7 * VB_W) / MIN_FONT))
@@ -77,6 +78,7 @@ export default function TcpUdpViz() {
   const done = isDone(state)
   const isPlaying = playing && !done
   const isUdp = state.protocol === 'UDP'
+  const isQuic = state.protocol === 'QUIC'
 
   // Stable ref to the shared animation-speed multiplier: the flourish effect
   // reads it at fire time, so a speed change never replays the flourish.
@@ -151,7 +153,7 @@ export default function TcpUdpViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Set loss to about 25 percent and run both protocols with the same seed. UDP finishes in 8 ticks but delivers with permanent gaps; TCP takes more ticks and more sends, and some arrived packets sit visibly held until a missing one behind them is retransmitted, but ends complete and in order. At 0 percent loss, step through both: nothing is dropped, so there is nothing to retransmit or hold, and the two protocols behave identically."
+      tryThis="At 25 percent loss, run all three protocols to the end and compare what the application has received after the eighth send. Then set loss to 10 percent, where only one packet is dropped, and run TCP and QUIC again: which packets wait in each? At 0 percent, check that all three behave the same."
     >
       <div className={shared.group}>
         <span className={shared.groupLabel}>protocol</span>
@@ -170,6 +172,14 @@ export default function TcpUdpViz() {
           onClick={() => onProtocol('UDP')}
         >
           UDP
+        </button>
+        <button
+          type="button"
+          className={shared.btn}
+          aria-pressed={state.protocol === 'QUIC'}
+          onClick={() => onProtocol('QUIC')}
+        >
+          QUIC
         </button>
         <span className={`${shared.groupLabel} ${styles.lossLabel}`}>loss</span>
         <input
@@ -293,7 +303,7 @@ export default function TcpUdpViz() {
 
         {/* ── RECEIVER SLOTS (one per final seq, the gaps-vs-holding contrast) ── */}
         <text x={SLOTS_X0} y={SLOTS_LABEL_Y} fontSize={8.5} fill={FADE} fontFamily={MONO} letterSpacing="0.12em">
-          {isUdp ? 'DELIVERED TO APPLICATION (gaps are permanent)' : 'RELEASED TO APPLICATION (in order only)'}
+          {isUdp ? 'DELIVERED TO APPLICATION (gaps are permanent)' : isQuic ? 'RELEASED TO APPLICATION (in order within each stream)' : 'RELEASED TO APPLICATION (in order only)'}
         </text>
         {Array.from({ length: PACKET_COUNT }, (_, idx) => {
           const seq = idx + 1
@@ -323,7 +333,12 @@ export default function TcpUdpViz() {
             textColor = AMBER
           }
           return (
-            <g key={`slot-${seq}`}>
+            <g key={`slot-${seq}`} data-seq={seq} data-slot={isUdp ? (state.delivered.includes(seq) ? 'delivered' : sendTicked ? 'gap' : 'pending') : state.released.includes(seq) ? 'released' : held.includes(seq) ? 'held' : 'pending'}>
+              {isQuic && (
+                <text x={slotX(idx) + SLOTS_W / 2} y={SLOTS_Y + SLOTS_H + 12} fontSize={8.5} fill={FADE} fontFamily={MONO} textAnchor="middle">
+                  {`stream ${streamOf(seq)}`}
+                </text>
+              )}
               <rect x={slotX(idx)} y={SLOTS_Y} width={SLOTS_W} height={SLOTS_H} rx={5} fill={bg} stroke={stroke} strokeWidth={1.2} />
               <text x={slotX(idx) + SLOTS_W / 2} y={SLOTS_Y + SLOTS_H / 2 + 4} fontSize={10.5} fill={textColor} fontFamily={MONO} fontWeight={700} textAnchor="middle">
                 {label}
@@ -335,14 +350,14 @@ export default function TcpUdpViz() {
       </div>
 
       <p className={shared.caption}>
-        Heavily simplified: 8 fixed packets, one-way channel, no three-way
-        handshake, no congestion control or windowing, and acks are implied
-        rather than drawn. TCP&apos;s retransmit here is modeled as a
-        guaranteed-to-arrive resend appended after the original sends, not real
-        ack and timeout timing, so every run finishes in a bounded number of
-        ticks. Loss is pseudo-random from a fixed seed, so the same loss
-        setting always produces the same drops; real networks are burstier.
-        Every readout above is read from the simulation, not typed in.
+        A real simulation, heavily simplified: 8 fixed packets on a one-way
+        channel, with no handshake, congestion control, or windowing, and
+        acknowledgements implied. Real TCP numbers bytes, not packets. A resend
+        here always arrives and is placed after the original sends, so every
+        run ends; a real connection can also give up with an error. In the QUIC
+        model, odd packets carry stream A and even packets stream B. Loss is
+        pseudo-random from a fixed seed, so each loss setting gives the same
+        drops to all three protocols; real loss comes in bursts.
       </p>
     </Figure>
   )
@@ -359,12 +374,16 @@ function receiverLine(state, isUdp) {
   if (!e) return 'idle'
   if (e.lost) return `seq ${e.seq} lost`
   if (isUdp) return `seq ${e.seq} arrived`
-  const justReleased = state.released.length > 0 && state.released[state.released.length - 1] >= e.seq
-  return justReleased ? `released through seq ${state.released[state.released.length - 1]}` : `seq ${e.seq} holding`
+  if (!state.released.includes(e.seq)) return `seq ${e.seq} holding`
+  if (state.protocol === 'QUIC') return `stream ${streamOf(e.seq)} released`
+  return `released through seq ${state.released[state.released.length - 1]}`
 }
 
 function statusFor(state, isUdp) {
   const e = state.lastEvent
+  if (!e && state.protocol === 'QUIC') {
+    return `QUIC, ${state.lossPct}% loss. Odd packets are stream A, even packets stream B. A drop is resent, and each stream waits only for its own missing packets.`
+  }
   if (!e) {
     return isUdp
       ? `UDP, ${state.lossPct}% loss. Step through: every packet sends once, and a drop is just gone.`
@@ -372,6 +391,14 @@ function statusFor(state, isUdp) {
   }
   if (isUdp) {
     return e.lost ? `Packet ${e.seq} was dropped. UDP does not notice or recover: that sequence number is gone for good.` : `Packet ${e.seq} arrived and is delivered immediately, in whatever order it showed up.`
+  }
+  if (state.protocol === 'QUIC') {
+    const st = streamOf(e.seq)
+    const other = st === 'A' ? 'B' : 'A'
+    if (e.lost) return `Packet ${e.seq}, stream ${st}, was dropped. QUIC will resend it, and only stream ${st} has to wait for it.`
+    if (e.retransmit) return `Packet ${e.seq} arrived on retransmit. Whatever stream ${st} was holding behind it can now release.`
+    if (heldSeqs(state).includes(e.seq)) return `Packet ${e.seq} arrived, but an earlier packet of stream ${st} is still missing, so it holds. Stream ${other} is not affected.`
+    return `Packet ${e.seq}, stream ${st}, arrived and released: nothing earlier in stream ${st} is missing.`
   }
   if (e.lost) return `Packet ${e.seq} was dropped. TCP will detect the gap and resend it later.`
   if (e.retransmit) return `Packet ${e.seq} arrived on retransmit. Anything that was waiting behind it can now release.`

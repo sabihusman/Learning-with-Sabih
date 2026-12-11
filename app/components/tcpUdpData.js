@@ -18,6 +18,11 @@
 // waits ("holds") in a buffer until the gap behind it fills in, then releases
 // as a cascade.
 //
+// QUIC (item 40): the same 8 packets, but they carry two independent streams,
+// A (odd seqs) and B (even seqs). Loss is repaired the same way as in the TCP model,
+// but ordering is enforced per stream: a packet waits only for earlier packets of
+// its OWN stream, so a loss in one stream does not hold back the other.
+//
 // The precomputed queue of (tick, seq, retransmit, lost) events is the entire
 // run; step() just advances one event at a time, so the whole simulation is a
 // pure function of (state, action): step(), setLoss(), setProtocol(), reset().
@@ -26,6 +31,10 @@ export const PACKET_COUNT = 8
 export const SEED = 555
 export const DEFAULT_LOSS_PCT = 25
 export const MAX_LOSS_PCT = 50
+export const PROTOCOLS = ['TCP', 'UDP', 'QUIC']
+
+// QUIC model: odd sequence numbers belong to stream A, even ones to stream B.
+export const streamOf = (seq) => (seq % 2 === 1 ? 'A' : 'B')
 
 // mulberry32: a small, public-domain seeded PRNG. Same seed -> same sequence.
 function mulberry32(seed) {
@@ -61,7 +70,7 @@ function buildQueue(protocol, lossPct, seed) {
   for (let i = 0; i < PACKET_COUNT; i += 1) {
     events.push({ tick: i + 1, seq: i + 1, retransmit: false, lost: lostFlags[i] })
   }
-  if (protocol === 'TCP') {
+  if (protocol !== 'UDP') {
     let tick = PACKET_COUNT + 1
     for (let i = 0; i < PACKET_COUNT; i += 1) {
       if (lostFlags[i]) {
@@ -75,7 +84,7 @@ function buildQueue(protocol, lossPct, seed) {
 
 function buildState(protocol, lossPct) {
   return {
-    protocol, // 'TCP' | 'UDP'
+    protocol, // 'TCP' | 'UDP' | 'QUIC'
     lossPct,
     queue: buildQueue(protocol, lossPct, SEED),
     cursor: 0, // events processed so far
@@ -83,6 +92,7 @@ function buildState(protocol, lossPct) {
     receiverBuffer: {}, // seq -> true once it has arrived (both protocols)
     released: [], // TCP: seqs released to the application, in order
     nextExpected: 1, // TCP: next seq the application is waiting for
+    nextByStream: { A: 1, B: 2 }, // QUIC: next seq each stream is waiting for
     retransmits: 0,
     lastEvent: null, // the event just processed, for display
   }
@@ -93,6 +103,7 @@ const clone = (s) => ({
   delivered: [...s.delivered],
   receiverBuffer: { ...s.receiverBuffer },
   released: [...s.released],
+  nextByStream: { ...s.nextByStream },
   lastEvent: s.lastEvent ? { ...s.lastEvent } : null,
 })
 
@@ -116,6 +127,18 @@ export function step(state) {
     s.receiverBuffer = { ...s.receiverBuffer, [e.seq]: true }
     if (s.protocol === 'UDP') {
       s.delivered = [...s.delivered, e.seq]
+    } else if (s.protocol === 'QUIC') {
+      // QUIC: the arriving packet can only unblock its own stream. Release every
+      // packet of that stream that is now in order; the other stream is untouched.
+      const st = streamOf(e.seq)
+      let next = s.nextByStream[st]
+      const released = [...s.released]
+      while (s.receiverBuffer[next]) {
+        released.push(next)
+        next += 2
+      }
+      s.released = released
+      s.nextByStream = { ...s.nextByStream, [st]: next }
     } else {
       // TCP: release every seq the application is waiting for that has now
       // arrived, in order, which is why a run of held packets can release as
@@ -173,8 +196,8 @@ export function isInOrder(state) {
   return sorted.every((seq, idx) => seq === idx + 1)
 }
 
-// TCP only: seqs that have arrived but are still waiting behind an earlier
-// missing one, i.e. visibly "holding" in the receive buffer.
+// TCP and QUIC: seqs that have arrived but are still waiting behind an earlier
+// missing one (of the whole connection for TCP, of their own stream for QUIC), i.e. visibly "holding" in the receive buffer.
 export function heldSeqs(state) {
   return Object.keys(state.receiverBuffer)
     .map(Number)
@@ -184,4 +207,38 @@ export function heldSeqs(state) {
 
 export function totalTicks(state) {
   return state.queue.length
+}
+
+// How many packets the application has received after `ticks` sends, for one
+// protocol at one loss setting. Used to compare the three on the same drops.
+export function deliveredAfter(protocol, lossPct, ticks) {
+  let s = initialState(protocol, lossPct)
+  for (let i = 0; i < ticks && !isDone(s); i += 1) s = step(s)
+  return deliveredCount(s)
+}
+
+// ── byte stream versus datagrams ───────────────────────────────────────────────
+// The sender makes three writes. With UDP each write is one datagram, and each read
+// returns exactly one datagram: if the reader's buffer is smaller than the datagram,
+// the rest of that datagram is discarded. With TCP the writes join one byte stream:
+// a read returns up to `size` bytes of whatever has arrived, with no trace of where
+// one write ended and the next began. (Here all three writes have arrived before the
+// first read.)
+export const MESSAGES = ['HELLO', 'HI', 'BYE']
+export const READ_SIZES = [4, 6, 16]
+
+export function udpReads(messages, size) {
+  return messages.map((m) => ({ data: m.slice(0, size), dropped: Math.max(0, m.length - size) }))
+}
+
+export function tcpReads(messages, size) {
+  const stream = messages.join('')
+  const out = []
+  for (let i = 0; i < stream.length; i += size) out.push({ data: stream.slice(i, i + size) })
+  return out
+}
+
+// Which message each byte of the stream came from, for coloring the TCP reads.
+export function byteOwners(messages) {
+  return messages.flatMap((m, i) => Array.from(m, () => i))
 }
