@@ -1,4 +1,5 @@
 import DynamicProgrammingViz from '@/app/components/DynamicProgrammingViz'
+import CoinChangeViz from '@/app/components/CoinChangeViz'
 
 export const metadata = {
   title: 'Dynamic programming - Learn with Sabih',
@@ -6,24 +7,60 @@ export const metadata = {
 
 # Dynamic programming
 
-Some problems break into smaller subproblems. Dynamic programming applies when those subproblems overlap, meaning the same smaller question comes up again and again. The idea is simple but powerful: solve each subproblem once, remember the answer, and reuse it instead of solving it over and over.
+Dynamic programming solves a problem by solving smaller versions of it, storing each answer, and building the full answer from the stored ones. It works when two things are true. The subproblems overlap: the same smaller question comes up many times, so storing its answer saves real work. And, for optimization problems, the problem has optimal substructure: the best answer to the whole is built from best answers to its parts.
 
-Fibonacci is the classic example. Each Fibonacci number is the sum of the two before it. A direct recursive version says `fib(n)` depends on `fib(n - 1)` and `fib(n - 2)`. Each of those depends on the two before it, and the calls keep branching until they reach the smallest cases.
+This page starts with Fibonacci, which shows the first condition clearly, then turns to coin change, which shows the second.
 
-The catch is that many branches ask for the same values. One branch may compute a smaller Fibonacci value, then another branch computes that same value again, then another does it again. The naive recursive version does a huge amount of repeated work because it forgets answers as soon as each call returns.
+## Naive recursion repeats itself
 
-This is the same recursive call structure from the recursion topic. The naive version's explosion of repeated calls is also the same exponential growth shown as the worst case in the Big-O topic. In the figure, you can see that explosion as a branching tree.
+Each Fibonacci number is the sum of the two before it, so a direct recursive version says `fib(n)` calls `fib(n - 1)` and `fib(n - 2)`. Each of those calls two more, and the calls branch until they reach the base cases, `fib(1) = 1` and `fib(0) = 0`.
 
-Memoization is the fix. Keep a small store of answers that have already been computed. The first time the program needs `fib` of some value, it computes it normally and saves the result. Every time after that, it just looks the value up. A branch that reaches a known value does not need to expand again, so the repeated branches collapse.
+Many branches ask the same question. `fib(6)` calls `fib(4)` directly and again inside `fib(5)`, and the repetition multiplies further down. The naive version forgets each answer as soon as its call returns, so it recomputes the same values over and over. The number of calls grows exponentially, roughly by a factor of 1.618 each time n goes up by one, the growth the Big-O topic shows as its worst case.
 
-That changes the shape of the work. Instead of recomputing the same subproblems across many branches, the memoized version does roughly one real computation per distinct subproblem. It spends a little memory to avoid a lot of repeated work.
+## Memoization: top-down
 
-Pick a value in the figure and switch between naive and memoized. Watch the tree go from bushy to lean, then compare the two call counts.
+Memoization keeps the recursion and adds a store of answers. The first time the program needs `fib(k)`, it computes it and saves the result; every later request for `fib(k)` is a lookup. A branch that reaches a known value stops there instead of expanding again.
 
-That trade, using memory to remember answers so the program does not repeat itself, is the heart of dynamic programming. Fibonacci is only the small teaching example. The same shape appears in many harder problems where repeated subproblems hide inside a larger task.
+Memoized `fib(n)` does one real computation per distinct value, so it runs in O(n) time and stores O(n) answers. It also still recurses, and the chain of calls waiting on each other is n deep, so it holds O(n) memory on the call stack as well.
 
-The figure computes both versions for real and the call counts shown are exact. The value of n is kept small so the naive tree stays readable, but the blow-up is real and grows far worse for larger n.
+## Tabulation: bottom-up
 
-## From bushy tree to lean
+Tabulation turns the recursion inside out. It starts from the base cases and fills a table in order, `fib(0)`, `fib(1)`, `fib(2)`, and so on, each cell from the two cells already filled. By the time it needs a value, that value is already in the table, so there is no recursion, no call stack, and no lookups to check.
+
+It also takes O(n) time and O(n) space for the table. Because each cell needs only the two before it, the table can shrink to two variables, which makes the space O(1). Bellman's original formulation of dynamic programming in the 1950s was this bottom-up kind; memoization was named later.
+
+Before you trace the three modes: `fib(6)` takes 25 calls done naively. How many calls do you expect the memoized version to make, and how many of those will be lookups rather than computations?
 
 <DynamicProgrammingViz />
+
+## Counting the work
+
+For `fib(6)`, the naive tree makes 25 calls. The memoized tree makes 11: 5 computations, 3 base cases, and 3 cache hits. The table makes no calls and does 5 additions, one for each cell from `fib(2)` to `fib(6)`. At n = 7 the naive count jumps to 41, while memoized grows to 13 and the table to 6 additions: exponential against linear.
+
+## Optimal substructure
+
+Fibonacci has overlapping subproblems but nothing to optimize: each value is a fixed sum, not a best choice. Most dynamic programming problems are optimization problems, and for those the second condition matters. Optimal substructure means an optimal solution contains optimal solutions to its subproblems. If it did not, storing the best answer to each subproblem would not help, because the best whole might need a worse part.
+
+Coin change shows it. Given coin values and an amount, find the fewest coins that add up to the amount, with as many of each coin as you like. Suppose the fewest coins for amount a end with a coin c. The coins before it make a - c, and they must be the fewest coins for a - c: if a smaller set made a - c, swapping it in would make a with fewer coins, contradicting that we started from the fewest. So the best answer for a is one coin plus the best answer for a - c, for whichever coin c gives the smallest total:
+
+```
+best(a) = 1 + min over coins c that fit of best(a - c),   best(0) = 0
+```
+
+The subproblems overlap too: best(2) is needed by best(3), best(5), and best(6), among others. So the table fills from 0 upward, each cell from cells already filled.
+
+Before you fill the table for coins 1, 3, and 4: an obvious shortcut is to take the largest coin that fits, again and again. For an amount of 6, how many coins does that shortcut use, and how many does the table find?
+
+<CoinChangeViz />
+
+## Why the shortcut fails
+
+For 6, taking the largest coin first gives 4 + 1 + 1, three coins, and never reconsiders the 4. The table finds 3 + 3, two coins, because it compares every way the last coin could go. With coins 1, 3, and 4 the shortcut also loses at 10 and 14 among the amounts up to 15. With US coins, 1, 5, 10, and 25, it happens to give the fewest coins every time, which is why it feels right; that is a property of those particular coin values, not of the problem.
+
+## Finding the subproblems
+
+Fibonacci arrives already split into subproblems. Most problems do not, and the work of dynamic programming is finding the split. Two questions do most of it. What is the state: the smallest description of a subproblem, here just the amount left to make? And what is the recurrence: how the answer for one state follows from answers for smaller states, here one coin plus the best for what remains? Once both are written down, the table's order follows: fill each state after the states it depends on.
+
+## Summary
+
+Dynamic programming stores answers to overlapping subproblems so each is solved once, and for optimization problems it relies on optimal substructure, an optimal whole built from optimal parts. Memoization does this top-down with recursion and a cache; tabulation does it bottom-up by filling a table in dependency order, often in less space. Naive Fibonacci makes exponentially many calls; both dynamic programming versions take O(n) time. Coin change shows the method on a real optimization problem, where the obvious largest-coin-first shortcut is not always optimal.
