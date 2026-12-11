@@ -1,4 +1,5 @@
 import StreamingBufferViz from '@/app/components/StreamingBufferViz'
+import AbrTraceViz from '@/app/components/AbrTraceViz'
 
 export const metadata = {
   title: 'Streaming and buffering - Learn with Sabih',
@@ -6,45 +7,50 @@ export const metadata = {
 
 # Streaming and buffering
 
-When you stream a video, the network does not deliver it at the steady rate
-the screen plays it. The network is bursty: fast for a moment, slow the next,
-sometimes gone. Playback is the opposite: it needs the next second of video
-every second, without fail. The buffer is the cushion between these two
-rhythms, a small reserve of downloaded-but-unplayed video that absorbs the
-mismatch.
+When you stream a video, the network does not deliver it at the steady rate the screen plays it. The network is uneven: fast for a moment, slow the next, sometimes gone. Playback is the opposite. It needs the next second of video every second.
 
-## Filling faster than draining
+## Two rates and a reserve
 
-While the network delivers faster than playback consumes, the buffer grows:
-you are downloading ahead. This is why a video often plays smoothly through
-brief slowdowns you never notice, the dip was paid for out of the reserve, not
-out of your viewing.
+The buffer is what sits between those two rates: video that has been downloaded but not yet played. While the network delivers faster than playback consumes, the buffer grows, up to a limit the player sets, and then the player stops downloading ahead. While the network is slower, playback keeps going by drawing the buffer down. A short slowdown is paid for out of the reserve, and the viewer never sees it.
 
 ## The stall
 
-Drop the network below the playback rate and the arithmetic turns: the buffer
-drains, second by second, until it hits zero. At that moment there is nothing
-left to play, and playback stalls. This is the buffering wheel. Note what it
-means: a stall is not caused by the moment the network got slow, it is caused
-by the reserve running out afterward. The slowdown happened earlier; the
-buffer told you the stall was coming before it arrived.
+If the network stays below the playback rate, the buffer drains second by second until it is empty. Then there is nothing left to play, and playback stalls: the spinning wheel. The stall does not happen at the moment the network slows down. It happens later, when the reserve runs out, which means the buffer level shows a stall coming before it arrives.
 
 ## Recovery
 
-The network does not need to be fast for playback to resume, it only needs to
-refill a small reserve first. That is why the wheel spins for a few seconds
-even after the connection recovers: the player is deliberately rebuilding a
-cushion before it risks playing again, rather than resuming instantly and
-stalling right back.
+When the network returns, playback does not restart at once. The player waits until it has rebuilt a small reserve, so that it does not play one second and stall again. That is why the wheel keeps spinning for a moment after the connection recovers. How much reserve a player waits for is its own choice, and real players use different amounts at startup, after a stall, and on live streams.
 
-## What the demo shows
-
-Press play and the buffer fills from the network at the rate you set on the
-slider, while playback drains it at a steady rate. Drag the network speed
-below the playback rate mid-play and watch the reserve shrink, hit zero, and
-stall; restore the speed and watch it refill to the resume threshold before
-playback continues. Every state you see falls out of one piece of arithmetic,
-what came in minus what played out, see the note below the figure for what
-this toy leaves out.
+Before you press Play: the figure starts with 3 seconds buffered. If you drag the network to zero, how long will the video keep playing, and what will the screen show while the buffer drains?
 
 <StreamingBufferViz />
+
+## Changing the other rate
+
+So far the player has had only one way to cope with a slow network: wait. Real players have a second one. A streaming service encodes the same video at several bitrates, the number of bits used for each second of video. A lower bitrate looks worse, but each second of it is a smaller download, so the same network delivers more seconds of video per second.
+
+Adaptive bitrate, ABR, uses that. The player keeps choosing which version to download next. When the buffer is draining it steps down to a lower bitrate, which raises the fill rate; when the buffer is comfortable it steps back up. Instead of waiting for the network to improve, the player changes how much it asks of the network.
+
+The next figure plays 60 seconds over a network that dips twice, with three versions of the video: 1, 2.5, and 5 megabits per second. Its adaptive rule looks only at the buffer: high quality with 6 seconds or more buffered, medium with 3 or more, low below that.
+
+Before you play it at fixed quality: the first dip starts at 12 seconds, with 10 seconds buffered. The network falls to 2 megabits per second and the video needs 5. When will playback stall?
+
+<AbrTraceViz />
+
+## Reading the two runs
+
+At fixed quality, each second of the first dip downloads 0.4 seconds of video and plays 1, so the buffer loses 0.6 seconds every second. A 10-second buffer lasts about 17 seconds on those terms, and playback stalls at 29 seconds, 17 seconds after the network slowed. The second dip empties the buffer again at 52 seconds. The run ends with 2 stalls and 8 seconds frozen.
+
+With adaptive bitrate, the player lets the buffer fall to 6 seconds and then steps down to medium at 19 seconds. At 2.5 megabits per second the same network delivers 0.8 seconds of video each second, and the drain slows to 0.2 seconds per second. The buffer never drops below 3.2 seconds in that dip, and playback never stops. The run has no stalls, 6 changes of quality, and an average of 3.9 megabits per second where the fixed run held 5. That is the trade: lower picture quality for part of the time, in exchange for a video that keeps playing.
+
+The second dip shows the limit. There the network delivers 0.8 megabits per second, less than even the lowest version needs. The player steps down to low, and the buffer still drains, by 0.2 seconds each second. It reaches 2.0 seconds before the network recovers. A longer dip would have emptied it. Adaptive bitrate stretches the reserve; it cannot supply bandwidth that is not there.
+
+## How big a buffer
+
+The buffer limit is a decision with costs on both sides. A larger buffer survives longer dips. It also means downloading video the viewer may never watch, and for a live stream every buffered second puts the viewer a second behind the event, so live players keep their buffers small and accept more risk of a stall.
+
+An empty buffer is also not the only cause of a stall. A device that cannot decode the video fast enough will freeze with a full one.
+
+## Summary
+
+Playback drains a buffer at a steady rate while the network fills it unevenly, and a stall happens when the buffer reaches zero, some time after the network slowed. After a stall the player rebuilds a small reserve before resuming. Adaptive bitrate adds a second response: the player switches to a version of the video that needs fewer bits per second, trading picture quality for a higher fill rate. It prevents stalls in dips the lower versions can ride out and only delays them when the network falls below the lowest version. Buffer size itself is a trade between resisting stalls and staying close to live.

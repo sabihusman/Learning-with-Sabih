@@ -17,7 +17,7 @@ test.describe('streaming-and-buffering', () => {
 
   test('a dead network drains the buffer to a stall; restoring it resumes playback', async ({ page }) => {
     test.setTimeout(60_000)
-    await page.getByRole('button', { name: 'Play', exact: true }).click()
+    await page.locator('figure').first().getByRole('button', { name: 'Play', exact: true }).click()
     await expect(readoutValue(page, 'state')).toHaveText('playing')
 
     // Kill the network: the 3s starting buffer drains at 1x and playback stalls.
@@ -36,8 +36,8 @@ test.describe('streaming-and-buffering', () => {
   })
 
   test('pausing freezes the simulation', async ({ page }) => {
-    await page.getByRole('button', { name: 'Play', exact: true }).click()
-    await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    await page.locator('figure').first().getByRole('button', { name: 'Play', exact: true }).click()
+    await page.locator('figure').first().getByRole('button', { name: 'Pause', exact: true }).click()
     const buffer = (await readoutValue(page, 'buffer').textContent())?.trim() ?? ''
     await page.waitForTimeout(700)
     await expect(readoutValue(page, 'buffer')).toHaveText(buffer)
