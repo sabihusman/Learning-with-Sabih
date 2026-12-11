@@ -1,0 +1,81 @@
+{
+  "topic": "embeddings",
+  "version": 1,
+  "questions": [
+    {
+      "id": "em-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "How does a model come to give king and queen vectors that are close together?",
+      "options": [
+        "It learns from text: words that appear in similar surroundings get similar vectors",
+        "People label pairs of related words, and the model stores those labels as positions",
+        "It compares spellings, so words that share letters are placed near each other",
+        "It reads each word's dictionary definition and counts the words they have in common"
+      ],
+      "answer": 0,
+      "explanation": "Embeddings are learned from usage. No one tells the model which words are related; words that keep turning up in the same kinds of sentences are pushed toward the same region of the space.",
+      "section": "Meaning becomes position"
+    },
+    {
+      "id": "em-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the second figure, with king selected, you switch the measure from straight-line distance to cosine. What happens to the nearest word?",
+      "options": [
+        "It changes from prince to monarch, which points the same way but is much farther off",
+        "It stays prince, because the nearest word is the same under either measure",
+        "It changes from prince to queen, because cosine measures closeness of meaning",
+        "It changes from monarch to prince, because cosine favors the shorter vector"
+      ],
+      "answer": 0,
+      "explanation": "Cosine compares directions and ignores length. monarch lies almost exactly along king's direction, so it wins by cosine although it is 4.24 away, while prince, 0.78 away, is the nearest point in space.",
+      "section": "Reading the arithmetic"
+    },
+    {
+      "id": "em-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Why does king - man + woman land near queen?",
+      "options": [
+        "The step from man to woman is nearly the same as the step from king to queen",
+        "queen is the word nearest to king, so any sum that starts at king ends there",
+        "The model stores a rule saying that the female form of king is queen",
+        "Subtracting man cancels the meaning of king, which leaves only woman"
+      ],
+      "answer": 0,
+      "explanation": "Relationships show up as directions. Taking the man-to-woman step and applying it at king arrives 0.10 from queen, because the king-to-queen step is almost the same vector. No rule is stored, and the nearest word to king by distance is prince, not queen.",
+      "section": "Directions carry meaning"
+    },
+    {
+      "id": "em-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says hot and cold must be far apart in an embedding, because they mean opposite things. Which correction matches the page?",
+      "options": [
+        "They are used in the same kinds of sentences, so they usually sit close: closeness reflects usage",
+        "That is right: an embedding places words with opposite meanings at opposite ends of the space",
+        "That is right as long as cosine is used, since opposite meanings point in opposite directions",
+        "They are far apart only in small models; with enough dimensions, opposites move together"
+      ],
+      "answer": 0,
+      "explanation": "Vectors are learned from context, and opposites share contexts: both describe temperature and fit the same sentences. Being close in an embedding means being related in usage, which is not the same as agreeing in meaning.",
+      "section": "Close does not always mean alike"
+    },
+    {
+      "id": "em-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A search tool stores one vector per word. Queries about the programming language Python keep returning pages about snakes. What explains this, and what kind of embedding addresses it?",
+      "options": [
+        "One vector has to cover both senses; a contextual embedding gives python a different vector in each use",
+        "The vectors are too short; giving the single vector for python more dimensions separates the senses",
+        "Cosine similarity was used; switching to straight-line distance tells the two senses apart",
+        "python is too rare a word; common words never have this problem with a single vector"
+      ],
+      "answer": 0,
+      "explanation": "A static embedding puts a word with two meanings at one compromise position, like bank between the money words and the river words. A contextual model computes the vector from the surrounding words, so python beside script and python beside habitat land in different places. More dimensions or another measure still leave one vector per word.",
+      "section": "What context changes"
+    }
+  ]
+}
