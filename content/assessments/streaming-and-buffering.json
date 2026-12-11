@@ -1,0 +1,81 @@
+{
+  "topic": "streaming-and-buffering",
+  "version": 1,
+  "questions": [
+    {
+      "id": "st-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "A viewer's network slows to half the playback rate, and the video keeps playing smoothly for several seconds before it stalls. Why does the stall come later than the slowdown?",
+      "options": [
+        "Playback draws on video already buffered and stalls only when that reserve is used up",
+        "The player needs a few seconds to notice that the network has become slower",
+        "The network keeps delivering at the old rate for a while after it has slowed",
+        "The screen replays the most recent frames until newly downloaded video arrives"
+      ],
+      "answer": 0,
+      "explanation": "During the slowdown the player keeps showing video it downloaded earlier, and the buffer shrinks by the difference between what plays and what arrives. The stall is the moment the buffer reaches zero, which is why a falling buffer warns of a stall before it happens.",
+      "section": "The stall"
+    },
+    {
+      "id": "st-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Why does switching to a lower bitrate help a player whose buffer is draining?",
+      "options": [
+        "Each second of video needs fewer bits, so the same network delivers more seconds of video",
+        "Lower-quality video plays back more slowly, so the buffer loses less each second",
+        "The network delivers smaller files at a higher speed than it delivers large ones",
+        "The player skips frames at low quality, so there is less video left to download"
+      ],
+      "answer": 0,
+      "explanation": "Bitrate is the number of bits per second of video, so at a lower bitrate the same bandwidth buys more seconds of video per second and the buffer fills faster. Playback speed and the network's speed do not change; only the cost of each second of video does.",
+      "section": "Changing the other rate"
+    },
+    {
+      "id": "st-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "In the second figure at fixed quality, the first dip begins at 12 seconds with 10 seconds buffered. The network delivers 2 megabits per second and the video needs 5. When does playback first stall?",
+      "options": [
+        "At about 29 seconds: the buffer loses 0.6 seconds each second, so it lasts about 17 seconds",
+        "At 12 seconds, the moment the network falls below what the video needs",
+        "At 22 seconds: the buffer loses a full second each second, so 10 seconds lasts 10",
+        "It does not stall: a full buffer outlasts a dip of that size"
+      ],
+      "answer": 0,
+      "explanation": "Each second downloads 2 / 5 = 0.4 seconds of video and plays 1, a net loss of 0.6, so 10 seconds of buffer lasts 10 / 0.6, about 17 seconds. The buffer would lose a full second each second only if the network delivered nothing at all.",
+      "section": "Reading the two runs"
+    },
+    {
+      "id": "st-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says a player with adaptive bitrate can never stall, because it can always drop to a lower quality. Which response matches the page?",
+      "options": [
+        "It can: when the network is slower than the lowest bitrate, the buffer still drains",
+        "True: there is always a version of the video small enough for the network to carry",
+        "True, provided the buffer was full at the moment the network began to slow down",
+        "It can, but only at startup, before any video at all has been buffered"
+      ],
+      "answer": 0,
+      "explanation": "The ladder of versions has a bottom rung, and in the figure's second dip the network delivers 0.8 megabits per second against a lowest version of 1, so the buffer keeps falling and a longer dip would empty it. Adaptive bitrate stretches the reserve; it cannot add bandwidth.",
+      "section": "Reading the two runs"
+    },
+    {
+      "id": "st-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A movie service buffers 30 seconds or more of video, while a live sports stream keeps only a few seconds. Why does the live stream accept the higher risk of stalling?",
+      "options": [
+        "Every second buffered puts the viewer a second further behind the live event",
+        "Live video is sent at lower bitrates, so it needs less buffer to play smoothly",
+        "Live streams cannot use adaptive bitrate, so a larger buffer would not help",
+        "A large buffer would only slow the start of the stream, which matters more for sport"
+      ],
+      "answer": 0,
+      "explanation": "A buffer holds video that has been received but not yet shown, so for a live event its size is delay behind real time; a movie has no such cost because the whole file already exists. Live players choose low delay and take the extra stall risk, and they can and do use adaptive bitrate.",
+      "section": "How big a buffer"
+    }
+  ]
+}

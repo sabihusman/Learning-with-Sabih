@@ -36,6 +36,7 @@ export const ASSESSMENTS = {
   'percentiles-and-tail-latency': () => import('../../../content/assessments/percentiles-and-tail-latency.json'),
   'load-balancing': () => import('../../../content/assessments/load-balancing.json'),
   sharding: () => import('../../../content/assessments/sharding.json'),
+  'streaming-and-buffering': () => import('../../../content/assessments/streaming-and-buffering.json'),
   'tcp-and-udp': () => import('../../../content/assessments/tcp-and-udp.json'),
   'consistent-hashing': () => import('../../../content/assessments/consistent-hashing.json'),
   'race-conditions': () => import('../../../content/assessments/race-conditions.json'),
