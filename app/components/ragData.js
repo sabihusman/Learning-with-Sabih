@@ -53,6 +53,17 @@ export const QUERIES = [
     bare: { text: 'I could not find reliable information about when Nimbus Robotics was founded.', mode: 'declines' },
     rag: 'In 2021. Nimbus Robotics is based in Lisbon, Portugal.',
   },
+  {
+    // The knowledge base does not contain the answer. The closest chunk is about
+    // voice control, so it scores well and is retrieved, but it does not say
+    // anything about Alexa: close is not the same as relevant.
+    id: 'alexa',
+    answerable: false,
+    text: 'Does the R2 work with Alexa?',
+    scores: { c4: 0.62, c5: 0.24, c2: 0.2, c6: 0.15, c1: 0.11, c3: 0.07 },
+    bare: { text: 'Yes, the R2 works with Alexa and other major voice assistants.', mode: 'confident, but made up' },
+    rag: 'The context does not say. It mentions voice control through the Nimbus app, added in firmware 3.4, but nothing about Alexa.',
+  },
 ]
 
 // chunks sorted by similarity for a query (highest first)
@@ -60,7 +71,36 @@ export function ranked(query) {
   return KB.map((c) => ({ ...c, score: query.scores[c.id] ?? 0 })).sort((a, b) => b.score - a.score)
 }
 
-// the TOP_K retrieved chunk ids for a query
-export function retrievedIds(query) {
-  return ranked(query).slice(0, TOP_K).map((c) => c.id)
+// the k retrieved chunk ids for a query (k defaults to TOP_K)
+export function retrievedIds(query, k = TOP_K) {
+  return ranked(query).slice(0, k).map((c) => c.id)
+}
+
+// ── the assembled prompt (item 44) ────────────────────────────────────────────────
+// What the Augment step actually produces: one block of text, made of fixed
+// instructions, the retrieved chunks, and the question. This is everything the model
+// receives; it has no other access to the knowledge base.
+export const K_CHOICES = [1, 2, 3, 4]
+export const INSTRUCTIONS =
+  'Answer the question using only the context below. If the context does not contain the answer, say so.'
+
+// A simple, honest token count: each run of letters or digits is one token and each
+// punctuation mark is one token. Real tokenizers split differently (see the
+// Tokenization topic), usually giving somewhat more tokens than this.
+export function countTokens(text) {
+  const m = text.match(/[A-Za-z0-9]+|[^\sA-Za-z0-9]/g)
+  return m ? m.length : 0
+}
+
+export function assemblePrompt(query, k = TOP_K) {
+  const chunks = retrievedIds(query, k).map((id, i) => ({ id, n: i + 1, text: KB_BY_ID[id].text, line: `[${i + 1}] ${KB_BY_ID[id].text}` }))
+  const contextText = ['Context:', ...chunks.map((c) => c.line)].join('\n')
+  const questionText = `Question: ${query.text}`
+  const text = [INSTRUCTIONS, '', contextText, '', questionText].join('\n')
+  const tokens = {
+    instructions: countTokens(INSTRUCTIONS),
+    context: countTokens(contextText),
+    question: countTokens(questionText),
+  }
+  return { instructions: INSTRUCTIONS, chunks, contextText, questionText, text, tokens: { ...tokens, total: tokens.instructions + tokens.context + tokens.question } }
 }

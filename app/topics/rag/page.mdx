@@ -6,18 +6,58 @@ export const metadata = {
 
 # RAG (retrieval-augmented generation)
 
-A language model only knows patterns from its training data. It does not automatically know your private documents, fresh information after its training cutoff, or niche details that were not well covered during training. When asked about something outside what it knows, it may still produce a fluent answer that sounds confident while being wrong. This is called hallucination.
+A language model knows only what was in its training data. It does not know your private documents, anything that happened after its training ended, or details too obscure to have been well covered. Asked about those, it may still produce a fluent, confident answer that is wrong. That failure is called hallucination.
 
-RAG, retrieval-augmented generation, adds a retrieval step before the model answers. Instead of answering from memory alone, the system first retrieves relevant documents and gives them to the model as context. The model can then answer from real, specific, current sources rather than guessing from training patterns.
-
-The pipeline has three steps. First, Retrieve: find the document chunks most relevant to the question. Second, Augment: insert those chunks into the prompt alongside the question. Third, Generate: the model writes an answer grounded in the provided chunks.
-
-Retrieval usually uses embeddings. The question is turned into an embedding, and each document chunk has one too. The system finds the chunks whose embeddings are closest to the question's. Closeness means relevance, the same similarity idea from the embeddings topic: nearby vectors usually mean related meaning.
-
-RAG matters because it lets a model answer about things it was never trained on, like private data or recent information. It also reduces hallucination, because the answer is grounded in retrieved text rather than guessed from memory. And you can update what the system knows by changing the documents, with no retraining.
-
-The figure below uses a small hand-authored knowledge base and illustrative similarity scores, not real embeddings or a real model, but the retrieve, augment, generate pipeline is the real architecture.
+RAG, retrieval-augmented generation, gives the model the relevant text at the moment it is asked. The system first finds documents related to the question, then hands them to the model along with the question.
 
 ## Retrieve, augment, generate
 
+The pipeline has three steps.
+
+Retrieve: search a collection of documents for the pieces most related to the question. The documents are stored in pieces called chunks, a few sentences or paragraphs each.
+
+Augment: build a prompt that contains instructions, the retrieved chunks, and the question.
+
+Generate: the model writes an answer from that prompt.
+
+The model itself is unchanged. It is not retrained and it does not search anything. Everything it learns about your documents arrives as text inside one prompt.
+
+## How retrieval finds chunks
+
+Retrieval usually works with embeddings, the vectors from the Embeddings topic. Every chunk is turned into a vector ahead of time. The question is turned into a vector when it arrives, and the system returns the chunks whose vectors are closest to it.
+
+Closeness is a stand-in for relevance, not relevance itself. The embedding model was trained so that related text tends to land close together, and most of the time that works. A chunk can still be close to a question without containing the answer.
+
+Before you step through it: the question asks which firmware added voice control, and two chunks will be retrieved. Besides the question itself, what else will be in the prompt the model receives?
+
 <RagViz />
+
+## What the assembled prompt shows
+
+For the voice-control question with two chunks retrieved, the prompt is 76 tokens: 21 of instructions, 44 of context, and 11 for the question. Most of the prompt is retrieved text. That is typical of RAG, and it is the cost: every chunk added is more for the model to read and more to pay for. With four chunks the same prompt is 113 tokens, and the two extra chunks are about the battery and support hours, which have nothing to do with the question.
+
+So the number of chunks is a trade. Too few and the chunk with the answer may be left out. Too many and the answer is buried among text that does not matter, which costs tokens and can distract the model.
+
+## When retrieval misses
+
+The Alexa question shows the limit. Nothing in the knowledge base mentions Alexa. Retrieval still returns its closest chunk, the one about voice control, with a score of 0.62, because that chunk is about a related subject. It does not answer the question.
+
+What happens next depends on the prompt and the model. Here the instructions say to answer only from the context and to say so when the context lacks the answer, and the figure's answer does that. A model can also ignore such an instruction and answer from memory, or misread a chunk. RAG makes wrong answers less likely by putting the right text in front of the model when retrieval succeeds. It does not guarantee a correct answer, and it can be no better than the documents it searches.
+
+## Chunking, reranking, and hybrid search
+
+Three choices decide how good retrieval is.
+
+Chunking is how the documents are cut up. Small chunks are precise but can separate a fact from the sentence that explains it. Large chunks keep context together but dilute the match and use more of the prompt. Splitting on paragraphs or sections, with a little overlap between neighbors, is a common compromise.
+
+Reranking adds a second pass. The first search is fast and approximate, so systems often retrieve more chunks than they need, twenty or fifty, then use a slower, more accurate model to score each one against the question and keep only the best few.
+
+Hybrid search combines embedding search with ordinary keyword search. Embeddings are good at matching meaning when the wording differs. They are weaker on exact strings such as a product code, an error number, or a rare name, which keyword search matches directly. Running both and merging the results covers each one's blind spot.
+
+## Where the idea comes from
+
+The name comes from a 2020 paper by Lewis and colleagues, whose system trained the retriever and the generator together. What most people now call RAG is simpler: the retrieved text is pasted into the prompt of a model that is not trained any further. That is the form this page shows.
+
+## Summary
+
+RAG retrieves chunks related to a question, assembles them into a prompt with instructions and the question, and has an unchanged model answer from that prompt. Retrieval ranks chunks by closeness of embeddings, which stands in for relevance and can return a chunk that is near the topic without holding the answer. More chunks cost more tokens and add noise. Chunk size, reranking, and combining embedding search with keyword search are the main ways to improve retrieval. RAG lowers the chance of a made-up answer and lets knowledge be updated by changing documents; it does not guarantee correctness.

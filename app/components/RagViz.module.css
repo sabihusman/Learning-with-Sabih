@@ -250,3 +250,17 @@
     transition: none;
   }
 }
+
+/* assembled prompt parts (item 44) */
+.instructionLine {
+  color: var(--ink);
+  padding: 0.2rem 0.5rem;
+  border-left: 2px solid var(--fade);
+  background: #ffffff;
+}
+
+.contextHead {
+  color: var(--ink);
+  padding: 0 0.5rem;
+  margin-bottom: 0.2rem;
+}
