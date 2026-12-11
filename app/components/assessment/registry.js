@@ -11,6 +11,7 @@ export const ASSESSMENTS = {
   'cap-theorem': () => import('../../../content/assessments/cap-theorem.json'),
   encapsulation: () => import('../../../content/assessments/encapsulation.json'),
   'binary-search': () => import('../../../content/assessments/binary-search.json'),
+  'binary-search-trees': () => import('../../../content/assessments/binary-search-trees.json'),
   recursion: () => import('../../../content/assessments/recursion.json'),
   sorting: () => import('../../../content/assessments/sorting.json'),
   'graph-traversal': () => import('../../../content/assessments/graph-traversal.json'),

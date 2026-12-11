@@ -1,0 +1,81 @@
+{
+  "topic": "binary-search-trees",
+  "version": 1,
+  "questions": [
+    {
+      "id": "bst-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, you load the balanced preset and delete 4, the root. Which value takes the root's place?",
+      "options": [
+        "5, the smallest value in the root's right subtree",
+        "6, the root's right child, which moves up with its subtree",
+        "2, the root's left child, which moves up with its subtree",
+        "None; the tree splits into two separate trees"
+      ],
+      "answer": 0,
+      "explanation": "4 has two children, so its in-order successor takes its place: step right to 6, then left as far as possible, to 5. Moving one child up works only for a node with one child; with two, the other subtree would be left without a parent.",
+      "section": "Deleting a value"
+    },
+    {
+      "id": "bst-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Why does searching a binary search tree take time proportional to the tree's height?",
+      "options": [
+        "Each comparison moves down one level, and the walk ends at a match or off the bottom",
+        "Each comparison halves the values left to check, whatever shape the tree has",
+        "Each level is scanned from left to right before the search moves down to the next",
+        "The search visits every node, and the height measures how many nodes there are"
+      ],
+      "answer": 0,
+      "explanation": "A search follows one path from the root, one comparison per level, so the longest possible walk is the height. Each comparison rules out a subtree, but that subtree is about half of what remains only when the tree is balanced; in a lopsided tree it can be almost empty.",
+      "section": "Searching and inserting"
+    },
+    {
+      "id": "bst-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says plain binary search trees are a bad idea, because their worst case is a line where search takes n comparisons. Which response matches the page?",
+      "options": [
+        "Sorted input causes that line; random order keeps the tree about log n tall on average",
+        "Each comparison still rules out a subtree, so even the line is searched in log n steps",
+        "The line forms only when duplicates are allowed, so refusing duplicates prevents it",
+        "The line can form from any insert order, so a plain tree is slow on most inputs"
+      ],
+      "answer": 0,
+      "explanation": "The worst case is real but needs sorted or nearly sorted input; for random insert order the expected height grows only in proportion to log n, and self-balancing trees guarantee the short shape. In the line, each comparison rules out an empty subtree, so nothing is halved, and the figure's sorted preset makes the line with distinct values.",
+      "section": "Shape depends on insert order"
+    },
+    {
+      "id": "bst-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "When a node with two children is deleted, why can its in-order successor take its place without breaking the ordering rule?",
+      "options": [
+        "It is larger than every value on the left and smaller than the rest of the right subtree",
+        "It is always the node's right child, so it already sits directly below the deleted node",
+        "Any value from the right subtree would work, because all of them exceed the left subtree",
+        "It is always a leaf, so moving it cannot change the shape of the rest of the tree"
+      ],
+      "answer": 0,
+      "explanation": "The successor is the smallest value in the right subtree, so it stays below every other right-side value while staying above the whole left subtree, exactly what the deleted node's spot requires. Another right-side value would sit above values that remain on its right; the successor is the right child only when that child has no left subtree, and it can have a right child of its own.",
+      "section": "Deleting a value"
+    },
+    {
+      "id": "bst-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "You sort n values by inserting them one at a time into a self-balancing binary search tree, then doing one in-order walk. How does the total time grow?",
+      "options": [
+        "O(n log n): n inserts at O(log n) each, then an O(n) walk",
+        "O(n): the in-order walk visits each node exactly once",
+        "O(log n): each insert and the walk each follow one path",
+        "O(n^2): each insert compares the value with all earlier ones"
+      ],
+      "answer": 0,
+      "explanation": "A self-balancing tree keeps its height near log2 n, so each of the n inserts costs O(log n), and the walk adds O(n), for O(n log n) in all. The walk alone is O(n), but building the tree is the expensive part; the O(n^2) case belongs to a plain tree fed sorted input, which collapses into a line.",
+      "section": "The in-order walk"
+    }
+  ]
+}
