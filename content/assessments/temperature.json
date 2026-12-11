@@ -1,0 +1,81 @@
+{
+  "topic": "temperature",
+  "version": 1,
+  "questions": [
+    {
+      "id": "tp-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does the temperature setting act on?",
+      "options": [
+        "The scores: each one is divided by the temperature before softmax is applied",
+        "The probabilities: each one is multiplied by the temperature and then capped",
+        "The vocabulary: a higher temperature adds more candidate tokens to choose from",
+        "The random draw: a higher temperature makes the generator pick less evenly"
+      ],
+      "answer": 0,
+      "explanation": "Temperature divides every score, and the probabilities are then recomputed from the divided scores by softmax. A small divisor spreads the scores apart, which sharpens the distribution; a large one pulls them together, which flattens it. The set of tokens and the random draw are unchanged.",
+      "section": "Temperature"
+    },
+    {
+      "id": "tp-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, with top-p at 1.00, you slide the temperature from 1.00 up to 2.00. What happens to the chances of mat and moon?",
+      "options": [
+        "mat falls from 77.5% to 53.5%, and moon rises from 0.1% to 1.9%",
+        "Both rise, because a higher temperature raises every probability",
+        "mat rises and moon falls, because heat favors the likeliest word",
+        "All five words reach exactly 20%, because 2.00 makes them equal"
+      ],
+      "answer": 0,
+      "explanation": "Dividing the scores by 2 halves the gaps between them, so the top word loses share and the unlikely words gain it. The probabilities still sum to 1, so they cannot all rise, and they only approach equal shares as the temperature grows without limit.",
+      "section": "Reading the bars"
+    },
+    {
+      "id": "tp-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "At temperature 2.00 you lower top-p to 0.90. Which words can still be sampled, and with what probabilities?",
+      "options": [
+        "mat, floor, and chair, rescaled to sum to 100%; roof and moon are cut",
+        "All five, but roof and moon are now sampled 90% less often than before",
+        "Only mat, because top-p keeps the single most likely word",
+        "mat, floor, and chair at their old probabilities, with 7.8% left unused"
+      ],
+      "answer": 0,
+      "explanation": "Top-p keeps the most likely words until their probabilities reach 0.90: mat, floor, and chair hold 92.2%, so the other two are removed outright. The kept words are then rescaled to 58.1%, 26.1%, and 15.8%, so no probability is left over.",
+      "section": "Cutting the tail: top-p"
+    },
+    {
+      "id": "tp-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "From a fresh figure at temperature 1.00, a classmate samples ten words and floor never appears, though its chance is 15.7%. They conclude the sampling is broken. What is the better explanation?",
+      "options": [
+        "Ten samples are too few; shares settle toward the probabilities only over many draws",
+        "It is broken: a word with a 15.7% chance should appear at least once in every ten",
+        "floor was cut by top-p, which removes any word whose chance is under 20%",
+        "Sampling takes the top word first, so other words can only appear later on"
+      ],
+      "answer": 0,
+      "explanation": "A probability describes the long run. In ten draws the largest gap between a word's share and its probability is 15.7 points here; after 100 it is 5.7 and after 1,000 it is 1.1. Missing a 15.7% word in ten independent draws is not unusual.",
+      "section": "What sampling many times shows"
+    },
+    {
+      "id": "tp-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A team runs a writing assistant at a temperature near zero and finds it sometimes repeats the same sentence over and over. Which explanation and remedy fit the page?",
+      "options": [
+        "Always taking the top token can lock into a loop; a moderate temperature with top-p adds variety without the tail",
+        "The temperature is still too high; setting it to exactly zero removes repetition entirely",
+        "Top-p is cutting the right continuation; raising top-p to 1.00 will end the repetition",
+        "A low temperature erases the model's memory of earlier text, so it writes it again"
+      ],
+      "answer": 0,
+      "explanation": "With the most likely token chosen every time, once a repeating pattern becomes the likeliest continuation nothing breaks it. Sampling at a moderate temperature lets other continuations through, and top-p keeps the unlikely tail from coming with them; lowering the temperature further only makes the loop more certain.",
+      "section": "Choosing settings"
+    }
+  ]
+}

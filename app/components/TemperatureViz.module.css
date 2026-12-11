@@ -92,3 +92,11 @@
     transition: none;
   }
 }
+
+.svg {
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
