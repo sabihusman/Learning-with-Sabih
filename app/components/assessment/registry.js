@@ -49,6 +49,7 @@ export const ASSESSMENTS = {
   'confusion-matrix': () => import('../../../content/assessments/confusion-matrix.json'),
   tokenization: () => import('../../../content/assessments/tokenization.json'),
   'why-models-struggle-with-math': () => import('../../../content/assessments/why-models-struggle-with-math.json'),
+  temperature: () => import('../../../content/assessments/temperature.json'),
   tensors: () => import('../../../content/assessments/tensors.json'),
   broadcasting: () => import('../../../content/assessments/broadcasting.json'),
   attention: () => import('../../../content/assessments/attention.json'),
