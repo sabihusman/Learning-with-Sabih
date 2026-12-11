@@ -1,4 +1,5 @@
 import LinkedListArrayViz from '@/app/components/LinkedListArrayViz'
+import DynamicArrayViz from '@/app/components/DynamicArrayViz'
 
 export const metadata = {
   title: 'Linked list vs array - Learn with Sabih',
@@ -6,24 +7,58 @@ export const metadata = {
 
 # Linked list vs array
 
-An array and a linked list are two ways to store a sequence of items. An array keeps its items in one contiguous block of memory, side by side. Each item has a position number, called an index, so the program can reach an item by asking for its position.
+An array and a linked list are two ways to store a sequence of items. An array keeps its items in one contiguous block of memory, side by side. Each item has a position number, called an index, and the program finds item i by arithmetic: the start of the block plus i times the size of one item.
 
-A linked list stores the same kind of sequence in a different shape. Its items live in separate nodes that may be scattered around memory. Each node holds a value and a pointer to the next node. The list is connected by those pointers, like a chain.
+A linked list keeps each item in its own node, allocated separately and possibly far from the others. Each node holds a value and a pointer, the memory address of the next node. The list is the chain those pointers make, starting from a pointer to the first node, called the head.
 
-That layout difference is the whole story. Arrays are strong where position matters. Since the items sit in a known order in one block, the program can jump straight to the item at any position. It does not need to inspect the earlier items first.
+## What each operation costs
 
-A linked list cannot jump that way. To reach an item at a given position, it has to start at the front and follow pointers one node at a time until it arrives. Access by position is slower because the list only knows how to move from one node to the next.
+Reading by position favors the array. It computes the address and reads that one item, O(1) whatever the index. The list has no address arithmetic to use: to reach position i it starts at the head and follows i pointers, O(n) in the worst case.
 
-Linked lists are strong when you insert or remove near the front. In an array, adding a new first item means every later item has to shift over to make room. Removing the first item means later items shift back to close the gap. That is a lot of moving.
+Inserting near the front favors the list. The array has to shift every later item one slot to open a gap, O(n). The list makes a new node and rewrites two pointers, O(1), with no items moving.
 
-In a linked list, inserting or removing near the front mostly means changing pointers. The nodes do not have to slide around in memory. The list just rewires which node points to which.
+That O(1) has a condition: you must already hold a pointer to the node you insert after. At the head you do. Anywhere else, the list first walks to the position, which is O(n), so inserting in the middle of a list costs a walk plus a rewire, while the array costs a shift. Finding a value you do not know the position of is O(n) for both: each has to look at the items one by one.
 
-Neither structure is simply better. They trade off. Arrays are fast to read by position and slower to insert near the front. Linked lists are the reverse. The right choice depends on what your program does most.
-
-Run insert at the front in the figure and watch the array shift while the list just repoints. Then run access by position and watch the array jump straight there while the list walks node by node.
-
-The figure shows the real work each structure does for each operation, and the costs shown are real counts of that work. The structures are kept small so the steps are easy to see, while real ones hold far more.
-
-## Shifting versus repointing
+Before you run the operations: the array shifts 7 items to insert at the front, and the list rewrites 2 pointers. Which would you expect to be faster on a real computer?
 
 <LinkedListArrayViz />
+
+## Counting the work
+
+The shift, walk, and pointer counts are the Big-O story, and they match the table above: insert at the front costs the array 7 shifts and the list 2 pointer writes; reading index 6 costs the array one jump and the list 6 steps along the chain.
+
+Those counts treat every unit of work as equally expensive. On real hardware they are not.
+
+## Where the data sits in memory
+
+A processor does not read memory one value at a time. It moves whole cache lines, usually 64 bytes, from main memory into small, fast caches close to the processor, and reading from main memory takes on the order of 100 times longer than reading from the nearest cache. Processors also prefetch: when a program reads memory in order, the hardware fetches the next lines before they are asked for.
+
+An array suits this well. Its items are side by side, so one line brings in several of them, and reading in order is exactly the pattern prefetching predicts. Shifting a block of items is one fast bulk copy. In the figure, every array operation stays inside one cache line.
+
+A linked list suits it badly. Its nodes were allocated at different times and sit on different lines, and the address of the next node is only known after reading the current one, so the processor cannot fetch ahead. In the figure, reading index 6 touches 7 different lines, each one a potential trip to main memory.
+
+That is why, in real measurements, arrays often beat linked lists even at operations where the list has the better Big-O, such as inserting in the middle: the array's shift is a fast copy through memory it already has, while the list's walk stalls on every node. Big-O still decides as n grows large, but the constants that cache behavior sets are often large enough to matter first.
+
+The array's advantage depends on what it stores. An array of values keeps the data itself together. An array of pointers to objects stored elsewhere keeps only the pointers together, and following them to the objects scatters the reads again, much like a list.
+
+## Growing an array
+
+An array is one block, so it cannot simply extend past the end of its block. Most languages still let you append to an array forever, because their arrays are dynamic arrays: the block has spare room, called capacity, beyond the items in use. While there is room, an append writes one value. When the block is full, the array allocates a bigger block, copies every item across, and then appends.
+
+How much bigger matters. Predict before you play: if the array grows by just one slot each time it fills, how many values will it copy over 16 appends?
+
+<DynamicArrayViz />
+
+## Doubling versus growing by one
+
+Growing by one slot makes every append after the first a full copy: 0 + 1 + 2 + ... + 15 = 120 copies for 16 appends, and n appends cost about n squared over 2. Doubling makes the copies rarer as the array grows. Over 16 appends it copies 1, 2, 4, and 8 values, 15 in all, and the total writes, 31, stay under twice the number of appends.
+
+So with doubling, one append occasionally costs O(n), but the average over any sequence of appends is O(1). That average over a sequence is called amortized cost. Any growth by a constant factor greater than 1 gives amortized O(1) appends; real libraries use factors from about 1.125 to 2, trading spare room against how often they copy.
+
+## Memory per item
+
+The two structures also differ in space. An array of 8-byte values uses 8 bytes per item, plus whatever spare capacity it is holding, at most about as much again just after doubling. A linked list node needs the 8-byte value and an 8-byte pointer, so twice the space, and each node is a separate allocation, which usually adds bookkeeping the figure does not count.
+
+## Summary
+
+An array stores items in one block and finds any position by arithmetic in O(1); a linked list chains separate nodes and must walk O(n) to reach a position. The list inserts in O(1) only where it already holds a pointer, such as the head. Real hardware moves memory in cache lines, which favors the array's contiguous block and penalizes the list's scattered nodes, often enough to reverse the Big-O comparison in practice. Dynamic arrays grow by a constant factor, which makes appends amortized O(1), and a list spends extra memory on every node's pointer.

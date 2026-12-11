@@ -16,6 +16,7 @@ export const ASSESSMENTS = {
   sorting: () => import('../../../content/assessments/sorting.json'),
   'graph-traversal': () => import('../../../content/assessments/graph-traversal.json'),
   'heaps-and-priority-queues': () => import('../../../content/assessments/heaps-and-priority-queues.json'),
+  'linked-list-vs-array': () => import('../../../content/assessments/linked-list-vs-array.json'),
   dijkstra: () => import('../../../content/assessments/dijkstra.json'),
   'entropy-and-compression': () => import('../../../content/assessments/entropy-and-compression.json'),
   'relational-model': () => import('../../../content/assessments/relational-model.json'),
