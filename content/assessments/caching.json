@@ -1,0 +1,81 @@
+{
+  "topic": "caching",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ca-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the first figure, run the Recency backfires stream under LRU. The cache holds A, C, and D when E arrives. What does LRU evict, and what follows?",
+      "options": [
+        "C, which is requested again two steps later and has to be refetched",
+        "D, the one-off key that the stream never requests a second time",
+        "A, the key that has been requested most often up to that point",
+        "Nothing: E is turned away because the cache is already full"
+      ],
+      "answer": 0,
+      "explanation": "LRU evicts the key used longest ago, and at that moment that is C, even though C is about to be needed again; evicting D, which never returns, is what the optimal policy does. LRU can only see the past, and here recency was the wrong guide.",
+      "section": "What the two streams show"
+    },
+    {
+      "id": "ca-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "The optimal policy has the fewest misses of any policy. Why is it a benchmark and not something a real cache runs?",
+      "options": [
+        "It must know which requests will come next, and a cache cannot see them",
+        "It needs far more memory than LRU, one counter for every key ever seen",
+        "It only works when every key is requested about equally often",
+        "It is too slow, because it has to sort the whole cache on every hit"
+      ],
+      "answer": 0,
+      "explanation": "The optimal policy evicts the key whose next request is furthest away, which requires the future of the stream. Its value is as a yardstick: the gap between a real policy and the optimal one is the cost of deciding from the past alone.",
+      "section": "Three ways to choose a victim"
+    },
+    {
+      "id": "ca-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A teammate says raising the cache's hit rate always makes things better for users. Which response matches the page?",
+      "options": [
+        "Not if the hits are stale: a hit on an old copy is fast and wrong, and hit rate cannot show it",
+        "Yes: every hit is a correct answer that was delivered without a trip to the origin",
+        "Not if the cache is large: a big cache answers its hits more slowly than the origin",
+        "Yes, provided the eviction policy is LRU, since LRU keeps only current data"
+      ],
+      "answer": 0,
+      "explanation": "Hit rate counts answers served from the cache, not whether they still match the origin; a very long TTL raises the hit rate and the number of stale answers together. Eviction policy decides which keys stay, not whether their copies are current.",
+      "section": "What hit rate measures"
+    },
+    {
+      "id": "ca-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "In the second figure, with the crash turned on, which strategy loses version 2 altogether, and why?",
+      "options": [
+        "Write-back: the write was only in the cache, waiting to be sent to the origin",
+        "TTL only: the cached copy had not expired yet when the cache went down",
+        "Invalidate on write: deleting the copy also removed the new version",
+        "Write-through: the cache and the origin are written in the same step"
+      ],
+      "answer": 0,
+      "explanation": "Write-back acknowledges the write once it is in the cache and flushes it to the origin three ticks later, so a crash in between destroys the only copy. In the other three strategies the origin is written at tick 2, so a crash can only cost a refetch, never the data.",
+      "section": "What each strategy costs"
+    },
+    {
+      "id": "ca-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A site caches its front page for 60 seconds. Building the page takes 2 seconds, and 500 requests arrive every second. With no protection, what happens each time the copy expires?",
+      "options": [
+        "About 1,000 requests each start their own build before the first one finishes",
+        "One request builds the page, and the other requests are given the expired copy",
+        "Requests queue at the cache until the TTL is raised above the build time",
+        "The cache rejects requests for 2 seconds, until a new page has been built"
+      ],
+      "answer": 0,
+      "explanation": "For the 2 seconds a build takes, every arriving request finds no copy and starts a build of its own: 2 × 500, about 1,000 identical builds. Sharing one build among the waiting requests, or serving the old copy while one request rebuilds, are protections that have to be added; they do not happen by default.",
+      "section": "When a hot key expires"
+    }
+  ]
+}

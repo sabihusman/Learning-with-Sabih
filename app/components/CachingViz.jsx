@@ -1,24 +1,23 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { animate } from 'animejs'
 import Figure from './Figure'
 import { useAnimationSpeedRef } from './animationSpeed'
 import { usePacedInterval } from './usePacedInterval'
-import {
-  STREAM,
-  CAPACITY,
-  STATES,
-  LAST_STEP,
-  hitRate,
-  statusFor,
-} from './cachingData'
+import { STREAMS, POLICIES, CAPACITY, STREAM_LENGTH, simulate, hitRate, statusFor } from './cachingData'
 import { INK, FADE, ACCENT, OK, OK_BG, ERR_BG, AMBER_BG, RULE, PANEL, MONO } from './vizPalette'
 import shared from './vizShared.module.css'
 import { prefersReducedMotion } from './motion'
 import styles from './CachingViz.module.css'
 
 const PLAY_MS = 1300
+const LAST_STEP = STREAM_LENGTH
+const SLOT_ORDER = {
+  lru: 'newest on the left',
+  lfu: 'most used on the left',
+  opt: 'needed soonest on the left',
+}
 
 // Palette: shared tokens. ACCENT marks an eviction or the leaving key, OK a hit
 // served from the cache, AMBER_BG a key just fetched from the origin.
@@ -64,8 +63,14 @@ const ORIGIN_CX = ORIGIN_X + ORIGIN_W / 2
 export default function CachingViz() {
   const [step, setStep] = useState(0)
   const [playing, setPlaying] = useState(false)
+  const [streamKey, setStreamKey] = useState('recency')
+  const [policy, setPolicy] = useState('lru')
 
-  const state = STATES[step]
+  const STREAM = STREAMS[streamKey].keys
+  // all three policies run over the same stream; the drawing shows the selected one
+  const runs = useMemo(() => Object.fromEntries(POLICIES.map((p) => [p.key, simulate(p.key, STREAMS[streamKey].keys)])), [streamKey])
+  const state = runs[policy][step]
+  const policyLabel = POLICIES.find((p) => p.key === policy).label
   const done = step >= LAST_STEP
   const isPlaying = playing && !done
 
@@ -97,6 +102,12 @@ export default function CachingViz() {
     setPlaying(false)
     setStep(0)
   }
+  const selectStream = (key) => {
+    if (key === streamKey) return
+    reset()
+    setStreamKey(key)
+  }
+  const status = statusFor(state, policy)
 
   const controls = [
     { label: 'Step', onClick: onStep, variant: 'primary', disabled: done },
@@ -123,17 +134,33 @@ export default function CachingViz() {
       title="The cache remembers"
       controls={controls}
       speedControl
-      status={statusFor(state)}
+      status={status}
       readouts={readouts}
-      tryThis="Watch key E arrive. It evicts the key that turns out to be needed again just two requests later, forcing a second trip to the origin. Which key would you have evicted instead? The cache only knows what was used recently; it cannot see that a key is about to be used again. That gap between recent and soon is why no single eviction policy wins every time."
+      tryThis="Step the first stream under LRU and watch what the arrival of E evicts. Switch to Optimal at the same step and compare. Then load Popularity shifts and watch LFU hold on to A long after anyone asks for it. The scoreboard runs all three policies on the same requests."
     >
+      <div className={shared.group} role="group" aria-label="Request stream">
+        {Object.entries(STREAMS).map(([key, st]) => (
+          <button key={key} type="button" className={shared.btn} aria-pressed={key === streamKey} onClick={() => selectStream(key)}>
+            {st.label}
+          </button>
+        ))}
+      </div>
+      <div className={shared.group} role="group" aria-label="Eviction policy">
+        <span className={shared.groupLabel}>policy</span>
+        {POLICIES.map((p) => (
+          <button key={p.key} type="button" className={shared.btn} aria-pressed={p.key === policy} onClick={() => setPolicy(p.key)}>
+            {p.label}
+          </button>
+        ))}
+      </div>
+
       <div className={shared.scroll}>
       <svg
         ref={svgRef}
         viewBox={`0 0 ${VB_W} ${VB_H}`}
         className={styles.svg}
         role="img"
-        aria-label={`Caching, step ${step} of ${LAST_STEP}. ${state.hits} hits, ${state.misses} misses, hit rate ${hitRate(state)} percent. ${statusFor(state)}`}
+        aria-label={`Caching, step ${step} of ${LAST_STEP}. ${state.hits} hits, ${state.misses} misses, hit rate ${hitRate(state)} percent. ${status}`}
       >
         <defs>
           <marker id="cache-fetch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -197,14 +224,16 @@ export default function CachingViz() {
           CACHE
         </text>
         <text x={CACHE_X + CACHE_W} y={CACHE_Y - 6} fontSize={8.5} fill={FADE} fontFamily={MONO} textAnchor="end">
-          {`LRU, capacity ${CAPACITY}, newest on the left`}
+          {`${policyLabel}, capacity ${CAPACITY}, ${SLOT_ORDER[policy]}`}
         </text>
         <rect x={CACHE_X} y={CACHE_Y} width={CACHE_W} height={CACHE_H} rx={8} fill={PANEL_BG} stroke={LINE} strokeWidth={1} />
 
         {Array.from({ length: CAPACITY }).map((_, j) => {
-          const key = state.order[j]
+          const slot = state.slots[j]
+          const key = slot ? slot.key : undefined
           const filled = key !== undefined
-          const isFront = j === 0 && filled
+          const sub = !filled ? '' : policy === 'lru' ? (j === 0 ? 'most recent' : j === state.slots.length - 1 && j > 0 ? 'least recent' : '') : slot.detail
+          const isFront = filled && key === state.key
           const tone = isFront ? frontTone : null
           const slotBg = tone === 'hit' ? OK_BG : tone === 'fetch' ? FETCH_BG : '#ffffff'
           const slotStroke = tone === 'hit' ? OK : tone === 'fetch' ? ACCENT : LINE
@@ -233,7 +262,7 @@ export default function CachingViz() {
                 </text>
               )}
               <text x={slotX(j) + SLOT_W / 2} y={SLOT_Y + SLOT_H + 12} fontSize={7.5} fill={FADE} fontFamily={MONO} textAnchor="middle">
-                {j === 0 ? 'most recent' : j === CAPACITY - 1 ? 'least recent' : ''}
+                {sub}
               </text>
             </g>
           )
@@ -278,12 +307,25 @@ export default function CachingViz() {
       </svg>
       </div>
 
+      <div className={styles.board} role="table" aria-label="All three policies on this stream, after the current step">
+        {POLICIES.map((p) => {
+          const st = runs[p.key][step]
+          return (
+            <div key={p.key} className={styles.boardRow} role="row" data-policy={p.key} data-current={p.key === policy ? 'yes' : 'no'}>
+              <span className={styles.boardName} role="cell">{p.label}</span>
+              <span role="cell"><span className={styles.boardHolds}>holds </span>{st.slots.length ? st.slots.map((x) => x.key).sort().join(' ') : 'nothing'}</span>
+              <span role="cell">{st.hits} {st.hits === 1 ? 'hit' : 'hits'}</span>
+              <span role="cell">{hitRate(st)}%</span>
+            </div>
+          )
+        })}
+      </div>
+
       <p className={shared.caption}>
-        The cache holds a real least-recently-used structure, capacity 3, and the hits,
-        misses, and hit rate are counted straight from it as each request is processed,
-        never typed in by hand. The 12-key stream is fixed and deliberately shaped to be
-        instructive; real traffic is far messier, and least recently used is only one of
-        several eviction policies.
+        Each policy is a real implementation run over the same fixed 12-request stream, capacity 3, and every count
+        comes from its state. Both streams are hand-built to make one policy stumble. A count of uses is forgotten when
+        its key is evicted, ties go to the least recently used key, and the optimal policy reads the rest of the stream,
+        which no real cache can do. Here every miss is exactly one origin fetch.
       </p>
     </Figure>
   )
