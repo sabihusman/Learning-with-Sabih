@@ -1,0 +1,81 @@
+{
+  "topic": "big-o",
+  "version": 1,
+  "questions": [
+    {
+      "id": "bo-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, n is 20 and you press Double n. Which lanes does the doubling panel show doing exactly twice the work?",
+      "options": [
+        "Only O(n)",
+        "O(n) and O(n log n)",
+        "O(log n) and O(n)",
+        "Every lane except O(1)"
+      ],
+      "answer": 0,
+      "explanation": "Only linear work is proportional to n, so only it shows ×2.00. O(n log n) shows ×2.46, because the log factor grows too, and O(log n) shows ×1.23, because doubling n adds just one step to the count.",
+      "section": "The doubling test"
+    },
+    {
+      "id": "bo-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "An algorithm takes 3n + 50 steps. Why is it O(n), with the 3 and the 50 dropped?",
+      "options": [
+        "They change the amount of work, but not how the work grows as n gets large",
+        "They are small; a constant like 1,000 would be kept as part of the label",
+        "Big-O describes the best case, where setup costs and multipliers vanish",
+        "They depend on hardware, and Big-O only counts steps every machine runs"
+      ],
+      "answer": 0,
+      "explanation": "Big-O keeps the shape of growth: with or without the 3 and the 50, doubling a large n roughly doubles the work. Constant factors are dropped whatever their size, which is also why Big-O alone cannot say which of two O(n) algorithms is faster.",
+      "section": "What Big-O describes"
+    },
+    {
+      "id": "bo-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says Big-O means the worst case. Which correction matches the page?",
+      "options": [
+        "O is an upper bound on growth; it can bound the worst, average, or best case",
+        "Right, and likewise Θ means the average case and Ω means the best case",
+        "O is the exact growth rate, measured on whichever input is most common",
+        "Right: each algorithm has one Big-O, set by its slowest possible input"
+      ],
+      "answer": 0,
+      "explanation": "Which inputs you describe and how you bound their growth are separate choices: bubble sort with an early exit is Θ(n²) in the worst case and Θ(n) in the best. Quoting the worst case is a convention, and O, Θ, and Ω are kinds of bound, not names for cases.",
+      "section": "Notation and case"
+    },
+    {
+      "id": "bo-4",
+      "kind": "transfer",
+      "difficulty": "medium",
+      "prompt": "A program takes 3 seconds on 1,000 records, 12 seconds on 2,000, and 48 seconds on 4,000. Which growth does that suggest?",
+      "options": [
+        "Quadratic: each doubling of the input multiplies the time by 4",
+        "Linear: the time rises steadily as the number of records rises",
+        "Linearithmic: each doubling a little more than doubles the time",
+        "Exponential: the time grows faster and faster as the input grows"
+      ],
+      "answer": 0,
+      "explanation": "Doubling the input multiplies the time by 4 both times, the signature of n²: (2n)² is 4n². Linear growth would double the time, and exponential growth would not multiply by any fixed factor: the factor itself would grow with each doubling.",
+      "section": "The doubling test"
+    },
+    {
+      "id": "bo-5",
+      "kind": "core",
+      "difficulty": "hard",
+      "prompt": "Naive recursive Fibonacci makes exponentially many calls for fib(n). How much memory does its call stack need at any one moment?",
+      "options": [
+        "O(n): only one chain of calls is waiting at a time, at most n deep",
+        "Exponential: every call needs a frame, and the calls grow like φⁿ",
+        "O(1): each call returns its answer before the next call starts",
+        "O(log n): the tree of calls loses half its branches at each level"
+      ],
+      "answer": 0,
+      "explanation": "Calls happen one after another, and a finished call's frame is freed before its sibling starts, so the stack only ever holds the current path from fib(n) down, at most n frames. The total number of calls sets the time, not the memory; time and space are separate measures.",
+      "section": "Space complexity"
+    }
+  ]
+}
