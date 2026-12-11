@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from 'react'
 import Figure from './Figure'
 import { usePacedInterval } from './usePacedInterval'
 import { PAPER, INK, FADE, RULE, LINE, MONO } from './vizPalette'
+import { r2 } from './vizRound'
 import shared from './vizShared.module.css'
 import styles from './NeuralNetViz.module.css'
 import {
@@ -40,8 +41,8 @@ const hidY = (j) => 46 + (j * (NN_H - 92)) / (H - 1)
 const OUT_X = 208
 const OUT_Y = 150
 
-const edgeWidth = (w) => Math.min(5, 0.5 + Math.abs(w) * 2.2)
-const edgeOpacity = (w) => Math.min(0.95, 0.18 + Math.abs(w) * 0.3)
+const edgeWidth = (w) => r2(Math.min(5, 0.5 + Math.abs(w) * 2.2))
+const edgeOpacity = (w) => r2(Math.min(0.95, 0.18 + Math.abs(w) * 0.3))
 const edgeColor = (w) => (w >= 0 ? POS_EDGE : NEG_EDGE)
 
 // ── task-panel geometry ──────────────────────────────────────────────────────

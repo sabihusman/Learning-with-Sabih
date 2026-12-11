@@ -11,6 +11,7 @@ import {
   countSlowerThan,
 } from './percentilesData'
 import { INK, FADE, ACCENT, OK, OK_BG, RULE, MONO } from './vizPalette'
+import { r2 } from './vizRound'
 import shared from './vizShared.module.css'
 import styles from './PercentilesViz.module.css'
 
@@ -34,7 +35,8 @@ const AXIS_MIN = 15
 const AXIS_MAX = 1300
 const LOG_MIN = Math.log10(AXIS_MIN)
 const LOG_SPAN = Math.log10(AXIS_MAX) - LOG_MIN
-const xForMs = (ms) => PLOT_L + ((Math.log10(ms) - LOG_MIN) / LOG_SPAN) * PLOT_W
+// Rounded: Math.log10 can differ in its last digit between server and browser.
+const xForMs = (ms) => r2(PLOT_L + ((Math.log10(ms) - LOG_MIN) / LOG_SPAN) * PLOT_W)
 const TICKS = [20, 50, 100, 200, 500, 1000]
 
 // Deterministic vertical jitter so overlapping dots in the dense cluster separate
@@ -142,7 +144,7 @@ export default function PercentilesViz() {
 
         {/* the draggable percentile handle */}
         <line x1={handleX} y1={MARK_TOP - 4} x2={handleX} y2={AXIS_Y} stroke={INK} strokeWidth={2} />
-        <path d={`M ${handleX - 5} ${MARK_TOP - 4} L ${handleX + 5} ${MARK_TOP - 4} L ${handleX} ${MARK_TOP + 4} z`} fill={INK} />
+        <path d={`M ${r2(handleX - 5)} ${MARK_TOP - 4} L ${r2(handleX + 5)} ${MARK_TOP - 4} L ${handleX} ${MARK_TOP + 4} z`} fill={INK} />
         <text x={labelX} y={AXIS_Y + 30} fontSize={10} fill={ACCENT} fontFamily={MONO} fontWeight={700} textAnchor={labelAnchor}>
           {`p${p} = ${handleValue} ms`}
         </text>

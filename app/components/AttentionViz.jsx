@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import Figure from './Figure'
 import { WORDS, SENTENCE, DIMS, attentionRow } from './attentionData'
 import { FADE, MONO } from './vizPalette'
+import { r2, r12 } from './vizRound'
 import AttentionHeatmap from './AttentionHeatmap'
 import shared from './vizShared.module.css'
 import styles from './AttentionViz.module.css'
@@ -123,12 +124,12 @@ export default function AttentionViz() {
             </div>
             <ol className={styles.rows} aria-label={`Attention from "${labelOf(selected)}" to each word`}>
               {WORDS.map((w, j) => (
-                <li key={w.id} className={styles.row} data-testid="lab-row" data-weight={row.weights[j]}>
+                <li key={w.id} className={styles.row} data-testid="lab-row" data-weight={r12(row.weights[j])}>
                   <span className={styles.word}>{w.label}</span>
                   <span className={styles.num}>{fmt(row.raw[j])}</span>
                   <span className={styles.num}>{fmt(row.scores[j])}</span>
                   <span className={styles.barCell}>
-                    <span className={styles.bar} style={{ width: `${(row.weights[j] / maxWeight) * 100}%` }} />
+                    <span className={styles.bar} style={{ width: `${r2((row.weights[j] / maxWeight) * 100)}%` }} />
                     <span className={styles.weight}>{row.weights[j].toFixed(2)}</span>
                   </span>
                 </li>

@@ -7,6 +7,7 @@
 
 import { WORDS } from './attentionData'
 import { ACCENT, INK, FADE, PAPER, RULE, MONO } from './vizPalette'
+import { r12 } from './vizRound'
 import styles from './AttentionHeatmap.module.css'
 import shared from './vizShared.module.css'
 
@@ -112,7 +113,7 @@ export default function AttentionHeatmap({ matrix, selected, onSelect }) {
                   stroke={RULE}
                   strokeWidth={0.75}
                   data-testid="cell"
-                  data-weight={w}
+                  data-weight={r12(w)}
                 >
                   <title>{`${rowWord.label} to ${WORDS[col].label}: ${w.toFixed(2)}`}</title>
                 </rect>

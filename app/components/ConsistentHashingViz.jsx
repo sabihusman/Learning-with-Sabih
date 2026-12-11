@@ -14,6 +14,7 @@ import {
   modNRemapOnChange,
 } from './consistentHashingData'
 import { CATEGORICAL, RULE, MONO } from './vizPalette'
+import { r2 } from './vizRound'
 import shared from './vizShared.module.css'
 import styles from './ConsistentHashingViz.module.css'
 
@@ -33,7 +34,7 @@ const R_KEY = 108
 
 function pointAt(pos, r) {
   const angle = -Math.PI / 2 + (pos / RING_SIZE) * 2 * Math.PI
-  return { x: CENTER + r * Math.cos(angle), y: CENTER + r * Math.sin(angle) }
+  return { x: r2(CENTER + r * Math.cos(angle)), y: r2(CENTER + r * Math.sin(angle)) }
 }
 
 export default function ConsistentHashingViz() {

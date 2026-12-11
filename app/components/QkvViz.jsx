@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Figure from './Figure'
 import { WORDS, DIMS, matches, output, topMatches, Q_COLOR, K_COLOR, V_COLOR, INK, FADE } from './qkvData'
 import { ERR_BG, RULE, MONO } from './vizPalette'
+import { r2 } from './vizRound'
 import shared from './vizShared.module.css'
 import styles from './QkvViz.module.css'
 
@@ -45,7 +46,7 @@ function VecCells({ x, y, vec, color, boxed }) {
           height={CELL}
           rx={2}
           fill={color}
-          fillOpacity={0.15 + val * 0.85}
+          fillOpacity={r2(0.15 + val * 0.85)}
           stroke={RULE}
           strokeWidth={0.5}
         />
@@ -136,11 +137,11 @@ export default function QkvViz() {
                     style={{ animationDelay: `${i * 90}ms` }}
                     x={MATCH_X}
                     y={y + 1}
-                    width={Math.max((m.match / maxMatch) * BAR_MAX, 1)}
+                    width={r2(Math.max((m.match / maxMatch) * BAR_MAX, 1))}
                     height={CELL - 2}
                     rx={2}
                     fill={K_COLOR}
-                    opacity={0.35 + m.weight * 0.65}
+                    opacity={r2(0.35 + m.weight * 0.65)}
                   />
                   <text x={MATCH_X + BAR_MAX + 6} y={y + CELL - 2} fontSize={12} fill={INK} fontFamily={MONO} fontWeight={700}>
                     {`${Math.round(m.weight * 100)}%`}
