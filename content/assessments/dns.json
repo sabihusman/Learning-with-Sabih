@@ -1,0 +1,81 @@
+{
+  "topic": "dns",
+  "version": 1,
+  "questions": [
+    {
+      "id": "dns-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "On the first lookup in the figure, the resolver asks a root server for app.example.com. What does the root send back?",
+      "options": [
+        "A referral: it does not know the address, only who handles names ending in .com",
+        "The address, since the root keeps a record of every name that is registered",
+        "An error, because the resolver should have asked the .com servers first",
+        "The address from its cache, saved the last time someone asked for that name"
+      ],
+      "answer": 0,
+      "explanation": "No server holds every name. The root knows only which servers are responsible for each top-level domain, so it points the resolver one step closer, and the .com server does the same for example.com. Only the authoritative server for example.com has the address.",
+      "section": "One question, three referrals"
+    },
+    {
+      "id": "dns-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "In the figure, the first lookup asks 4 servers and the second, moments later, asks 1. Why?",
+      "options": [
+        "The resolver kept the answer for its TTL and replies from its own cache",
+        "The device kept the answer, so it no longer needs to ask any server",
+        "The root kept the answer, so the resolver's first stop already knows it",
+        "The resolver skips the root but still confirms with the authoritative server"
+      ],
+      "answer": 0,
+      "explanation": "The answer arrived with a TTL, and until it expires the resolver answers that name from its cache without contacting the root, TLD, or authoritative servers. The one server asked is the resolver itself; nothing is confirmed upstream until the copy expires.",
+      "section": "Reading the two lookups"
+    },
+    {
+      "id": "dns-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "In the second figure the record's TTL is 10 minutes. Resolver A cached the old address at minute 0 and resolver B at minute 3. The owner changes the address at minute 4. When does each resolver start giving the new address?",
+      "options": [
+        "A at minute 10 and B at minute 13",
+        "Both at minute 4, when the record changes",
+        "Both at minute 14, ten minutes after the change",
+        "Both at minute 10, since they share the same TTL"
+      ],
+      "answer": 0,
+      "explanation": "Each resolver keeps its copy for 10 minutes from when it fetched it, so A's expires at minute 10 and B's at minute 13, and only then does each fetch the new record. The TTL counts from each resolver's own fetch, not from the change, which is why the two switch at different times.",
+      "section": "Each cache runs its own clock"
+    },
+    {
+      "id": "dns-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "After editing a DNS record, a colleague says the update is now propagating across the internet's servers and will arrive everywhere in a few hours. Which correction matches the page?",
+      "options": [
+        "Nothing is sent out: each cache keeps its old copy until its TTL expires, then fetches the new one",
+        "Right: the authoritative server notifies the resolvers that hold the record, region by region",
+        "Right: the root servers copy the change to the TLD servers, which pass it on to resolvers",
+        "Changes apply at once everywhere, because a resolver checks the authoritative server each time"
+      ],
+      "answer": 0,
+      "explanation": "The authoritative server does not know who holds copies and tells no one. The delay people call propagation is each cache running out its own TTL on its own schedule, which is why different users can get different answers for up to one TTL after a change.",
+      "section": "Each cache runs its own clock"
+    },
+    {
+      "id": "dns-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A site will move to a new address at noon on Friday. Its record has a TTL of 24 hours. What keeps the period of old answers after the move shortest?",
+      "options": [
+        "Lower the TTL to a few minutes more than 24 hours before the move, then change the address",
+        "Lower the TTL to a few minutes at noon on Friday, in the same edit that changes the address",
+        "Raise the TTL before the move, so that resolvers hold the new address for longer afterwards",
+        "Change the address early Friday morning, so that it has spread to resolvers by noon"
+      ],
+      "answer": 0,
+      "explanation": "Caches obey the TTL they were given when they fetched the record, so a copy fetched just before noon with a 24-hour TTL would be used for another day. Lowering the TTL more than 24 hours ahead means every cache holds a short-lived copy by noon; lowering it at noon is too late for copies already out there.",
+      "section": "Each cache runs its own clock"
+    }
+  ]
+}

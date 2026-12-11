@@ -149,3 +149,53 @@ export function askedBoxes(state) {
   }
   return set
 }
+
+// ── propagation: two resolvers, one change (item 43) ─────────────────────────────
+// Time runs in whole minutes. The authoritative record for DOMAIN points at OLD_IP
+// until PROP_CHANGE_AT, when its owner changes it to NEW_IP. Nothing is pushed to
+// anyone. Two recursive resolvers each hold their own cached copy with its own
+// expiry: resolver A first fetched the record at minute 0, resolver B at minute 3.
+// A client asks each resolver every minute; a resolver answers from its cache until
+// the copy expires, then fetches the record again and gets whatever is current.
+export const OLD_IP = ANSWER_IP
+export const NEW_IP = '192.0.2.99' // also TEST-NET-1 (RFC 5737)
+export const PROP_TTLS = [5, 10, 20] // minutes
+export const PROP_TTL_DEFAULT = 10
+export const PROP_CHANGE_AT = 4
+export const PROP_MINUTES = 24
+export const PROP_RESOLVERS = [
+  { id: 'A', firstAsk: 0 },
+  { id: 'B', firstAsk: 3 },
+]
+
+export function propagation(ttl) {
+  const cache = {}
+  const stale = { A: 0, B: 0 }
+  const frames = []
+  for (let t = 0; t <= PROP_MINUTES; t += 1) {
+    const auth = t >= PROP_CHANGE_AT ? NEW_IP : OLD_IP
+    const resolvers = {}
+    for (const r of PROP_RESOLVERS) {
+      if (t < r.firstAsk) {
+        resolvers[r.id] = { answer: null, fetched: false, expiresAt: null }
+        continue
+      }
+      let fetched = false
+      if (!cache[r.id] || t >= cache[r.id].expiresAt) {
+        cache[r.id] = { ip: auth, fetchedAt: t, expiresAt: t + ttl }
+        fetched = true
+      }
+      const answer = cache[r.id].ip
+      if (answer !== auth) stale[r.id] += 1
+      resolvers[r.id] = { answer, fetched, expiresAt: cache[r.id].expiresAt }
+    }
+    frames.push({ t, auth, resolvers, stale: { ...stale } })
+  }
+  return frames
+}
+
+// First minute at which a resolver answers with the new address.
+export function switchMinute(ttl, id) {
+  const f = propagation(ttl).find((fr) => fr.resolvers[id].answer === NEW_IP)
+  return f ? f.t : null
+}

@@ -1,4 +1,5 @@
 import DnsViz from '@/app/components/DnsViz'
+import DnsPropagationViz from '@/app/components/DnsPropagationViz'
 
 export const metadata = {
   title: 'DNS - Learn with Sabih',
@@ -6,56 +7,54 @@ export const metadata = {
 
 # DNS
 
-Every request in this section started after a name became an address.
-Type app.example.com into a browser and something has to turn that name
-into an IP the network can route to. The obvious design is a global
-phone book, one directory holding every name on the internet. The
-actual design is more interesting: the phone book is distributed, and
-no single server holds the whole thing.
+Networks route by address, and people remember names. Type app.example.com into a browser and something has to turn that name into an IP address before any request can be sent. That job belongs to DNS, the Domain Name System. The obvious design would be one global directory of every name. The real design has no such directory: the information is spread across many servers, and no single one holds it all.
 
-The figure runs one lookup through the real chain. Your device does
-almost nothing: it asks its recursive resolver one question and waits.
-The resolver does the legwork, and the legwork is the lesson.
+## One question, three referrals
 
-The resolver's cache starts empty, so it goes to a root server. Watch
-the reply carefully: it is not the answer. The root does not know
-app.example.com's address. It knows one thing, who handles .com, and
-replies with a referral: ask them. The .com TLD server does the same
-trick one level down: it does not know the address either, but it knows
-who runs example.com, and refers the resolver there. Only the third
-stop, example.com's authoritative server, actually knows, and it
-returns the answer: an IP, along with a TTL, a number of seconds the
-answer may be treated as fresh.
+Your device does almost nothing. It sends one question to a recursive resolver, usually run by your internet provider or a public DNS service, and waits. The resolver does the work.
 
-Count who knew the answer on that first run: four servers were asked,
-and exactly one knew. The other three each knew only the next link.
-That is the design. No global directory, just a hierarchy of delegation
-where every tier can point one level closer, so the system scales to
-the whole internet and each organization runs its own leaf.
+With nothing cached, the resolver starts at a root server. The root does not know the address of app.example.com. It knows who is responsible for names ending in .com, and replies with a referral: ask them. The .com server, called a TLD (top-level domain) server, does not know the address either. It knows who runs example.com, and refers the resolver there. That third server is authoritative for example.com: it holds the actual record, and it returns the address.
 
-Now run the lookup again and the whole apparatus disappears. The
-resolver cached the answer with its TTL, so the second run asks one
-server, the resolver itself, and comes back in two steps while root,
-TLD, and authoritative stay dark. This is why the internet is not
-crushed by name lookups: the busiest names resolve out of caches almost
-everywhere, and the hierarchy is only walked when a cache is cold.
-Now set the TTL slider low and wait. The countdown runs in real time,
-and once the entry ages out the next lookup walks the full chain
-again, identical to the first. TTL is the dial
-each domain owner sets between the two costs: a long TTL means fewer
-walks but slower propagation when the address changes; a short one
-means the opposite.
+Each level knows only the next link. That is what lets the system cover the whole internet while each organization manages its own names.
 
-Honesty notes. This figure abbreviates on purpose. Real resolution has
-more caches in front of the resolver, your operating system and browser
-both keep their own; each tier is many redundant server instances
-rather than one box; names can chain through aliases before reaching an
-address; and A records, the name-to-IP kind shown here, are one of many
-record types. The chain itself, referral by referral down the
-hierarchy with the resolver doing the walking, is the standard model as
-specified in the DNS RFCs. The name is a reserved example domain and
-the IP is from a documentation range; neither points anywhere real.
+## What the cache changes
 
-## Walking the resolver chain
+The answer comes with a TTL, a time to live: the number of seconds it may be reused. The resolver keeps the answer for that long, and any lookup of the same name during that time is answered from the resolver's cache without asking anyone else.
+
+Before you step through the first lookup: the resolver's cache is empty, and four servers will be involved. How many of them know the address of app.example.com?
 
 <DnsViz />
+
+## Reading the two lookups
+
+The first lookup takes 8 steps and asks 4 servers, and only the last one, the authoritative server, knew the address. The second takes 2 steps and asks 1: the resolver answers from its cache, and the root, TLD, and authoritative servers are never contacted.
+
+The cold walk from the root is the textbook path, not the usual one. A busy resolver already has the referrals for .com and for popular domains cached, so even a name it has never seen usually costs one question to an authoritative server. Each box in the figure also stands for many machines in many places that share an address, and resolvers cache "no such name" answers as well as addresses.
+
+## A change does not propagate
+
+Caching has a consequence that surprises people the first time they change a record. The owner of a name edits the record at its authoritative server. Nothing is sent to anyone. Every resolver that already holds the old answer keeps using it until its own copy expires, and resolvers fetched their copies at different times.
+
+Before you play it: the owner changes the address at minute 4. Resolver A cached the old address at minute 0 and resolver B at minute 3, each for 10 minutes. At which minute does each one start giving the new address?
+
+<DnsPropagationViz />
+
+## Each cache runs its own clock
+
+With a 10-minute TTL, resolver A switches at minute 10 and resolver B at minute 13, each when its own copy runs out. After the change, A gives the old address for 6 more minutes and B for 9. From minute 10 to minute 13 the two disagree, so two users asking at the same moment are sent to different addresses. With a 5-minute TTL the switches come at minutes 5 and 8.
+
+"Propagation" is the usual word for this, but nothing travels. Each cache expires on its own schedule, and the longest wait belongs to whichever resolver fetched the old record just before the change: almost one full TTL.
+
+That sets the trade a domain owner makes with the TTL. A long TTL means fewer lookups reach the authoritative server and names resolve faster, but a change takes longer to reach everyone. A short TTL is the reverse. The common practice for a planned move is to lower the TTL well ahead of time, at least one old TTL before the change, so that by the day of the move every cache is holding a short-lived copy, and to keep the old address working until those copies have expired.
+
+## Record types
+
+The record in these figures is an A record, which maps a name to an IPv4 address. DNS holds several other kinds. An AAAA record maps a name to an IPv6 address. A CNAME record says one name is an alias for another, and the resolver then looks up that other name. An MX record names the servers that accept mail for a domain. NS records name a domain's authoritative servers; the referrals in the first figure are made of them. A TXT record holds free text, often used to prove ownership of a domain.
+
+## Who can see the question
+
+Classic DNS sends questions and answers unencrypted. Anyone on the path between your device and the resolver, such as the operator of a Wi-Fi network, can read which names you look up, and can alter the answers. Two newer protocols encrypt that hop: DNS over TLS (DoT) and DNS over HTTPS (DoH). Both hide the lookups from the network in between. Neither hides them from the resolver itself, which still sees every name it is asked for; they change who you are trusting, not whether you have to trust someone.
+
+## Summary
+
+DNS turns names into addresses through delegation: a resolver follows referrals from the root to a TLD server to the authoritative server, which holds the record. Answers are cached for their TTL, so most lookups never leave the resolver. A changed record is not pushed anywhere; each cache keeps its old copy until its own TTL expires, so for up to one TTL different users can get different answers. A records are one type among several, and DoT and DoH encrypt the path to the resolver without hiding lookups from the resolver.
