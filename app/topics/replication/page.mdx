@@ -1,4 +1,5 @@
 import ReplicationViz from '@/app/components/ReplicationViz'
+import SplitBrainViz from '@/app/components/SplitBrainViz'
 
 export const metadata = {
   title: 'Replication - Learn with Sabih',
@@ -6,22 +7,66 @@ export const metadata = {
 
 # Replication
 
-A database on one machine has one machine's limits. Every read and every write lands in the same place, and when that place is busy, everyone waits.
+A database on one machine has one machine's limits. Every read and every write lands in the same place, and if that machine fails, the data is unreachable. Replication keeps copies of the data on several machines, so reads can spread out and one failure does not take the data with it.
 
-Replication copies the data onto more machines. Reads can now spread out: any copy can answer a question, so the work splits across all of them.
+## One primary, many readers
 
-Writes are different. They still go to one machine, the primary. Sending every change through a single point is what keeps them in order, so all the copies apply the same edits in the same sequence.
+The design this page follows is the most common one, single-leader replication. One machine, the primary, takes every write. Sending all changes through a single point keeps them in one order. The primary then sends each change to the other machines, the replicas, which apply the same changes in the same sequence. Reads can go to any copy.
 
-The copies are called replicas, and they always run a little behind. When the primary takes a write, it has to send that change out, and sending takes time. For a moment the primary holds a newer value than the replicas do. A read routed to a replica in that moment gets an answer that used to be true. That gap is lag.
+Other designs exist. Some systems let several machines accept writes, and some have no leader at all and send each write to a group of machines. They avoid the single write point and take on a harder problem in exchange: two machines can accept conflicting changes that have to be reconciled.
 
-## Watching the lag
+## Lag
+
+Sending a change takes time, so a replica can be behind the primary. How far behind varies: a replica that has caught up is not behind at all, and one that is slow or cut off can fall behind without limit. That gap is called replication lag. A read sent to a replica that has not yet received the latest write returns an older value, a stale read.
+
+Before you step through it: in asynchronous mode the client writes 120 and is told the write succeeded. Its next read goes to replica 1, which runs 2 steps behind. What will that read return?
 
 <ReplicationViz />
 
-When the primary dies, a replica takes its place. The figure promotes the one that had received the most writes, since it is closest to current. Whatever had not reached it is gone. There is no other copy of those writes to restore them from.
+## What stale reads break
 
-Asynchronous mode is where this bites. The primary confirmed each of those writes the instant it received them, so the client was already told they succeeded. They were acknowledged, then lost anyway.
+In the asynchronous run, 8 of the 14 reads return a value the primary has already replaced. Two of them show the guarantees that stale reads break, which have names.
 
-Synchronous mode closes the gap. A write is not confirmed until both replicas hold it, so nothing acknowledged can vanish in a failover. The cost shows in the step counter: every write now waits, and the same run takes longer. That wait is the price of the guarantee.
+Read-your-writes means that after your own write is confirmed, your reads return it. At step 2 the client reads 100, one step after being told its write of 120 succeeded. To a user, that looks like the change was lost.
 
-One last thing, because it is easy to get wrong. A replica is not a backup. A backup is a copy from a moment in time that you keep so you can return to it. A replica is a live mirror. Delete a row on the primary and every replica deletes it too, faithfully, within moments. Replication saves you from a machine dying. It does not save you from a mistake, because it copies the mistake.
+Monotonic reads means you never see a value older than one you have already seen. At step 11 replica 1 returns 175, and at step 12 replica 2, which is further behind, returns 160. The balance appears to go backward.
+
+Systems restore these guarantees for one user at a time without making every read slow: for example, by sending a user's reads to the primary for a short while after that user writes, or by always sending a given user to the same replica.
+
+## When the primary dies
+
+When the primary fails, a replica is promoted to take its place. The figure promotes the replica that has received the most writes. Any write that had not reached it is gone, because the only machine that held it has failed.
+
+In asynchronous mode this costs confirmed data. The primary confirms each write as soon as it has it, before any replica does, so a write can be acknowledged to the client and then lost in a failover.
+
+## How many copies to wait for
+
+Synchronous mode in the figure closes that gap by not confirming a write until both replicas hold it. Nothing confirmed can be lost when the primary dies. The price is time: the same twenty operations take 44 steps where the asynchronous run took 20, because every write waits for the slowest replica.
+
+Waiting for every replica has a second cost the figure does not show: if one replica is slow or down, every write waits on it. So most production systems choose the middle. They confirm a write once a majority of the machines hold it, for example the primary and one of two replicas. A majority still guarantees that a confirmed write survives the loss of any one machine, and one slow replica no longer holds up every write.
+
+None of these protects against everything. They cover the failure of one machine. They do not cover several machines failing together, a damaged disk copying its damage, or the wrong machine being promoted.
+
+## A partition instead of a crash
+
+Everything so far assumed that a silent primary is a dead one. The replicas cannot tell the difference between a primary that has crashed and one they simply cannot reach. If the network splits and the primary is still running on the other side, promoting a replica gives the system two primaries. That state is called split-brain.
+
+Before you step: the network cuts the primary off from both replicas, and nothing crashes. The replicas promote one of themselves. What should the old primary do when a client sends it a write?
+
+<SplitBrainViz />
+
+## Two primaries, or a refusal
+
+With no protection, both sides accept a deposit. The old primary holds 150 and the new one holds 120, and each has told a client its write succeeded. When the network heals there are two histories and one has to give way. Here the cluster keeps the new primary's history, and client A's confirmed deposit of 50 is discarded.
+
+Requiring a majority prevents it. A machine may accept writes only while it can reach more than half of the cluster. The two replicas are 2 of 3, so the one they promote can accept writes. The old primary can reach only itself, 1 of 3, so it refuses client A's deposit. Nothing diverges and nothing confirmed is lost. The cost is that client A was turned away while the split lasted.
+
+That is the same choice the [CAP Theorem](/topics/cap-theorem/) topic examines: during a partition a system either refuses some requests or lets its copies disagree.
+
+## A replica is not a backup
+
+A backup is a copy from a moment in the past that you keep so you can return to it. A replica is a live mirror. Delete a row on the primary by mistake and every replica deletes it too, within moments. Replication protects against a machine failing. It does not protect against a mistake, because it copies the mistake.
+
+## Summary
+
+Single-leader replication sends every write through a primary and copies it to replicas, which can lag and serve stale reads; read-your-writes and monotonic reads are the guarantees those break. Confirming a write before the replicas have it can lose it in a failover, waiting for all of them is safe against one failure but slow, and waiting for a majority is the usual middle. A partition can leave two primaries unless a machine must reach a majority to accept writes. A replica copies mistakes too, so it does not replace a backup.

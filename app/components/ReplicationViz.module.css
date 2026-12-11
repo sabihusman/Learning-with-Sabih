@@ -20,3 +20,13 @@
   color: var(--fade);
   margin: 14px 0 0;
 }
+
+/* split-brain figure (SplitBrainViz) */
+.splitSvg {
+  width: 100%;
+  min-width: 400px;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}

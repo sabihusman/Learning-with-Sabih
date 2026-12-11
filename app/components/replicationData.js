@@ -238,3 +238,89 @@ export function stateAt(mode, step) {
     lastRead: reads.length > 0 && reads[reads.length - 1].step === clamped ? reads[reads.length - 1] : null,
   }
 }
+
+// ── consistency guarantees, measured on the read stream (item 42) ───────────────
+// Read-your-writes: after a client's write is acknowledged, that client's reads
+// return it. Monotonic reads: a client never sees a value older than one it has
+// already seen. With one client issuing the whole stream, both can be counted.
+export function guaranteeViolations(mode) {
+  const sched = SCHEDULES[mode]
+  const reads = readsUpTo(sched, sched.totalSteps)
+  const readYourWrites = []
+  const monotonic = []
+  let previous = null
+  for (const r of reads) {
+    // newest write the client has been told succeeded by the time of this read
+    let acked = START_BALANCE
+    for (const w of sched.writes) if (w.ackStep <= r.step) acked = w.value
+    if (r.returned < acked) readYourWrites.push({ step: r.step, returned: r.returned, acknowledged: acked })
+    if (previous && r.returned < previous.returned) monotonic.push({ step: r.step, returned: r.returned, before: previous.returned })
+    previous = r
+  }
+  return { readYourWrites, monotonic }
+}
+
+// ── a partition instead of a crash: split-brain (item 42) ───────────────────────
+// Three nodes: the primary P and replicas R1 and R2, all holding START_BALANCE.
+// The network splits P from the other two, and nothing has crashed. R1 and R2
+// cannot hear P, assume it is dead, and promote R1. Client A can still reach P and
+// client B can reach R1.
+//
+//   unfenced: P keeps acting as primary. Both sides accept a deposit, the histories
+//     diverge, and when the network heals the cluster keeps the new primary's
+//     history: P's acknowledged write is discarded.
+//   majority: a node may accept writes only while it can reach a majority (2 of 3).
+//     P is alone, so it refuses the deposit. Nothing diverges and nothing is lost;
+//     the cost is that client A was refused.
+export const SPLIT_MODES = [
+  { id: 'unfenced', label: 'No protection' },
+  { id: 'majority', label: 'Majority required' },
+]
+export const SPLIT_DEPOSITS = { A: 50, B: 20 }
+export const SPLIT_STEPS = 5
+
+export function splitBrainFrames(mode) {
+  const fenced = mode === 'majority'
+  const base = START_BALANCE
+  const node = (id, role, value, side) => ({ id, role, value, side })
+  const counts = { acknowledged: 0, refused: 0, lost: 0 }
+  const frames = []
+  const push = (partitioned, nodes, note, event = null) =>
+    frames.push({ step: frames.length, partitioned, nodes, note, event, ...counts, writers: nodes.filter((n) => n.role === 'primary').length })
+
+  push(false, [node('P', 'primary', base, 'left'), node('R1', 'replica', base, 'right'), node('R2', 'replica', base, 'right')],
+    `One primary, two replicas, all holding ${base}. Step to cut the network between the primary and the replicas.`)
+
+  push(true, [node('P', 'primary', base, 'left'), node('R1', 'replica', base, 'right'), node('R2', 'replica', base, 'right')],
+    'The network splits. Nothing has crashed: P is running, but R1 and R2 can no longer hear it.', 'partition')
+
+  push(true, [node('P', fenced ? 'read-only' : 'primary', base, 'left'), node('R1', 'primary', base, 'right'), node('R2', 'replica', base, 'right')],
+    fenced
+      ? 'R1 and R2 are a majority, 2 of 3, and promote R1. P can reach only itself, 1 of 3, so it stops accepting writes.'
+      : 'R1 and R2 assume P is dead and promote R1. P does not know, and still acts as primary: two nodes now accept writes.',
+    'promote')
+
+  const pAfterA = fenced ? base : base + SPLIT_DEPOSITS.A
+  if (fenced) counts.refused += 1
+  else counts.acknowledged += 1
+  push(true, [node('P', fenced ? 'read-only' : 'primary', pAfterA, 'left'), node('R1', 'primary', base, 'right'), node('R2', 'replica', base, 'right')],
+    fenced
+      ? `Client A sends a deposit of ${SPLIT_DEPOSITS.A} to P. P refuses it: it cannot reach a majority. Client A gets an error.`
+      : `Client A deposits ${SPLIT_DEPOSITS.A} at P. P accepts and confirms it, and now holds ${pAfterA}. It cannot send the write to anyone.`,
+    'writeA')
+
+  const rAfterB = base + SPLIT_DEPOSITS.B
+  counts.acknowledged += 1
+  push(true, [node('P', fenced ? 'read-only' : 'primary', pAfterA, 'left'), node('R1', 'primary', rAfterB, 'right'), node('R2', 'replica', rAfterB, 'right')],
+    `Client B deposits ${SPLIT_DEPOSITS.B} at R1. R1 confirms it and copies it to R2: both hold ${rAfterB}.${fenced ? '' : ` P holds ${pAfterA}. The two sides disagree.`}`,
+    'writeB')
+
+  if (!fenced) counts.lost += 1
+  push(false, [node('P', 'replica', rAfterB, 'left'), node('R1', 'primary', rAfterB, 'right'), node('R2', 'replica', rAfterB, 'right')],
+    fenced
+      ? `The network heals. P rejoins as a replica and catches up to ${rAfterB}. No confirmed write was lost; one write was refused.`
+      : `The network heals. The cluster keeps the new primary's history, so P rejoins as a replica at ${rAfterB} and its deposit of ${SPLIT_DEPOSITS.A} is discarded, though client A was told it succeeded.`,
+    'heal')
+
+  return frames
+}

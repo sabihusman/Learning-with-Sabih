@@ -1,0 +1,81 @@
+{
+  "topic": "replication",
+  "version": 1,
+  "questions": [
+    {
+      "id": "rp-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the first figure, in asynchronous mode, the client writes 120 at step 1 and is told it succeeded. At step 2 it reads from replica 1, which runs 2 steps behind. What does the read return?",
+      "options": [
+        "100: the write is confirmed but has not reached replica 1 yet",
+        "120: a confirmed write is already held by every copy",
+        "An error: a replica refuses reads while a write is on its way",
+        "120: replica 1 fetches the latest value from the primary first"
+      ],
+      "answer": 0,
+      "explanation": "In asynchronous mode the primary confirms a write as soon as it has it, and replica 1 receives it 2 steps later, at step 3, so at step 2 it still answers 100. This is a read-your-writes failure: the client's own confirmed write is missing from its next read.",
+      "section": "What stale reads break"
+    },
+    {
+      "id": "rp-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "The same twenty operations take 20 steps in asynchronous mode and 44 in synchronous mode. Where do the extra steps come from?",
+      "options": [
+        "Each write waits until both replicas hold it before it is confirmed",
+        "Each read checks both replicas and returns the newer of the two values",
+        "The primary sends every write twice, in case the first copy is lost",
+        "Each write makes the replicas replay the whole history from the start"
+      ],
+      "answer": 0,
+      "explanation": "Synchronous mode does not confirm a write until the slowest replica has it, so every write adds the full lag to the run; reads cost the same in both modes. Those waiting steps are the price of never losing a confirmed write when the primary dies.",
+      "section": "How many copies to wait for"
+    },
+    {
+      "id": "rp-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "A three-machine cluster confirms a write once the primary and one replica hold it. What does this middle choice gain over waiting for neither replica, and over waiting for both?",
+      "options": [
+        "A confirmed write survives the loss of any one machine, and one slow replica cannot stall writes",
+        "Every replica is always current, so no read from any replica can ever be stale",
+        "Writes are confirmed as fast as in asynchronous mode, with no waiting at all",
+        "No primary is needed, because any two machines can order the writes between them"
+      ],
+      "answer": 0,
+      "explanation": "With two of three machines holding each confirmed write, any single failure leaves a copy, which asynchronous confirmation cannot promise; and the write waits only for the faster replica, not the slower one. The third machine can still lag, so stale reads remain possible, and writes still wait for one replica.",
+      "section": "How many copies to wait for"
+    },
+    {
+      "id": "rp-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A team says it does not need backups because its database has three replicas. Which response matches the page?",
+      "options": [
+        "A mistaken delete is copied to every replica; only a copy from the past lets you undo it",
+        "That holds as long as the replicas are synchronous, since nothing confirmed is then lost",
+        "That holds if the replicas are in different buildings, since they cannot all fail at once",
+        "Replicas only serve reads, so they hold less data than the primary and miss recent rows"
+      ],
+      "answer": 0,
+      "explanation": "Replication faithfully copies every change, including the wrong ones, so a bad delete or a bug reaches all three copies within moments. A backup is a copy from an earlier moment, which is what lets you go back; replicas protect against a machine failing, not against a mistake.",
+      "section": "A replica is not a backup"
+    },
+    {
+      "id": "rp-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A five-machine cluster requires a majority to accept writes. The network splits it into a group of 3 and a group of 2, and the old primary is in the group of 2. What happens?",
+      "options": [
+        "The group of 3 promotes a primary and accepts writes; the group of 2 refuses them",
+        "The group of 2 keeps accepting writes, because it still contains the primary",
+        "Both groups accept writes, since each group has more than one machine in it",
+        "Neither group accepts writes, since no group can reach all five machines"
+      ],
+      "answer": 0,
+      "explanation": "A majority of five is three, so only the larger group can accept writes, and it promotes a new primary; the old primary can reach just two machines and must refuse. Holding the old primary gives no special right, which is exactly what prevents two primaries.",
+      "section": "Two primaries, or a refusal"
+    }
+  ]
+}
