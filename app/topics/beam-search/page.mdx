@@ -1,4 +1,5 @@
 import BeamSearchViz from '@/app/components/BeamSearchViz'
+import LengthBiasViz from '@/app/components/LengthBiasViz'
 
 export const metadata = {
   title: 'Beam search vs greedy decoding - Learn with Sabih',
@@ -6,16 +7,56 @@ export const metadata = {
 
 # Beam search vs greedy decoding
 
-A language model does not hand you a sentence. At each step it produces a probability for every token that could come next, and something has to turn that stream of distributions into a single chosen sequence. The simplest rule is greedy decoding: at every step, take the single most probable next token, commit to it, and move on. It is fast and it is obvious, and it has one deep flaw. The token that looks best right now can lead somewhere bad, and greedy has no way to know, because it never looks past the next step.
+A language model does not hand you a sentence. At each step it gives a probability to every token that could come next, and some rule has to turn that stream of probabilities into one chosen sequence. This page covers two rules that search for a high-probability sequence. The previous topic, Temperature and Sampling, covers the other approach, choosing tokens by chance.
 
-Watch the figure at k=1. The highlighted walk is greedy. Starting from the prompt, it takes the highest-probability token at each of three steps and lands on "cloudy and windy," with a total log-probability of -3.074. Look at the first step and you can already see the trap being set. Greedy picks "cloudy" because 0.40 beats "clear" at 0.35. That decision is locked the instant it is made. Every continuation greedy can still reach now runs through "cloudy," and none of them are good. The best branch under "cloudy" only gets to about -2.941, still worse than what sits one token away down the road not taken.
+## Greedy decoding
 
-Now raise k to 2. Beam search keeps the k best running sequences at every step instead of just one, ranked by cumulative log-probability. Because it holds more than one option open, it does not have to throw away "clear" just because "cloudy" scored higher at step one. It carries "clear" forward, and one step later that patience pays off: "clear" is followed by "and" with probability 0.90, then "warm" with probability 0.90, a near-certain continuation that greedy never got to see. The result is "clear and warm" at -1.261, beating greedy by 1.813 in log-probability, which is about six times more probable in plain terms. The readouts show the gap directly.
+The simplest rule is greedy decoding: at every step take the most probable next token, commit to it, and move on. It is fast, and it has one flaw. A token that looks best now can lead somewhere poor, and greedy never finds out, because it does not look past the next step and never goes back.
 
-The lesson is not that beam search is always right. Widening the beam trades compute for a broader search, and even a wide beam is not guaranteed to find the single best sequence out of all of them; only an exhaustive search does that, and real vocabularies are far too large for it. What beam search buys you is protection against the specific failure greedy is prone to: committing early to a locally strong token that quietly forecloses a better path. Raise k to 3 and you can inspect the other survivors as chips below the tree; each one is a full sequence the search kept alive long enough to score. Greedy keeps exactly one, which is why k=1 collapses the whole picture back to a single red walk.
+## Beam search
 
-Honesty notes. The tree here is hand-authored and tiny: three first tokens, three continuations each, three more after that, with the probabilities in every group summing to one. It is built to contain the trap cleanly so you can see it. What is real is the search. The greedy walk, the beam walk, and every log-probability on the page are computed live by actual greedy and beam-search functions running over the tree, not scripted or typed in. A real decoder does the same search over a full vocabulary of tens of thousands of candidates at every step, where the tree is far too wide to draw. And note what this figure never does: it never samples and nothing here is random. Every walk is a deterministic search for the highest-scoring sequence. Turning a distribution into a chosen token by chance is a different topic, Temperature and Sampling, just before this one.
+Beam search keeps several options open. At every step it holds the k best partial sequences, called the beam, and k is the beam width. Each one is extended by every possible next token, the results are ranked, and only the best k are kept.
 
-## The search itself is real
+Sequences are ranked by log-probability. The probability of a sequence is the product of its tokens' probabilities, and adding logarithms is the same as multiplying probabilities while avoiding very small numbers. A log-probability is zero or negative, and closer to zero is more probable. With k = 1 beam search is exactly greedy decoding.
+
+Before you raise k: at the first step greedy picks "cloudy" at 0.40 over "clear" at 0.35. Can a sequence that starts with the less likely token still end up more probable overall?
 
 <BeamSearchViz />
+
+## What the search found
+
+Greedy takes the top token three times and lands on "cloudy and windy", with a total log-probability of -3.074. Its first choice decides the outcome. Every sequence that starts with "cloudy" is mediocre: the best of them reaches about -2.941.
+
+With k = 2, beam search keeps "clear" alive alongside "cloudy". One step later that pays off: "clear" is followed by "and" with probability 0.90 and then "warm" with probability 0.90. The result is "clear and warm" at -1.261, better than greedy by 1.813, which makes it about six times more probable.
+
+## What a wider beam does not promise
+
+A wider beam searches more of the tree and costs more computation. It does not guarantee the single most probable sequence; only checking every sequence does, and real vocabularies make that impossible.
+
+It also does not guarantee better text. A wider beam finds sequences with higher scores, and the highest-scoring sequence is not always the best one to read. In practice, output quality often stops improving and can get worse as the beam widens, and one reason is the bias in the next section.
+
+## Short sequences score higher
+
+In the first figure every sequence has three tokens, which hides a problem. Each token added to a sequence contributes a log-probability that is zero or negative, so a total can only go down as a sequence gets longer. When sequences can end at different points, ranking by the total favors the ones that end early.
+
+Before you switch the ranking: "rain ." has 2 tokens and "rain with strong winds ." has 5. Which do you expect to have the higher total log-probability?
+
+<LengthBiasViz />
+
+## Dividing by length
+
+Ranked by total, the top two sequences are both two tokens long: "rain ." at -1.396 and "fog ." at -1.609. "rain with strong winds ." comes third at -1.702, though three of its five tokens are certain or nearly so.
+
+Dividing each total by the number of tokens gives the average log-probability per token. By that measure "rain with strong winds ." is first, at -0.340, and "rain ." falls to third, at -0.698. A beam of width 2 keeps both, and which one it returns depends only on which score makes the final pick.
+
+This correction is called length normalization, and production beam search uses some form of it. Without it, wider beams drift toward shorter outputs, because a wider beam is better at finding the short sequences that the total favors.
+
+## Why chat models sample instead
+
+Beam search and greedy decoding look for the most probable sequence. For open-ended writing, that turns out to be the wrong target. The most probable continuation of a story or a conversation tends to be generic, and text produced by maximizing probability drifts into bland phrasing and repeated sentences. Text written by people is not made of the most probable word at every step.
+
+So chat models sample, with the temperature and top-p settings from the previous topic. Beam search remains a good fit for tasks with a narrow range of correct outputs, such as translation and speech recognition, where the most probable sequence is usually close to the right one. It was introduced for speech recognition in the 1970s.
+
+## Summary
+
+Greedy decoding takes the most probable token at each step and can be trapped by an early choice. Beam search keeps the k best partial sequences and can recover a better one, at the cost of more computation and with no guarantee of finding the best. Total log-probability favors short sequences, which length normalization corrects by dividing by the number of tokens. Maximizing probability suits tasks with a right answer; for open-ended text it produces dull, repetitive output, which is why chat models sample.

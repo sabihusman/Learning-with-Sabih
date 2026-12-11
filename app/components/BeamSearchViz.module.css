@@ -82,3 +82,100 @@
   opacity: 0.7;
   font-variant-numeric: tabular-nums;
 }
+
+/* length-bias table (LengthBiasViz) */
+.lenTable {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+}
+
+.lenRow {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1.6fr) 3.2rem 4rem 4.6rem minmax(7rem, 1.4fr);
+  gap: 0 0.6rem;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.lenHead {
+  border: none;
+  background: none;
+  padding-bottom: 0;
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fade);
+}
+
+.lenWinner {
+  border-color: var(--accent);
+  background: #fbf3f0;
+}
+
+.lenSeq {
+  font-weight: 700;
+}
+
+.lenDim {
+  color: var(--fade);
+}
+
+.lenBarCell {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lenBar {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.lenFill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s ease-out;
+}
+
+.lenPct {
+  min-width: 2.9rem;
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  /* the sequence gets its own line, the three numbers sit under it, then the bar */
+  .lenRow {
+    grid-template-columns: 3.4rem 4.2rem 1fr;
+    row-gap: 2px;
+  }
+
+  .lenSeq,
+  .lenHead span:first-child,
+  .lenBarCell {
+    grid-column: 1 / -1;
+  }
+
+  .lenBarCell {
+    margin-top: 3px;
+  }
+
+  .lenHead span:last-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lenFill {
+    transition: none;
+  }
+}

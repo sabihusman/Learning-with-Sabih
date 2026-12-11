@@ -1,0 +1,81 @@
+{
+  "topic": "beam-search",
+  "version": 1,
+  "questions": [
+    {
+      "id": "bs-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Why can greedy decoding miss the most probable sequence?",
+      "options": [
+        "It commits to the best next token and never goes back, so a weaker start with a strong continuation is lost",
+        "It picks tokens at random, so it only finds the most probable sequence by chance",
+        "It scores sequences by their length, so it stops at the first short one it finds",
+        "It keeps several partial sequences but always returns the one it found first"
+      ],
+      "answer": 0,
+      "explanation": "Greedy looks one step ahead and commits. A first token that is slightly less likely can open onto a far more likely continuation, and greedy never sees it because it has already moved on. It is deterministic, not random, and it keeps exactly one sequence.",
+      "section": "Greedy decoding"
+    },
+    {
+      "id": "bs-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the first figure, greedy (k = 1) returns cloudy and windy at -3.074. You raise k to 2. What does beam search return?",
+      "options": [
+        "clear and warm at -1.261, about six times more probable",
+        "cloudy and windy again, with a runner-up listed beside it",
+        "cloudy with gusts, the best sequence that starts with cloudy",
+        "stormy with hail, since a wider beam explores the rarest start"
+      ],
+      "answer": 0,
+      "explanation": "With two sequences kept, clear survives the first step even though cloudy scored higher, and its near-certain continuation, and then warm, makes it the best overall. Every sequence that starts with cloudy scores at most about -2.941, so staying on greedy's first token cannot catch up.",
+      "section": "What the search found"
+    },
+    {
+      "id": "bs-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Why does ranking sequences by total log-probability favor short ones?",
+      "options": [
+        "Each token adds a log-probability of zero or less, so a longer sequence can only total lower",
+        "Short sequences are generated first, so the search ranks them before any long ones exist",
+        "The end-of-sequence marker has a higher probability than any ordinary word",
+        "A beam of width k drops every sequence once it has grown past k tokens"
+      ],
+      "answer": 0,
+      "explanation": "A probability is at most 1, so its logarithm is at most 0, and every extra token can only pull the total down. That is why rain with strong winds, whose later tokens are nearly certain, still totals below the two-token rain. Dividing by the number of tokens removes the advantage.",
+      "section": "Short sequences score higher"
+    },
+    {
+      "id": "bs-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A teammate says a wider beam always gives better output, and that only the cost of computing it holds the width back. Which response matches the page?",
+      "options": [
+        "A wider beam finds higher-scoring sequences, but the highest score is not always the best text",
+        "That is right: with a large enough beam the search is certain to find the best sequence",
+        "That is wrong: a wider beam returns sequences with lower probability than a narrow one",
+        "That is right, provided the sequences are ranked by total log-probability"
+      ],
+      "answer": 0,
+      "explanation": "Widening the beam improves the search for a high score, and the score is only a stand-in for quality: totals favor short sequences, and the most probable text is often bland. Quality can stall or fall as the beam widens, and no beam short of checking every sequence guarantees the best one.",
+      "section": "What a wider beam does not promise"
+    },
+    {
+      "id": "bs-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A team is choosing a decoding method for two products: a translator from French to English, and a storytelling assistant. Which pairing fits the page?",
+      "options": [
+        "Beam search for the translator, sampling for the storyteller",
+        "Sampling for the translator, beam search for the storyteller",
+        "Beam search for both, with a much wider beam for the storyteller",
+        "Greedy decoding for both, since it is the most probable at each step"
+      ],
+      "answer": 0,
+      "explanation": "A translation has a narrow range of correct outputs, and the most probable sequence is usually close to one of them, which is what beam search looks for. A story has no single right continuation, and the most probable one tends to be generic and repetitive, so sampling suits it better; a wider beam would only maximize harder.",
+      "section": "Why chat models sample instead"
+    }
+  ]
+}

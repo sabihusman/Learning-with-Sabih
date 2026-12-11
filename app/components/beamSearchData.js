@@ -131,7 +131,8 @@ export function greedyDecode(tree = TREE) {
 // still be compared on the same cumulative log-probability.
 export function beamSearch(tree = TREE, k) {
   let beams = [{ path: [tree], logProb: 0 }]
-  const maxDepth = Math.max(...ALL_NODES.map((n) => n.depth))
+  // depth of the tree being searched (the main tree and the length tree differ)
+  const maxDepth = Math.max(...flattenTree(tree).map((n) => n.depth))
   for (let step = 0; step < maxDepth; step++) {
     const candidates = []
     for (const beam of beams) {
@@ -204,4 +205,73 @@ export function pathEdgeKeySet(ids) {
   const s = new Set()
   for (let i = 0; i < ids.length - 1; i++) s.add(`${ids[i]}>${ids[i + 1]}`)
   return s
+}
+
+// ── length bias and length normalization (item 46) ───────────────────────────────
+// A second hand-authored tree whose sequences END AT DIFFERENT LENGTHS: "." marks the
+// end of a sequence, and a node with one child has probability 1 for it. Every extra
+// token multiplies the sequence probability by a number at most 1, so the total
+// log-probability can only go down as a sequence gets longer. Ranking by the total
+// therefore favors short sequences. Dividing by the number of tokens, the average
+// log-probability per token, removes that advantage.
+const RAW_LENGTH_TREE = {
+  token: 'START',
+  prob: null,
+  children: [
+    {
+      token: 'rain', prob: 0.45,
+      children: [
+        { token: '.', prob: 0.55, children: [] },
+        { token: 'with', prob: 0.45, children: [
+          { token: 'strong', prob: 0.90, children: [{ token: 'winds', prob: 1, children: [{ token: '.', prob: 1, children: [] }] }] },
+          { token: 'hail', prob: 0.10, children: [{ token: '.', prob: 1, children: [] }] },
+        ] },
+      ],
+    },
+    {
+      token: 'sunny', prob: 0.35,
+      children: [
+        { token: '.', prob: 0.50, children: [] },
+        { token: 'and', prob: 0.50, children: [
+          { token: 'warm', prob: 0.80, children: [{ token: '.', prob: 1, children: [] }] },
+          { token: 'cold', prob: 0.20, children: [{ token: '.', prob: 1, children: [] }] },
+        ] },
+      ],
+    },
+    { token: 'fog', prob: 0.20, children: [{ token: '.', prob: 1, children: [] }] },
+  ],
+}
+export const LENGTH_TREE = withIds(RAW_LENGTH_TREE, 'len', 0)
+
+export const SCORINGS = [
+  { id: 'total', label: 'Total log-probability' },
+  { id: 'perToken', label: 'Per token (length-normalized)' },
+]
+
+// Every complete sequence in a tree (root to leaf), with both scores.
+export function completeSequences(tree = LENGTH_TREE) {
+  const out = []
+  ;(function walk(node, tokens, logProb) {
+    if (node.children.length === 0) {
+      out.push({ tokens, text: tokens.join(' '), length: tokens.length, logProb, perToken: logProb / tokens.length, prob: Math.exp(logProb) })
+      return
+    }
+    for (const c of node.children) walk(c, [...tokens, c.token], logProb + Math.log(c.prob))
+  })(tree, [], 0)
+  return out
+}
+
+const scoreOf = (seq, scoring) => (scoring === 'perToken' ? seq.perToken : seq.logProb)
+
+// All complete sequences, best first under the chosen scoring.
+export function rankSequences(scoring, tree = LENGTH_TREE) {
+  return completeSequences(tree).sort((a, b) => scoreOf(b, scoring) - scoreOf(a, scoring))
+}
+
+// What a beam search of width k returns under each scoring: the search keeps its k
+// best by total log-probability, and the final pick among the survivors uses the
+// chosen scoring, which is where production systems apply length normalization.
+export function beamPick(k, scoring, tree = LENGTH_TREE) {
+  const survivors = beamSearch(tree, k).map((b) => ({ tokens: b.tokens, text: b.tokens.join(' '), length: b.tokens.length, logProb: b.logProb, perToken: b.logProb / b.tokens.length }))
+  return [...survivors].sort((a, b) => scoreOf(b, scoring) - scoreOf(a, scoring))[0]
 }
