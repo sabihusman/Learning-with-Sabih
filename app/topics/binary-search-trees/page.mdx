@@ -6,20 +6,52 @@ export const metadata = {
 
 # Binary search trees
 
-A binary search tree is a tree made of nodes. Each node stores a value and can have up to two children: one on the left and one on the right. The values follow a simple rule. For any node, smaller values go to the left, and larger values go to the right. That ordering rule is what makes it a search tree.
+A binary search tree is a tree made of nodes. Each node stores a value and can have up to two children, one on the left and one on the right. The values follow one rule: for any node, every value in its left subtree is smaller and every value in its right subtree is larger. That ordering rule is what makes it a search tree.
 
-To find a value, you start at the top, called the root, and compare. If the value you want is smaller than the current node, you move left. If it is larger, you move right. Each choice lets you ignore the whole other side of the tree. In the good case, this makes search fast because the search space keeps shrinking. This is the same halving idea as binary search, but built into the shape of the data instead of done on a sorted array.
+The rule as stated leaves no room for two equal values, so a tree has to pick a policy for duplicates. Some always send an equal value to one side; some keep one node per value with a count. The tree in the figure holds distinct values and refuses a duplicate.
 
-Insertion follows the same path. To add a value, you start at the root and walk downward using the smaller-left, larger-right rule. When you reach an empty spot where the value should go, you place the new node there. The tree grows one node at a time, and each inserted value helps decide the final shape.
+## Searching and inserting
 
-The catch is the important part: a binary search tree is only fast when it stays short and bushy. The order you insert values in decides the shape. If values arrive in already sorted order, each new value keeps going to the same side, because it is larger than everything before it. The tree collapses into a single long line. At that point, searching the tree is no better than walking through a linked list one item at a time. In Big-O terms, a balanced tree gives the fast logarithmic case, while a collapsed line gives the slow worst case.
+To find a value, start at the top node, the root, and compare. If the value you want is smaller, move left; if it is larger, move right. Stop when you find it or step off the tree.
 
-Real systems often use self-balancing trees that rearrange themselves as values are inserted or removed. The goal is to keep the tree short, even when the input order would otherwise make it lopsided.
+Each comparison rules out one whole subtree. When the tree is balanced, with both sides of every node about the same size, that subtree is about half of what remains, so search behaves like binary search on a sorted array: about log2 n comparisons for n values. When the tree is lopsided, the subtree you rule out can be almost empty, and the halving disappears.
 
-Insert values in the figure and watch the tree take shape. Try the balanced preset and the sorted-order preset, then compare the tree height each one produces.
+Insertion walks the same path. When it steps off the tree, the new value goes in that empty spot as a new node. Search, insert, and delete all cost one comparison per level they pass, so each takes time proportional to the tree's height.
 
-The tree, the search and insert paths, and the height and comparison counts in the figure are all real and computed from the actual tree. The tree is kept small so its shape is easy to see.
+## Shape depends on insert order
 
-## Balanced versus collapsed trees
+The same values can make very different trees. If they arrive sorted, each new value is larger than everything before it, goes right every time, and the tree collapses into a single line. Searching it is then no better than walking a linked list: n comparisons in the worst case.
+
+Sorted input is the worst case, not the typical one. If values arrive in random order, the tree is short on average: the expected depth of a node is about 2 ln n, roughly 1.39 log2 n, and the expected height also grows only in proportion to log n. That average case is why plain binary search trees often work well in practice, as long as nothing feeds them sorted data.
+
+Before you load the presets: the same seven values go in every time, only the order changes. How tall will the tree be when they arrive sorted, and how short can seven values possibly make it?
 
 <BinarySearchTreeViz />
+
+## Reading the presets
+
+The balanced preset inserts the middle value first, then the middles of each half, and gets the shortest tree seven values allow: 3 levels. The shuffled preset is one fixed scrambled order and lands at 4 levels, a little above the minimum. The sorted preset makes a line of 7. Searching for 7 takes 3 comparisons in the first two trees and 7 in the line.
+
+## Deleting a value
+
+Delete has to remove a node and leave the ordering rule intact. There are three cases, set by how many children the node has.
+
+A leaf, a node with no children, is simply removed. A node with one child is replaced by that child, which moves up with its whole subtree; everything in it was already on the correct side of the parent above.
+
+A node with two children cannot just disappear, because both subtrees need a parent. Instead, find its successor: the smallest value in its right subtree, reached by stepping right once and then left as far as possible. The successor is larger than everything in the left subtree and smaller than everything else in the right one, so it can take the deleted node's place without breaking the rule. The successor itself has no left child, so removing it from its old spot is always one of the two easy cases. Using the largest value in the left subtree, the predecessor, works just as well.
+
+Deleting the root of the balanced preset shows the hard case: 4 has two children, its successor is 5, and 5 moves up to the root.
+
+## The in-order walk
+
+An in-order walk visits a node's left subtree, then the node, then its right subtree. Applied to a binary search tree, it reads every value in sorted order, because the ordering rule puts everything smaller on the left and everything larger on the right at every node. It visits each node once, so it costs O(n) for n values.
+
+That is the payoff of the ordering rule: the tree answers "is this value here?" in time proportional to its height, and it also hands back the whole collection sorted, whatever shape the tree is in.
+
+## Keeping trees short
+
+Self-balancing trees rearrange themselves as values are inserted and deleted so the height stays close to log2 n whatever the input order. AVL trees, described in 1962, were the first; red-black trees are the variant behind many standard library maps and sets. They spend a little extra work on each change to guarantee the short shape a plain tree only gets on average.
+
+## Summary
+
+A binary search tree keeps smaller values left and larger values right, so search, insert, and delete each follow one path from the root and cost time proportional to the height. Sorted input collapses the tree to a line of height n, random input keeps it about log n on average, and self-balancing trees guarantee the short shape. Delete has three cases, and the two-children case hands the node's place to its in-order successor. An in-order walk reads the values back sorted.
