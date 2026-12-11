@@ -380,7 +380,7 @@ test('tcp-and-udp: protocol toggle and loss slider are keyboard reachable', asyn
 
 test('dns: a second lookup hits cache, and a real TTL expiry forces a cold walk again', async ({ page }) => {
   await page.goto('/topics/dns/')
-  const step = page.getByRole('button', { name: 'Step' })
+  const step = page.locator('figure').first().getByRole('button', { name: 'Step' })
   const lookupAgain = page.getByRole('button', { name: 'Look up again' })
   const ttlSlider = page.getByRole('slider', { name: /TTL in seconds/ })
   const serversAsked = readoutValue(page, 'servers asked')
