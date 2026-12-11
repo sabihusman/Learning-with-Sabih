@@ -6,20 +6,56 @@ export const metadata = {
 
 # Big-O and time complexity
 
-Timing one run of a program can be useful, but it does not answer the bigger question. A result from one computer, one language, one compiler, and one input might not hold somewhere else. To compare algorithms fairly, we need a way to talk about how their work grows as the input grows, without tying the answer to a stopwatch.
+Timing one run of a program tells you about one computer, one language, and one input. It does not tell you what happens when the input gets ten times larger, and that is usually the question that matters. To compare algorithms fairly, we need a way to describe how their work grows with the input, without a stopwatch.
 
-Big-O is that tool. It describes the shape of growth as input size n gets larger. It ignores constant factors, small setup costs, and hardware speed. The point is not how many seconds one run takes. The point is what happens to the amount of work when the input gets bigger.
+## What Big-O describes
 
-Some algorithms are constant time: they do about the same work no matter how much data exists, like looking up a value directly. Logarithmic time grows slowly by cutting the search space down again and again, the way a binary search halves a sorted list. Linear time grows in step with the input, like scanning each item once.
+Big-O describes the shape of that growth as the input size, n, gets large. An algorithm that takes 3n + 50 steps is O(n): the 3 and the 50 change how much work there is, but not how it grows. Double n and the work roughly doubles, whatever the constants are. Big-O keeps the growth and drops constant factors, fixed setup costs, and the speed of the hardware.
 
-Linearithmic time, often written n log n, shows up in many good sorting algorithms such as merge sort. It grows faster than a single scan, but much better than comparing everything with everything. Quadratic time is the classic nested-loop shape, where each item is checked against many others. Exponential time grows much faster, often from naive recursion that keeps solving the same subproblems again and again.
+Strictly, O gives an upper bound: saying an algorithm is O(n²) says its work grows no faster than n². When the growth is known exactly, the tighter symbol is Θ (theta), which says the work grows at that rate, no faster and no slower. People often write O where Θ would be more precise, and this page says which is meant where it matters.
 
-These shapes may look close on small inputs, but they separate dramatically as n grows. An algorithm that feels fine on a tiny example can become hopeless on a large real dataset. Slide the input size in the figure and watch the gap open up.
+## Six common shapes
 
-Big-O usually describes the worst case. Best case and average case can be different, so the full story sometimes needs more than one label.
+Constant, O(1): the work does not depend on n. Reading an array item by its index is one address calculation at any size.
 
-The figure's operation counts and the curve are exact for every class. The exponential lane uses the real number of calls a naive recursive Fibonacci makes, which is why pushing the input far enough sends it past the age of the universe. Only the race speed is set for watchability rather than any real processor, and the wall-clock times assume a fixed rate of two billion operations per second to make the differences tangible. The relative gaps are real.
+Logarithmic, O(log n): each step cuts the remaining work by a constant fraction. Binary search halves a sorted list, so a million items take about 20 steps in the worst case.
 
-## Racing the growth curves
+Linear, O(n): the work is proportional to the input. Scanning a list for a value looks at every item in the worst case.
+
+Linearithmic, O(n log n): a little worse than linear. Merge sort is Θ(n log n) on every input.
+
+Quadratic, O(n²): each item is compared with many others. Bubble sort is Θ(n²) in the worst case.
+
+Exponential: the work multiplies by a constant each time n grows by one. Naive recursive Fibonacci makes a number of calls that grows as Θ(φⁿ), where φ is about 1.618. That is also within O(2ⁿ), a looser bound that is easier to remember.
+
+On small inputs these shapes look alike. As n grows, they separate without limit.
+
+Before you race them: if n doubles from 20 to 40, which of the six will do exactly twice the work?
 
 <BigOViz />
+
+## The doubling test
+
+A quick way to recognize a class is to double the input and see what the work does. At n = 20 the figure shows it: constant work is unchanged, logarithmic work gains one step (about 1.23 times here), and linear work doubles. Linearithmic work slightly more than doubles, 2.46 times here and closer to 2 as n grows, and quadratic work quadruples.
+
+Exponential work does not multiply by a fixed number at all. Doubling 20 to 40 multiplies the calls by about 15,000, and doubling 40 to 80 multiplies them by about 229 million. That is why the exponential lane leaves the chart: at two billion operations a second, naive Fibonacci passes the age of the universe before n reaches 130.
+
+The test also works in reverse on real measurements. If doubling the input makes a program take four times as long, its growth is probably quadratic.
+
+## Notation and case
+
+Two separate choices hide in a statement like "bubble sort is O(n²)". One is which inputs you are describing: the worst case, the average case, or the best case. The other is how you bound the growth for those inputs: O for an upper bound, Θ for an exact rate, Ω (omega) for a lower bound.
+
+The choices are independent. Bubble sort that stops after a pass with no swaps is Θ(n²) in the worst case and Θ(n) in the best case, on input that is already sorted. A hash table lookup is O(1) on average and Θ(n) in the worst case, when many keys land in one bucket. Quoting the worst case is a common convention, because it is a guarantee, but it is a convention and not part of the notation.
+
+## Space complexity
+
+Time is one resource; memory is the other. Space complexity describes how the extra memory an algorithm needs, beyond its input, grows with n, using the same notation.
+
+The six examples show that the two are independent. Bubble sort is slow but swaps in place, O(1) extra space. Merge sort is fast but needs a buffer as large as its input, O(n). Naive Fibonacci makes exponentially many calls, yet only one chain of calls is waiting at any moment, at most n deep, so its call stack is O(n). Binary search written as a loop needs O(1); written recursively it holds O(log n) on the call stack.
+
+Time and space often trade against each other. The Dynamic Programming topic turns naive Fibonacci's exponential time into O(n) by spending O(n) memory on stored answers.
+
+## Summary
+
+Big-O describes how an algorithm's work grows with input size n, ignoring constant factors and hardware. O is an upper bound and Θ an exact rate, and either can describe the worst, average, or best case; quoting the worst case is a convention. Doubling n separates the common classes: unchanged, one more step, doubled, a little more than doubled, quadrupled, or multiplied beyond any fixed factor. Space complexity applies the same idea to extra memory, and an algorithm's time and space classes are independent.

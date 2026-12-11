@@ -12,6 +12,7 @@ export const ASSESSMENTS = {
   encapsulation: () => import('../../../content/assessments/encapsulation.json'),
   'binary-search': () => import('../../../content/assessments/binary-search.json'),
   recursion: () => import('../../../content/assessments/recursion.json'),
+  'big-o': () => import('../../../content/assessments/big-o.json'),
   sorting: () => import('../../../content/assessments/sorting.json'),
   'graph-traversal': () => import('../../../content/assessments/graph-traversal.json'),
   'heaps-and-priority-queues': () => import('../../../content/assessments/heaps-and-priority-queues.json'),

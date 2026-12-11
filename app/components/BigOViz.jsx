@@ -5,44 +5,17 @@ import Figure from './Figure'
 import { useAnimationSpeedRef } from './animationSpeed'
 import { usePacedInterval } from './usePacedInterval'
 import { CATEGORICAL, MONO } from './vizPalette'
+import { LANES as DATA_LANES, N_MAX, DEFAULT_N, doublingFactors, canDouble } from './bigOData'
 import styles from './BigOViz.module.css'
 import shared from './vizShared.module.css'
 
-// Number of calls the naive recursive Fibonacci makes for fib(n): 2*Fib(n+1) - 1,
-// computed with a deterministic iterative Fibonacci (no floating-point powers). This is
-// the true exponential-class count (~1.618^n), not Math.pow(2, n).
-// Note: for large n the running sum exceeds Number.MAX_SAFE_INTEGER, so the count becomes
-// float-approximate (JS Number loses exact integer precision here). That is fine: the value
-// only feeds a greater-than comparison and an exponential-format display, never exact math.
-function fibCalls(n) {
-  let a = 0 // Fib(0)
-  let b = 1 // Fib(1)
-  for (let i = 0; i < n + 1; i += 1) {
-    const t = a + b
-    a = b
-    b = t
-  }
-  // a is now Fib(n + 1)
-  return 2 * a - 1
-}
-
-// Growth functions are EXACT for each class. Only the lane below corrected from the
-// prototype is O(2^n): it now uses the real naive-Fibonacci call count. Lane colours
-// are the shared identity palette, in lane order.
-const LANES = [
-  { key: 'O(1)', label: 'O(1)', algo: 'Hash table lookup', color: CATEGORICAL[0], f: () => 1 },
-  { key: 'O(log n)', label: 'O(log n)', algo: 'Binary search', color: CATEGORICAL[1], f: (n) => Math.max(1, Math.log2(n)) },
-  { key: 'O(n)', label: 'O(n)', algo: 'Linear scan', color: CATEGORICAL[2], f: (n) => n },
-  { key: 'O(n log n)', label: 'O(n log n)', algo: 'Merge sort', color: CATEGORICAL[3], f: (n) => n * Math.max(1, Math.log2(n)) },
-  { key: 'O(n^2)', label: 'O(n²)', algo: 'Bubble sort', color: CATEGORICAL[4], f: (n) => n * n },
-  { key: 'O(2^n)', label: 'Θ(φⁿ)', algo: 'Naive Fibonacci ≈ O(2ⁿ)', color: CATEGORICAL[5], f: (n) => fibCalls(n) },
-]
+// Lane colours are the shared identity palette, in lane order.
+const LANES = DATA_LANES.map((l, i) => ({ ...l, color: CATEGORICAL[i] }))
 const TICK_MS = 40
 
 const OPS_PER_SECOND = 2e9
-// N_MAX chosen so the "> age of universe" label is genuinely reachable: the naive-Fibonacci
-// lane crosses the age of the universe at n = 129, so a max of 140 leaves headroom above it.
-const N_MAX = 140
+// N_MAX (in bigOData) is 140: the naive-Fibonacci lane crosses the age of the universe
+// at n = 129, so the "> age of universe" label is reachable with headroom.
 const BASE_DURATION_MS = 2500 // the O(n) reference lane finishes in this time
 
 // Age of the universe in seconds, built from the same 3.15e7 seconds-per-year figure fmtTime
@@ -56,6 +29,7 @@ const fmtOps = (v) => {
   if (v < 1e12) return (v / 1e9).toFixed(1) + 'B'
   return v.toExponential(1)
 }
+const fmtFactor = (x) => (x < 100 ? `×${x.toFixed(2)}` : `×${fmtOps(x)}`)
 const fmtTime = (s) => {
   if (s < 1e-6) return '< 1 µs'
   if (s < 1e-3) return (s * 1e6).toFixed(0) + ' µs'
@@ -87,7 +61,7 @@ const sy = (yv) => {
 }
 
 export default function BigOViz() {
-  const [n, setN] = useState(20)
+  const [n, setN] = useState(DEFAULT_N)
   const [running, setRunning] = useState(false)
   const [progress, setProgress] = useState(() => Object.fromEntries(LANES.map((l) => [l.key, 0])))
   // Wall-clock integration: simulated elapsed ms accumulates real dt times the shared
@@ -139,6 +113,12 @@ export default function BigOViz() {
     setN(parseInt(e.target.value, 10))
     reset()
   }
+  const onDouble = () => {
+    if (!canDouble(n)) return
+    setN(2 * n)
+    reset()
+  }
+  const factors = useMemo(() => doublingFactors(n), [n])
 
   const controls = [{ label: running ? 'Reset' : 'Start race', onClick: running ? reset : start, variant: 'primary' }]
   const status = running
@@ -180,7 +160,7 @@ export default function BigOViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Six real algorithms race on the same input. Press Start, then drag the input size n and watch the gap explode: the fast lanes finish in an instant while the slow ones crawl. The same n moves the marker on the curve below, so the race and the exact picture stay in sync."
+      tryThis="Press Start to race the six classes at n = 20. Then press Double n and read the doubling panel: which classes barely notice, which double, and which blow up? Double again, and compare the time and memory columns for merge sort and naive Fibonacci."
     >
       {/* PART 1: the race */}
       <div className={styles.raceCard}>
@@ -213,6 +193,9 @@ export default function BigOViz() {
         <span className={shared.groupLabel}>input size n</span>
         <input className={shared.slider} type="range" min="1" max={N_MAX} step="1" value={n} onChange={onSlide} aria-label="Input size n" />
         <span className={styles.sliderValue}>{n}</span>
+        <button type="button" className={shared.btn} onClick={onDouble} disabled={!canDouble(n)}>
+          Double n
+        </button>
       </div>
 
       {/* PART 2: wall-clock estimate at the current n */}
@@ -223,6 +206,19 @@ export default function BigOViz() {
             <div key={l.key} className={styles.wallRow}>
               <span className={styles.wallRowLabel} style={{ color: l.color }}>{l.label}</span>
               <span>{fmtTime(totals[l.key] / OPS_PER_SECOND)}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* the doubling test: work at 2n over work at n */}
+      <div className={styles.wallClock} data-panel="doubling">
+        <div className={styles.wallClockLabel}>if n doubles from {n} to {2 * n}, the work multiplies by</div>
+        <div className={styles.wallGrid}>
+          {LANES.map((l) => (
+            <div key={l.key} className={styles.wallRow} data-lane={l.key}>
+              <span className={styles.wallRowLabel} style={{ color: l.color }}>{l.label}</span>
+              <span>{fmtFactor(factors[l.key])}</span>
             </div>
           ))}
         </div>
@@ -269,6 +265,30 @@ export default function BigOViz() {
           </svg>
         </div>
       </div>
+
+      {/* PART 4: space, the other resource */}
+      <div className={styles.curveLabel}>space: the other cost</div>
+      <div className={styles.wallClock} data-panel="space">
+        <div className={styles.wallClockLabel}>extra memory at n = {n}, beyond the input itself</div>
+        <div className={styles.spaceGrid}>
+          {LANES.map((l) => (
+            <div key={l.key} className={styles.spaceRow} data-lane={l.key}>
+              <span className={styles.wallRowLabel} style={{ color: l.color }}>{l.algo.split(',')[0]}</span>
+              <span>{l.spaceLabel}</span>
+              <span>{fmtOps(l.space(n))} {l.space(n) === 1 ? 'unit' : 'units'}</span>
+              <span className={styles.spaceNote}>{l.spaceNote}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <p className={shared.caption}>
+        Each lane plots its class&apos;s growth function (1, log2 n, n, n log2 n, n²), not a count from one
+        implementation, which would differ by a constant factor. The last lane is the real number of calls naive
+        Fibonacci makes. Times assume two billion operations a second, and the race speed is set for watching, not
+        taken from any processor. Memory is for the usual textbook version of each algorithm, counted in items or stack
+        frames.
+      </p>
     </Figure>
   )
 }
