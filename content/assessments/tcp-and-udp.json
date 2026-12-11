@@ -1,0 +1,81 @@
+{
+  "topic": "tcp-and-udp",
+  "version": 1,
+  "questions": [
+    {
+      "id": "tu-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the first figure at 25 percent loss, packets 2, 4, and 7 are dropped. After the eighth send, how many packets has the application received under each protocol?",
+      "options": [
+        "UDP 5, QUIC 3, TCP 1",
+        "UDP 5, QUIC 5, TCP 5",
+        "UDP 8, QUIC 3, TCP 1",
+        "UDP 5, QUIC 1, TCP 1"
+      ],
+      "answer": 0,
+      "explanation": "UDP hands over the 5 packets that arrived. TCP has released only packet 1, since everything after it waits behind the missing packet 2. QUIC has released 1, 3, and 5, because stream A is missing nothing and only stream B waits.",
+      "section": "Reading the three runs"
+    },
+    {
+      "id": "tu-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "In the TCP run, packet 3 arrives while packet 2 is still missing. Why does the receiver hold packet 3 instead of passing it to the application?",
+      "options": [
+        "TCP delivers data in order, so later data waits until the gap ahead of it is filled",
+        "The receiver cannot be sure packet 3 arrived until packet 2 has been acknowledged",
+        "Packet 3 might be damaged, and only packet 2 carries what is needed to check it",
+        "The receive buffer holds one packet at a time, and packet 2 has reserved the slot"
+      ],
+      "answer": 0,
+      "explanation": "TCP promises the application every byte in the order it was sent, so data that arrives ahead of a gap is kept back until the missing data is resent and arrives. This is head-of-line blocking: packet 3 is safely received and intact, but releasing it early would break the order.",
+      "section": "TCP: complete and in order"
+    },
+    {
+      "id": "tu-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says UDP suits live calls because its packets travel across the network faster than TCP's. Which correction matches the page?",
+      "options": [
+        "The packets travel alike; UDP saves time by not waiting for setup, resends, or ordering",
+        "Right: UDP packets are smaller, so routers forward them ahead of TCP packets",
+        "Right: UDP needs no connection, so its packets are free to take a shorter route",
+        "UDP packets travel more slowly, but each one is sent twice to make up for losses"
+      ],
+      "answer": 0,
+      "explanation": "On the wire a UDP packet moves exactly as a TCP packet does. UDP's advantage is that nothing waits: no connection setup, no pause for a resend, and no data held back to keep the order, which matters when late data is useless.",
+      "section": "What each one costs"
+    },
+    {
+      "id": "tu-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Over TCP, a sender writes HELLO, then HI, then BYE. The receiver reads 4 bytes at a time. What do its reads return?",
+      "options": [
+        "HELL, OHIB, YE: the stream keeps no record of where each write ended",
+        "HELL, HI, BYE: each read returns one message, cut to the buffer size",
+        "HELLO, HI, BYE: each write is delivered as one unit, in the order sent",
+        "HELL, O, HI, BYE: a read stops at the end of each message it reaches"
+      ],
+      "answer": 0,
+      "explanation": "TCP joins the writes into one sequence of bytes, HELLOHIBYE, and each read takes the next 4, so message boundaries vanish and the application has to mark them itself. One message per read, cut short if the buffer is small, is how datagrams behave, not a byte stream.",
+      "section": "Marking the boundaries"
+    },
+    {
+      "id": "tu-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A browser fetches six images over one connection, each image on its own stream. A packet carrying part of image 2 is lost. What waits for the resend if the connection is TCP, and what waits if it is QUIC?",
+      "options": [
+        "TCP: later data for all six images. QUIC: only image 2",
+        "TCP: only image 2. QUIC: only image 2, as each is a stream",
+        "TCP: only image 2. QUIC: all six, since UDP cannot resend",
+        "TCP: nothing, image 2 is shown incomplete. QUIC: image 2"
+      ],
+      "answer": 0,
+      "explanation": "TCP sees one byte stream, not six images, so everything that arrives after the lost bytes is held until they are resent, whichever image it belongs to. QUIC orders each stream separately, so the other five keep flowing; it runs over UDP but does its own resending.",
+      "section": "QUIC: reliability per stream"
+    }
+  ]
+}
