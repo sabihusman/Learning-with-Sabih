@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Locator } from '@playwright/test'
+import { openFigure, clickTimes } from './util'
 import {
   NEW_IP,
   OLD_IP,
@@ -59,29 +60,26 @@ test.describe('dns propagation logic', () => {
 })
 
 test.describe('dns propagation figure', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/topics/dns/')
-  })
+  const cells = (fig: Locator, row: string, kind: string) => fig.locator(`g[data-row="${row}"] g[data-cell="${kind}"]`)
 
   test('TTL 10: A switches at minute 10 and B at 13', async ({ page }) => {
-    const fig = page.locator('figure').nth(1)
-    const step = fig.getByRole('button', { name: 'Step', exact: true })
-    for (let i = 0; i < 4; i += 1) await step.click()
+    const { fig, step } = await openFigure(page, '/topics/dns/', 1)
+    await clickTimes(step, 4)
     await expect(fig).toContainText('Minute 4: the owner changes the record to .99')
-    for (let i = 0; i < 6; i += 1) await step.click()
+    await clickTimes(step, 6)
     await expect(fig).toContainText("Minute 10: resolver A's copy has expired")
-    await expect(fig.locator('g[data-row="A"] g[data-cell="new"]')).toHaveCount(1)
-    await expect(fig.locator('g[data-row="B"] g[data-cell="new"]')).toHaveCount(0)
-    for (let i = 0; i < 3; i += 1) await step.click()
-    await expect(fig.locator('g[data-row="B"] g[data-cell="new"]')).toHaveCount(1)
-    await expect(fig.locator('g[data-row="B"] g[data-cell="old"]')).toHaveCount(10) // minutes 3 to 12
+    await expect(cells(fig, 'A', 'new')).toHaveCount(1)
+    await expect(cells(fig, 'B', 'new')).toHaveCount(0)
+    await clickTimes(step, 3)
+    await expect(cells(fig, 'B', 'new')).toHaveCount(1)
+    await expect(cells(fig, 'B', 'old')).toHaveCount(10) // minutes 3 to 12
   })
 
   test('TTL 5 switches sooner', async ({ page }) => {
-    const fig = page.locator('figure').nth(1)
+    const { fig, step } = await openFigure(page, '/topics/dns/', 1)
     await fig.getByRole('button', { name: '5 min' }).click()
-    for (let i = 0; i < 8; i += 1) await fig.getByRole('button', { name: 'Step', exact: true }).click()
-    await expect(fig.locator('g[data-row="A"] g[data-cell="new"]')).toHaveCount(4) // minutes 5 to 8
-    await expect(fig.locator('g[data-row="B"] g[data-cell="new"]')).toHaveCount(1)
+    await clickTimes(step, 8)
+    await expect(cells(fig, 'A', 'new')).toHaveCount(4) // minutes 5 to 8
+    await expect(cells(fig, 'B', 'new')).toHaveCount(1)
   })
 })

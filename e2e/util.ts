@@ -19,6 +19,19 @@ export function readoutValue(page: Page, label: string): Locator {
     .locator('dd')
 }
 
+// Open a topic page and return its nth figure with that figure's own Step button.
+// Pages can hold several figures, each with a Step button, so both are scoped.
+export async function openFigure(page: Page, path: string, index = 0): Promise<{ fig: Locator; step: Locator }> {
+  await page.goto(path)
+  const fig = page.locator('figure').nth(index)
+  return { fig, step: fig.getByRole('button', { name: 'Step', exact: true }) }
+}
+
+// Click a button n times, waiting for each click to land.
+export async function clickTimes(button: Locator, n: number): Promise<void> {
+  for (let i = 0; i < n; i += 1) await button.click()
+}
+
 // Project a 3D world point to canvas-relative pixels using the embeddings scene's
 // camera (position [7, 4.5, 12], target origin, fov 45). Used only to aim a click
 // at a word; we never assert on the pixel values themselves.
