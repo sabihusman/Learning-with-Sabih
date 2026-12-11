@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import Figure from './Figure'
 import { usePacedInterval } from './usePacedInterval'
 import { INK, FADE, ACCENT, LINE, MUTED_BG, CATEGORICAL } from './vizPalette'
+import { buildNaive, buildMemo, callCounts, fibValue, fibTable } from './dpData'
 import shared from './vizShared.module.css'
 import styles from './DynamicProgrammingViz.module.css'
 
@@ -11,32 +12,6 @@ const MIN_N = 4
 const MAX_N = 7 // n=8 already needs 34 leaves; cap where the naive tree still reads
 const DEFAULT_N = 6
 const PLAY_MS = 320
-
-// Real, deterministic Fibonacci call trees. Naive: every fib(k) for k>=2 expands into
-// fib(k-1) and fib(k-2), so the same subproblem reappears all over the tree. Memoized:
-// the first time a value is reached it is computed (expands); every later appearance is
-// a cache hit drawn as a leaf, never re-expanded. The node count of each tree IS the real
-// number of fib() calls that implementation makes.
-function buildNaive(k) {
-  if (k <= 1) return { k, type: 'base', children: [] }
-  return { k, type: 'compute', children: [buildNaive(k - 1), buildNaive(k - 2)] }
-}
-function buildMemo(k) {
-  const computed = new Set()
-  const rec = (j) => {
-    if (j <= 1) return { k: j, type: 'base', children: [] }
-    if (computed.has(j)) return { k: j, type: 'cached', children: [] }
-    computed.add(j)
-    return { k: j, type: 'compute', children: [rec(j - 1), rec(j - 2)] }
-  }
-  return rec(k)
-}
-const fibValue = (n) => {
-  let a = 0
-  let b = 1
-  for (let i = 0; i < n; i += 1) [a, b] = [b, a + b]
-  return a
-}
 
 // ── layout ──────────────────────────────────────────────────────────────────────────
 const NODE_W = 30
@@ -83,6 +58,8 @@ function layoutTree(root) {
 // stroke), so equal subproblems share a colour and the repetition is visible at a glance
 const colorForK = (k) => CATEGORICAL[k % CATEGORICAL.length]
 const K_FILL_OPACITY = 0.2
+const TABLE_PITCH = 50
+const TABLE_PAD = 12
 
 export default function DynamicProgrammingViz() {
   const [n, setN] = useState(DEFAULT_N)
@@ -90,9 +67,13 @@ export default function DynamicProgrammingViz() {
   const [step, setStep] = useState(0)
   const [playing, setPlaying] = useState(false)
 
-  const { naive, memo } = useMemo(() => ({ naive: layoutTree(buildNaive(n)), memo: layoutTree(buildMemo(n)) }), [n])
+  const { naive, memo, memoCounts, table } = useMemo(
+    () => ({ naive: layoutTree(buildNaive(n)), memo: layoutTree(buildMemo(n)), memoCounts: callCounts(buildMemo(n)), table: fibTable(n) }),
+    [n],
+  )
+  const isTable = mode === 'table'
   const tree = mode === 'naive' ? naive : memo
-  const total = tree.count
+  const total = isTable ? table.length - 1 : tree.count
   const done = step >= total
   const isPlaying = playing && !done
 
@@ -118,7 +99,8 @@ export default function DynamicProgrammingViz() {
     setN(value)
   }
 
-  const current = step > 0 ? tree.nodes[step - 1] : null
+  const current = !isTable && step > 0 ? tree.nodes[step - 1] : null
+  const tf = table[Math.min(step, table.length - 1)]
   const controls = [
     { label: 'Step', onClick: onStep, variant: 'primary', disabled: done },
     { label: isPlaying ? 'Pause' : 'Play', onClick: () => setPlaying((p) => !p), disabled: done },
@@ -127,14 +109,19 @@ export default function DynamicProgrammingViz() {
   const readouts = [
     { label: 'naive calls', value: naive.count },
     { label: 'memoized calls', value: memo.count },
+    { label: 'of which cache hits', value: memoCounts.cached },
+    { label: 'table additions', value: n - 1 },
     { label: `fib(${n})`, value: fibValue(n) },
   ]
-  const status =
-    step === 0
-      ? `${mode === 'naive' ? 'Naive' : 'Memoized'} fib(${n}) makes ${total} calls. Step or play to trace them in order.`
-      : current
-        ? `Call ${step} of ${total}: fib(${current.k})${current.type === 'cached' ? ' is a cache hit, not expanded' : current.type === 'base' ? ' is a base case' : ''}.`
-        : ''
+  const MODE_NAME = { naive: 'Naive', memo: 'Memoized', table: 'Table' }
+  let status
+  if (isTable) {
+    if (step === 0) status = `Table fills fib(0) to fib(${n}) in order: ${n + 1} cells, ${n - 1} additions, no recursion. Step or play.`
+    else if (tf.current <= 1) status = `Cell ${tf.current}: fib(${tf.current}) = ${tf.current}, a base case.`
+    else status = `Cell ${tf.current}: fib(${tf.current}) = fib(${tf.current - 1}) + fib(${tf.current - 2}) = ${tf.cells[tf.current - 1]} + ${tf.cells[tf.current - 2]} = ${tf.cells[tf.current]}.`
+  } else if (step === 0) status = `${MODE_NAME[mode]} fib(${n}) makes ${total} calls. Step or play to trace them in order.`
+  else
+    status = `Call ${step} of ${total}: fib(${current.k})${current.type === 'cached' ? ' is a cache hit, not expanded' : current.type === 'base' ? ' is a base case' : ''}.`
 
   // svg never upscales past its natural size, so the lean memoized tree stays visibly
   // smaller than the sprawling naive one instead of both filling the width
@@ -148,10 +135,10 @@ export default function DynamicProgrammingViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Compute the same Fibonacci number both ways. Naive recursion rebuilds the same subproblems again and again, so equal-coloured nodes repeat all over the tree. Switch to Memoized: each subproblem is computed once and every later appearance becomes a cache hit, not a whole subtree. Compare the two call counts, the lean tree does the same job with a fraction of the work."
+      tryThis="Trace fib(6) in each mode. In Naive, equal-colored nodes repeat all over the tree. In Memoized, each value is computed once and later requests become dashed cache hits. In Table, the same values fill left to right, each from the two cells before it. Then move n from 4 to 7 and watch how each count grows."
     >
       <div className={shared.group} role="group" aria-label="Strategy">
-        {[['naive', 'Naive'], ['memo', 'Memoized']].map(([k, label]) => (
+        {[['naive', 'Naive'], ['memo', 'Memoized'], ['table', 'Table']].map(([k, label]) => (
           <button key={k} type="button" className={shared.btn} aria-pressed={k === mode} onClick={() => selectMode(k)}>
             {label}
           </button>
@@ -163,43 +150,68 @@ export default function DynamicProgrammingViz() {
         </span>
       </div>
 
+      {isTable ? (
+        <>
+        <div className={styles.treeWrap}>
+          <svg viewBox={`0 0 ${TABLE_PAD * 2 + (n + 1) * TABLE_PITCH} 72`} className={styles.svg} style={{ maxWidth: `${TABLE_PAD * 2 + (n + 1) * TABLE_PITCH}px` }} role="img" aria-label={`Table of fib(0) to fib(${n}), ${tf.cells.length} cells filled`}>
+            {Array.from({ length: n + 1 }, (_, i) => {
+              const filled = i < tf.cells.length
+              const isCur = i === tf.current
+              const isFrom = tf.from.includes(i)
+              const x = TABLE_PAD + i * TABLE_PITCH
+              return (
+                <g key={i} data-cell={i} data-state={isCur ? 'current' : isFrom ? 'from' : filled ? 'filled' : 'empty'}>
+                  <rect x={x} y={34} width={TABLE_PITCH - 6} height={30} rx={3} fill={filled ? colorForK(i) : '#ffffff'} fillOpacity={filled ? K_FILL_OPACITY : 1} stroke={isCur ? ACCENT : isFrom ? ACCENT : filled ? colorForK(i) : LINE} strokeWidth={isCur ? 2.5 : isFrom ? 1.8 : 1} strokeDasharray={isFrom ? '3 2' : undefined} />
+                  <text x={x + (TABLE_PITCH - 6) / 2} y={54} className={styles.nodeText} fill={INK} textAnchor="middle">{filled ? tf.cells[i] : ''}</text>
+                  <text x={x + (TABLE_PITCH - 6) / 2} y={24} className={styles.nodeText} fill={FADE} textAnchor="middle">{i}</text>
+                </g>
+              )
+            })}
+          </svg>
+        </div>
+        <div className={shared.legend}>
+          <span className={shared.legendItem}>k above each cell, fib(k) inside</span>
+          <span className={shared.legendItem}>dashed: the two cells the current one adds</span>
+        </div>
+        </>
+      ) : (
       <div className={styles.treeWrap}>
-        <svg viewBox={`0 0 ${tree.width} ${tree.height}`} className={styles.svg} style={{ maxWidth: `${svgMaxW}px` }} role="img" aria-label={`${mode} Fibonacci call tree for fib(${n})`}>
-          {tree.edges.map((e, i) => {
-            const made = e.to.id < step
-            return <line key={i} x1={e.from.x} y1={e.from.y + NODE_H / 2} x2={e.to.x} y2={e.to.y - NODE_H / 2} stroke={LINE} strokeWidth={1.25} opacity={made ? 1 : 0.3} />
-          })}
-          {tree.nodes.map((node) => {
-            const made = node.id < step
-            const isCurrent = node.id === step - 1
-            const cached = node.type === 'cached'
-            return (
-              <g key={node.id} className={styles.node} opacity={made ? 1 : 0.28}>
-                <rect
-                  x={node.x - NODE_W / 2}
-                  y={node.y - NODE_H / 2}
-                  width={NODE_W}
-                  height={NODE_H}
-                  rx={4}
-                  fill={cached ? MUTED_BG : colorForK(node.k)}
-                  fillOpacity={cached ? 1 : K_FILL_OPACITY}
-                  stroke={isCurrent ? ACCENT : cached ? LINE : colorForK(node.k)}
-                  strokeWidth={isCurrent ? 2.5 : 1}
-                  strokeDasharray={cached ? '3 2' : undefined}
-                />
-                <text x={node.x} y={node.y + 4} className={styles.nodeText} fill={cached ? FADE : INK} textAnchor="middle">{node.k}</text>
-              </g>
-            )
-          })}
-        </svg>
-      </div>
+          <svg viewBox={`0 0 ${tree.width} ${tree.height}`} className={styles.svg} style={{ maxWidth: `${svgMaxW}px` }} role="img" aria-label={`${mode} Fibonacci call tree for fib(${n})`}>
+            {tree.edges.map((e, i) => {
+              const made = e.to.id < step
+              return <line key={i} x1={e.from.x} y1={e.from.y + NODE_H / 2} x2={e.to.x} y2={e.to.y - NODE_H / 2} stroke={LINE} strokeWidth={1.25} opacity={made ? 1 : 0.3} />
+            })}
+            {tree.nodes.map((node) => {
+              const made = node.id < step
+              const isCurrent = node.id === step - 1
+              const cached = node.type === 'cached'
+              return (
+                <g key={node.id} className={styles.node} opacity={made ? 1 : 0.28}>
+                  <rect
+                    x={node.x - NODE_W / 2}
+                    y={node.y - NODE_H / 2}
+                    width={NODE_W}
+                    height={NODE_H}
+                    rx={4}
+                    fill={cached ? MUTED_BG : colorForK(node.k)}
+                    fillOpacity={cached ? 1 : K_FILL_OPACITY}
+                    stroke={isCurrent ? ACCENT : cached ? LINE : colorForK(node.k)}
+                    strokeWidth={isCurrent ? 2.5 : 1}
+                    strokeDasharray={cached ? '3 2' : undefined}
+                  />
+                  <text x={node.x} y={node.y + 4} className={styles.nodeText} fill={cached ? FADE : INK} textAnchor="middle">{node.k}</text>
+                </g>
+              )
+            })}
+          </svg>
+        </div>
+      )}
 
       <p className={shared.caption}>
-        Each node is one call to fib(k); the call counts and the tree are computed for real from the recursion. The same
-        subproblem in naive mode is recomputed every time it appears, while memoized mode computes each one once and
-        reuses it. In memoized mode, solid nodes are real computations and dashed nodes are cache-hit lookups; the
-        memoized-calls readout counts both, so the real computations are fewer. n is kept small so the naive tree stays
-        readable; the blow-up is real and gets far worse for larger n.
+        Each tree node is one call to fib(k), and the trees, counts, and table are computed for real. In memoized mode,
+        solid nodes are computations and dashed nodes are cache hits; the memoized-calls readout counts both, and the
+        cache-hits readout says how many of them were lookups. Table mode makes no calls at all: it fills each cell from
+        the two before it. n is kept small so the naive tree stays readable; its blow-up gets far worse for larger n.
       </p>
     </Figure>
   )
