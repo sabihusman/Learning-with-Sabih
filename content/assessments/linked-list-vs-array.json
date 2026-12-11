@@ -1,0 +1,81 @@
+{
+  "topic": "linked-list-vs-array",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ll-1",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the first figure, you choose Access by index and pick index 6. How many cache lines does each structure touch?",
+      "options": [
+        "Array 1, list 7",
+        "Array 1, list 6",
+        "Array 7, list 7",
+        "Array 1, list 1"
+      ],
+      "answer": 0,
+      "explanation": "The array computes the address of index 6 and reads one slot in its single block, while the list reads every node from the head to node 6, seven nodes on seven different lines. The walk count says 6 because it counts steps between nodes, but the head itself has to be read too.",
+      "section": "Where the data sits in memory"
+    },
+    {
+      "id": "ll-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Inserting into a linked list is often called O(1). Why is inserting into the middle of a list not O(1)?",
+      "options": [
+        "The list must first walk from the head to that position, which is O(n)",
+        "Every later node has to move one place in memory to make room",
+        "Rewiring takes one pointer write for each node after the new one",
+        "The new node must be copied into the block where the others sit"
+      ],
+      "answer": 0,
+      "explanation": "The rewire itself is two pointer writes, but it needs a pointer to the node before the gap, and the only way to get one is to walk from the head. List nodes never move in memory, and no later pointer changes; moving items over is what the array does.",
+      "section": "What each operation costs"
+    },
+    {
+      "id": "ll-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says a linked list always beats an array at inserting into the middle, because rewiring is O(1) and shifting is O(n). Which response matches the page?",
+      "options": [
+        "Both do O(n) work, and the list's walk misses the cache at each node, so the array often wins",
+        "Agreed: rewriting pointers always beats moving data, whatever the size of the structures",
+        "The array wins on Big-O alone, since shifting is O(1) when the slots are side by side",
+        "Agreed, once the list is long enough for its O(1) rewire to outweigh the array's shift"
+      ],
+      "answer": 0,
+      "explanation": "Reaching the middle costs the list an O(n) walk before its O(1) rewire, so both are O(n), and each step of the walk can stall on a cache miss while the array's shift is one fast copy through memory it already has. Shifting is still O(n); the array's edge is in the constants that cache behavior sets, not in its Big-O.",
+      "section": "Where the data sits in memory"
+    },
+    {
+      "id": "ll-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "With doubling, an append into a full array copies every item, which is O(n). Why is appending still described as O(1)?",
+      "options": [
+        "Copies get rarer as the array grows, so the average over many appends stays under a constant",
+        "The copy happens in the background, so the append that triggers it never waits for it",
+        "Doubling leaves room for exactly one more append, so a copy can never happen twice",
+        "Only the first few appends copy, and after that the array never needs to resize again"
+      ],
+      "answer": 0,
+      "explanation": "Each copy doubles the room, so the next copy waits until as many appends again have happened, and the total copying over n appends stays below 2n; that bound on the average is amortized O(1). A single unlucky append still pays O(n), and the array keeps resizing forever, just less and less often.",
+      "section": "Doubling versus growing by one"
+    },
+    {
+      "id": "ll-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A library's dynamic array grows its capacity by a factor of 1.5 when full, instead of 2. Compared with doubling, what happens?",
+      "options": [
+        "Appends stay amortized O(1), with more frequent copies and less spare room",
+        "Appends become O(n) amortized, since only doubling keeps copies rare enough",
+        "Appends copy less in total and hold less spare room, so 1.5 wins on both",
+        "Nothing changes, since the growth factor has no effect on when copies happen"
+      ],
+      "answer": 0,
+      "explanation": "Any constant factor above 1 keeps appends amortized O(1); a smaller factor resizes more often, so it copies more in total, but it leaves less unused capacity after each resize. The factor is a trade between copying and spare memory, which is why real libraries choose values from about 1.125 to 2.",
+      "section": "Doubling versus growing by one"
+    }
+  ]
+}

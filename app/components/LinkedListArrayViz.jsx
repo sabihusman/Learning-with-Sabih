@@ -3,7 +3,8 @@
 import { useMemo, useState } from 'react'
 import Figure from './Figure'
 import { usePacedInterval } from './usePacedInterval'
-import { FADE, ACCENT, BLUE, OK, LINE } from './vizPalette'
+import { FADE, ACCENT, ACCENT_SOFT, BLUE, OK, LINE } from './vizPalette'
+import { VALUES, N, INSERT_VALUE, MEMORY_LINES, arrayStates, listStates, memoryMap } from './linkedListData'
 import shared from './vizShared.module.css'
 import styles from './LinkedListArrayViz.module.css'
 
@@ -11,12 +12,6 @@ import styles from './LinkedListArrayViz.module.css'
 // ceil(7 x 580 / 10) = 406, so the drawing scrolls sideways below that width.
 const SVG_MIN_WIDTH = 406
 
-// One fixed, deterministic value set held by BOTH structures, so the array and the
-// linked list run every operation on identical data and the costs are comparable.
-const VALUES = [17, 4, 42, 8, 23, 15, 16]
-const N = VALUES.length
-const INSERT_VALUE = 99
-const MIDDLE = 3 // fixed "middle" index for insert-in-middle and delete
 const PLAY_MS = 650
 
 const OPS = [
@@ -26,89 +21,11 @@ const OPS = [
   { key: 'access', label: 'Access by index' },
 ]
 
-// ── real per-structure operation traces ───────────────────────────────────────────
-// Each builder returns one snapshot per unit of real work. The array snapshots move
-// elements between slots (what an array actually does); the list snapshots walk a
-// cursor and rewire pointers (what a linked list actually does). Counters are the real
-// counts: array = elements shifted; list = nodes walked + pointers written.
-const cellsInit = () => VALUES.map((v, i) => ({ id: `c${i}`, value: v }))
-
-function arrayStates(op, accessIndex) {
-  if (op === 'front' || op === 'middle') {
-    const pos = op === 'front' ? 0 : MIDDLE
-    let slots = [...cellsInit(), null] // grows by one
-    const out = [{ slots: [...slots], hi: null, shifts: 0, note: 'array ready' }]
-    let shifts = 0
-    for (let k = N - 1; k >= pos; k -= 1) {
-      slots[k + 1] = slots[k]
-      slots[k] = null
-      shifts += 1
-      out.push({ slots: [...slots], hi: k + 1, shifts, note: `shift element ${k} to ${k + 1}` })
-    }
-    slots[pos] = { id: 'cNew', value: INSERT_VALUE }
-    out.push({ slots: [...slots], hi: pos, shifts, note: `write ${INSERT_VALUE} into the gap at ${pos}` })
-    return out
-  }
-  if (op === 'delete') {
-    const pos = MIDDLE
-    let slots = [...cellsInit()]
-    const out = [{ slots: [...slots], hi: null, shifts: 0, note: 'array ready' }]
-    slots[pos] = null
-    out.push({ slots: [...slots], hi: pos, shifts: 0, note: `remove element at ${pos}` })
-    let shifts = 0
-    for (let k = pos + 1; k < N; k += 1) {
-      slots[k - 1] = slots[k]
-      slots[k] = null
-      shifts += 1
-      out.push({ slots: [...slots], hi: k - 1, shifts, note: `shift element ${k} to ${k - 1}` })
-    }
-    return out
-  }
-  // access
-  const slots = cellsInit()
-  return [
-    { slots: [...slots], hi: null, shifts: 0, note: 'array ready' },
-    { slots: [...slots], hi: accessIndex, shifts: 0, note: `jump straight to index ${accessIndex}` },
-  ]
-}
-
-function listStates(op, accessIndex) {
-  const ids = VALUES.map((_, i) => i)
-  const ready = { order: [...ids], newNode: null, deletedId: null, cursor: null, walked: 0, pointers: 0, note: 'list ready' }
-  if (op === 'front') {
-    return [ready, { order: ['new', ...ids], newNode: { after: null }, deletedId: null, cursor: null, walked: 0, pointers: 2, note: 'point new node at head, repoint head' }]
-  }
-  if (op === 'middle' || op === 'delete') {
-    const pos = MIDDLE
-    const predIdx = pos - 1
-    const out = [ready]
-    for (let w = 1; w <= predIdx; w += 1) {
-      out.push({ order: [...ids], newNode: null, deletedId: null, cursor: w, walked: w, pointers: 0, note: `walk to node ${w}` })
-    }
-    if (op === 'middle') {
-      const order = [...ids]
-      order.splice(pos, 0, 'new')
-      out.push({ order, newNode: { after: predIdx }, deletedId: null, cursor: predIdx, walked: predIdx, pointers: 2, note: `rewire node ${predIdx} and the new node` })
-    } else {
-      out.push({ order: ids.filter((x) => x !== pos), newNode: null, deletedId: pos, cursor: predIdx, walked: predIdx, pointers: 1, note: `point node ${predIdx} past the deleted node` })
-    }
-    return out
-  }
-  // access
-  const out = [ready]
-  if (accessIndex === 0) {
-    out.push({ order: [...ids], newNode: null, deletedId: null, cursor: 0, walked: 0, pointers: 0, note: 'node at index 0 is the head' })
-  } else {
-    for (let w = 1; w <= accessIndex; w += 1) {
-      out.push({ order: [...ids], newNode: null, deletedId: null, cursor: w, walked: w, pointers: 0, note: `walk to node ${w}` })
-    }
-  }
-  return out
-}
+const MEMORY = memoryMap()
 
 // ── geometry ───────────────────────────────────────────────────────────────────────
 const VB_W = 580
-const VB_H = 312
+const VB_H = 372
 const ARR_Y = 40
 const CELL_W = 52
 const CELL_H = 40
@@ -125,6 +42,9 @@ const listX = (i) => LIST_MARGIN + i * NODE_PITCH
 const HEAD_X = LIST_MARGIN - 40
 const NEW_Y = ROW_Y - 60
 const DEL_Y = ROW_Y + 54
+const MEM_Y = 316
+const MEM_X = ARR_MARGIN
+const MEM_W = (VB_W - ARR_MARGIN * 2) / MEMORY_LINES
 
 export default function LinkedListArrayViz() {
   const [op, setOp] = useState('front')
@@ -175,6 +95,8 @@ export default function LinkedListArrayViz() {
     { label: 'array shifts', value: a.shifts },
     { label: 'list walked', value: l.walked },
     { label: 'list pointers', value: l.pointers },
+    { label: 'cache lines, array', value: a.lines.length },
+    { label: 'cache lines, list', value: l.lines.length },
   ]
 
   const status = `Array: ${a.note}  ·  List: ${l.note}`
@@ -198,7 +120,7 @@ export default function LinkedListArrayViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Run the same operation on both structures and read the costs. Insert at front: the array shifts every element while the list just repoints the head. Access by index: the array jumps straight to the cell while the list walks node by node. Neither structure wins everywhere, that is the whole point: pick the one whose cheap operations match what you do most."
+      tryThis="Run insert at front, then access index 6, and read both kinds of cost. The shift and walk counts are the Big-O story. The cache-line counts are what the hardware pays: watch which boxes in the memory strip light up for each structure."
     >
       <div className={shared.group} role="group" aria-label="Operation">
         {OPS.map((o) => (
@@ -282,13 +204,32 @@ export default function LinkedListArrayViz() {
             <text x={newNodeX + NODE_W / 2} y={NEW_Y + NODE_H / 2 + 5} className={styles.cellText} fill="#ffffff" textAnchor="middle">{INSERT_VALUE}</text>
           </g>
         )}
+
+        {/* memory strip: one box per 64-byte cache line; touched lines light up */}
+        <text x={MEM_X} y={MEM_Y - 10} className={styles.section}>MEMORY, ONE BOX PER 64-BYTE CACHE LINE</text>
+        {MEMORY.map((cell, i) => {
+          const byArray = a.lines.includes(i)
+          const byList = l.lines.includes(i)
+          const touched = byArray || byList
+          const showNew = cell && cell.kind === 'new' && !l.newNode && !byList
+          const label = !cell || showNew ? '' : cell.kind === 'array' ? 'arr' : cell.value
+          const fill = touched ? ACCENT_SOFT : !cell || showNew ? '#ffffff' : cell.kind === 'array' ? '#e6eef8' : '#e3f1ec'
+          return (
+            <g key={`m${i}`} data-line={i} data-touched={touched ? 'yes' : 'no'}>
+              <rect x={MEM_X + i * MEM_W + 1} y={MEM_Y} width={MEM_W - 2} height={26} rx={2} fill={fill} stroke={touched ? ACCENT : LINE} strokeWidth={touched ? 1.6 : 1} />
+              <text x={MEM_X + i * MEM_W + MEM_W / 2} y={MEM_Y + 17} className={styles.memText} textAnchor="middle">{label}</text>
+            </g>
+          )
+        })}
+        <text x={MEM_X} y={MEM_Y + 42} className={styles.marker}>arr = one block holding all 8 array slots; numbered boxes = list nodes</text>
       </svg>
       </div>
 
       <p className={shared.caption}>
-        Each cost is a real count of what happened on the structure above: array shifts are elements actually moved, and
-        the list numbers are nodes actually walked and pointers actually rewritten. The structures are kept small for
-        clarity; real ones hold far more, where these gaps become decisive.
+        Each cost is a real count of what happened on the structures above: array shifts are elements moved, and the
+        list counts are nodes walked and pointers rewritten. The memory strip is a model: 8-byte values, 16-byte list
+        nodes, 64-byte cache lines, the array in one block, and list nodes placed on scattered lines as if allocated at
+        different times; allocator bookkeeping is left out. The structures are kept small so every step is visible.
       </p>
     </Figure>
   )
