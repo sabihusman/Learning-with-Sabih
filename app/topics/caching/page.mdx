@@ -1,4 +1,6 @@
 import CachingViz from '@/app/components/CachingViz'
+import CacheWritesViz from '@/app/components/CacheWritesViz'
+import CacheHerdViz from '@/app/components/CacheHerdViz'
 
 export const metadata = {
   title: 'Caching - Learn with Sabih',
@@ -6,18 +8,74 @@ export const metadata = {
 
 # Caching
 
-Some data is expensive to get. A database query, a disk read, a call to another service: each costs time, and the cost repeats every time you ask. A cache is a small, fast memory that sits in front of the slow thing and remembers recent answers. When the same question comes back, the cache answers instantly and the slow thing is never bothered.
+Some data is expensive to get. A database query, a disk read, a call to another service: each costs time, and the cost repeats every time you ask. A cache is a small, fast store that sits in front of the slow one and keeps recent answers, so a repeated question can be answered without the slow trip.
 
-The catch is the word small. A cache that held everything would just be the slow thing's twin. Real caches hold a fraction of the data, which forces a decision every time something new arrives and the cache is full: something already inside has to go. The rule for choosing the victim is called an eviction policy, and the figure runs the most common one, least recently used. LRU's bet is simple: the key you touched longest ago is the one you're least likely to need next.
+## A small memory in front of a slow one
 
-Watch the readouts as the stream plays. A hit means the key was already in the cache, one green flash and no trip below. A miss means the origin gets a visit, and the origin fetches counter is deliberately just the misses counter wearing a different label. That redundancy is the whole economics of caching: every miss is a trip to the slow thing, so hit rate is not a vanity metric, it is a direct measure of how much slow work you avoided. This stream ends at 50%: half the requests never touched the origin.
+The slow store is called the origin. A request for a key the cache holds is a hit, answered from the cache. A request for a key it does not hold is a miss: the answer is fetched from the origin, and a copy is kept.
 
-Then watch what happens when E arrives. The cache is full, and LRU evicts C, its coldest key. Two steps later, C is requested again and has to be re-fetched. A policy that could see the future would have evicted E itself, a one-off that never returns. But the cache cannot see the future; it can only see the past, and recency is its guess about what comes next. Every eviction policy is a guess of this kind, and every policy can be made to guess wrong by the right sequence of requests.
+A cache is useful because it is small and fast, and small means it fills up. When a new key arrives and the cache is full, a key already inside has to leave. The rule for choosing which one is the eviction policy.
 
-Two honesty notes. The request stream here is hand-built to be instructive: a hot key, some warm ones, two one-offs, arranged so each kind of event appears and the eviction backfires visibly. Real traffic is messier, and hit rates depend on how much repetition your workload actually has. And LRU is one policy among several; least frequently used, first-in-first-out, and randomized policies all make different bets, each with workloads that favor it and workloads that punish it.
+## Three ways to choose a victim
 
-The cache in this figure is real: an actual LRU implementation processes each request, and the readouts are computed from its state, not scripted.
+Least recently used, LRU, evicts the key that has gone longest without a request. Its bet is that what was used recently will be used again soon.
 
-## Simulating a real LRU cache
+Least frequently used, LFU, evicts the key with the fewest requests so far. Its bet is that what has been popular will stay popular.
+
+The optimal policy evicts the key whose next request is furthest in the future. No policy can have fewer misses, but it needs to know the requests that have not arrived yet, so no real cache can run it. It is a benchmark: the gap between a real policy and the optimal one is the price of not knowing the future.
+
+LRU is the standard textbook policy. Production caches rarely keep an exact recency order, because updating it on every request is costly; they use cheaper approximations, such as sampling a few keys and evicting the oldest of the sample.
+
+Before you step the first stream: when E arrives, the cache is full and holds A, C, and D. Which key would you evict, and what would you need to know to be sure?
 
 <CachingViz />
+
+## What the two streams show
+
+On the first stream, LRU gets 6 hits in 12 requests, 50%. When E arrives it evicts C, the key used longest ago, and C is requested again two steps later and has to be fetched a second time. The optimal policy evicts D, which is never requested again, and gets 7 hits, 58%. Its 5 misses are the least possible here: the stream has five different keys, and each has to be fetched once. LFU also gets 7, because D has been used only once.
+
+The second stream reverses the result. A is requested four times at the start and never again, and then B, C, and D take turns. LFU keeps A for the rest of the stream, because nothing else ever reaches A's count of four, so B, C, and D fight over the other two slots and every one of their requests misses: 3 hits, 25%. LRU drops A as soon as it goes quiet and gets 8 hits, 67%, the same as the optimal policy.
+
+Neither bet is right in general. Each policy is a guess about the future based on the past, and for each one there is a stream that makes the guess wrong.
+
+## What hit rate measures
+
+In this figure every miss is exactly one trip to the origin, so the hit rate says directly how much slow work the cache saved. Real systems loosen that link in both directions: they fetch some keys before anyone asks, they let several waiting requests share one fetch, and a cache lookup has a cost of its own.
+
+Hit rate also says nothing about whether the answers were right. A cache holds a copy, and the origin can change after the copy was made. A hit on an old copy is fast and wrong.
+
+## Four ways to handle a write
+
+A copy that no longer matches the origin is stale. The simplest limit on staleness is a time to live, a TTL: each copy expires a fixed time after it was fetched, and the next read fetches a fresh one. With a TTL alone, a write to the origin is invisible to the cache until the copy expires.
+
+The other strategies act at the moment of the write. Invalidation deletes the cached copy when the origin is written, so the next read misses and fetches the new value. Write-through writes the cache and the origin together, and the write does not finish until both are done. Write-back, also called write-behind, writes only the cache and sends the change to the origin a little later, which makes the write fast.
+
+Before you run them: with a TTL alone, the write lands at tick 2 and the cached copy expires at tick 6. How many reads will be answered with the old version?
+
+<CacheWritesViz />
+
+## What each strategy costs
+
+With a TTL alone, the reads at ticks 3, 4, and 5 get version 1 after the origin already holds version 2: three stale reads, ended only by the expiry. A shorter TTL narrows that window and sends more reads to the origin.
+
+Invalidation and write-through serve no stale reads here. Invalidation pays with a miss after every write, and it depends on every piece of code that writes the origin remembering to delete the copy. Write-through pays with a slower write. Real systems also have to handle a read and a write that overlap, which can put an old value back into the cache just after it was deleted; this figure runs one request at a time and does not show that.
+
+Write-back gives the fastest write, and its readers see version 2 at once, but for three ticks the only copy of the new value is in the cache. With the crash turned on, the cache fails at tick 4, before the flush: the write is lost, and later reads return version 1 as if the write never happened. That is the risk write-back takes for its speed.
+
+## When a hot key expires
+
+Expiry has one more cost, and it shows up under load. While a copy is fresh, every reader is answered from the cache. When it expires, the next reader misses and starts a fetch from the origin, and a fetch takes time. Every reader who arrives before that fetch returns also finds the cache empty. If each of them starts a fetch of its own, the origin gets a burst of identical requests for one key. This is called a thundering herd, or a cache stampede.
+
+Before you play it: 4 readers arrive on every tick, and a fetch takes 2 ticks. How many origin fetches will one expired key cause?
+
+<CacheHerdViz />
+
+## One fetch is enough
+
+Without protection, all 4 readers at tick 2 and all 4 at tick 3 go to the origin: 8 fetches for one key, where 1 would do. Coalescing the misses, often called single flight, lets the first reader fetch and makes the others wait for that result: 1 fetch, 7 readers waiting, and the same answers.
+
+The figure's numbers are small. On a service handling thousands of requests a second, the same window can send thousands of identical requests to an origin that was only coping because the cache was absorbing them. Other defenses work alongside coalescing: refreshing a hot key shortly before it expires, and adding a little randomness to expiry times so that many keys do not expire in the same instant.
+
+## Summary
+
+A cache keeps copies of expensive answers in a small, fast store, and when it is full an eviction policy chooses what to drop. LRU bets on recency and LFU on frequency; the optimal policy needs the future and serves as a benchmark, and each real policy has streams that defeat it. A copy can go stale when the origin changes: a TTL bounds how long, invalidation and write-through act on each write, and write-back trades safety for a fast write. When a hot key expires under load, coalescing misses keeps one expiry from becoming a burst of origin fetches.
