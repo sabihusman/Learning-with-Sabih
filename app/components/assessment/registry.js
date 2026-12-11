@@ -54,6 +54,7 @@ export const ASSESSMENTS = {
   attention: () => import('../../../content/assessments/attention.json'),
   rlhf: () => import('../../../content/assessments/rlhf.json'),
   quantization: () => import('../../../content/assessments/quantization.json'),
+  rag: () => import('../../../content/assessments/rag.json'),
 }
 
 export const hasAssessment = (slug) => Object.prototype.hasOwnProperty.call(ASSESSMENTS, slug)

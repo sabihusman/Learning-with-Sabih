@@ -1,0 +1,81 @@
+{
+  "topic": "rag",
+  "version": 1,
+  "questions": [
+    {
+      "id": "rag-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "In the Augment step, what does the language model actually receive?",
+      "options": [
+        "One prompt holding instructions, the retrieved chunks, and the question",
+        "A connection to the knowledge base, which it searches while it writes",
+        "A short round of extra training on the chunks that were retrieved",
+        "The question alone; the chunks are used afterwards to check its answer"
+      ],
+      "answer": 0,
+      "explanation": "The model is unchanged and searches nothing. Retrieval happens before it is called, and everything it learns about the documents arrives as text inside a single prompt, which is why the assembled prompt is the whole story of what the model knows.",
+      "section": "Retrieve, augment, generate"
+    },
+    {
+      "id": "rag-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, the voice-control question with 2 chunks retrieved makes a prompt of 76 tokens. You raise the number of chunks to 4. What happens?",
+      "options": [
+        "The prompt grows to 113 tokens, and the two added chunks are not about the question",
+        "The prompt stays at 76 tokens, since only the best chunk is ever placed in it",
+        "The prompt grows to 152 tokens, since twice the chunks means twice the prompt",
+        "The prompt shrinks, since more context lets the instructions be left out"
+      ],
+      "answer": 0,
+      "explanation": "Each retrieved chunk is added to the context, so the prompt grows by the size of those chunks, here to 113, while the instructions and question stay the same. The third and fourth chunks are about the battery and support hours, so they cost tokens and add nothing the question needs.",
+      "section": "What the assembled prompt shows"
+    },
+    {
+      "id": "rag-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A colleague says a model using RAG cannot hallucinate, because its answers come from retrieved documents. Which correction matches the page?",
+      "options": [
+        "Retrieval can return a chunk that lacks the answer, and the model can still ignore its context",
+        "That is right, provided the knowledge base holds at least one chunk on the topic",
+        "That is right: a chunk retrieved with a high score is certain to contain the answer",
+        "That was true only of early systems; current models follow their context exactly"
+      ],
+      "answer": 0,
+      "explanation": "RAG helps only when the right text reaches the prompt and the model uses it. Retrieval returns the closest chunks whether or not any of them answers the question, and a model can answer from memory or misread a chunk, so RAG lowers the risk of a made-up answer without removing it.",
+      "section": "When retrieval misses"
+    },
+    {
+      "id": "rag-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "For the Alexa question, the chunk about voice control scores 0.62 and is retrieved, though it never mentions Alexa. What does that show about the score?",
+      "options": [
+        "It measures closeness of meaning, a stand-in for relevance, not whether the answer is there",
+        "It is in error: a chunk that does not contain the answer should always score 0",
+        "A score above 0.5 means the answer is present, so the chunk must imply Alexa support",
+        "It counts shared words, so any long chunk scores well against any question"
+      ],
+      "answer": 0,
+      "explanation": "Embedding search ranks chunks by how close their vectors are to the question's, and a chunk about voice control is close to a question about a voice assistant. Closeness usually tracks relevance, which is why retrieval works, but a nearby topic is not the same as an answer.",
+      "section": "How retrieval finds chunks"
+    },
+    {
+      "id": "rag-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A support assistant uses embedding search. When users ask about error code E-4172, it retrieves chunks about errors in general and misses the one chunk that documents that code. Which change addresses this most directly?",
+      "options": [
+        "Add keyword search beside the embeddings, since keywords match an exact string directly",
+        "Retrieve fewer chunks, so that only the single closest one reaches the prompt",
+        "Make every chunk much larger, so that each chunk mentions more error codes",
+        "Train the language model further on the documentation for the error codes"
+      ],
+      "answer": 0,
+      "explanation": "Embeddings match meaning and are weak on exact strings such as a code, so every error chunk looks alike to them; keyword search finds the chunk containing E-4172 directly, and hybrid search merges the two. Fewer or larger chunks do not help retrieval find that string, and retraining the model is what RAG exists to avoid.",
+      "section": "Chunking, reranking, and hybrid search"
+    }
+  ]
+}

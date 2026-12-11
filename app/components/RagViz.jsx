@@ -6,7 +6,7 @@ import Figure from './Figure'
 import { useAnimationSpeedRef } from './animationSpeed'
 import { prefersReducedMotion } from './motion'
 import { ACCENT, ACCENT_SOFT, ERR_BG, FADE, LINE, MONO } from './vizPalette'
-import { COMPANY, KB, KB_BY_ID, QUERIES, TOP_K, ranked, retrievedIds } from './ragData'
+import { COMPANY, KB, QUERIES, TOP_K, K_CHOICES, ranked, retrievedIds, assemblePrompt } from './ragData'
 import styles from './RagViz.module.css'
 import shared from './vizShared.module.css'
 
@@ -43,8 +43,12 @@ export default function RagViz() {
   const [queryId, setQueryId] = useState(QUERIES[0].id)
   const [stage, setStage] = useState(0) // 0 none, 1 retrieve, 2 augment, 3 generate
 
+  const [k, setK] = useState(TOP_K) // how many chunks Retrieve passes on
+
   const query = QUERIES.find((q) => q.id === queryId)
-  const retrieved = retrievedIds(query)
+  const retrieved = retrievedIds(query, k)
+  const prompt = assemblePrompt(query, k)
+  const answerable = query.answerable !== false
   const rankedChunks = ranked(query)
   const contextRef = useRef(null)
 
@@ -60,7 +64,7 @@ export default function RagViz() {
     if (stage >= 2 && contextRef.current && !prefersReducedMotion()) {
       animate(contextRef.current, { opacity: [0.2, 1], translateY: [-8, 0], duration: 420 / speedRef.current, ease: 'outQuad' })
     }
-  }, [stage, queryId, speedRef])
+  }, [stage, queryId, k, speedRef])
 
   const pickQuery = (id) => {
     setQueryId(id)
@@ -76,15 +80,18 @@ export default function RagViz() {
     stage === 0
       ? 'Pick a question, then step through retrieve, augment, generate'
       : stage === 1
-        ? `Retrieved the ${TOP_K} most similar chunks`
+        ? `Retrieved the ${k === 1 ? 'most similar chunk' : `${k} most similar chunks`}; the top score is ${rankedChunks[0].score.toFixed(2)}`
         : stage === 2
-          ? 'Inserted the retrieved chunks into the prompt as context'
-          : 'Generated an answer grounded in the retrieved chunks'
+          ? `Assembled the prompt: ${prompt.tokens.total} tokens, ${prompt.tokens.context} of them retrieved context`
+          : answerable
+            ? 'Generated an answer grounded in the retrieved chunks'
+            : 'The retrieved chunks do not contain the answer, and the model was told to say so'
 
   const readouts = [
     { label: 'knowledge base', value: `${KB.length} chunks` },
-    { label: 'retrieved', value: stage >= 1 ? `top ${TOP_K}` : '—' },
-    { label: 'grounded', value: stage >= 3 ? 'yes' : '—' },
+    { label: 'retrieved', value: stage >= 1 ? `top ${k}` : '—' },
+    { label: 'prompt tokens', value: stage >= 2 ? prompt.tokens.total : '—' },
+    { label: 'grounded', value: stage < 3 ? '—' : answerable ? 'yes' : 'no answer in context' },
   ]
 
   return (
@@ -95,13 +102,22 @@ export default function RagViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Pick a question about a fictional company, then step through the pipeline. Retrieve embeds the question and scores every chunk by similarity, lighting up the most relevant ones. Augment drops those chunks into the prompt as context. Generate answers from that context. Compare the two answers at the end: the bare model answers from memory and can be confidently wrong, while the RAG answer is grounded in the retrieved text. Try the voice-control question, whose answer is a made-up product detail no model could have memorized. The scores and answers here are hand-authored to show the behavior; the retrieve, augment, generate pipeline is the real architecture."
+      tryThis="Step the first question through all three stages and read the assembled prompt: that text is everything the model receives. Change how many chunks are retrieved and watch the token count. Then try the Alexa question, and compare the top score with what the retrieved chunk actually says."
     >
       <div className={shared.group}>
         {QUERIES.map((q) => (
           <button key={q.id} type="button" onClick={() => pickQuery(q.id)} className={shared.btn} aria-pressed={q.id === queryId}>
             {q.text}
             {q.headline && <span className={styles.payoff}>not in training</span>}
+          </button>
+        ))}
+      </div>
+
+      <div className={shared.group} role="group" aria-label="Chunks to retrieve">
+        <span className={shared.groupLabel}>chunks to retrieve</span>
+        {K_CHOICES.map((n) => (
+          <button key={n} type="button" className={shared.btn} aria-pressed={n === k} onClick={() => setK(n)}>
+            {n}
           </button>
         ))}
       </div>
@@ -135,22 +151,31 @@ export default function RagViz() {
         </ul>
       </section>
 
-      {/* STAGE 2: AUGMENT — assembled prompt */}
+      {/* STAGE 2: AUGMENT: the assembled prompt, exactly as the model receives it */}
       {stage >= 2 && (
-        <section className={`${styles.panel} ${styles.promptPanel}`}>
+        <section className={`${styles.panel} ${styles.promptPanel}`} data-panel="prompt">
           <header className={styles.panelHead}>
             <span className={styles.panelTitle}>Prompt sent to the model</span>
-            <span className={styles.panelSub}>retrieved chunks + the question</span>
+            <span className={styles.panelSub}>
+              {prompt.tokens.total} tokens: instructions {prompt.tokens.instructions}, context {prompt.tokens.context}, question {prompt.tokens.question}
+            </span>
           </header>
           <div className={styles.prompt}>
-            <div ref={contextRef}>
-              <div className={styles.promptLabel}>context</div>
-              {retrieved.map((id) => (
-                <div key={id} className={styles.contextLine}>{KB_BY_ID[id].text}</div>
+            <div data-part="instructions">
+              <div className={styles.promptLabel}>instructions, {prompt.tokens.instructions} tokens</div>
+              <div className={styles.instructionLine}>{prompt.instructions}</div>
+            </div>
+            <div ref={contextRef} data-part="context">
+              <div className={styles.promptLabel}>context, {prompt.tokens.context} tokens</div>
+              <div className={styles.contextHead}>Context:</div>
+              {prompt.chunks.map((c) => (
+                <div key={c.id} className={styles.contextLine}>{c.line}</div>
               ))}
             </div>
-            <div className={styles.promptLabel}>question</div>
-            <div className={styles.questionLine}>{query.text}</div>
+            <div data-part="question">
+              <div className={styles.promptLabel}>question, {prompt.tokens.question} tokens</div>
+              <div className={styles.questionLine}>{prompt.questionText}</div>
+            </div>
           </div>
         </section>
       )}
@@ -167,18 +192,19 @@ export default function RagViz() {
           </div>
           <div className={`${styles.answerCard} ${styles.grounded}`}>
             <div className={styles.answerHead}>
-              With RAG <span className={styles.answerSub}>grounded in retrieved context</span>
+              With RAG <span className={styles.answerSub}>{answerable ? 'grounded in retrieved context' : 'retrieved context does not answer it'}</span>
             </div>
             <p className={styles.answerText}>{query.rag}</p>
-            <span className={styles.groundedBadge}>grounded</span>
+            <span className={styles.groundedBadge}>{answerable ? 'grounded' : 'says the context has no answer'}</span>
           </div>
         </section>
       )}
 
       <p className={shared.caption}>
-        Illustrative only: the similarity scores and both answers are hand-authored, not from a real embedding model or
-        language model. The pipeline, retrieve then augment then generate, is the real architecture. Retrieval reuses
-        the embeddings idea: the question and each chunk become vectors, and closeness means relevance.
+        The similarity scores and both answers are hand-authored, not from a real embedding model or language model.
+        The assembled prompt is real: it is built from the instructions, the retrieved chunks, and the question, and
+        the token counts are computed from that text, counting each word, number, and punctuation mark as one token.
+        Real tokenizers split differently and usually count somewhat more.
       </p>
     </Figure>
   )
