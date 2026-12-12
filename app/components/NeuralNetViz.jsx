@@ -203,7 +203,7 @@ export default function NeuralNetViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Press Play and watch the loss fall as the network trains. The connection lines thicken and change color (black for positive weights, red for negative) as the weights update, and the shaded decision boundary bends from a straight guess into a ring that wraps the inner class. Reset restores the same seeded starting weights and starts over. Step advances training a little at a time."
+      tryThis="Press Play and watch three things: the loss, the connection lines, and the shaded region behind the points. Then press Reset and use Step to go a little at a time. At about which epoch does the shaded region first close into a ring?"
     >
       <div className={styles.layout}>
         {/* network diagram */}
@@ -300,6 +300,12 @@ export default function NeuralNetViz() {
           negative weight
         </span>
       </div>
+
+      <p className={shared.caption}>
+        A real network trained in your browser: two inputs, six hidden neurons, one output, 160 points, and
+        cross-entropy loss, with every point used in every step. The starting weights come from a fixed seed, so
+        every run is the same. Line thickness shows the size of a weight.
+      </p>
     </Figure>
   )
 }

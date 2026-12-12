@@ -1,4 +1,5 @@
 import NeuralNetViz from '@/app/components/NeuralNetViz'
+import GradientStepViz from '@/app/components/GradientStepViz'
 
 export const metadata = {
   title: 'Neural networks - Learn with Sabih',
@@ -6,16 +7,61 @@ export const metadata = {
 
 # Neural networks
 
-A single artificial neuron does one small calculation. It takes a set of inputs, multiplies each by a weight, adds them into a weighted sum, then passes that sum through an activation function, which decides how strongly the neuron "fires." On its own this is simple: a way to combine several signals into one output.
+A neural network is a large number of small, identical calculations wired together, with numbers inside it that are adjusted until its outputs are useful. This page covers the calculation, the wiring, and the adjusting.
 
-The power comes from wiring many neurons together in layers. The first layer reads the raw inputs, like pixel values or numeric features. Its outputs feed the next layer, which combines them into more useful signals. With enough layers, later neurons represent higher-level patterns built from earlier ones.
+## One neuron
 
-At the start, the network's weights are random, so its first predictions are close to chance. Training is how it improves. You show one example, the signal flows forward through the layers to a prediction, and you compare that prediction to the correct answer. The difference is the loss, a single number saying how wrong the network was.
+A single artificial neuron takes a set of inputs and multiplies each by a weight. It adds the products together, and adds one more number of its own, called the bias. Then it passes the total through an activation function, which turns it into the neuron's output.
 
-Backpropagation then works backward from the loss to compute how much each weight contributed to the error. Those contributions are gradients: they say which direction would make the loss larger or smaller. Gradient descent uses them to nudge each weight a little toward less error. This is the same gradient-descent idea from the separate topic, now applied across thousands or millions of weights at once.
+The weights say how much each input counts. The bias shifts the total up or down whatever the inputs are, in the way the intercept shifts a line. Without it, a neuron whose inputs are all zero would give the same output whatever its weights were.
 
-Repeat this over many examples and the loss falls, with the weights settling into values that capture the pattern in the data. In the figure below, you can watch a small network train in real time: the loss drops, connection strengths shift, and the boundary between two groups sharpens.
+## Layers
 
-## Watching a network train
+Neurons are arranged in layers. The first layer reads the raw inputs, such as pixel values or measurements. Its outputs are the inputs of the next layer, and so on to the output.
+
+In trained networks, later layers often respond to larger patterns built from what earlier layers detect. That is a tendency seen in practice, not a guarantee, and the patterns a neuron responds to are often not ones a person could name.
+
+## Training
+
+The weights and biases start as small random numbers, so the first predictions are poor. With two equally common classes they are usually close to a coin flip. Training improves them by repeating four steps.
+
+1. **Forward pass.** An example goes in and the signal flows through the layers to a prediction.
+2. **Loss.** The prediction is compared with the correct answer. The result is one number, the loss, that says how wrong the network was. For a yes-or-no prediction the usual choice is cross-entropy loss: if the right answer is yes and the network gave it probability p, the loss is -ln(p). It is 0 when the network is certain and right, and grows without limit as the network becomes confident and wrong.
+3. **Backward pass.** Backpropagation works backward from the loss and computes, for every weight and bias, its gradient: how much the loss would change if that number were raised a little.
+4. **Update.** Each weight and bias is moved a small step against its gradient. This is gradient descent, from the topic of that name, applied to every number in the network at once.
+
+Before you press Play: the two classes form a ring, one inside the other. What shape will the shaded region have to take for the network to separate them?
 
 <NeuralNetViz />
+
+## When training does not go well
+
+The run above ends well. That is not guaranteed. The loss can stop falling while the network is still wrong. With too large a step it can rise or swing. A network can also drive the loss down by memorizing its training examples, or by latching onto an accidental feature of them, and then do badly on new data. The Overfitting and Generalization topic covers that case.
+
+## One update, by hand
+
+The update rule for a single weight is short:
+
+```
+new value = value - learning rate × gradient
+```
+
+The gradient says which way is uphill for the loss. Subtracting it moves the weight downhill. The learning rate sets how far.
+
+The figure below is a network small enough to check: two inputs, two hidden neurons, one output, nine adjustable numbers. It has made a prediction of 0.524 for an example whose correct answer is 1.
+
+Before you click anything: should the bias of the output go up or down to make the prediction better?
+
+<GradientStepViz />
+
+## Reading the update
+
+Take the weight from h2 to the output, which starts at -0.500. Its gradient is the error at the output, -0.476, times the value of h2, 0.462, which is -0.220. The gradient is negative, so raising the weight lowers the loss. With a learning rate of 0.5 the update is -0.500 - 0.5 × (-0.220) = -0.390. That one change takes the loss from 0.646 to 0.622.
+
+Every gradient starts with the same factor, the error at the output. A weight further back picks up more factors on the way: the weight that carries its neuron's value forward, and the slope of that neuron's activation. This is what backpropagation does. It computes the error once at the output and passes it backward, so the gradients for all the weights together cost about as much as one more forward pass.
+
+Updating all nine numbers at once takes the loss from 0.646 to 0.426 in a single step. A real network does the same with millions of weights, and averages the gradient over many examples before each step.
+
+## Summary
+
+A neuron multiplies its inputs by weights, adds a bias, and applies an activation function. A network is layers of neurons. Training repeats four steps: a forward pass to a prediction, a loss that measures the error, a backward pass that finds each weight's gradient, and an update that moves each weight against its gradient by an amount set by the learning rate. Training usually lowers the loss, but it can stall, swing, or fit the training examples without learning the pattern.
