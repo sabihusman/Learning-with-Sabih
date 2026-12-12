@@ -9,13 +9,13 @@
 // the reader slides how many rows match. Cost model (teaching units, one unit ~ one
 // row read):
 //   seq scan  : reads every row once, so its cost is flat at N regardless of matches.
-//   index scan: descends the B-tree once (about log2 N), then fetches each matching row
+//   index scan: pays a fixed cost to go down the tree once, then fetches each matching row
 //               by a random access that costs more than a sequential read. So its cost
 //               rises with the match count. Few matches -> index wins; many -> scan wins.
 export const P1_N = 20
 export const P1_SCORES = Array.from({ length: P1_N }, (_, i) => (i + 1) * 5) // 5,10,...,100 (sorted)
 export const P1_RANDOM = 3.2 // per-matched-row random-access cost (> 1 sequential read)
-export const P1_DESCENT = Math.ceil(Math.log2(P1_N)) // B-tree descent cost ~ log2 N = 5
+export const P1_DESCENT = 5 // fixed cost of the trip down the tree, in the same units
 
 export function p1Costs(m) {
   const index = P1_DESCENT + m * P1_RANDOM

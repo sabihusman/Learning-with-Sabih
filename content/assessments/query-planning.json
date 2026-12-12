@@ -1,0 +1,81 @@
+{
+  "topic": "query-planning",
+  "version": 1,
+  "questions": [
+    {
+      "id": "qp-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "How does a query planner choose which plan to run?",
+      "options": [
+        "It estimates a cost for each candidate plan from table statistics and picks the lowest estimate",
+        "It runs every candidate plan once and keeps whichever finished first",
+        "It follows the order in which the tables and conditions are written in the query",
+        "It always uses an index when one exists, and scans only when none does"
+      ],
+      "answer": 0,
+      "explanation": "The planner cannot run the alternatives to compare them. It estimates how many rows each step will handle, using statistics the database keeps about its tables, turns that into a cost, and runs the plan with the lowest estimate. Because it is an estimate, it can be wrong.",
+      "section": "What the planner decides"
+    },
+    {
+      "id": "qp-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the first figure the table has 20 rows and the planner is using the index for 3 matching rows. You drag the slider to 10 matching rows. What happens?",
+      "options": [
+        "The planner switches to a full scan, because the index plan's cost rose with every match while the scan's stayed flat",
+        "The planner keeps the index, because an index is always cheaper than reading the whole table",
+        "Both plans now cost the same, so the planner picks one at random",
+        "The planner switches to a full scan, because an index cannot return more than a few rows"
+      ],
+      "answer": 0,
+      "explanation": "A full scan reads the 20 rows once whatever the filter matches. The index plan pays a fixed cost to reach the first match and then a separate fetch for each matching row. In this model the index is cheaper up to 4 matches and the scan from 5 on.",
+      "section": "Index or scan"
+    },
+    {
+      "id": "qp-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Two large tables are to be joined. Neither is sorted on the join column and neither has an index on it. Which join method suits this case?",
+      "options": [
+        "A hash join: build a hash table from the smaller input, then look up each row of the larger",
+        "A nested loop: compare every row of one input with every row of the other",
+        "A merge join, with no sorting needed, since the method does not depend on order",
+        "None of them: a join cannot be carried out without an index on the join column"
+      ],
+      "answer": 0,
+      "explanation": "A hash join reads each input once and needs neither order nor an index. A plain nested loop would compare every pairing, 100,000,000 comparisons for 100,000 rows against 1,000. A merge join needs both inputs sorted on the join column first.",
+      "section": "Three ways to join"
+    },
+    {
+      "id": "qp-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate runs EXPLAIN on a slow query and says: this shows me how long each step took. Which correction matches the page?",
+      "options": [
+        "EXPLAIN does not run the query; it shows the chosen plan with estimates. EXPLAIN ANALYZE runs it and adds actual rows and time",
+        "That is right: EXPLAIN runs the query and times each step, and EXPLAIN ANALYZE only adds a summary",
+        "EXPLAIN shows actual times, but only for the last time the query was run",
+        "Neither command shows time; both list only the tables that the query reads"
+      ],
+      "answer": 0,
+      "explanation": "EXPLAIN prints the plan as a tree of steps, each with an estimated cost and an estimated row count, without running anything. EXPLAIN ANALYZE executes the query and reports, beside each estimate, the rows the step really produced and how long it took.",
+      "section": "The plan, and what actually happened"
+    },
+    {
+      "id": "qp-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "EXPLAIN ANALYZE on a slow report shows a nested loop whose index scan was estimated at 1,000 rows and actually produced 1,200,000. What is the most likely cause, and the first thing to try?",
+      "options": [
+        "The planner's row estimate was far too low, probably from out-of-date statistics; refresh them so it can choose a different join",
+        "The index is too small; rebuild it with more entries per node so each lookup returns more rows",
+        "The query returns too many columns; select fewer so that the nested loop runs faster",
+        "Nested loops are always slow; rewrite the query so that it contains no join"
+      ],
+      "answer": 0,
+      "explanation": "A nested loop with an index lookup is a good plan for a handful of rows and a poor one for a million, and the planner chose it believing there would be few. Estimated and actual rows differing by a factor of 1,200 points at the estimate. With refreshed statistics the planner in the figure switches to a hash join, 2,360 ms against 5,080.",
+      "section": "When the estimate is wrong"
+    }
+  ]
+}
