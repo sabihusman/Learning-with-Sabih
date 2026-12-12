@@ -1,0 +1,81 @@
+{
+  "topic": "indexes",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ix-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "In a B+-tree index, where are the entries that point to table rows?",
+      "options": [
+        "In the leaves, in sorted order, with each leaf linked to the next",
+        "In the root, so that every lookup finds them in one step",
+        "Spread evenly across every node of the tree, inner nodes and leaves alike",
+        "In the table itself, beside the row each entry belongs to"
+      ],
+      "answer": 0,
+      "explanation": "The leaves hold every entry: a column value and a pointer to its row, kept in order and linked leaf to leaf. The root and the other inner nodes hold only keys and pointers that steer a lookup toward the right leaf.",
+      "section": "What an index is"
+    },
+    {
+      "id": "ix-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the first figure, with the index on, you run score between 30 and 50. The walk reaches the end of a leaf while still in range. What does the lookup do next?",
+      "options": [
+        "It follows that leaf's link to the next leaf and keeps reading",
+        "It goes back to the root and searches again for the next value",
+        "It stops, because one lookup can read only one leaf",
+        "It switches to a full scan of the table for the remaining rows"
+      ],
+      "answer": 0,
+      "explanation": "Leaves are linked in key order, so a range lookup goes down the tree once to find where the range starts and then walks sideways. For this query it reads the root and two leaves, three index nodes in all, and fetches 5 rows.",
+      "section": "Looking something up"
+    },
+    {
+      "id": "ix-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "A table has 1,000,000 rows and its index holds 100 entries per node. About how many pages does a lookup of one id read, compared with a full scan?",
+      "options": [
+        "3 for the index, 10,000 for the scan",
+        "20 for the index, 10,000 for the scan",
+        "100 for the index, 1,000,000 for the scan",
+        "1 for the index, 100 for the scan"
+      ],
+      "answer": 0,
+      "explanation": "Each level multiplies the reach by 100: one level covers 100 rows, two cover 10,000, three cover 1,000,000. So the tree is three levels deep and a lookup reads three pages. A scan reads the whole table, 10,000 pages at 100 rows each. Twenty would be the count for halving, as in binary search, which is not how the tree narrows.",
+      "section": "Reading the scale"
+    },
+    {
+      "id": "ix-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: an index on (last_name, first_name) speeds up any query that filters on either of those columns. Which correction matches the page?",
+      "options": [
+        "It helps only if the query constrains last_name, the first column; a filter on first_name alone has to read every entry",
+        "That is right: both columns are stored in the index, so either one can be searched directly",
+        "It helps only queries that filter on both columns together, never on one alone",
+        "It helps a filter on first_name but not on last_name, because the last column is the most specific"
+      ],
+      "answer": 0,
+      "explanation": "The entries are sorted by last name, and by first name only within one last name. Matches for a last name sit together, so the lookup can jump to them. Matches for a first name are scattered under different last names. In the figure, first_name = 'Sara' reads all 12 entries.",
+      "section": "The leftmost-prefix rule"
+    },
+    {
+      "id": "ix-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A table of 1,000,000 orders has an index on status. A query asks for status = 'shipped', which matches 400,000 rows. The database ignores the index and scans the table. Why is that a reasonable choice?",
+      "options": [
+        "Fetching 400,000 rows one pointer at a time costs more than reading the whole table through once",
+        "An index can be used only when a query matches exactly one row",
+        "The index is out of date, so the database cannot trust what it says",
+        "Indexes work for numbers and dates but not for text values such as a status"
+      ],
+      "answer": 0,
+      "explanation": "The index finds the matches quickly, but each one still needs a trip to the table. When a query matches a large share of the rows, those separate fetches add up to more work than one pass over the table. The query planner compares the two and picks the cheaper.",
+      "section": "What an index costs, and when it is used"
+    }
+  ]
+}

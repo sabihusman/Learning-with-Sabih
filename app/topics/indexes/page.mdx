@@ -1,4 +1,6 @@
 import IndexViz from '@/app/components/IndexViz'
+import BTreeScaleViz from '@/app/components/BTreeScaleViz'
+import CompositeIndexViz from '@/app/components/CompositeIndexViz'
 
 export const metadata = {
   title: 'Indexes - Learn with Sabih',
@@ -6,22 +8,75 @@ export const metadata = {
 
 # Indexes
 
-A database table is just rows of data. To find rows that match a query, the simplest thing the database can do is check every row from top to bottom. That is called a full scan. On a small table, a full scan is fine. On a table with millions of rows, it can be slow, because the amount of work grows with the number of rows in the table.
+A database table is rows of data in no particular order. An index is a second structure, kept beside the table, that lets the database find rows by the value of a column without reading the whole table.
 
-An index is an extra structure the database keeps on the side to speed up searches. It is usually built from one column, such as `email`, `created_at`, or `user_id`. Instead of scanning the whole table, the database can use the index to find the matching rows more directly. The tradeoff is that the index takes extra space and has to stay updated when the table changes. In return, lookups on that column can become much faster.
+## The full scan
 
-A common index uses a structure called a B-tree. In plain terms, it keeps the indexed column's values in sorted order, with pointers back to the matching table rows. Because the values are sorted, the database can jump toward the value it wants instead of reading everything from the start. This is the same halving idea as binary search from the algorithms section, applied inside a database.
+With no index, the only way to find the rows that match a query is to check every row. That is a full scan. Its cost grows with the size of the table: twice the rows, twice the work. On a small table it is fine. On a table with millions of rows it is slow.
 
-Sorted order is useful for more than exact matches. If you ask for one value, the index can find it quickly. If you ask for a range, like "everything greater than X" or "everything between X and Y", the database can find the start of the range and then walk along the sorted values. A hash index works more like the hash tables topic: it can be excellent for exact matches, but it does not preserve order, so it cannot handle range queries the same way.
+## What an index is
 
-Indexes are not free. They use storage, and they make writes a little slower, because every insert or update may also need to update the index. That is why you add indexes to columns you search, filter, join, or sort on often, not to every column.
+An index is built on a column, such as `email` or `created_at`. It holds one entry for every row: the column's value, and a pointer to where that row lives in the table. The entries are kept sorted by value.
 
-Run the same query in the figure with the index off, then on. Watch the database examine every row during the full scan, then use the index to jump to the answer while the rows-examined count stays tiny.
+The usual structure is a B+-tree, which databases generally just call a B-tree. It has two kinds of node:
 
-A full scan is the slow linear case where work grows with table size. An indexed lookup is the fast case that stays quick even as the table grows.
+- **Leaves** hold the entries themselves, in sorted order. Each leaf is linked to the next, so the leaves can be read from one end to the other.
+- **Inner nodes**, including the root at the top, hold no entries. They hold a few key values and pointers, and their only job is to say which node below to read next.
 
-The figure runs the scan and the indexed lookup for real on a small fixed table, and the rows-examined counts are the real number of rows each strategy touches. The table is kept small so the steps are easy to see, while real tables have millions of rows where the gap is enormous. The index shown is a simplified version of a real B-tree that works on the same sorted-lookup principle.
+## Looking something up
 
-## The full scan versus the index
+To find one value, the database reads the root, compares the value with the root's keys, and follows one pointer down. It repeats that until it reaches a leaf, finds the entry there, and follows the entry's pointer to the row.
+
+Sorted order also serves ranges. For "everything between X and Y", the database finds the leaf where X belongs and then walks along the linked leaves until it passes Y. A hash index, built like the structure in the Hash Tables topic, is very good at exact matches but keeps no order, so it cannot do this.
+
+Before you turn the index on: the table has 14 rows. How many index nodes do you expect the lookup of one score to read?
 
 <IndexViz />
+
+## Why the tree stays shallow
+
+The tree in that figure holds four entries per leaf so that it fits on the page. A real node is one page of storage and holds hundreds of entries. That number is the fan-out, and it is why indexes scale so well.
+
+Each level multiplies the number of rows the tree can reach by the fan-out. With 100 entries per node, one level reaches 100 rows, two levels reach 10,000, and three reach 1,000,000. So the depth grows by one only when the table grows a hundredfold.
+
+What a lookup costs is the number of pages it reads, one per level. This is not the halving of binary search. Each page read narrows the search by a factor of the fan-out, not by two.
+
+Before you change the size: the 14-row index fits in one node. If every node holds 100 entries, how many levels will 1,000,000 rows need?
+
+<BTreeScaleViz />
+
+## Reading the scale
+
+- **14 rows:** the tree is 1 level deep. The lookup reads 1 page, and so does the scan.
+- **10,000 rows:** 2 levels. The lookup reads 2 pages, the scan 100.
+- **1,000,000 rows:** 3 levels. The lookup reads 3 pages, the scan 10,000.
+
+For 14 rows the index gains nothing: the table fits on one page either way. At a million rows the lookup reads 3 pages where the scan reads 10,000, and which id is looked up makes no difference to the count. With a real fan-out of a few hundred, a tree four levels deep can index billions of rows.
+
+## Indexes on more than one column
+
+An index can be built on several columns at once. An index on `(last_name, first_name)` is sorted by last name, and by first name only among entries that share a last name. This is the order of a phone book.
+
+Before you try the queries: the index is sorted by last name first. Will it help a query that gives only a first name?
+
+<CompositeIndexViz />
+
+## The leftmost-prefix rule
+
+A query that tests `last_name` can jump to the first matching entry and read on from there, because all its matches sit together. For `last_name = 'Khan'` the lookup reads 4 of the 12 entries. Adding `first_name = 'Sara'` narrows it to 2.
+
+A query that tests only `first_name` gets no such help. The three Saras are spread across the index, one under each of three last names, so all 12 entries have to be read. That is no better than scanning.
+
+This is the leftmost-prefix rule: a multi-column index helps a query only if the query constrains the index's first column, then optionally the second, and so on in order. The order of the columns is part of the design. Put first the column that queries always filter on.
+
+## What an index costs, and when it is used
+
+Indexes are not free. Each one takes storage, and each one makes writes slower, because every insert, update, or delete on the table has to update the index too. So indexes go on the columns that queries search, join, or sort by, not on every column.
+
+An index that exists is not always used. Following pointers from the index to the table costs one row fetch per match. If a query matches a large share of the table, reading the whole table once is cheaper than hundreds of thousands of separate fetches, and the database will scan. Making that choice is the job of the query planner, the subject of the next topic.
+
+Two variations avoid the trip to the table. If an index already contains every column a query asks for, the answer can be read from the index alone; such an index is said to cover the query. And some databases store the table itself in the order of one index, called the clustered index, so that its leaves hold the rows.
+
+## Summary
+
+A full scan reads every row. An index keeps a column's values sorted in a B+-tree, with the entries in linked leaves and inner nodes that steer a lookup from the root down. A lookup reads one page per level, and a high fan-out keeps the tree to three or four levels even for very large tables. Sorted leaves also serve range queries. A multi-column index helps only queries that constrain its leading column. Indexes cost storage and slow writes, and the planner decides when using one is worth it.
