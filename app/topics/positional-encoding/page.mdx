@@ -1,4 +1,5 @@
 import PositionalEncodingViz from '@/app/components/PositionalEncodingViz'
+import PositionSimilarityViz from '@/app/components/PositionSimilarityViz'
 
 export const metadata = {
   title: 'Positional encoding - Learn with Sabih',
@@ -6,48 +7,56 @@ export const metadata = {
 
 # Positional encoding
 
-Attention has a blind spot. When a transformer looks at a sentence, it treats the words
-as a set, not a sequence. On its own, attention sees the same bag of words in "the dog
-bit the man" and "the man bit the dog." It has no built-in sense of which word came
-first. Something has to tell it the order.
+Attention compares every word with every other word, but nothing in that comparison says where a word sits in the sentence. Positional encoding is the extra signal that tells the model the order.
 
-That something is positional encoding. Before the words go into the model, each
-position gets its own signal, a short pattern of numbers that depends only on where the
-word sits. Position 0 gets one pattern, position 1 gets another, and so on. The model
-adds this pattern to each word, so a word now carries both what it is and where it is.
+## Attention cannot see order
 
-The trick is how to build a pattern that is unique for every position but still lets the
-model reason about distance. The transformer paper uses sine and cosine waves. Each
-dimension of the encoding is a wave, and different dimensions use different
-frequencies. Some waves cycle fast as you move along the positions, some cycle slowly.
-Sampling all of those waves at a single position gives that position its pattern.
+Take attention with no position signal, where every word is allowed to look at every other word. Give it "the dog bit the man" and then "the man bit the dog". Each word finds the same set of other words in both sentences, with the same match scores, so each word comes out with the same result. The model cannot tell who bit whom.
 
-The figure shows both halves. One view is the pattern itself: pick a position and see
-its encoding, a row of values. Position 0 is the simplest case, every sine is zero and
-every cosine is one, so its pattern is a clean alternating row. Move to another position
-and the pattern shifts. The figure also shades every other position by how similar it is
-to the one you picked, and you will see neighbors are close while far-apart positions
-are not. That closeness is the useful part: it lets the model learn things like "the
-word two positions back" in a way that works anywhere in the sentence.
+One kind of model gets a weak hint for free. A model that hides later words from earlier ones, as a decoder does, treats the first word differently from the fifth, because the fifth can see more. The Encoders and Decoders topic covers that mask. In practice these models are still given position directly.
 
-The other view is the waves underneath. Each dimension pair is drawn as a sine and
-cosine curve running across the positions. The low dimensions wiggle quickly, the high
-dimensions drift slowly. A position's encoding is just these waves sampled at that spot,
-marked by the dots. Because the frequencies differ, no two positions land on the same
-combination, which is what makes each pattern unique.
+## A pattern for each position
 
-So positional encoding is what turns attention from a bag-of-words machine into
-something that respects order. The words tell the model what was said. The positions
-tell it in what order, and the sine and cosine pattern is a compact, repeatable way to
-write the order down.
+The fix is to give each position its own short list of numbers, which depends only on where the word sits, and to add that list to the word's embedding. The word's vector then carries what the word is and where it is.
 
-The encodings are the real sine and cosine formula from the transformer paper, computed
-live, not drawn by hand. For clarity the figure uses a small number of dimensions and
-about ten positions; a real model uses hundreds of dimensions and far longer sequences,
-and it adds this pattern to each word's embedding rather than showing it on its own as
-here. The property that nearby positions have similar encodings is a genuine result of
-the formula, which is exactly why the model can use it to reason about distance.
+The original transformer builds the list from sine and cosine waves. Each pair of dimensions is one wave, read off as a sine and a cosine. The first pair cycles quickly as you move along the sentence, and each later pair cycles more slowly than the one before. Reading all the waves at one position gives that position's pattern.
 
-## A real formula, computed live
+Before you start: at position 0 every wave is read at zero. What does that make the sine values, and what does it make the cosine values?
 
 <PositionalEncodingViz />
+
+## Reading the pattern
+
+Position 0 has the simplest pattern: every sine is 0 and every cosine is 1. Move one position along and the fast waves change a lot while the slow ones barely move. The fast waves tell neighbors apart. The slow waves tell distant positions apart.
+
+Each wave on its own repeats. In this figure the fastest one comes back to its starting point about every 6.3 positions. The pattern as a whole does not repeat over any sentence length a model meets in practice, because the slower waves have moved on by the time the fast one comes round again.
+
+## How similar two positions are
+
+A useful pattern should also say something about distance: positions close together should look alike. The grid below compares every position with every other. Each cell is shaded by how similar the two patterns are.
+
+Before you move the slider: is a position always more similar to a nearer position than to a farther one?
+
+<PositionSimilarityViz />
+
+## What the grid shows
+
+Two things stand out.
+
+The shading runs in diagonal stripes. Positions 3 and 7 have the same similarity as positions 12 and 16, 0.66 with 12 dimensions. The similarity of two patterns depends only on how far apart the positions are, not on where they sit in the sentence. That is the property the designers wanted: "four words back" looks the same everywhere.
+
+The stripes do not simply fade. With 12 dimensions, positions 1 apart have similarity 0.92, positions 3 apart have 0.63, and positions 6 apart have 0.87. Six apart is more alike than two, three, four, or five apart, because the fastest wave has almost completed a full cycle by then. Similarity falls with distance overall, but not at every step.
+
+More dimensions smooth this out without removing it. With 64 dimensions the first rise still comes at distance 6, though it is small. With 512, the size the original transformer used, similarity falls or holds level until distance 44, where it first rises, and then only very slightly.
+
+## What current models use
+
+Adding a sine and cosine pattern to the embedding is the original method, and it is not the one most current language models use.
+
+Many now use rotary position embedding, known as RoPE. It keeps the idea of turning by an angle that depends on position, but applies it inside attention: each query and key is rotated according to its position before the two are compared, so the match score depends directly on how far apart the two words are. Other models learn a vector for each position, or subtract a penalty from the match score that grows with distance.
+
+One hope for the sine and cosine pattern did not hold up. The original paper suggested it might let a model handle sequences longer than any it was trained on. Later tests found that models using it do this poorly.
+
+## Summary
+
+Attention with no position signal cannot tell one word order from another. Positional encoding fixes that by giving each position its own pattern and adding it to the word's embedding. The original pattern reads sine and cosine waves of different speeds at each position. The similarity of two patterns depends only on the distance between the positions, and it falls with distance overall but rises again at some distances. Most current models supply position another way, often by rotating queries and keys inside attention.

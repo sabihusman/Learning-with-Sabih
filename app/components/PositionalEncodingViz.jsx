@@ -207,7 +207,7 @@ export default function PositionalEncodingViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis={`Click through the positions and watch the encoding row change. Notice position 0 is all zeros and ones, the simplest pattern. Watch the similarity shading: similarity fades as positions separate, but it does not fade forever. It oscillates, and distant positions can look similar again. That banding is real, and it is why models need more than this encoding alone to judge distance. Then look at the waves below, and see that a position's encoding is just those waves read off at that one spot. The fast waves separate nearby positions; the slow waves separate far ones.`}
+      tryThis="Start at position 0 and look at its row of values. Then click through the positions and watch the row change. Pick position 5 and find each of its twelve values as a dot on a curve below. Which curves move a lot between positions 4 and 5, and which barely move?"
     >
       <svg role="img"
         viewBox={`0 0 ${VB_W} ${VB_H}`}
@@ -245,9 +245,9 @@ export default function PositionalEncodingViz() {
         {'PE(pos, 2i) = sin(pos / 10000^(2i / d_model))    PE(pos, 2i+1) = cos(pos / 10000^(2i / d_model))'}
       </p>
       <p className={shared.caption}>
-        Every value above comes from that formula computed live, at d_model = {D_MODEL} and {POSITIONS.length} positions.
-        A real model uses hundreds of dimensions and adds this encoding to the token embedding rather than showing it
-        on its own, as this figure does.
+        Every value above comes from that formula, computed at d_model = {D_MODEL} for {POSITIONS.length} positions.
+        The similarity row is shaded relative to its own lowest and highest values. A real model uses hundreds of
+        dimensions and adds this encoding to the token embedding; the figure shows the encoding on its own.
       </p>
     </Figure>
   )
