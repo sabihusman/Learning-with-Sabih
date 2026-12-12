@@ -1,0 +1,81 @@
+{
+  "topic": "normalization",
+  "version": 1,
+  "questions": [
+    {
+      "id": "nm-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What is an update anomaly?",
+      "options": [
+        "The same fact is stored in several rows, and a change reaches some of them and not others",
+        "An update takes longer than expected because the table has no index",
+        "A row cannot be updated because another user is editing it at the same time",
+        "An update changes a column that was meant to be read-only"
+      ],
+      "answer": 0,
+      "explanation": "When one fact is copied into many rows, nothing forces the copies to agree. An update that reaches only some of them leaves the table giving two answers to one question, as when pro costs 25 in one row and 20 in another.",
+      "section": "Three anomalies"
+    },
+    {
+      "id": "nm-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the second figure, on the wide table, you try to add a max plan at 80 that has no users yet. What happens?",
+      "options": [
+        "The row is refused, because a row of that table needs a user and there is none",
+        "The plan is added as a new row with every user column left blank",
+        "The plan is added, and every existing user is moved onto it",
+        "The plan is added, but its price is set to 0 until a user joins"
+      ],
+      "answer": 0,
+      "explanation": "Every row of the wide table is a user, and user_id is its key, which cannot be empty. A plan with no users has no row to live in. That is the insertion anomaly. On the split shape the same plan is simply one more row of plans.",
+      "section": "Reading the results"
+    },
+    {
+      "id": "nm-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "In the wide table, why does plan_price belong in a table of its own?",
+      "options": [
+        "It depends on the plan, not on the user, so it reaches the table's key only through the plan column",
+        "It is a number, and numbers should be kept apart from text columns",
+        "It changes more often than the other columns, and frequently changed columns need their own table",
+        "It is the widest column, so moving it out makes the table narrower and faster to scan"
+      ],
+      "answer": 0,
+      "explanation": "The key of the wide table identifies a user. The price is not a fact about the user: it is a fact about the plan the user happens to be on. That is a transitive dependency, and third normal form removes it by giving plans a table keyed by plan.",
+      "section": "Why the split works"
+    },
+    {
+      "id": "nm-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: any value that appears in more than one row is redundant and should be moved to its own table. Which correction matches the page?",
+      "options": [
+        "It depends what the value is a fact about: the price charged on an order is that order's history and should stay on the order",
+        "That is right: third normal form forbids any value from appearing twice in a table",
+        "That is right for numbers but not for text, which is allowed to repeat",
+        "Repeated values should be removed only when the table has more than a million rows"
+      ],
+      "answer": 0,
+      "explanation": "A plan's current price is a fact about the plan and belongs in one place. The price a customer paid is a fact about that order. If it were replaced by a pointer to the plan, raising the plan's price would rewrite what past customers appear to have paid.",
+      "section": "When a copy is not redundancy"
+    },
+    {
+      "id": "nm-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A library keeps one table of loans: loan_id, member, book_title, and the book's shelf location. The only copy of one book has been lent once, and that loan row is deleted. Which anomaly is this, and what is lost?",
+      "options": [
+        "A deletion anomaly: the row was the only record of where that book is shelved",
+        "An update anomaly: the shelf location now disagrees between two rows",
+        "An insertion anomaly: the book can no longer be lent to anyone",
+        "No anomaly: deleting a loan removes only facts about that loan"
+      ],
+      "answer": 0,
+      "explanation": "The shelf location is a fact about the book, stored only as a side effect of a loan. When the one loan row goes, the location goes with it, just as deleting Dan removed the record that team costs 50. A separate books table would keep it.",
+      "section": "Three anomalies"
+    }
+  ]
+}
