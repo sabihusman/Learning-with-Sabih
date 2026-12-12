@@ -1,0 +1,81 @@
+{
+  "topic": "decision-boundary",
+  "version": 1,
+  "questions": [
+    {
+      "id": "db-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "For the logistic regression model on this page, what is the decision boundary?",
+      "options": [
+        "The line where the score w1 × x + w2 × y + b is exactly zero",
+        "A line drawn by hand between the two groups before training starts",
+        "The line that passes through the average position of all the points",
+        "The edge of the page, beyond which the model makes no prediction"
+      ],
+      "answer": 0,
+      "explanation": "The model computes a score from three learned numbers. Positive scores mean class 1, negative scores mean class 0, and the boundary is where the score is zero. Nobody draws it: it is wherever w1, w2, and b put it.",
+      "section": "Three numbers"
+    },
+    {
+      "id": "db-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "The figure shades the page by the model's predicted probability of class 1. What does a point's distance from the line tell you?",
+      "options": [
+        "How confident the model is: near the line the probability is close to 0.5, far from it close to 0 or 1",
+        "How many training steps were needed before the point ended up on the correct side",
+        "How much the point contributes to the loss: far points cost the most when they are right",
+        "Nothing about the model: distance only matters for points that are misclassified"
+      ],
+      "answer": 0,
+      "explanation": "The score grows steadily with distance from the line, and the sigmoid turns the score into a probability. On the line the probability is exactly 0.5. Further out it moves toward 0 on one side and 1 on the other.",
+      "section": "Distance is confidence"
+    },
+    {
+      "id": "db-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "The fit has stopped after 200 steps with all 14 points on the correct side. You press Train 200 more. What happens?",
+      "options": [
+        "The line turns only slightly, the weights grow, the loss keeps falling, and the shaded bands tighten",
+        "Nothing changes, because the fit had already found the best possible line",
+        "The line swings to a new position, because the extra steps undo the earlier ones",
+        "The loss rises, because training past zero mistakes makes the model worse"
+      ],
+      "answer": 0,
+      "explanation": "With classes that can be separated perfectly, larger weights always lower the cross-entropy loss a little more. The weight size goes from 9.65 to 11.99 and the loss from 0.030 to 0.020, while the line hardly moves. Larger weights make the probability change faster with distance, so the bands narrow.",
+      "section": "What the fit is minimizing"
+    },
+    {
+      "id": "db-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: logistic regression picks the line that makes the fewest mistakes, and stops once there are none. Which correction matches the page?",
+      "options": [
+        "It minimizes cross-entropy loss, which rewards confidence, so it keeps going after every point is correct",
+        "That is right: the loss is the number of misclassified points, so it reaches zero and training stops",
+        "It minimizes the total distance from the points to the line, which is why the line sits between the groups",
+        "It picks the line at random and keeps it if it makes fewer mistakes than the last one"
+      ],
+      "answer": 0,
+      "explanation": "Cross-entropy is not a count of mistakes. A point that is right at probability 0.6 still costs something, and one that is right at 0.99 costs almost nothing. In the figure every point is correct after the first ten steps while the loss is still 0.12, and the fit continues.",
+      "section": "What the fit is minimizing"
+    },
+    {
+      "id": "db-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A point on the class 1 side has a score of 1, which the sigmoid turns into a probability of 0.73. A second point is twice as far from the line on the same side. What is its probability of class 1?",
+      "options": [
+        "About 0.88: the score doubles to 2, and the probability follows the sigmoid",
+        "About 1.46: twice the distance gives twice the probability",
+        "About 0.73: every point on the same side gets the same probability",
+        "Exactly 1: beyond a score of 1 the model is certain"
+      ],
+      "answer": 0,
+      "explanation": "The score is proportional to distance from the line, so twice the distance means a score of 2. The sigmoid of 2 is about 0.88. Probability rises with distance but not in proportion, and it never passes 1 or reaches it.",
+      "section": "Distance is confidence"
+    }
+  ]
+}
