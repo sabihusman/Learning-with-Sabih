@@ -1,0 +1,81 @@
+{
+  "topic": "encoders-and-decoders",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ed-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "In a decoder, which words may a word look at?",
+      "options": [
+        "Itself and the words before it",
+        "Every word in the sentence, before and after",
+        "Only the one word immediately before it",
+        "Only the words that come after it"
+      ],
+      "answer": 0,
+      "explanation": "A decoder works under a causal mask: each word sees itself and everything earlier, and nothing later. An encoder is the shape in which every word sees the whole sentence.",
+      "section": "What each word may look at"
+    },
+    {
+      "id": "ed-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "The figure's sentence has ten words. You switch the grid from Encoder to Decoder. How many of the 100 cells stay filled?",
+      "options": [
+        "55: the diagonal and everything below it",
+        "50: exactly half of the grid",
+        "45: everything below the diagonal, but not the diagonal",
+        "10: only the diagonal, each word seeing itself"
+      ],
+      "answer": 0,
+      "explanation": "The first word sees 1 word, the second sees 2, and so on up to 10. That adds up to 55. The diagonal counts, because a word may look at itself.",
+      "section": "Reading the grid"
+    },
+    {
+      "id": "ed-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "In an encoder-decoder model translating English to Spanish, what does cross-attention let a Spanish output word look at?",
+      "options": [
+        "The encoder's result for every English input word",
+        "Only the English words up to the same position in the sentence",
+        "Only the Spanish words that have been written so far",
+        "The Spanish words that will be written next"
+      ],
+      "answer": 0,
+      "explanation": "Cross-attention connects the two sentences: each output word may look at all of the input, which is why every cell of the 9 by 10 grid is filled. Looking at earlier Spanish words is the decoder's own masked attention, a separate grid, and later Spanish words are never visible.",
+      "section": "Encoder and decoder together"
+    },
+    {
+      "id": "ed-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: encoders understand and decoders generate, so a decoder-only model cannot be used to classify text. Which correction matches the page?",
+      "options": [
+        "That split describes common usage, not a limit: decoder-only models classify and answer questions by writing the answer",
+        "That is right: classification needs both directions of context, which a decoder never has",
+        "That is right, which is why current chat models are all built from an encoder joined to a decoder",
+        "It is the reverse: decoders are the ones that understand, and encoders are the ones that generate"
+      ],
+      "answer": 0,
+      "explanation": "The slogan summarizes how the shapes have mostly been used. A decoder can classify a review or answer a question about a passage by writing the answer, and most such work is now done by decoder-only models.",
+      "section": "Which shape is used for what"
+    },
+    {
+      "id": "ed-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A team trains a decoder to predict the next word but forgets the causal mask, so every word can see the whole sentence during training. What should they expect?",
+      "options": [
+        "Training looks very successful, because the model can copy each answer, but it writes poorly when the later words are missing",
+        "Nothing changes, because the mask only matters when the model is writing, not in training",
+        "Training fails to start, because a decoder cannot process words that come after the current one",
+        "The model becomes an encoder and works just as well for writing text"
+      ],
+      "answer": 0,
+      "explanation": "The word to be predicted at each position is the next word in the sentence. If the model can see it, it copies it and learns nothing about predicting. When it later has to write, only the past is there, and that is the situation the mask makes training match.",
+      "section": "Why the mask is there in training too"
+    }
+  ]
+}

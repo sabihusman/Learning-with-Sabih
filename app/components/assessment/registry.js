@@ -12,6 +12,7 @@ export const ASSESSMENTS = {
   caching: () => import('../../../content/assessments/caching.json'),
   embeddings: () => import('../../../content/assessments/embeddings.json'),
   encapsulation: () => import('../../../content/assessments/encapsulation.json'),
+  'encoders-and-decoders': () => import('../../../content/assessments/encoders-and-decoders.json'),
   'binary-search': () => import('../../../content/assessments/binary-search.json'),
   'binary-search-trees': () => import('../../../content/assessments/binary-search-trees.json'),
   recursion: () => import('../../../content/assessments/recursion.json'),

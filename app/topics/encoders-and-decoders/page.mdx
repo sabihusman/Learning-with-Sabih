@@ -6,22 +6,46 @@ export const metadata = {
 
 # Encoders and decoders
 
-A transformer can be built to do one of two jobs, and the difference comes down to what each word is allowed to look at.
+Transformers come in three shapes: encoder, decoder, and the two joined together. What separates them is a rule about which words each word is allowed to look at, and what the model is trained to predict.
 
-An encoder reads a whole sentence at once. Every word can look at every other word, including the ones that come after it. This is good for understanding, because to know what a word means you often need the words around it, on both sides. Models that classify text are usually encoders. Answering questions about a passage used to be encoder work too; in 2026 it is mostly done by decoder-only LLMs, while encoder-decoder models survive mainly in translation and specialised pipelines.
+## What each word may look at
 
-A decoder generates text one word at a time, left to right. When it is producing a word, the words after it do not exist yet, they have not been written. So each word can only look at itself and the words before it, never ahead. This backward-only rule is called causal masking. Models that write text, like the GPT family, are decoders.
+In an encoder, every word may look at every other word in the sentence, including the ones that come after it. To work out what a word means you often need the words on both sides, and an encoder has them all.
 
-The figure shows this as a grid. Each row is a word doing the looking; each column is a word being looked at. A filled cell means this word is allowed to look at that word.
+In a decoder, a word may look only at itself and the words before it. The rule is called a causal mask. A decoder writes text one word at a time, left to right, and when it is producing a word the later ones have not been written yet.
 
-In encoder mode, every cell is filled. Every word sees the whole sentence. In decoder mode, only the lower triangle is filled. Each word sees itself and the words before it, and the empty upper triangle is everything it is not allowed to see yet.
+## Why the mask is there in training too
 
-Click a word in decoder mode and you will see it can only reach back to earlier words, never forward.
+During training the whole sentence is available, so the decoder could be shown all of it. It is masked anyway. A decoder is trained to predict the next word at every position, and if a word could see the one after it, the model would copy the answer and learn nothing. The mask makes training match what the model faces when it writes: only the past.
 
-Some models are encoder-only, good at understanding. Some are decoder-only, good at generating. Some use both together, an encoder to read an input and a decoder to write an output, which is how translation works.
+An encoder is trained differently. Some words of a sentence are hidden, and the model predicts them from the words on both sides. Looking in both directions is the point, so there is no mask to stop it.
 
-The grid shows what each position is allowed to look at, the masking rule, not the actual attention weights. The rule is real and computed live: in decoder mode a word can see a column only if that column is at or before its own position. This masking is the core difference between encoders and decoders. Real models also differ in other ways, like how a decoder can additionally attend to an encoder's output in translation, which this single grid does not show.
+## Encoder and decoder together
 
-## What the grid shows
+Some tasks turn one sequence into another, such as an English sentence into a Spanish one. An encoder-decoder model does this in two parts. The encoder reads the whole input. The decoder writes the output one word at a time.
+
+The decoder then has two things to look at. It looks at its own earlier output words, under the causal mask. It also looks at the encoder's result for every input word. That second kind of looking is called cross-attention, and it is how the input reaches the output.
+
+Before you switch modes: the sentence has ten words, so each grid has 100 cells. How many do you expect to be filled for the encoder, and how many for the decoder?
 
 <EncoderDecoderViz />
+
+## Reading the grid
+
+For the encoder, all 100 cells are filled. For the decoder, 55 are: the diagonal and everything below it. The first word sees only itself, and the last word sees all ten.
+
+The cross-attention grid is a different kind of grid. Its rows are the Spanish words being written and its columns are the English input words, so it has 9 rows and 10 columns, and all 90 cells are filled. No mask is needed, because the whole input was read before the first output word was written. The two sentences do not have to be the same length. Spanish drops the pronoun here, so "it" has no word of its own in the output.
+
+A full encoder-decoder model uses all three grids: the encoder's over the input, the decoder's own masked one over the output, and cross-attention between them.
+
+## Which shape is used for what
+
+The shapes are often summed up as "encoders understand, decoders generate". That describes how they have mostly been used. It is not a limit built into them.
+
+Encoder-only models are common where the output is a label or a vector: classifying text, or turning text into embeddings for search. Encoder-decoder models are used for translation and for speech recognition, where the input and the output are different sequences.
+
+Decoder-only models, the GPT family and most current chat models, write text. They are also now used for much of the rest. A decoder can classify a review or answer a question about a passage by writing the answer, and most such work is done that way today. In the other direction, an encoder can be made to produce text by filling in hidden words a few at a time.
+
+## Summary
+
+An encoder lets every word look at the whole sentence and is trained to fill in hidden words. A decoder lets each word look only at itself and earlier words, and is trained to predict the next word; the mask keeps it from seeing the answer. An encoder-decoder model joins them with cross-attention, in which each output word looks at every input word. Which shape is used for which task is a matter of practice: decoder-only models now do most kinds of work.
