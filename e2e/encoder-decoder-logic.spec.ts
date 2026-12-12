@@ -79,12 +79,12 @@ test('three modes; cells allowed are 100 of 100, 55 of 100 and 90 of 90', () => 
 })
 
 test('cross mode: nine output rows by ten input columns, every cell true', () => {
-  expect(TARGET.length).toBe(9)
+  expect(TARGET).toHaveLength(9)
   expect(rowWords('cross')).toEqual(TARGET)
   const grid = maskGrid('cross')
-  expect(grid.length).toBe(TARGET.length)
+  expect(grid).toHaveLength(TARGET.length)
   for (const row of grid) {
-    expect(row.length).toBe(N)
+    expect(row).toHaveLength(N)
     for (const cell of row) expect(cell).toBe(true)
   }
   expect(visibleWords('cross', 0)).toEqual(SENTENCE)

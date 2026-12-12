@@ -59,7 +59,7 @@ export default function EncoderDecoderViz() {
   const info = MODE_INFO[mode]
   const color = info.color
   const rows = rowWords(mode)
-  const cols = colWords(mode)
+  const cols = colWords()
   const count = allowedCount(mode)
 
   // Switching to a grid with fewer rows drops a selection that no longer exists.

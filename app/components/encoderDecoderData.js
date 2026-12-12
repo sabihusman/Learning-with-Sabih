@@ -36,12 +36,12 @@ export function canAttend(mode, rowIndex, colIndex) {
 
 // Full rows x columns boolean grid for a mode, computed cell by cell from canAttend.
 export function maskGrid(mode) {
-  return rowWords(mode).map((_, row) => colWords(mode).map((_, col) => canAttend(mode, row, col)))
+  return rowWords(mode).map((_, row) => colWords().map((_, col) => canAttend(mode, row, col)))
 }
 
 // Which words a given row (word) can see under the current mode, for the readout.
 export function visibleWords(mode, rowIndex) {
-  return colWords(mode).filter((_, col) => canAttend(mode, rowIndex, col))
+  return colWords().filter((_, col) => canAttend(mode, rowIndex, col))
 }
 
 // How many cells are allowed, and how many there are.
