@@ -1,0 +1,81 @@
+{
+  "topic": "isolation-levels",
+  "version": 1,
+  "questions": [
+    {
+      "id": "il-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What is a dirty read?",
+      "options": [
+        "Reading a change that another transaction has made but not yet committed",
+        "Reading a row twice in one transaction and getting two different values",
+        "Reading a row that another transaction deleted and committed earlier",
+        "Reading a row from an index that has not been updated yet"
+      ],
+      "answer": 0,
+      "explanation": "A dirty read sees uncommitted work. If the other transaction rolls back, the value read was never part of the database. Reading a row twice and getting different committed values is a non-repeatable read, a different problem.",
+      "section": "Four ways to interfere"
+    },
+    {
+      "id": "il-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the second figure, T1 reads the balance three times, and T2 commits a change from 100 to 150 between the second and third reads. Under Read Committed, what does T1 read?",
+      "options": [
+        "100, 100, 150",
+        "100, 100, 100",
+        "100, 150, 150",
+        "150, 150, 150"
+      ],
+      "answer": 0,
+      "explanation": "Read Committed takes a new snapshot for every statement. The second read happens while T2's version is still uncommitted, so it is invisible and T1 gets 100. The third read's snapshot is taken after T2 commits, so T1 gets 150.",
+      "section": "Reading the versions"
+    },
+    {
+      "id": "il-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "In PostgreSQL, what is the one difference between Read Committed and Repeatable Read that explains their behaviour?",
+      "options": [
+        "When the snapshot is taken: for every statement, or once for the whole transaction",
+        "Whether readers have to wait for writers to finish before they can read a row",
+        "Whether an update overwrites the row or writes a new version of it",
+        "Whether uncommitted versions from other transactions are visible"
+      ],
+      "answer": 0,
+      "explanation": "Both levels read through a snapshot and both see only committed versions. Read Committed takes a fresh snapshot for each statement, so later statements can see newer commits. Repeatable Read keeps the snapshot from its first statement, so every read in the transaction sees the same versions.",
+      "section": "How it works: versions and snapshots"
+    },
+    {
+      "id": "il-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: under Repeatable Read, T1 keeps reading 100 because T2's update is held back until T1 finishes. Which correction matches the page?",
+      "options": [
+        "T2's update is written and committed as a new version straight away; T1 does not see it because its snapshot is older",
+        "That is right: T2 has to wait for T1 to commit before its update can be written",
+        "T2's update overwrites the row, and T1 reads its old value from a private copy made at the start",
+        "T2's update is cancelled, because Repeatable Read does not allow two transactions to touch one row"
+      ],
+      "answer": 0,
+      "explanation": "Nothing is held back and nobody waits. An update adds a version and leaves the old one in place, and T2 commits normally. T1's snapshot was taken before that commit, so the newest version committed before the snapshot is still the old one, and that is what T1 reads.",
+      "section": "Reading the versions"
+    },
+    {
+      "id": "il-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A nightly report runs many queries in one transaction and its totals must all describe the same moment, while orders keep arriving. Which level suits it, and what should its code be ready for?",
+      "options": [
+        "Repeatable Read, so every query uses one snapshot; if the report also updates rows, be ready to retry on a serialization error",
+        "Read Committed, so every query sees the newest orders; no errors are possible at this level",
+        "Read Uncommitted, so the report can also count orders that have not committed yet",
+        "Any level, because all queries inside one transaction always see the same data"
+      ],
+      "answer": 0,
+      "explanation": "With one snapshot for the whole transaction, every query sees the data as it was at the first statement, so the totals agree with each other. Read Committed would let later queries see orders that earlier ones missed. The cost of the older snapshot is that an update based on an out-of-date version is refused and has to be retried.",
+      "section": "How it works: versions and snapshots"
+    }
+  ]
+}

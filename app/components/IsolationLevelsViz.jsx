@@ -106,7 +106,7 @@ export default function IsolationLevelsViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Pick an isolation level and a phenomenon, then step through the two-transaction timeline to see whether PostgreSQL lets the phenomenon happen or prevents it. Try Non-repeatable read at Read Committed (it occurs), then raise the level to Repeatable Read (prevented). Two cells are marked PG stricter here: Dirty read at Read Uncommitted, and Phantom read at Repeatable Read. There the SQL standard allows the phenomenon but PostgreSQL prevents it anyway. Serialization anomaly is only prevented at Serializable, where PostgreSQL aborts one transaction rather than let the rule break."
+      tryThis="Pick Non-repeatable read at Read Committed and step through the timeline. Then raise the level to Repeatable Read and step through again. Find the two combinations marked PG stricter here and step through those."
     >
       <div className={styles.dials}>
         <div className={styles.dial}>
