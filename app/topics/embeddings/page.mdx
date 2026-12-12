@@ -1,4 +1,6 @@
 import EmbeddingsViz from '@/app/components/EmbeddingsViz'
+import VectorArithmeticViz from '@/app/components/VectorArithmeticViz'
+import ContextualBankViz from '@/app/components/ContextualBankViz'
 
 export const metadata = {
   title: 'Embeddings - Learn with Sabih',
@@ -6,51 +8,68 @@ export const metadata = {
 
 # Embeddings
 
-Computers do not understand words, they understand numbers. An embedding is the
-bridge: it turns each word into a list of numbers, a vector, chosen so that words
-with similar meanings end up with similar vectors. Once meaning is a position in
-space, the machine can compare words by measuring how far apart they are.
+Computers work with numbers, not words. An embedding turns each word into a list of numbers, called a vector, chosen so that words used in similar ways get similar vectors. Once a word is a position in space, a program can compare words by comparing positions.
 
-## Meaning becomes distance
+## Meaning becomes position
 
-The core trick is that distance carries meaning. Words that appear in similar
-contexts are placed close together; words that have nothing to do with each other
-are placed far apart. The model is never told that a king and a queen are related.
-It learns it from seeing them used in similar sentences, and it records that
-relationship by putting their vectors near each other.
+Nobody tells the model that a king and a queen are related. It learns from text: words that appear in similar surroundings are given vectors close together, and words that never share surroundings end up far apart. The idea that a word's meaning shows in the company it keeps is older than computers, and embeddings are that idea turned into arithmetic.
 
-In the scene below, each word is a point. Related words form tight clusters and
-the clusters sit far apart. Click any word to draw lines to its three nearest
-neighbors, and you will see the neighbors are always its own group.
+Before you click a word in the scene: its three nearest neighbors will be highlighted. For "king", which words do you expect, and will any come from another cluster?
 
 <EmbeddingsViz />
 
 ## Why this looks too clean
 
-Real embeddings do not live in three dimensions. A typical model represents each
-word with a vector of hundreds or even thousands of numbers. Each of those numbers
-is a separate axis, and no one can picture a 300 dimensional space.
+Real embeddings do not live in three dimensions. A typical model gives each word a vector of hundreds or thousands of numbers, and each number is a separate axis.
 
-So to look at embeddings we cheat: we squash the hundreds of dimensions down to
-two or three using a projection technique such as PCA, t-SNE, or UMAP. Something
-is always lost in that squashing, which is why real projections look messier than
-this one. The coordinates here are placed by hand to show the idea cleanly. The
-lesson holds either way: near means similar, far means different.
+To look at them at all, the dimensions have to be squashed down to two or three with a projection method such as PCA, t-SNE, or UMAP. Something is always lost in that step, so real projections look messier than this scene, whose positions were placed by hand.
+
+## Close does not always mean alike
+
+Two refinements matter in practice.
+
+The first is how closeness is measured. The scene uses straight-line distance. Most real systems use cosine similarity instead, which compares the directions of two vectors and ignores their lengths. The two can disagree, because a vector's length often reflects something other than meaning, such as how common the word is.
+
+The second is what closeness means. Vectors are learned from how words are used, so words used in the same kinds of sentences sit close together even when their meanings are opposed. "Hot" and "cold" appear in nearly the same contexts and usually have nearby vectors. Closeness says two words are related in usage. It does not say they mean the same thing.
+
+## Directions carry meaning
+
+Positions are only half of what an embedding holds. The step from one word to another is a vector too, and similar relationships turn out to be similar steps. The step from "man" to "woman" points nearly the same way as the step from "king" to "queen".
+
+That makes arithmetic possible. Start at "king", subtract "man", add "woman", and see where you land.
+
+Before you try it: with "king" selected, the nearest word by straight-line distance is "prince". Which word do you expect to be nearest by direction?
+
+<VectorArithmeticViz />
+
+## Reading the arithmetic
+
+By distance, the word nearest to "king" is "prince", 0.78 away. By cosine it is "monarch", which is 4.24 away, more than five times as far, but points in almost exactly the same direction. Which answer is right depends on whether length should count, and for embeddings it usually should not.
+
+In the arithmetic, king - man + woman lands at (4.10, 3.10). The nearest other word is "queen", 0.10 away, and the next nearest, "princess", is 0.72 away. The result is near "queen", not exactly on it, and that is typical: in real embeddings these analogies hold approximately, for some relationships and not others.
+
+## One vector per word, or one per use
+
+Everything so far gives each word a single vector. That is called a static embedding, and it has a built-in limit: a word with two meanings gets one position. "Bank" is a place for money and the edge of a river, and one vector has to serve both.
+
+The models behind current language systems do not work that way. They compute a vector for each word in each sentence, using the other words around it, so the same word gets different vectors in different sentences. These are contextual embeddings.
+
+Before you switch modes: with one vector per word, where can "bank" sit so that it serves both "the bank of the river" and "cash into the bank"?
+
+<ContextualBankViz />
+
+## What context changes
+
+With one vector per word, "bank" sits between the two groups, 2.69 from the money words and 2.68 from the river words, and it stays there for every sentence. It is a compromise that is close to neither meaning.
+
+With one vector per use, "bank" in "She sat on the bank of the river" moves to 1.35 from the river words and 4.02 from the money words. In "He paid cash into the bank for a loan" it moves the other way, to 1.48 from the money words. The word is the same; the vector depends on the sentence.
+
+How a real model does that mixing is the subject of the next topics, starting with Attention.
 
 ## Why it matters
 
-This one idea powers a lot of modern software. Search engines embed your query and
-your documents into the same space and return the documents whose vectors sit
-closest to the query, which is how you find a relevant result that does not share
-a single keyword. Recommendation systems embed items and users and look for near
-neighbors. Retrieval-augmented generation embeds chunks of text so a language
-model can pull in the passages most related to a question. In every case the
-machinery underneath is the same: turn things into vectors, then measure distance.
+Search engines embed a query and the documents into one space and return the documents whose vectors are closest, which is how a search can find a relevant page that shares no keyword with the query. Recommendation systems embed items and users and look for near neighbors. Retrieval-augmented generation embeds chunks of text so a language model can be handed the passages most related to a question. Underneath, each one turns things into vectors and compares them.
 
-## What the demo shows
+## Summary
 
-Each point is one word, placed by hand so that meaning maps to distance. Drag to
-orbit the cloud, scroll to zoom, and click a word to highlight its nearest
-neighbors. The four clusters are royalty, animals, vehicles, and fruit. They sit
-far apart because their meanings are unrelated, and each word's closest points are
-always the other members of its own cluster.
+An embedding gives each word a vector, learned from the contexts the word appears in, so that words used alike sit close together. Closeness is usually measured by direction, with cosine similarity, and it reflects usage, so opposites can be neighbors. Differences between vectors carry relationships, which is why king - man + woman lands near queen. A static embedding gives each word one vector; contextual embeddings give each use its own, which is what lets one word carry two meanings.

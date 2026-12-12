@@ -10,6 +10,7 @@ export const ASSESSMENTS = {
   joins: () => import('../../../content/assessments/joins.json'),
   'cap-theorem': () => import('../../../content/assessments/cap-theorem.json'),
   caching: () => import('../../../content/assessments/caching.json'),
+  embeddings: () => import('../../../content/assessments/embeddings.json'),
   encapsulation: () => import('../../../content/assessments/encapsulation.json'),
   'binary-search': () => import('../../../content/assessments/binary-search.json'),
   'binary-search-trees': () => import('../../../content/assessments/binary-search-trees.json'),
