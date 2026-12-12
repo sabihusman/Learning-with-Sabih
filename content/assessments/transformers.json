@@ -1,0 +1,81 @@
+{
+  "topic": "transformers",
+  "version": 1,
+  "questions": [
+    {
+      "id": "tf-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What is multi-head attention?",
+      "options": [
+        "Several attention patterns run over the same sentence at once, each with its own weights",
+        "One attention pattern run several times in a row, each pass refining the one before",
+        "Attention applied to several sentences at once, so they can be compared with each other",
+        "A single attention pattern split into pieces, one piece for each word of the sentence"
+      ],
+      "answer": 0,
+      "explanation": "Each head is one attention pattern with its own learned weights. The heads in a layer all read the same words in parallel, so the same sentence gets several sets of links at once.",
+      "section": "Many heads, one sentence"
+    },
+    {
+      "id": "tf-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the block figure you step from Self-attention to Add. What happens to the vector for \"it\"?",
+      "options": [
+        "The attention output is added to the vector that came in, so the original is still part of the sum",
+        "The attention output replaces the vector that came in, so the original is gone",
+        "The two vectors are averaged, so each one counts for half of the result",
+        "Nothing changes at this step; the add only happens after the feed-forward network"
+      ],
+      "answer": 0,
+      "explanation": "Add puts the attention output on top of what entered: (0.20, -0.30, 0.50, 0.10) plus (0.55, 0.05, -0.06, 0.37) gives (0.75, -0.25, 0.44, 0.47). This path round the attention step is the residual connection. A second add follows the feed-forward network.",
+      "section": "What each step does"
+    },
+    {
+      "id": "tf-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "How does the feed-forward network in a block treat the words of a sentence?",
+      "options": [
+        "It transforms each word's vector on its own, using the same weights for every word",
+        "It compares each word with its neighbors, using different weights for each pair",
+        "It combines all the words' vectors into one vector that stands for the sentence",
+        "It uses a separate set of weights for each position in the sentence"
+      ],
+      "answer": 0,
+      "explanation": "The feed-forward step takes one vector, widens it, sets the negative values to zero, and narrows it again. It never looks at another word, and every word passes through the same weights. Only attention moves information between words.",
+      "section": "What each step does"
+    },
+    {
+      "id": "tf-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: in a trained transformer each head has one clear job, such as linking pronouns to nouns, just like the three heads in the figure. Which correction matches the page?",
+      "options": [
+        "The figure's heads are hand-designed; in trained models some heads track a nameable relationship and many do not",
+        "That is right: training gives every head a distinct job, and the figure shows three typical ones",
+        "It is the reverse: no head in a trained model tracks any relationship a person could name",
+        "Heads are assigned their jobs by the model's designers before training begins"
+      ],
+      "answer": 0,
+      "explanation": "Nobody assigns jobs to heads. Studies of trained models find some heads that follow a recognizable relationship, many that attend to the neighboring word, to punctuation and separators, or broadly, and many that can be removed with little effect.",
+      "section": "What real heads do"
+    },
+    {
+      "id": "tf-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "Suppose the self-attention step were deleted from every block, leaving add, norm, and feed-forward. What would the model lose?",
+      "options": [
+        "Any influence of one word on another: each word's vector would be processed in isolation all the way up",
+        "Only speed: the feed-forward networks would pass information between words more slowly",
+        "The ability to stack blocks, because the output would no longer match the input's size",
+        "Nothing important, since the residual path already carries every word's vector to the others"
+      ],
+      "answer": 0,
+      "explanation": "Attention is the only step that reads other words. The feed-forward network, the adds, and the norms each work on one word's vector alone, and the residual path carries a word's own vector forward, not anyone else's. Without attention, \"it\" could never pick up anything from \"animal\".",
+      "section": "What each step does"
+    }
+  ]
+}

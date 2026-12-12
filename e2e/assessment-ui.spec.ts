@@ -54,6 +54,9 @@ async function answerAll(page: Page, qs: Q[], pick: (q: Q) => number) {
 
 test.describe('assessment button placement', () => {
   test('every registered topic has the button and no static check; others keep theirs', async ({ page }) => {
+    // one page load per registered topic: the list grows with the rollout, so the
+    // default 30 seconds is not enough once the whole suite runs alongside
+    test.setTimeout(120_000)
     expect(LIVE.length).toBeGreaterThanOrEqual(5)
     for (const slug of LIVE) {
       await page.goto(`/topics/${slug}/`)

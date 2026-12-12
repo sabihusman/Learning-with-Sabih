@@ -53,6 +53,7 @@ export const ASSESSMENTS = {
   'why-models-struggle-with-math': () => import('../../../content/assessments/why-models-struggle-with-math.json'),
   temperature: () => import('../../../content/assessments/temperature.json'),
   tensors: () => import('../../../content/assessments/tensors.json'),
+  transformers: () => import('../../../content/assessments/transformers.json'),
   broadcasting: () => import('../../../content/assessments/broadcasting.json'),
   attention: () => import('../../../content/assessments/attention.json'),
   'beam-search': () => import('../../../content/assessments/beam-search.json'),

@@ -115,12 +115,12 @@ export default function TransformersViz() {
   const controls = [{ label: 'Clear selection', onClick: () => setSelected(null), disabled: selected == null }]
 
   const readouts = [
-    { label: 'selected', value: selected != null ? labelOf(selected) : '—' },
+    { label: 'selected', value: selected != null ? labelOf(selected) : 'none yet' },
     ...HEADS.map((head) => {
       const top = selected != null ? topLinks(head, selected, 1)[0] : null
       return {
         label: head.name,
-        value: top ? `${labelOf(selected)} to ${labelOf(top.id)} (${top.weight.toFixed(2)})` : '—',
+        value: top ? `${labelOf(selected)} to ${labelOf(top.id)} (${top.weight.toFixed(2)})` : 'none yet',
       }
     }),
   ]
@@ -138,7 +138,7 @@ export default function TransformersViz() {
       status={status}
       readouts={readouts}
       tryThis={
-        'Click any word to see how all three heads connect it at once. Click "it" and watch the coreference head point to "animal" while the other heads show their own links. Each head sees the same sentence but looks for something different.'
+        'Click "it" and compare the three panels: which word does each head link it to most strongly? Then click "cross" and compare again.'
       }
     >
       <svg
