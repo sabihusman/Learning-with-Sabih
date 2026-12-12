@@ -37,6 +37,7 @@ export const ASSESSMENTS = {
   'network-stack-and-routing': () => import('../../../content/assessments/network-stack-and-routing.json'),
   'caching-layers': () => import('../../../content/assessments/caching-layers.json'),
   'percentiles-and-tail-latency': () => import('../../../content/assessments/percentiles-and-tail-latency.json'),
+  'positional-encoding': () => import('../../../content/assessments/positional-encoding.json'),
   'load-balancing': () => import('../../../content/assessments/load-balancing.json'),
   sharding: () => import('../../../content/assessments/sharding.json'),
   'streaming-and-buffering': () => import('../../../content/assessments/streaming-and-buffering.json'),

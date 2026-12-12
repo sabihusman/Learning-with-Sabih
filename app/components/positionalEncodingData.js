@@ -56,3 +56,49 @@ export function similarity(posA, posB, dModel = D_MODEL) {
   const b = peVector(posB, dModel)
   return a.reduce((sum, val, dim) => sum + val * b[dim], 0)
 }
+
+// ── Position against position (the similarity matrix figure) ──────────────────
+
+export const MATRIX_SIZE = 24
+export const DIM_CHOICES = [12, 64, 512]
+
+// Cosine similarity of two positions' encodings. Every encoding has squared norm
+// dModel / 2, so the cosine is the dot product divided by that.
+export function cosineSimilarity(posA, posB, dModel = D_MODEL) {
+  return similarity(posA, posB, dModel) / (dModel / 2)
+}
+
+// The same cosine written in closed form. For one sine/cosine pair,
+// sin(a)sin(b) + cos(a)cos(b) = cos(a - b), so the dot product of two encodings is a
+// sum of cos(distance * frequency) over the pairs: it depends only on how far apart the
+// two positions are, never on where they sit.
+export function similarityAtDistance(distance, dModel = D_MODEL) {
+  let sum = 0
+  for (let i = 0; i < dModel / 2; i += 1) sum += Math.cos(angle(distance, i, dModel))
+  return sum / (dModel / 2)
+}
+
+// similarityAtDistance for distances 0 .. count - 1.
+export function distanceProfile(count = MATRIX_SIZE, dModel = D_MODEL) {
+  return Array.from({ length: count }, (_, k) => similarityAtDistance(k, dModel))
+}
+
+// Distances shorter than `distance` (and at least 1) whose similarity is LOWER: the
+// cases where a nearer position is less similar than a farther one.
+export function nearerButLessSimilar(distance, profile) {
+  const out = []
+  for (let k = 1; k < distance; k += 1) if (profile[k] < profile[distance]) out.push(k)
+  return out
+}
+
+// The first distance at which similarity goes UP as positions move apart, searching
+// up to `limit`. null if it never rises in that range.
+export function firstRise(dModel = D_MODEL, limit = 400) {
+  let prev = similarityAtDistance(0, dModel)
+  for (let k = 1; k <= limit; k += 1) {
+    const cur = similarityAtDistance(k, dModel)
+    if (cur > prev + 1e-9) return k
+    prev = cur
+  }
+  return null
+}

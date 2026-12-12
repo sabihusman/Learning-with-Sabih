@@ -1,0 +1,81 @@
+{
+  "topic": "positional-encoding",
+  "version": 1,
+  "questions": [
+    {
+      "id": "pe-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Why does a transformer need positional encoding?",
+      "options": [
+        "Attention compares words with each other but has no information about where each word sits",
+        "Attention can only compare words that sit next to each other, so distant words need help",
+        "Embeddings are too short to hold a word's meaning unless more numbers are added to them",
+        "Attention runs one word at a time, so it loses track of the words that came earlier"
+      ],
+      "answer": 0,
+      "explanation": "With no position signal, and every word free to look at every other, each word finds the same other words with the same match scores whatever the order. The dog bit the man and the man bit the dog look the same, so order has to be supplied.",
+      "section": "Attention cannot see order"
+    },
+    {
+      "id": "pe-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the first figure you select position 0. What does its row of twelve values look like?",
+      "options": [
+        "It alternates 0 and 1: every sine value is 0 and every cosine value is 1",
+        "It is all zeros, because position 0 comes before any of the waves has started",
+        "It is all ones, because every wave is at its highest point at the start",
+        "It alternates 1 and -1, because sine and cosine are opposites of each other"
+      ],
+      "answer": 0,
+      "explanation": "Every wave is read at zero for position 0. The sine of zero is 0 and the cosine of zero is 1, so the row alternates 0, 1, 0, 1 across all six pairs.",
+      "section": "Reading the pattern"
+    },
+    {
+      "id": "pe-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: the farther apart two positions are, the less alike their sine and cosine patterns always are. Which correction matches the grid?",
+      "options": [
+        "Similarity falls overall but not at every step: with 12 dimensions, 6 apart (0.87) is more alike than 3 apart (0.63)",
+        "That is right: similarity goes down at every step, which is what lets the model measure distance",
+        "It is the reverse: similarity grows with distance, because the slow waves need room to line up",
+        "Distance has no effect: every pair of different positions has the same similarity"
+      ],
+      "answer": 0,
+      "explanation": "The fastest wave repeats about every 6.3 positions, so six apart it is nearly back where it began and the two patterns look alike again. More dimensions shrink these rises but do not remove them: with 512 the first one comes at distance 44.",
+      "section": "What the grid shows"
+    },
+    {
+      "id": "pe-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "How do many current language models supply position, according to the page?",
+      "options": [
+        "They rotate each query and key by an angle set by its position, inside attention (RoPE)",
+        "They add the original sine and cosine pattern to each embedding, unchanged since 2017",
+        "They need no position signal, because large models work out word order by themselves",
+        "They sort the words into order before attention runs, so no pattern is needed"
+      ],
+      "answer": 0,
+      "explanation": "Rotary position embedding rotates queries and keys according to position before they are compared, so the match score depends directly on how far apart two words are. Adding a sine and cosine pattern to the embedding is the original method. Other models learn a vector per position or penalize distant matches.",
+      "section": "What current models use"
+    },
+    {
+      "id": "pe-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "With 12 dimensions, the patterns for positions 3 and 7 have similarity 0.66. The grid is extended to 200 positions. What is the similarity of positions 150 and 154?",
+      "options": [
+        "0.66 again, because similarity depends only on how far apart the two positions are",
+        "Much lower than 0.66, because patterns blur together far from the start of the sentence",
+        "Higher than 0.66, because the slow waves have had more positions to line up",
+        "It cannot be known without computing both patterns, since each position is unique"
+      ],
+      "answer": 0,
+      "explanation": "Both pairs are four positions apart. Every pair at the same distance has the same similarity, which is why the grid's shading runs in diagonal stripes. Each pattern is unique, but how alike two of them are depends only on the gap between them.",
+      "section": "What the grid shows"
+    }
+  ]
+}
