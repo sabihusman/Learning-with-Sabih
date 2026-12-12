@@ -87,7 +87,7 @@ const VB_H = (() => {
 const STATUS = [
   'Press Step to walk this one wide table into normal forms.',
   'This one table is doing three jobs. Two smells: a list crammed into a cell, and plan_price repeated on every row.',
-  '1NF means every cell holds a single atomic value, so the order list becomes one row per order.',
+  'First normal form: no cell holds a list that queries need to take apart, so the order list becomes one row per order.',
   'An update anomaly: the same fact stored in several places can disagree. pro reads 25 in one row and 20 in the others.',
   "Third normal form: every non-key column depends on its own table's key, so plan_price lives in exactly one place.",
   'Replay the same price update on the split shape: one cell changes, and nothing can disagree.',
@@ -274,7 +274,7 @@ export default function NormalizationViz() {
       speedControl
       status={STATUS[step]}
       readouts={readouts}
-      tryThis="Run the price update in step 3, then again in step 5, and compare what can go wrong. In the wide table the pro price is copied onto every pro row, so changing it in one place leaves the other copies stale and the data contradicts itself. After the split, plan_price lives once in the plans table, so the same update touches a single cell and there is no copy left to disagree. That is what normalizing buys you: each fact in exactly one place."
+      tryThis="Step through to the price update at step 3 and count how many cells disagree. Carry on to step 5, where the same update runs on the split tables, and count again. Watch the readout of places the price lives as you go."
     >
       <svg
         viewBox={`0 0 ${VB_W} ${VB_H}`}

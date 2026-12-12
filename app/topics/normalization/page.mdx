@@ -1,4 +1,5 @@
 import NormalizationViz from '@/app/components/NormalizationViz'
+import AnomalyViz from '@/app/components/AnomalyViz'
 
 export const metadata = {
   title: 'Normalization - Learn with Sabih',
@@ -6,20 +7,64 @@ export const metadata = {
 
 # Normalization
 
-The queries so far have run against tables that were already well shaped. This topic is about what well shaped means, and what goes wrong when a table isn't.
+The queries so far have run against tables that were already well shaped. This topic is about what well shaped means, and what goes wrong when a table is not.
 
-The figure starts with one wide table trying to do three jobs at once: who the users are, what the plans cost, and which orders belong to whom. It looks convenient. Everything about a user is on one row. But two smells are already visible. One cell holds a comma-separated list of order ids, and the pro plan's price is written out on every pro user's row.
+## One table, three jobs
 
-The list cell breaks first normal form. 1NF says every cell holds a single atomic value, no lists, no nesting. The fix is mechanical: one row per order. The table gets taller, and that is fine. Rows are cheap; unqueryable cells are not.
+The first figure starts with one wide table that records three kinds of thing at once: who the users are, what the plans cost, and which orders belong to whom. It looks convenient, because everything about a user is on one row. Two problems are already visible. One cell holds a comma-separated list of order ids, and the pro plan's price is written out on every pro user's row.
 
-The repeated price is the deeper problem. The same fact, pro costs 20, is stored in several places, and nothing forces those places to agree. The figure demonstrates the failure directly: update the price in one row and the table now contains two answers to one question. That is an update anomaly, and it is not a hypothetical. It is what happens when an UPDATE's WHERE clause catches some rows and not others.
+## First normal form
 
-The cause has a name: a transitive dependency. The price does not depend on the user, it depends on the plan, which depends on the user. Facts that hang off the key through an intermediate step like that belong in their own table. So the split makes three tables: users, plans, and orders, linked by keys. Each non-key column now depends directly on its own table's key, which is what third normal form requires, and the pro price lives in exactly one cell. Replay the same update against this shape and nothing can disagree. There is only one place to change.
+The list in a cell breaks first normal form. First normal form asks that each cell hold one value, not a collection that queries will need to take apart. A list of order ids fails that test, because a query for one order has to search inside the cell.
 
-One honesty note about the steps. Textbooks list a second normal form between 1NF and 3NF, which deals with columns that depend on only part of a composite key. This figure's single split resolves the partial and transitive dependencies at once, so it jumps from 1NF straight to the 3NF shape rather than staging an intermediate table you would immediately reshape again. The destination is genuinely 3NF; the route is shortened for teaching.
+What counts as one value depends on how it is used. A date has parts, and nobody stores the year, month, and day separately. The test is whether the database is being asked to look inside.
 
-Normalization has a cost, which is why it is a choice and not a law: the three-table shape needs joins to reassemble what the wide table showed on one row. Analytics systems often denormalize deliberately, accepting redundancy for read speed. But that trade is safe only when you make it knowingly, from a normalized starting point, not when a table grew wide by accident.
+The fix is mechanical: one row per order. The table gets taller, which costs little.
 
-## Splitting the wide table
+## Three anomalies
+
+The repeated price is the deeper problem. A fact stored in several places, or stored only as a side effect of another fact, goes wrong in three ways. Each has a name.
+
+- **Update anomaly.** The same fact is in several rows, and a change reaches some of them and not others. The table then gives two answers to one question.
+- **Insertion anomaly.** A fact cannot be recorded because the row it would live in needs something else that does not exist yet. A new plan cannot be stored until a user has it.
+- **Deletion anomaly.** Removing one fact removes another that happened to live in the same row. Deleting the last user on a plan deletes the plan's price with them.
+
+Before you step through: the pro price is changed in one row of the wide table. How many answers will the table then give to "what does pro cost"?
 
 <NormalizationViz />
+
+## Why the split works
+
+The cause of all three has a name: a transitive dependency. The price does not depend on the user. It depends on the plan, and the plan depends on the user. A fact that hangs off the key through a middle step like that belongs in a table of its own.
+
+So the split makes three tables, users, plans, and orders, linked by keys. Each column that is not a key now depends directly on the key of its own table. That is the idea of third normal form, and it puts the pro price in exactly one cell.
+
+Two notes on the forms. Textbooks list a second normal form between the first and the third, about columns that depend on only part of a key made of several columns. The single split here settles both at once. And third normal form as stated here is the common working version. A stricter form, Boyce-Codd normal form, covers tables that have more than one possible key, where this rule can be satisfied and an anomaly can still remain.
+
+## Trying it on both shapes
+
+The second figure puts the three anomalies to the test. It has a small wide table and the same facts split in two, and three operations to try on each.
+
+Before you try them: on the wide table, which of the three operations do you expect the database to refuse outright?
+
+<AnomalyViz />
+
+## Reading the results
+
+On the wide table every operation goes wrong, each in its own way. The update changes one of the two rows that hold the pro price, and the table then says both 25 and 20. The insert is refused, because a row of that table is a user and a plan with no users has none to offer. The delete succeeds and takes with it the only record that team costs 50.
+
+On the split tables none of them goes wrong. The price is one row of plans, a new plan is one more row of plans, and deleting a user touches only users.
+
+## When a copy is not redundancy
+
+Not every repeated value is a mistake. If an order row stores the price that was charged, that is a fact about the order, not about the plan. It should stay the same when the plan's price later changes. Moving it into the plans table would destroy the record of what the customer paid.
+
+The question to ask of a repeated value is what it is a fact about. The current price of a plan belongs to the plan. The price paid on a given day belongs to the order.
+
+## What normalizing costs
+
+Normalizing is a choice with a price. The split tables need joins to put back together what the wide table showed on one row. Systems built for analysis often store data in wide, repetitive tables on purpose, accepting the redundancy in exchange for faster reads. That is safe when it is done knowingly from a normalized source, and not when a table has simply grown wide.
+
+## Summary
+
+A table that mixes several kinds of fact invites three anomalies: an update that leaves copies disagreeing, an insert that cannot be made, and a delete that removes more than was meant. First normal form removes lists from cells. Third normal form gives each kind of fact a table of its own, so each fact is stored once and depends on that table's key. A repeated value that records history is not redundancy. Normalized tables need joins, and denormalizing is a deliberate trade.

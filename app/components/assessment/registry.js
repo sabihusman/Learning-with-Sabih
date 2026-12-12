@@ -38,6 +38,7 @@ export const ASSESSMENTS = {
   atomicity: () => import('../../../content/assessments/atomicity.json'),
   concurrency: () => import('../../../content/assessments/concurrency.json'),
   'finding-similar-rows': () => import('../../../content/assessments/finding-similar-rows.json'),
+  normalization: () => import('../../../content/assessments/normalization.json'),
   'network-stack-and-routing': () => import('../../../content/assessments/network-stack-and-routing.json'),
   'caching-layers': () => import('../../../content/assessments/caching-layers.json'),
   'percentiles-and-tail-latency': () => import('../../../content/assessments/percentiles-and-tail-latency.json'),
