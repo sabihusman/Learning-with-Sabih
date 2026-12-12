@@ -5,6 +5,7 @@ import Figure from './Figure'
 import { useAnimationSpeedRef } from './animationSpeed'
 import { usePacedInterval } from './usePacedInterval'
 import { CATEGORICAL, MONO } from './vizPalette'
+import { r2 } from './vizRound'
 import { LANES as DATA_LANES, N_MAX, DEFAULT_N, doublingFactors, canDouble } from './bigOData'
 import styles from './BigOViz.module.css'
 import shared from './vizShared.module.css'
@@ -181,7 +182,7 @@ export default function BigOViz() {
                 </span>
               </div>
               <div className={styles.bar}>
-                <div className={styles.barFill} style={{ width: `${pct * 100}%`, background: l.color }} />
+                <div className={styles.barFill} style={{ width: `${r2(pct * 100)}%`, background: l.color }} />
               </div>
             </div>
           )
@@ -260,7 +261,7 @@ export default function BigOViz() {
             {LANES.map((c) => {
               const py = sy(c.f(n))
               if (py < padT) return null
-              return <circle key={c.key} cx={sx(n)} cy={py} r="3" fill={c.color} stroke="#ffffff" strokeWidth="1.3" />
+              return <circle key={c.key} cx={sx(n)} cy={r2(py)} r="3" fill={c.color} stroke="#ffffff" strokeWidth="1.3" />
             })}
           </svg>
         </div>

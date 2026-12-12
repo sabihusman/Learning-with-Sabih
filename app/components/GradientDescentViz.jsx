@@ -7,6 +7,7 @@ import { usePacedInterval } from './usePacedInterval'
 import { useAnimationSpeedRef } from './animationSpeed'
 import { prefersReducedMotion } from './motion'
 import { INK, FADE, ACCENT, LINE, MONO } from './vizPalette'
+import { r2 } from './vizRound'
 import shared from './vizShared.module.css'
 import styles from './GradientDescentViz.module.css'
 
@@ -416,10 +417,10 @@ export default function GradientDescentViz() {
         <path d={CURVE_D} fill="none" stroke={LINE} strokeWidth={1.6} strokeLinejoin="round" />
 
         {/* minima markers */}
-        <circle cx={sx(GLOBAL_MIN)} cy={sy(f(GLOBAL_MIN))} r={3} fill={INK} />
-        <text x={sx(GLOBAL_MIN)} y={sy(f(GLOBAL_MIN)) + 16} fontSize={11} fill={FADE} textAnchor="middle" fontFamily={MONO}>global min</text>
-        <circle cx={sx(LOCAL_MIN)} cy={sy(f(LOCAL_MIN))} r={3} fill="none" stroke={INK} strokeWidth={1.2} />
-        <text x={sx(LOCAL_MIN)} y={sy(f(LOCAL_MIN)) - 9} fontSize={11} fill={FADE} textAnchor="middle" fontFamily={MONO}>local min</text>
+        <circle cx={sx(GLOBAL_MIN)} cy={r2(sy(f(GLOBAL_MIN)))} r={3} fill={INK} />
+        <text x={sx(GLOBAL_MIN)} y={r2(sy(f(GLOBAL_MIN)) + 16)} fontSize={11} fill={FADE} textAnchor="middle" fontFamily={MONO}>global min</text>
+        <circle cx={sx(LOCAL_MIN)} cy={r2(sy(f(LOCAL_MIN)))} r={3} fill="none" stroke={INK} strokeWidth={1.2} />
+        <text x={sx(LOCAL_MIN)} y={r2(sy(f(LOCAL_MIN)) - 9)} fontSize={11} fill={FADE} textAnchor="middle" fontFamily={MONO}>local min</text>
 
         {/* descent trail */}
         {state.history.length > 1 && (

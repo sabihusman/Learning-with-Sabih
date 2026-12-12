@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import Figure from './Figure'
 import { CANDIDATES, T_MIN, T_MAX, P_MIN, P_MAX, samplingDist, entropy, makeRng, drawCounts, totalOf, largestGap } from './temperatureData'
 import { INK, FADE, ACCENT, BLUE, LINE, CONTROL_BG, MONO } from './vizPalette'
+import { r2 } from './vizRound'
 import shared from './vizShared.module.css'
 import styles from './TemperatureViz.module.css'
 
@@ -22,8 +23,8 @@ const SEED = 1
 const LOGIT = Object.fromEntries(CANDIDATES.map((c) => [c.word, c.logit]))
 const pct = (x) => `${(x * 100).toFixed(1)}%`
 // Server and browser can differ in the last digit of Math.exp, so every number that
-// reaches an SVG attribute is rounded: identical markup on both sides, no hydration mismatch.
-const r2 = (x) => Math.round(x * 100) / 100
+// reaches an SVG attribute goes through r2 (vizRound.js): identical markup on both
+// sides, no hydration mismatch.
 
 export default function TemperatureViz() {
   const [t, setT] = useState(1.0)

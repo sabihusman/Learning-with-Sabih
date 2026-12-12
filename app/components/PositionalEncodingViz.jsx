@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Figure from './Figure'
 import { D_MODEL, NUM_PAIRS, POSITIONS, peVector, waveAt, periodOf, similarity } from './positionalEncodingData'
 import { INK, FADE, BLUE, AMBER, RULE, MONO } from './vizPalette'
+import { r2 } from './vizRound'
 import shared from './vizShared.module.css'
 import styles from './PositionalEncodingViz.module.css'
 
@@ -28,7 +29,7 @@ const VB_H = POS_LABEL_Y + 8
 // A value in [-1, 1] mapped to fill opacity, so the cell reads darkest at +1 and
 // faintest at -1, the same convention as the attention topic's Q/K/V cells.
 function cellOpacity(v) {
-  return 0.12 + ((v + 1) / 2) * 0.85
+  return r2(0.12 + ((v + 1) / 2) * 0.85)
 }
 
 function EncodingStrip({ selected }) {
@@ -89,7 +90,7 @@ function SimilarityStrip({ selected, positions, onSelect }) {
               height={CELL}
               rx={3}
               fill={SIM_COLOR}
-              fillOpacity={0.1 + norm * 0.85}
+              fillOpacity={r2(0.1 + norm * 0.85)}
               stroke={isSelected ? INK : RULE}
               strokeWidth={isSelected ? 1.4 : 0.5}
             />
@@ -168,8 +169,8 @@ function WaveRow({ pairIndex, selected }) {
       <path d={pathFor(pairIndex, 'sin', rowTop)} fill="none" stroke={SIN_COLOR} strokeWidth={1.6} />
       <path d={pathFor(pairIndex, 'cos', rowTop)} fill="none" stroke={COS_COLOR} strokeWidth={1.6} strokeDasharray="4,3" />
       <line x1={selX} y1={rowTop} x2={selX} y2={rowTop + WAVE_ROW_H - 8} stroke={INK} strokeWidth={1} strokeDasharray="2,2" opacity={0.55} />
-      <circle cx={selX} cy={yOf(rowTop, selSin)} r={3.4} fill={SIN_COLOR} stroke="#ffffff" strokeWidth={1} />
-      <circle cx={selX} cy={yOf(rowTop, selCos)} r={3.4} fill={COS_COLOR} stroke="#ffffff" strokeWidth={1} />
+      <circle cx={selX} cy={r2(yOf(rowTop, selSin))} r={3.4} fill={SIN_COLOR} stroke="#ffffff" strokeWidth={1} />
+      <circle cx={selX} cy={r2(yOf(rowTop, selCos))} r={3.4} fill={COS_COLOR} stroke="#ffffff" strokeWidth={1} />
       <text x={WAVE_VB_W} y={rowTop + 10} fontSize={11} fill={FADE} fontFamily={MONO} textAnchor="end">
         {`period ≈ ${periodLabel} pos`}
       </text>
