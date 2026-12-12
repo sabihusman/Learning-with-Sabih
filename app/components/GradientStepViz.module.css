@@ -1,0 +1,98 @@
+.param {
+  cursor: pointer;
+  outline: none;
+}
+
+.param:focus-visible rect {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.panel {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  background: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink);
+  /* the tallest selection; a fixed height keeps the buttons below from moving */
+  min-height: 318px;
+}
+
+.panelTitle {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fade);
+  margin: 0 0 8px;
+}
+
+.steps {
+  margin: 0;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.step dt {
+  color: var(--fade);
+}
+
+.step dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.factor {
+  display: grid;
+  grid-template-columns: 1.2em 4.2em 1fr;
+  align-items: baseline;
+}
+
+.times {
+  grid-column: 1;
+  color: var(--fade);
+}
+
+.factorValue {
+  grid-column: 2;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  padding-right: 10px;
+}
+
+.factorLabel {
+  grid-column: 3;
+  color: var(--fade);
+}
+
+.rule {
+  color: var(--fade);
+  line-height: 1.5;
+}
+
+.result {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    min-height: 468px;
+  }
+
+  .step {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

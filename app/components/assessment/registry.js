@@ -58,6 +58,7 @@ export const ASSESSMENTS = {
   broadcasting: () => import('../../../content/assessments/broadcasting.json'),
   attention: () => import('../../../content/assessments/attention.json'),
   'beam-search': () => import('../../../content/assessments/beam-search.json'),
+  'neural-networks': () => import('../../../content/assessments/neural-networks.json'),
   rlhf: () => import('../../../content/assessments/rlhf.json'),
   quantization: () => import('../../../content/assessments/quantization.json'),
   rag: () => import('../../../content/assessments/rag.json'),

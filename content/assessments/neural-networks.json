@@ -1,0 +1,81 @@
+{
+  "topic": "neural-networks",
+  "version": 1,
+  "questions": [
+    {
+      "id": "nn-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does a single artificial neuron compute?",
+      "options": [
+        "A weighted sum of its inputs plus a bias, passed through an activation function",
+        "The average of its inputs, rounded to either 0 or 1",
+        "The largest of its inputs, multiplied by a single weight",
+        "A copy of each input, passed on unchanged to the next layer"
+      ],
+      "answer": 0,
+      "explanation": "Each input is multiplied by its weight, the products are added together with the neuron's bias, and the total goes through an activation function. The weights and the bias are the numbers training adjusts.",
+      "section": "One neuron"
+    },
+    {
+      "id": "nn-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the second figure the prediction is 0.524 and the target is 1. You select the bias of the output, whose gradient is -0.476, and press Apply this update. What happens?",
+      "options": [
+        "The bias goes up, the prediction moves toward 1, and the loss falls",
+        "The bias goes down, the prediction moves toward 1, and the loss falls",
+        "The bias goes up, the prediction moves away from 1, and the loss rises",
+        "Nothing changes, because a bias is not adjusted by training"
+      ],
+      "answer": 0,
+      "explanation": "The update subtracts the learning rate times the gradient. Subtracting a negative number raises the bias, which raises the output's total and so its prediction. A prediction nearer the target means a lower loss. Biases are trained just as weights are.",
+      "section": "One update, by hand"
+    },
+    {
+      "id": "nn-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "A weight is 0.300, its gradient is 0.187, and the learning rate is 0.5. What is the weight after one update?",
+      "options": [
+        "About 0.206",
+        "About 0.394",
+        "About 0.113",
+        "About 0.487"
+      ],
+      "answer": 0,
+      "explanation": "New value = value - learning rate × gradient = 0.300 - 0.5 × 0.187 = 0.300 - 0.0935, which is about 0.206. The gradient is positive, meaning that raising the weight raises the loss, so the update lowers it.",
+      "section": "One update, by hand"
+    },
+    {
+      "id": "nn-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: training always lowers the loss, and a low loss means the network has learned the real pattern. Which correction matches the page?",
+      "options": [
+        "Neither is guaranteed: the loss can stall or swing, and a network can reach a low loss by memorizing its examples",
+        "That is right: gradient descent always finds the weights with the lowest possible loss",
+        "The first half is wrong but the second is right: a low loss always means the pattern was learned",
+        "It is the reverse: a falling loss means the network is forgetting what it learned earlier"
+      ],
+      "answer": 0,
+      "explanation": "Training usually lowers the loss, but it can stop falling while the network is still wrong, or rise and swing when the step is too large. A low loss on the training examples can also come from memorizing them or from an accidental feature, and such a network does badly on new data.",
+      "section": "When training does not go well"
+    },
+    {
+      "id": "nn-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "In the small network, suppose the input x2 were 0 instead of 0.5. What would the gradient for the weight from x2 to h1 be on this example?",
+      "options": [
+        "Exactly 0, because the input is the last factor in that weight's gradient",
+        "The same as before, because a gradient depends only on the error at the output",
+        "Twice as large, because a missing input has to be made up for by its weight",
+        "It cannot be computed, because backpropagation needs every input to be non-zero"
+      ],
+      "answer": 0,
+      "explanation": "The gradient for that weight is the error at the output, times the weight from h1 to the output, times the slope of h1's activation, times the input x2. With x2 at 0 the product is 0. That makes sense: a weight multiplying a zero input has no effect on the prediction, so this example says nothing about how to change it.",
+      "section": "Reading the update"
+    }
+  ]
+}
