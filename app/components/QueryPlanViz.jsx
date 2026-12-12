@@ -150,7 +150,7 @@ export default function QueryPlanViz() {
       eyebrow="Planning"
       title="How the engine decides to run your query"
       status={status}
-      tryThis="Part 1, index vs scan: drag the matches slider. When only a few rows match, the index plan is cheaper and the planner picks it; as more rows match, the index cost climbs past the flat cost of just scanning the whole table, and the choice flips to Seq Scan. Part 2, join order: the same query joined in two orders. Joining the small filtered customers first keeps the middle result tiny; joining the two big tables first blows it up. Both costs come from one simple, transparent model, so the direction of each tradeoff is the real lesson, not the exact numbers."
+      tryThis="In part 1, drag the slider from 1 match upward and find where the planner changes its mind. In part 2, switch between the two join orders and compare the rows each one produces along the way."
     >
       <div className={shared.group} role="group" aria-label="Planner decision">
         <button type="button" className={shared.btn} aria-pressed={part === 'p1'} onClick={() => setPart('p1')}>

@@ -1,4 +1,6 @@
 import QueryPlanViz from '@/app/components/QueryPlanViz'
+import JoinAlgorithmsViz from '@/app/components/JoinAlgorithmsViz'
+import ExplainAnalyzeViz from '@/app/components/ExplainAnalyzeViz'
 
 export const metadata = {
   title: 'Query planning - Learn with Sabih',
@@ -6,22 +8,70 @@ export const metadata = {
 
 # Query planning
 
-In SQL, you describe what you want, not exactly how to get it. You might ask for users from one country, sessions in a date range, or rows joined across several tables. The database still has to decide how to run that request. That job belongs to the query planner. The same query can often be executed in more than one way, and the planner tries to choose the cheapest plan.
+A SQL query says what result you want, not how to get it. The part of the database that works out how is the query planner. For most queries there are several ways to produce the same result, and they can differ in cost by a factor of thousands.
 
-One major choice is whether to use an index or scan the whole table. From the previous topic, an index lets the database jump toward matching rows instead of checking every row. That sounds like it should always win, but it does not. If a query matches only a few rows, the index is usually a big win because it skips most of the table. If a query matches most of the rows, using the index can be wasteful because the database still has to visit almost everything. In that case, reading the table straight through with a full scan can be cheaper.
+## What the planner decides
 
-This depends on selectivity, which means how narrow the filter is. A highly selective filter matches few rows, so it favors the index. A low-selectivity filter matches many rows, so it favors the scan. The planner estimates this before running the query and chooses the plan it expects to cost less.
+The planner makes three kinds of choice: how to read each table, in what order to join tables, and which method to use for each join. For each candidate plan it estimates a cost, and it runs the plan whose estimate is lowest.
 
-Another choice is join order. When a query combines several tables, the database can often join them in different sequences. Joining smaller or more-filtered tables first keeps the temporary, in-between results small. That usually makes the rest of the query cheaper. A poor join order can create a large intermediate result, then force the database to do extra work just to reduce it later.
+The word estimate matters. The planner cannot know how many rows a filter will match without running it. It works from statistics the database keeps about each table, such as how many rows there are and how values are spread. The plan it picks is the cheapest according to those numbers, which is not always the cheapest in fact.
 
-Most databases let engineers inspect the chosen plan. In PostgreSQL, the command is called `EXPLAIN`. It prints the plan the database expects to use, so you can see whether it chose a scan, an index lookup, a join strategy, and other details. The figure shows a simplified version of this idea.
+## Index or scan
 
-Slide the filter in the figure and watch the chosen plan flip between using the index and scanning the whole table as the number of matching rows changes. Then try different join orders and watch the cost change.
+From the previous topic, an index finds matching rows without reading the whole table, at the price of a separate fetch for each match. Whether that is a good trade depends on selectivity: the share of the rows that a filter matches.
 
-A full scan is the linear case from Big-O, where work grows with the table. An index lookup is the fast case, which is why the planner prefers it when only a few rows match.
+A filter that matches few rows favors the index. A filter that matches many favors reading the whole table straight through, because one pass costs less than a great many separate fetches. The planner estimates the number of matches and picks accordingly.
 
-Real query planners are more complex than this. They use detailed table statistics, cost models, and many kinds of plans. The figure uses a simplified, transparent cost model to show the core ideas, and the EXPLAIN-style readout is illustrative rather than exact PostgreSQL output. What is real is the direction of each tradeoff: selectivity drives the choice between an index and a scan, and join order changes how big the in-between results get. The specific numbers are a teaching simplification.
+These are not the only two options. PostgreSQL, for one, has a middle path called a bitmap scan, which uses the index to find the matching rows and then reads them in table order.
 
-## Selectivity and join order
+## Join order
+
+When a query joins several tables, the order of the joins changes the size of the results along the way, even though the final answer is the same. Starting with a small or heavily filtered table usually keeps those in-between results small.
+
+That is a rule of thumb, not the planner's method. The planner compares the estimated costs of many orders. It will sometimes keep an order that looks more expensive, for instance because it delivers rows already sorted and saves a sort later.
+
+Before you move the slider: the table has 20 rows. At how many matching rows do you expect a full scan to become the cheaper plan?
 
 <QueryPlanViz />
+
+## Three ways to join
+
+Having chosen which two inputs to join, the planner still has to choose how. There are three standard methods.
+
+- **Nested loop.** For each row of one input, look through the other input for matches. It needs no preparation and is the best choice when one side is tiny, or when the other side has an index to look matches up in.
+- **Hash join.** Read the smaller input into a hash table keyed on the join column. Then read the larger input once, looking each row up in the table. It suits large inputs with no useful order.
+- **Merge join.** With both inputs sorted on the join column, walk down the two together, always advancing whichever is behind. It suits inputs that are already sorted, as rows read through an index are.
+
+Before you step through: six orders are joined to four customers. How many comparisons will a nested loop make?
+
+<JoinAlgorithmsViz />
+
+## Reading the three joins
+
+On these tables the nested loop makes 24 comparisons, one for every pairing of an order with a customer. The hash join does 10 units of work: 4 inserts to build the table and 6 lookups. The merge join makes 8 comparisons once the orders are sorted.
+
+The gap is small here and enormous at scale. With 100,000 orders and 1,000 customers, the plain nested loop would make 100,000,000 comparisons, and the other two about 101,000 units of work each. That is why a planner uses a plain nested loop only when it expects one side to be very small.
+
+## The plan, and what actually happened
+
+Most databases will show the plan they chose. In PostgreSQL the command is `EXPLAIN`. It prints the plan as a tree of steps, with the planner's estimated cost and estimated row count for each. It does not run the query.
+
+`EXPLAIN ANALYZE` does run it. It prints the same tree with two more facts on each step: how many rows the step really produced, and how long it took. Putting estimated rows beside actual rows is the quickest way to find out why a query is slow.
+
+Before you switch to EXPLAIN ANALYZE: the planner expects 50 customers to match. If 60,000 match, will the plan it chose still be a good one?
+
+<ExplainAnalyzeViz />
+
+## When the estimate is wrong
+
+With up-to-date statistics and 50 matching customers, the planner picks a nested loop that looks up each customer's orders through the index. It takes about 104 ms, where a hash join would take 2,300 ms. The estimate was right and so was the plan.
+
+Now suppose the statistics are out of date. The planner still expects 50 matching customers, so it picks the same plan, but 60,000 match. The index lookup is repeated 60,000 times and the query takes 5,080 ms. A hash join would have taken 2,360 ms. Nothing in the plan looks wrong until the actual rows appear beside the estimate: 1,200,000 where 1,000 were expected.
+
+Once the statistics are refreshed, the planner expects 60,000 and switches to the hash join. In this model the two plans cost the same at about 26,800 matching customers.
+
+Statistics that are out of date are one cause of bad estimates. Another is that planners usually assume the conditions in a query are independent of each other, which real data often is not.
+
+## Summary
+
+The planner turns a query into a plan by estimating the cost of the alternatives and choosing the lowest. It chooses between an index and a scan by how many rows it expects to match, chooses a join order that keeps in-between results small, and chooses among nested loop, hash, and merge joins by the size and order of the inputs. Its estimates come from statistics and can be wrong. `EXPLAIN` shows the plan and its estimates; `EXPLAIN ANALYZE` runs the query and shows the actual rows and time beside them.

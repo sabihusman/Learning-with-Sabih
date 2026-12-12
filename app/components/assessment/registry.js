@@ -16,6 +16,7 @@ export const ASSESSMENTS = {
   'encoders-and-decoders': () => import('../../../content/assessments/encoders-and-decoders.json'),
   'binary-search': () => import('../../../content/assessments/binary-search.json'),
   'binary-search-trees': () => import('../../../content/assessments/binary-search-trees.json'),
+  'query-planning': () => import('../../../content/assessments/query-planning.json'),
   recursion: () => import('../../../content/assessments/recursion.json'),
   replication: () => import('../../../content/assessments/replication.json'),
   'big-o': () => import('../../../content/assessments/big-o.json'),

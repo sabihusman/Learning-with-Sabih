@@ -1,0 +1,77 @@
+.tables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 14px;
+  /* the tallest state, so the controls below do not move while stepping */
+  min-height: 236px;
+}
+
+.table {
+  border-collapse: collapse;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--fade);
+  padding-bottom: 6px;
+  white-space: nowrap;
+}
+
+.table th {
+  text-align: left;
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--fade);
+  padding: 4px 12px 4px 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.table td {
+  padding: 4px 12px 4px 8px;
+  border-bottom: 1px solid var(--rule);
+  min-width: 2.5em;
+}
+
+.table tr[data-state='current'] td {
+  background: #f6e7c8;
+}
+
+.table tr[data-state='match'] td {
+  background: #e6f2ec;
+  font-weight: 700;
+}
+
+.table tr[data-state='done'] td {
+  color: var(--fade);
+}
+
+.output {
+  min-width: 9.5em;
+  /* room for all six joined rows, so the list growing does not move what is below */
+  min-height: 12.5em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.outputTitle {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--fade);
+  margin: 0 0 6px;
+}
+
+.outputList {
+  margin: 0;
+  padding-left: 1.6em;
+  line-height: 1.7;
+}
