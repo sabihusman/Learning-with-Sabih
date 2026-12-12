@@ -45,10 +45,12 @@ export const OPERATIONS = [
 ]
 export const operationById = (id) => OPERATIONS.find((o) => o.id === id)
 
+const byText = (a, b) => a.localeCompare(b, 'en')
+
 // Every plan-and-price fact a set of tables states, as "plan=price" strings.
 export function priceFacts(tables) {
   const rows = tables.plans ?? tables.wide
-  return [...new Set(rows.map((r) => `${r.plan}=${r.plan_price}`))].sort()
+  return [...new Set(rows.map((r) => `${r.plan}=${r.plan_price}`))].sort(byText)
 }
 
 // Plans that are given more than one price.
@@ -58,7 +60,7 @@ export function contradictions(tables) {
     const [plan] = fact.split('=')
     prices[plan] = (prices[plan] ?? 0) + 1
   }
-  return Object.keys(prices).filter((plan) => prices[plan] > 1).sort()
+  return Object.keys(prices).filter((plan) => prices[plan] > 1).sort(byText)
 }
 
 export function startTables(shape) {

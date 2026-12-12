@@ -8,6 +8,17 @@ import styles from './AnomalyViz.module.css'
 
 const TABLE_NAMES = { wide: 'user_plans', users: 'users', plans: 'plans' }
 
+function rowState(isClash, isChanged) {
+  if (isClash) return 'clash'
+  return isChanged ? 'changed' : 'plain'
+}
+
+function statementText(operation, shape, result) {
+  if (!operation) return '-- no statement yet'
+  const refused = result.rejected ? `\n-- refused: ${result.rejected}` : ''
+  return `${operation.sql[shape]}${refused}`
+}
+
 function DataTable({ id, rows, changed, clash }) {
   const cols = Object.keys(rows[0] ?? { '(empty)': '' })
   return (
@@ -21,7 +32,7 @@ function DataTable({ id, rows, changed, clash }) {
           const isChanged = changed.includes(`${id}:${i}`)
           const isClash = clash.includes(row.plan) && 'plan_price' in row
           return (
-            <tr key={`${row.user_id ?? row.plan}`} data-state={isClash ? 'clash' : isChanged ? 'changed' : 'plain'}>
+            <tr key={`${row.user_id ?? row.plan}`} data-state={rowState(isClash, isChanged)}>
               {cols.map((c) => <td key={c}>{String(row[c])}</td>)}
             </tr>
           )
@@ -71,7 +82,7 @@ export default function AnomalyViz() {
       </div>
 
       <pre className={styles.sql} data-rejected={result?.rejected ? 'yes' : 'no'}>
-        {operation ? `${operation.sql[shape]}${result.rejected ? '\n-- refused: ' + result.rejected : ''}` : '-- no statement yet'}
+        {statementText(operation, shape, result)}
       </pre>
 
       <div className={styles.tables}>
