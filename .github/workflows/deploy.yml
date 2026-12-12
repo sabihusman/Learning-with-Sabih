@@ -60,8 +60,12 @@ jobs:
           printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
 
+      # One key type, so one connection. With no -t, ssh-keyscan opens a connection
+      # for every key type it knows (five on current runners), and the server allows
+      # six new SSH connections per 30 seconds, so the rsync that follows was the
+      # sixth and was refused. The server has an ed25519 host key.
       - name: Trust the server host key
-        run: ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+        run: ssh-keyscan -t ed25519 -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
 
       - name: rsync ./out to server
         run: |
