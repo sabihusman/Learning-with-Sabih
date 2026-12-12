@@ -6,9 +6,9 @@
 // Two strategies:
 //   - full scan (no index): walk every row in physical order, checking each. The engine
 //     reads the whole table, so it examines all N rows.
-//   - B-tree index scan: binary-search a sorted copy of the searched column to land on
-//     the first matching key (the same halving idea as the Binary search topic), then,
-//     for a range, walk forward in sorted order. It examines only a handful of entries.
+//   - index lookup: read the root of a small B+-tree, follow one pointer to a leaf,
+//     find the key there, and, for a range, walk along the linked leaves. It reads two
+//     or three index nodes and only the table rows that match.
 
 // physical order (as inserted); `score` is the searched column and is deliberately
 // unsorted here, so the sorted index below is genuinely a different order.
@@ -31,11 +31,24 @@ export const ROWS = [
 
 export const N = ROWS.length
 
-// the B-tree index: the searched column sorted ascending, each entry still pointing
-// back to its row id. This is the simplified teaching model of a B-tree (a sorted
-// structure); a real B-tree is a multi-level balanced tree but resolves a lookup by the
-// same sorted-jump principle.
+// the index entries: the searched column sorted ascending, each entry pointing back to
+// its row id. In a B+-tree these entries live in the leaves.
 export const INDEX = [...ROWS].sort((a, b) => a.score - b.score).map((r) => ({ score: r.score, id: r.id }))
+
+// The B+-tree over those entries. Leaves hold up to LEAF_SIZE entries each, in order,
+// and each leaf links to the next. The root holds only separator keys: the first key of
+// every leaf after the first, with one pointer per leaf. A real tree has hundreds of
+// keys per node; four keeps this one small enough to draw whole.
+export const LEAF_SIZE = 4
+export const LEAVES = Array.from({ length: Math.ceil(INDEX.length / LEAF_SIZE) }, (_, k) =>
+  INDEX.slice(k * LEAF_SIZE, (k + 1) * LEAF_SIZE).map((e, j) => ({ ...e, pos: k * LEAF_SIZE + j })),
+)
+export const ROOT_KEYS = LEAVES.slice(1).map((leaf) => leaf[0].score)
+
+// Which leaf the root sends a value to: the number of separator keys it is at least.
+export function childFor(value) {
+  return ROOT_KEYS.filter((key) => value >= key).length
+}
 
 // preset queries the reader can pick; clicking a table row also builds an eq query
 export const QUERIES = [
@@ -60,6 +73,7 @@ function scanFrames(q) {
     if (matches(ROWS[i], q)) matched.push(ROWS[i].id)
     frames.push({
       mode: 'scan',
+      nodesRead: 0,
       cursor: i,
       examined: i + 1,
       matched: [...matched],
@@ -72,77 +86,65 @@ function scanFrames(q) {
   return frames
 }
 
-// ── B-tree index scan: binary-search to the first matching key, then walk for a range ─
+// ── index lookup: root, then one leaf, then along the leaf links for a range ─────────
+function describeChild(child, target) {
+  if (child === 0) return `${target} is below ${ROOT_KEYS[0]}, so follow the first pointer`
+  if (child === ROOT_KEYS.length) return `${target} is at least ${ROOT_KEYS[child - 1]}, so follow the last pointer`
+  return `${target} is at least ${ROOT_KEYS[child - 1]} and below ${ROOT_KEYS[child]}, so follow pointer ${child + 1}`
+}
+
 function indexFrames(q) {
   const frames = []
   const matched = []
-  let examined = 0
-  const targetLo = q.type === 'eq' ? q.value : q.lo
+  const target = q.type === 'eq' ? q.value : q.lo
+  let nodesRead = 0
+  // 1. the root: compare with the separator keys and pick one pointer
+  let child = childFor(target)
+  const rootChild = child
+  const push = (frame) => frames.push({ mode: 'index', examined: matched.length, nodesRead, rootChild, matched: [...matched], ...frame })
+  nodesRead += 1
+  push({ phase: 'root', child, status: `Read the root. ${describeChild(child, target)}.` })
 
-  // lower_bound: leftmost index entry whose score >= targetLo, counting each probe
-  let lo = 0
-  let hi = INDEX.length - 1
-  let lb = INDEX.length
-  while (lo <= hi) {
-    const mid = Math.floor((lo + hi) / 2)
-    examined += 1
-    frames.push({
-      mode: 'index',
-      phase: 'search',
-      bsLo: lo,
-      bsHi: hi,
-      bsMid: mid,
-      examined,
-      matched: [...matched],
-      status: `Index scan: comparing ${INDEX[mid].score} at the middle of the remaining range`,
-    })
-    if (INDEX[mid].score >= targetLo) {
-      lb = mid
-      hi = mid - 1
-    } else {
-      lo = mid + 1
-    }
-  }
+  // 2. the leaf that pointer leads to
+  nodesRead += 1
+  push({ phase: 'leaf', child, status: `Read leaf ${child + 1}: its keys are ${LEAVES[child].map((e) => e.score).join(', ')}.` })
 
   if (q.type === 'eq') {
-    const hit = lb < INDEX.length && INDEX[lb].score === q.value
-    if (hit) matched.push(INDEX[lb].id)
-    frames.push({
-      mode: 'index',
+    const hit = LEAVES[child].find((e) => e.score === q.value)
+    if (hit) matched.push(hit.id)
+    push({
       phase: hit ? 'found' : 'notfound',
-      located: hit ? lb : -1,
-      examined,
-      matched: [...matched],
+      child,
+      pos: hit ? hit.pos : -1,
       done: true,
       status: hit
-        ? `Found ${q.value} in the index after ${examined} compares, jumped straight to row ${INDEX[lb].id}`
-        : `${q.value} is not in the index (${examined} compares); no rows match`,
+        ? `Found ${q.value} in the leaf. Its pointer leads to row ${hit.id}: ${nodesRead} index nodes and 1 table row read.`
+        : `${q.value} is not in the leaf, so no row matches: ${nodesRead} index nodes read and no table rows.`,
     })
     return frames
   }
 
-  // range: walk forward in sorted order from the lower bound while still in range
-  let k = lb
-  let walked = 0
-  while (k < INDEX.length && INDEX[k].score <= q.hi) {
-    examined += 1
-    matched.push(INDEX[k].id)
-    walked += 1
-    frames.push({
-      mode: 'index',
-      phase: 'walk',
-      walk: k,
-      examined,
-      matched: [...matched],
-      status: `Walking the sorted index: ${INDEX[k].score} is in range (row ${INDEX[k].id})`,
-    })
-    k += 1
+  // 3. a range: start at the first key that is at least lo, walk forward, and follow
+  // the link to the next leaf when this one runs out
+  let pos = LEAVES[child].find((e) => e.score >= q.lo)?.pos ?? (child + 1) * LEAF_SIZE
+  while (pos < INDEX.length && INDEX[pos].score <= q.hi) {
+    const leaf = Math.floor(pos / LEAF_SIZE)
+    if (leaf !== child) {
+      child = leaf
+      nodesRead += 1
+      push({ phase: 'link', child, status: `End of the leaf. Follow its link to leaf ${child + 1}, the next in key order.` })
+    }
+    matched.push(INDEX[pos].id)
+    push({ phase: 'walk', child, pos, status: `${INDEX[pos].score} is in range: fetch row ${INDEX[pos].id}.` })
+    pos += 1
   }
-  if (frames.length) {
-    const last = frames[frames.length - 1]
-    last.done = true
-    last.status = `Index found the range start, then walked ${walked} entr${walked === 1 ? 'y' : 'ies'} in sorted order (${examined} examined)`
-  }
+  push({
+    phase: 'stop',
+    child,
+    pos: pos < INDEX.length ? pos : -1,
+    done: true,
+    status: `${pos < INDEX.length ? `${INDEX[pos].score} is past ${q.hi}, so the walk stops` : 'The index ends, so the walk stops'}: ${nodesRead} index nodes and ${matched.length} table row${matched.length === 1 ? '' : 's'} read.`,
+  })
   return frames
 }
 

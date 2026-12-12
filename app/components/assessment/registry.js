@@ -6,6 +6,7 @@
 // content/assessments/ disagree.
 export const ASSESSMENTS = {
   'gradient-descent': () => import('../../../content/assessments/gradient-descent.json'),
+  indexes: () => import('../../../content/assessments/indexes.json'),
   'hash-tables': () => import('../../../content/assessments/hash-tables.json'),
   joins: () => import('../../../content/assessments/joins.json'),
   'cap-theorem': () => import('../../../content/assessments/cap-theorem.json'),

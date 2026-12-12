@@ -6,7 +6,7 @@ import { usePacedInterval } from './usePacedInterval'
 import styles from './IndexViz.module.css'
 import shared from './vizShared.module.css'
 import { INK, FADE, OK, AMBER, AMBER_STROKE, AMBER_BG, MUTED_BG, LINE, PANEL, RULE, MONO } from './vizPalette'
-import { ROWS, INDEX, N, QUERIES, buildFrames, queryLabel, querySql } from './indexData'
+import { ROWS, INDEX, N, QUERIES, LEAVES, LEAF_SIZE, ROOT_KEYS, buildFrames, queryLabel, querySql } from './indexData'
 
 const PLAY_MS = 700
 
@@ -26,10 +26,19 @@ const INDEX_W = IX_SCORE_W + IX_ARROW_W
 const TABLE_X = PADX + BAR
 const INDEX_X = TABLE_X + TABLE_W + GAP
 const VB_H = PADT + HEAD_H + N * ROW_H + PADT
-// One viewBox width whether or not the index is shown: the index column's space is
+// The root of the tree sits to the right of the leaves, with one pointer per leaf.
+const ROOT_GAP = 44
+const ROOT_W = 40
+const ROOT_KEY_H = 26
+const ROOT_X = INDEX_X + INDEX_W + ROOT_GAP
+// One viewBox width whether or not the index is shown: the index's space is
 // reserved when it is hidden, so toggling the index never reflows the card.
-const VB_W = INDEX_X + INDEX_W + PADX
+const VB_W = ROOT_X + ROOT_W + PADX
 const rowY = (i) => PADT + HEAD_H + i * ROW_H
+const ROOT_TOP = PADT + HEAD_H + (N * ROW_H - ROOT_KEYS.length * ROOT_KEY_H) / 2
+const leafTop = (k) => rowY(k * LEAF_SIZE)
+const leafMidY = (k) => leafTop(k) + (LEAVES[k].length * ROW_H - 2) / 2
+const pointerY = (k) => ROOT_TOP + k * ROOT_KEY_H
 
 // Shared palette: OK marks a match, the amber family marks the cursor / the binary
 // search's current middle (an in-between state), the muted family marks rows the
@@ -49,19 +58,14 @@ function tableKind(rowIndex, rowId, f) {
   return matched ? 'match' : 'dim'
 }
 
-// classify a sorted index entry for the current frame
+// classify a leaf entry for the current frame
 function indexKind(pos, f) {
   if (!f) return 'active'
-  if (f.phase === 'search') {
-    if (pos === f.bsMid) return 'mid'
-    if (pos < f.bsLo || pos > f.bsHi) return 'elim'
-    return 'active'
-  }
-  if (f.phase === 'found') return pos === f.located ? 'match' : 'dim'
-  if (f.phase === 'notfound') return 'dim'
-  // walk
-  if (pos === f.walk) return 'cursor'
+  if (f.phase === 'root') return 'active'
+  const inLeaf = Math.floor(pos / LEAF_SIZE) === f.child
   if (f.matched.includes(INDEX[pos].id)) return 'match'
+  if (f.phase === 'leaf' || f.phase === 'link') return inLeaf ? 'mid' : 'dim'
+  if ((f.phase === 'walk' || f.phase === 'stop') && pos === f.pos) return 'cursor'
   return 'dim'
 }
 
@@ -113,15 +117,16 @@ export default function IndexViz() {
   ]
 
   const readouts = [
-    { label: 'rows examined', value: examined },
-    { label: 'total rows', value: N },
+    { label: 'table rows read', value: examined },
+    { label: 'index nodes read', value: f ? f.nodesRead : 0 },
     { label: 'matches', value: matchCount },
+    { label: 'total rows', value: N },
   ]
 
   const status = f
     ? f.status
     : indexed
-      ? `Index on: binary-search the sorted index for "${queryLabel(query)}". Step or play.`
+      ? `Index on: look up "${queryLabel(query)}" through the tree. Step or play.`
       : `No index: full scan for "${queryLabel(query)}". Step or play to check every row.`
 
   return (
@@ -132,13 +137,13 @@ export default function IndexViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Run a query with the index off: the engine does a full scan, checking every row top to bottom, and rows examined climbs to the whole table. Turn the index on and run the same query: it binary-searches the sorted index, jumps almost straight to the match, and rows examined stays tiny. Pick a between query to watch the B-tree find the range start and then walk the sorted order, something an exact-match structure could not do. Click any row to search its value."
+      tryThis="Run score = 44 with the index off and count the table rows read. Turn the index on and run it again: which index nodes are read, and how many table rows? Then try a range query and watch what happens at the end of a leaf."
     >
       <div className={styles.controls}>
         <div className={styles.line}>
           <span className={shared.groupLabel}>index</span>
           <button type="button" className={shared.btn} aria-pressed={indexed} onClick={() => setIndex(!indexed)}>
-            {indexed ? 'on (B-tree)' : 'off'}
+            {indexed ? 'on' : 'off'}
           </button>
         </div>
         <div className={styles.line}>
@@ -159,7 +164,7 @@ export default function IndexViz() {
           viewBox={`0 0 ${VB_W} ${VB_H}`}
           className={styles.svg}
           role="img"
-          aria-label={`A ${N}-row users table in physical order on the left${indexed ? ', and a sorted B-tree index on the score column on the right' : ''}. The current strategy highlights the rows or index entries it examines.`}
+          aria-label={`A ${N}-row users table in physical order on the left${indexed ? `, and a B+-tree index on the score column on the right: ${LEAVES.length} leaves holding the scores in order, and a root with one pointer to each leaf` : ''}. The current strategy highlights the rows, nodes and entries it reads.`}
         >
           {/* table panel */}
           <text x={TABLE_X} y={PADT + 8} fontSize={9} fill={FADE} fontFamily={MONO} letterSpacing="0.04em">
@@ -195,7 +200,7 @@ export default function IndexViz() {
             <rect
               x={INDEX_X}
               y={PADT + HEAD_H}
-              width={INDEX_W}
+              width={ROOT_X + ROOT_W - INDEX_X}
               height={N * ROW_H - 2}
               rx={2}
               fill="none"
@@ -207,7 +212,10 @@ export default function IndexViz() {
           {indexed && (
             <>
               <text x={INDEX_X} y={PADT + 8} fontSize={9} fill={FADE} fontFamily={MONO} letterSpacing="0.04em">
-                index on score (sorted)
+                leaves (sorted, linked)
+              </text>
+              <text x={ROOT_X} y={PADT + 8} fontSize={9} fill={FADE} fontFamily={MONO} letterSpacing="0.04em">
+                root
               </text>
               <text x={INDEX_X + 4} y={PADT + HEAD_H - 3} fontSize={8.5} fill={FADE} fontFamily={MONO}>
                 score
@@ -230,6 +238,39 @@ export default function IndexViz() {
                   </g>
                 )
               })}
+
+              {/* one outline per leaf, a link from each leaf to the next, the root, and
+                  the root's pointers */}
+              {LEAVES.map((leaf, k) => {
+                const current = f && f.mode === 'index' && f.phase !== 'root' && f.child === k
+                return (
+                  <g key={`leaf-${k}`} data-leaf={k} data-current={current ? 'yes' : 'no'}>
+                    <rect x={INDEX_X - 3} y={leafTop(k) - 2} width={INDEX_W + 6} height={leaf.length * ROW_H + 2} rx={4} fill="none" stroke={current ? AMBER_STROKE : FADE} strokeWidth={current ? 2 : 1} />
+                    {k > 0 && (
+                      <text x={INDEX_X - 9} y={leafTop(k) + 3} fontSize={11} fill={f && f.phase === 'link' && f.child === k ? AMBER : FADE} fontFamily={MONO} textAnchor="middle">
+                        ↓
+                      </text>
+                    )}
+                    <line
+                      data-pointer={k}
+                      x1={ROOT_X}
+                      y1={pointerY(k)}
+                      x2={INDEX_X + INDEX_W + 4}
+                      y2={leafMidY(k)}
+                      stroke={f && f.mode === 'index' && f.rootChild === k ? AMBER_STROKE : LINE}
+                      strokeWidth={f && f.mode === 'index' && f.rootChild === k ? 2 : 1}
+                    />
+                  </g>
+                )
+              })}
+              <g data-root={f && f.phase === 'root' ? 'current' : 'idle'}>
+                <rect x={ROOT_X} y={ROOT_TOP} width={ROOT_W} height={ROOT_KEYS.length * ROOT_KEY_H} rx={4} fill={f && f.phase === 'root' ? AMBER_BG : PANEL} stroke={f && f.phase === 'root' ? AMBER_STROKE : FADE} strokeWidth={f && f.phase === 'root' ? 2 : 1} />
+                {ROOT_KEYS.map((key, i) => (
+                  <text key={key} x={ROOT_X + ROOT_W / 2} y={ROOT_TOP + i * ROOT_KEY_H + ROOT_KEY_H / 2 + 4} fontSize={10.5} fill={INK} fontFamily={MONO} fontWeight={700} textAnchor="middle">
+                    {key}
+                  </text>
+                ))}
+              </g>
             </>
           )}
         </svg>
@@ -238,9 +279,9 @@ export default function IndexViz() {
       <pre className={styles.sql}>{querySql(query)}</pre>
 
       <p className={shared.caption}>
-        The scan and the index lookup are real: rows examined is the actual number of rows or index entries the chosen
-        strategy touches on this fixed {N}-row table. The index shown is a simplified B-tree, a sorted copy of the score
-        column; the table is kept tiny for clarity, where real tables have millions of rows and the gap is enormous.
+        Both strategies run on this fixed {N}-row table, and every count is what the strategy read. The index is a
+        B+-tree with {LEAF_SIZE} entries per leaf so that all of it fits on the page. A real one holds hundreds of
+        entries per node; the next figure shows that scale.
       </p>
     </Figure>
   )
