@@ -1,4 +1,5 @@
 import TransformersViz from '@/app/components/TransformersViz'
+import TransformerBlockViz from '@/app/components/TransformerBlockViz'
 
 export const metadata = {
   title: 'Transformers and multi-head attention - Learn with Sabih',
@@ -6,28 +7,54 @@ export const metadata = {
 
 # Transformers and multi-head attention
 
-The attention topic showed a single attention pattern: each word looking at the other words and deciding which ones matter. A transformer does not run just one of these. It runs many attention patterns at the same time, called heads, and each head learns to watch a different kind of relationship.
+The Attention topic showed one attention pattern: each word looking at the other words and deciding which ones matter. A transformer runs several of these patterns side by side, wraps them in a few more steps to make a block, and stacks many blocks.
 
 ## Many heads, one sentence
 
-A single head produces one set of links over the sentence. With several heads, the same sentence gets several overlays at once. One head might track coreference, linking a pronoun to the noun it stands for, so "it" reaches back to "animal". Another might track position, with each word mostly looking at the word just before it. Another might track grammar, linking a verb to its subject and object. Each head sees the same words but draws a different map.
+One attention pattern is called a head. A head produces one set of links over the sentence. A transformer layer runs several heads over the same words at once, each with its own weights, so the same sentence gets several sets of links. This is multi-head attention.
 
-This matters because language has many kinds of structure at the same time. No single attention pattern can capture coreference, word order, and grammar together, so the model splits the work across heads and lets each specialize.
+The figure shows three heads over one sentence. One links a pronoun to the noun it stands for. One links each word to the word before it. One links a verb to its subject and object.
+
+Before you click: the word "it" appears in all three panels. Will the three heads link it to the same word?
 
 <TransformersViz />
 
-## Heads run in parallel, then layers stack
+## What real heads do
 
-Within one layer, the heads run in parallel and their results are combined, so the model can use several relationships for the same word at once. Then transformers stack many such layers, and later layers attend over the outputs of earlier ones. Early layers tend to capture local and surface patterns, while later layers capture longer-range and more abstract structure built from what came before.
+The three heads in the figure were designed by hand so that each has a job you can name. In a trained model nobody assigns the jobs. Each head's weights are learned, and what comes out is less tidy.
 
-The attention topic is one head in one layer. A transformer is many heads in parallel, repeated across many layers. That combination, simple attention multiplied out and stacked, is what lets these models handle the structure of real language.
+Researchers who have examined trained models report a mix. Some heads do track a recognizable relationship, such as a pronoun and its noun or a verb and its object. Many attend mostly to the previous or next word, to punctuation and separator tokens, or broadly across the whole sentence. Many can be removed with little effect on the model's results.
 
-A single attention pattern can only capture one kind of relationship. Real transformers use several attention heads at the same time, each learning to look for something different. This is called multi-head attention, and the heads all run in parallel over the same sentence.
+So several heads give the model room to follow several relationships at once. They do not guarantee that each head ends up with one clear task.
 
-The figure shows three heads side by side, each looking at the same sentence "the animal didn't cross the street because it was tired." Click any word and watch how each head connects it differently.
+## The rest of the block
 
-The first head tracks coreference, which word a pronoun refers to. Click "it" and this head points back to "animal," because that is what "it" means here. The second head tracks the previous word: each word simply looks back at the one before it. The third head tracks verbs and their arguments. Click "cross" and it points to "animal," the thing doing the crossing.
+Attention is one of two working parts in a transformer block. The other is a small feed-forward network. Two more steps follow each of them: an add, and a normalization.
 
-Same sentence, same word, three different answers. That is the power of multiple heads. One head follows grammar, another follows meaning, another just tracks position, and the model gets all of these views at once instead of being forced to pick one. When the heads are combined, the word carries all of these relationships together.
+In the original transformer the order is: self-attention, add, norm, feed-forward, add, norm. A word's vector goes in at the top and a vector of the same size comes out at the bottom.
 
-The three heads here are hand-designed to show three clear, recognizable jobs: coreference, previous-word, and verb-to-argument. In a real transformer the heads are not assigned jobs; each one learns its own pattern from data, and the patterns are often messier and harder to name than these. The links you see are computed from simple rules chosen to make each head's job legible. The idea they illustrate is real: many heads, running in parallel over the same words, each capturing a different kind of relationship.
+Before you step through: which of these steps use the other words in the sentence, and which use only the word's own vector?
+
+<TransformerBlockViz />
+
+## What each step does
+
+**Self-attention** is the only step where a word's vector takes in anything from other words. For "it", the figure mixes 0.60 of "animal", 0.30 of "it", and 0.10 of "tired".
+
+**Add** puts the result on top of what came in. The vector that entered is not replaced. This path round each part is called a residual connection, and it means every part of the block only has to supply a change, not rebuild the whole vector. It also makes deep stacks much easier to train.
+
+**Norm** rescales the vector so its numbers have mean 0 and spread 1, where spread means the standard deviation. That keeps the values in a steady range from block to block.
+
+**Feed-forward** works on one word's vector at a time. It widens the vector, sets the negative values to zero, and narrows it again. The weights are the same for every word, so "animal" and "tired" pass through the same network as "it" and differ only in what goes in.
+
+## Blocks stack
+
+Because a block's output has the same size as its input, the output of one block can be the input of the next. A transformer is a stack of them, from six in the original to around a hundred in large current models, each with its own weights. Later blocks work on vectors that earlier blocks have already mixed.
+
+When researchers probe trained models, earlier blocks tend to hold more local and surface information and later ones more long-range and abstract information. That is a tendency found in trained models, not something the design guarantees.
+
+The order shown here, add and then norm, is the original one. Most current models move the norm to before each part, which trains more reliably in deep stacks. The parts are the same.
+
+## Summary
+
+A transformer layer runs several attention heads over the same sentence at once, each with its own learned weights. Some heads in trained models track a nameable relationship; many do not. Attention is one part of a block: its output is added to what came in and normalized, then a feed-forward network transforms each word's vector separately, and that is added and normalized too. Only attention moves information between words. A block returns vectors the same size as it received, so blocks stack.
