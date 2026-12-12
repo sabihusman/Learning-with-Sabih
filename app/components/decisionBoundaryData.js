@@ -155,3 +155,53 @@ export function boundarySegment(w1, w2, b) {
   if (pts.length < 2) return null
   return [pts[0], pts[pts.length - 1]]
 }
+
+// ── probability shading: distance from the line is confidence ────────────────
+
+// The model's predicted probability of class 1 at a position.
+export function probabilityAt(weights, x, y) {
+  return sigmoid(weights.w1 * x + weights.w2 * y + weights.b)
+}
+
+// The size of the weight vector. The score at a point is this size times the
+// point's distance from the line, so larger weights mean a steeper change from
+// one class to the other.
+export function weightSize(weights) {
+  return Math.hypot(weights.w1, weights.w2)
+}
+
+// Signed distance from a position to the boundary line, in data units; positive
+// on the class 1 side.
+export function signedDistance(weights, x, y) {
+  return (weights.w1 * x + weights.w2 * y + weights.b) / weightSize(weights)
+}
+
+// How far from the line a point has to be for the model to give it this
+// probability (0.9 by default).
+export function distanceForProbability(weights, p = 0.9) {
+  return Math.log(p / (1 - p)) / weightSize(weights)
+}
+
+// Edges of the shaded bands, as probabilities of class 1.
+export const BAND_EDGES = [0.1, 0.25, 0.5, 0.75, 0.9]
+
+// The square cut into bands of predicted probability. Lines of equal probability
+// are parallel to the boundary, so each band is the square clipped between two of
+// them. Returns one entry per band, lowest probability first; a band that lies
+// outside the square has an empty polygon.
+export function probabilityBands(weights) {
+  const { w1, w2, b } = weights
+  const logit = (p) => Math.log(p / (1 - p))
+  const edges = [0, ...BAND_EDGES, 1]
+  const bands = []
+  for (let i = 0; i < edges.length - 1; i += 1) {
+    const lo = edges[i]
+    const hi = edges[i + 1]
+    let polygon = SQUARE
+    // keep the side where the probability is at least lo, then at most hi
+    if (lo > 0) polygon = clipHalfPlane(polygon, w1, w2, b - logit(lo), 1)
+    if (hi < 1 && polygon.length > 0) polygon = clipHalfPlane(polygon, w1, w2, b - logit(hi), -1)
+    bands.push({ lo, hi, polygon })
+  }
+  return bands
+}

@@ -34,3 +34,10 @@
   margin: 0.75rem 0 0;
   letter-spacing: 0.01em;
 }
+
+.legendTitle {
+  flex-basis: 100%;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--fade);
+}

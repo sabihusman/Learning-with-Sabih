@@ -14,12 +14,14 @@ import {
   TOTAL_ITERS,
   TICK_MS,
   NUDGE_STEP,
-  SQUARE,
   trainSteps,
   lossOf,
   misclassifiedCount,
-  clipHalfPlane,
   boundarySegment,
+  probabilityBands,
+  probabilityAt,
+  weightSize,
+  distanceForProbability,
   CLASS0,
   CLASS1,
 } from './decisionBoundaryData'
@@ -34,27 +36,45 @@ const py = (y) => PAD + (1 - (y + 1) / 2) * PLOT
 const worldX = (viewX) => Math.max(-1, Math.min(1, ((viewX - PAD) / PLOT) * 2 - 1))
 const worldY = (viewY) => Math.max(-1, Math.min(1, 2 * (1 - (viewY - PAD) / PLOT) - 1))
 
-const initialState = { points: INITIAL_POINTS, weights: ZERO_WEIGHTS, iter: 0, running: true }
+// The point whose probability the readout reports; point 7 sits closest to the line.
+const DEFAULT_SELECTED = 6
+const initialState = { points: INITIAL_POINTS, weights: ZERO_WEIGHTS, iter: 0, total: TOTAL_ITERS, running: true, selected: DEFAULT_SELECTED }
+
+// Band shading: amber below 0.5, blue above, stronger the further the probability
+// is from 0.5. Six bands, lowest probability first.
+const BAND_STYLE = [
+  { color: CLASS0, opacity: 0.42, label: 'below 0.1' },
+  { color: CLASS0, opacity: 0.25, label: '0.1 to 0.25' },
+  { color: CLASS0, opacity: 0.1, label: '0.25 to 0.5' },
+  { color: CLASS1, opacity: 0.1, label: '0.5 to 0.75' },
+  { color: CLASS1, opacity: 0.25, label: '0.75 to 0.9' },
+  { color: CLASS1, opacity: 0.42, label: 'above 0.9' },
+]
 
 function reducer(state, action) {
   switch (action.type) {
     case 'TICK': {
       if (!state.running) return state
       const weights = trainSteps(state.weights, state.points, LR, STEPS_PER_TICK)
-      const iter = Math.min(state.iter + STEPS_PER_TICK, TOTAL_ITERS)
-      return { ...state, weights, iter, running: iter < TOTAL_ITERS }
+      const iter = Math.min(state.iter + STEPS_PER_TICK, state.total)
+      return { ...state, weights, iter, running: iter < state.total }
     }
     case 'MOVE_POINT': {
       // moving a point restarts the timer, but weights carry over: the fit
       // resumes from where it was, chasing the moved point rather than
       // starting over from w = 0.
       const points = state.points.map((p) => (p.id === action.id ? { ...p, x: action.x, y: action.y } : p))
-      return { ...state, points, iter: 0, running: true }
+      return { ...state, points, iter: 0, total: TOTAL_ITERS, running: true, selected: action.id }
     }
+    case 'SELECT':
+      return state.selected === action.id ? state : { ...state, selected: action.id }
+    case 'CONTINUE':
+      // keep the current weights and run another full budget of steps
+      return { ...state, total: state.total + TOTAL_ITERS, running: true }
     case 'REFIT':
-      return { ...state, weights: ZERO_WEIGHTS, iter: 0, running: true }
+      return { ...state, weights: ZERO_WEIGHTS, iter: 0, total: TOTAL_ITERS, running: true }
     case 'RESET':
-      return { ...state, points: INITIAL_POINTS, weights: ZERO_WEIGHTS, iter: 0, running: true }
+      return { ...initialState }
     default:
       return state
   }
@@ -122,30 +142,36 @@ export default function DecisionBoundaryViz() {
     dispatch({ type: 'MOVE_POINT', id: p.id, x, y })
   }
 
-  const { weights, points, iter, running } = state
+  const { weights, points, iter, total, running, selected } = state
   const { w1, w2, b } = weights
   const loss = lossOf(weights, points)
   const mis = misclassifiedCount(weights, points)
 
   const segment = boundarySegment(w1, w2, b)
-  const posPoly = clipHalfPlane(SQUARE, w1, w2, b, 1)
-  const negPoly = clipHalfPlane(SQUARE, w1, w2, b, -1)
+  const bands = probabilityBands(weights)
+  const selectedPoint = points.find((p) => p.id === selected)
+  const selectedIndex = points.findIndex((p) => p.id === selected)
+  const selectedProb = probabilityAt(weights, selectedPoint.x, selectedPoint.y)
   const toSvgPoints = (poly) => poly.map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(' ')
 
   const equation = `${w1.toFixed(2)}x + ${w2.toFixed(2)}y + ${b.toFixed(2)} = 0`
 
   const controls = [
+    { label: 'Train 200 more', onClick: () => dispatch({ type: 'CONTINUE' }), disabled: running },
     { label: 'Refit', onClick: () => dispatch({ type: 'REFIT' }) },
     { label: 'Reset', onClick: () => dispatch({ type: 'RESET' }) },
   ]
 
   const readouts = [
     { label: 'loss', value: loss.toFixed(4) },
-    { label: 'iterations', value: `${iter}/${TOTAL_ITERS}` },
+    { label: 'iterations', value: `${iter}/${total}` },
     { label: 'misclassified', value: `${mis} of ${points.length}` },
+    { label: 'weight size', value: weightSize(weights).toFixed(2) },
+    { label: 'distance from line to 0.9', value: distanceForProbability(weights).toFixed(2) },
+    { label: `class 1 probability at point ${selectedIndex + 1}`, value: selectedProb.toFixed(2) },
   ]
 
-  const status = running ? 'Training' : 'Converged'
+  const status = running ? 'Training' : `Stopped after ${total} steps`
 
   return (
     <Figure
@@ -155,7 +181,7 @@ export default function DecisionBoundaryViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Drag one point deep into the other class's territory and watch the boundary chase it. The line rotates to compromise, but if the point can no longer be separated by any straight line, the misclassified count stops at 1 and stays there, because a straight line cannot always be accommodated. That is a feature, not a failure: the Overfitting topic is about what happens when a model refuses to make that compromise."
+      tryThis="Watch the shaded bands while the fit runs. When it stops, press Train 200 more a few times: what moves, and what does not? Then drag one point deep into the other class and let the fit finish. Press Train 200 more again and compare."
     >
       <div className={styles.plotWrap}>
         <svg
@@ -168,9 +194,12 @@ export default function DecisionBoundaryViz() {
         >
           <rect x={PAD} y={PAD} width={PLOT} height={PLOT} fill={PAPER} stroke={RULE} strokeWidth={1} />
 
-          {/* faint half-plane shading: which side is predicted class 0 vs class 1 */}
-          {negPoly.length > 0 && <polygon points={toSvgPoints(negPoly)} fill={CLASS0} opacity={0.08} />}
-          {posPoly.length > 0 && <polygon points={toSvgPoints(posPoly)} fill={CLASS1} opacity={0.08} />}
+          {/* bands of predicted probability: the further from the line, the stronger the shade */}
+          {bands.map((band, i) =>
+            band.polygon.length > 2 ? (
+              <polygon key={BAND_STYLE[i].label} data-band={i} points={toSvgPoints(band.polygon)} fill={BAND_STYLE[i].color} opacity={BAND_STYLE[i].opacity} />
+            ) : null,
+          )}
 
           {/* the boundary line itself */}
           {segment && (
@@ -191,8 +220,10 @@ export default function DecisionBoundaryViz() {
               cy={py(p.y).toFixed(1)}
               r={6}
               fill={p.label ? CLASS1 : CLASS0}
-              stroke="#ffffff"
-              strokeWidth={1.2}
+              stroke={p.id === selected ? INK : '#ffffff'}
+              strokeWidth={p.id === selected ? 2 : 1.2}
+              data-selected={p.id === selected ? 'yes' : undefined}
+              onFocus={() => dispatch({ type: 'SELECT', id: p.id })}
               className={styles.point}
               tabIndex={0}
               role="button"
@@ -219,11 +250,22 @@ export default function DecisionBoundaryViz() {
           class 1
         </span>
       </div>
+      <div className={shared.legend} data-testid="band-legend">
+        <span className={styles.legendTitle}>shade: probability of class 1</span>
+        {BAND_STYLE.map((band) => (
+          <span key={band.label} className={shared.legendItem}>
+            <span className={shared.swatch} style={{ background: band.color, opacity: Math.min(1, band.opacity * 2), borderColor: band.color }} />
+            {band.label}
+          </span>
+        ))}
+      </div>
 
       <p className={styles.equation}>{equation}</p>
 
       <p className={shared.caption}>
         Fit live in the browser: binary cross-entropy loss, full-batch gradient descent, learning rate {LR}, {STEPS_PER_TICK} steps per tick, {TOTAL_ITERS} steps per run. Weights start at w1 = w2 = b = 0 every time the run restarts from Refit or Reset; moving a point restarts the timer but keeps the current weights, so the fit resumes instead of starting over.
+        The shading is the predicted probability of class 1, in six bands; the line is where it is
+        exactly 0.5. Train 200 more keeps the current weights and runs another {TOTAL_ITERS} steps.
       </p>
     </Figure>
   )

@@ -6,68 +6,54 @@ export const metadata = {
 
 # Decision boundary
 
-Say you have points scattered across a page and each one belongs to
-one of two classes, circle or square. Your job is to draw a line such
-that circles fall on one side and squares fall on the other. If the
-two clusters are cleanly separated, the line is easy; if they overlap,
-no line is perfect and the best you can do is a compromise. The line
-you settle on is the model's decision boundary, and this topic is
-about where it comes from.
+A classifier sorts things into groups. For the simplest kind, with two groups and two measurements per item, the whole model can be drawn: it is a line across a page, and the line is called the decision boundary.
 
-Watch the figure Refit. The boundary starts as a straight vertical
-line, essentially a guess: the model has no reason yet to prefer any
-orientation. Then the loss readout starts falling and the line
-rotates. What is running underneath is real logistic regression fit
-by gradient descent, the same idea introduced in the first topic of
-this section. At each tick the model looks at every point, measures
-how badly it is currently classifying them, and nudges three numbers,
-w1, w2, and b, in the direction that would reduce that penalty. After
-a couple of hundred steps the loss has flattened and the line has
-found its resting position, dividing the two classes with all
-fourteen points on the correct side.
+## Two classes, one line
 
-That is the whole trick, and it is worth stating plainly: the
-decision boundary is not a shape you draw, it is the visible
-consequence of three numbers. The equation shown under the readouts,
-w1 x plus w2 y plus b equals zero, is the boundary. Everything above
-the line is classified one way, everything below the other; the
-shaded half-planes make the two sides visible. Learning a classifier
-is learning those numbers, and the numbers arrive by a process that
-in principle is just as mechanical as long division.
+Picture points scattered across a page, each belonging to one of two classes. The job is to place a line so that one class falls on one side and the other class on the other. If the two groups are cleanly apart, many lines will do. If they overlap, no line gets every point right, and the model has to compromise.
 
-Now grab a point and drag it. The boundary chases. Move a circle a
-little way toward the squares and the line tilts to keep it on the
-correct side; move it deeper and the line tilts more. The model does
-not care which point moved or why, it just wants the current loss to
-go down, and it revises its three numbers accordingly. Drag a point
-clean into the middle of the other cluster and something more
-interesting happens: the boundary compromises. It shifts to reduce
-total loss across the whole set, and one point ends up on the wrong
-side of the line. The misclassified readout ticks to one. Loss levels
-off higher than zero, because a straight line cannot honestly
-separate that arrangement.
+## Three numbers
 
-That failure is not a bug, it is the model being disciplined. A
-classifier that twisted itself into a shape that got every point
-right, including a single wanderer buried in the other class, would
-be memorizing the wanderer instead of learning the rule. The next
-topic, Confusion Matrix, is about counting exactly what a classifier
-gets right and wrong; and Overfitting, which comes just before this
-one, is about what happens when a model does contort itself to reach
-every point, and why straightness, or something close to it, is often
-the honest answer.
+The model here is logistic regression. It has three numbers: w1, w2, and b. For a point at position (x, y) it computes a score:
 
-Honesty notes. Logistic regression can only draw straight boundaries,
-which is enough here because the data is two-dimensional and roughly
-separable. Real classifiers work in feature spaces with hundreds or
-thousands of dimensions, where the "line" is a hyperplane you cannot
-draw, and where curved boundaries come from stacking nonlinear
-layers, the story told in Why Activations Matter. The math in this
-figure is standard: sigmoid outputs, cross-entropy loss, batch
-gradient descent at a fixed learning rate. Every gradient step is
-computed live from the current positions of the points; nothing is
-scripted.
+```
+score = w1 × x + w2 × y + b
+```
 
-## What the figure computes
+The boundary is the set of positions where the score is exactly zero. A positive score means class 1 and a negative score means class 0. So the line is not drawn by anyone. It is where three numbers happen to put it, and learning the classifier means learning those numbers.
+
+They are learned by gradient descent, the method from the first topic in this section. At each step the model measures its loss over all the points and moves w1, w2, and b a little in the direction that lowers it.
+
+## Distance is confidence
+
+The model does not only say which side a point is on. It turns the score into a probability of class 1, using the sigmoid function. A score of zero gives 0.5. A large positive score gives a probability near 1, and a large negative score gives one near 0.
+
+The score grows steadily as a point moves away from the line. So a point's distance from the boundary is the model's confidence about it: points close to the line get probabilities near 0.5, and points far from it get probabilities near 0 or 1. The figure shades the page by that probability.
+
+Before the fit finishes: once every point is on the correct side of the line, will the loss stop falling?
 
 <DecisionBoundaryViz />
+
+## What the fit is minimizing
+
+The fit does not count mistakes. Its loss is cross-entropy, which looks at the probability the model gave to each point's true class. A point that is right but only just, at 0.6, still costs something. A point that is right at 0.99 costs almost nothing.
+
+That explains what the figure does. After the first ten steps, all 14 points are already on the correct side, and the loss is still 0.12. The fit carries on, because it can lower the loss further by becoming more confident. It does that by making the weights larger, which makes the score climb faster with distance and squeezes the shaded bands toward the line.
+
+With these points, that never ends. After 200 steps the weight size is 9.65 and the loss is 0.030. After 400 steps they are 11.99 and 0.020, and after 1,000 steps 16.05 and 0.011. The line itself turns only slightly. When two classes can be separated perfectly, there is no final answer for the weights, only a point where training is stopped. In practice training is stopped early, or the loss is given an extra term that penalizes large weights.
+
+## When no line works
+
+Drag a point from one class deep into the other and the line shifts to reduce the total loss, but it cannot get that point right without getting others wrong. One point stays misclassified.
+
+Now the behavior is different. With a class 0 point sitting at (0.60, 0.45) among the class 1 points, the weights settle at a size of about 3.78 and the loss at about 0.28, and further training changes neither. The misplaced point punishes confidence: larger weights would make the model more wrong about it. So overlapping classes give the fit a resting place, and the model ends up less sure of itself everywhere.
+
+## What a straight line cannot do
+
+Logistic regression can only draw a straight boundary. That is enough here, where the two groups sit on opposite sides of the page. It fails when the true dividing shape is curved, such as one class surrounding another. Curved boundaries come from stacking layers with activation functions between them, which is the subject of Why Activations Matter.
+
+Real classifiers also work with far more than two measurements per item. The boundary is then a flat surface in a space with hundreds or thousands of dimensions, which cannot be drawn, but the idea is unchanged: a score, a surface where the score is zero, and more confidence further from it.
+
+## Summary
+
+A decision boundary is where a classifier's score is zero. For logistic regression it is a straight line set by three numbers, learned by gradient descent. The model gives every position a probability, which is 0.5 on the line and moves toward 0 or 1 with distance from it. The fit minimizes cross-entropy loss, not the number of mistakes, so it keeps growing more confident after every point is correct. Separable classes give the weights no final value; overlapping classes do.
