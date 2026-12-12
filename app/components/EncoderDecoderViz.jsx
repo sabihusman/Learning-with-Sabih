@@ -2,15 +2,43 @@
 
 import { useState } from 'react'
 import Figure from './Figure'
-import { SENTENCE, canAttend, visibleWords } from './encoderDecoderData'
-import { INK, FADE, ACCENT, BLUE, MONO } from './vizPalette'
+import { SENTENCE, canAttend, visibleWords, rowWords, colWords, allowedCount, ownWordsSoFar } from './encoderDecoderData'
+import { INK, FADE, ACCENT, BLUE, PURPLE, MONO } from './vizPalette'
 import shared from './vizShared.module.css'
 import styles from './EncoderDecoderViz.module.css'
 
-const ENCODER_COLOR = BLUE // matches the site's "open/full" convention
-const DECODER_COLOR = ACCENT // accent red, matches the site's "restricted" convention
+// One colour per mode: blue for the open encoder grid, accent red for the restricted
+// decoder grid, purple for the grid that joins the two.
+const MODE_INFO = {
+  encoder: {
+    color: BLUE,
+    button: 'Encoder',
+    title: 'encoder (full)',
+    rule: 'Encoder: every word sees the whole sentence',
+    rows: 'the word that is looking',
+    cols: 'the word it looks at',
+  },
+  decoder: {
+    color: ACCENT,
+    button: 'Decoder',
+    title: 'decoder (causal)',
+    rule: 'Decoder: each word sees itself and the words before it',
+    rows: 'the word that is looking',
+    cols: 'the word it looks at',
+  },
+  cross: {
+    color: PURPLE,
+    button: 'Cross-attention',
+    title: 'decoder looking at the encoder (cross-attention)',
+    rule: 'Cross-attention: each output word sees every input word',
+    rows: 'Spanish output words',
+    cols: 'English input words',
+  },
+}
 
 // ── SVG geometry ──────────────────────────────────────────────────────────────
+// Sized for the ten-word sentence in both directions. Cross mode has nine rows and
+// leaves the last row's space empty, so the figure does not change height.
 const N = SENTENCE.length
 const CELL = 26
 const GAP = 2
@@ -28,7 +56,17 @@ const rowY = (row) => COL_LABEL_H + row * (CELL + GAP)
 export default function EncoderDecoderViz() {
   const [mode, setMode] = useState('encoder')
   const [selectedRow, setSelectedRow] = useState(null)
-  const color = mode === 'encoder' ? ENCODER_COLOR : DECODER_COLOR
+  const info = MODE_INFO[mode]
+  const color = info.color
+  const rows = rowWords(mode)
+  const cols = colWords()
+  const count = allowedCount(mode)
+
+  // Switching to a grid with fewer rows drops a selection that no longer exists.
+  const pickMode = (next) => {
+    setMode(next)
+    setSelectedRow((row) => (row != null && row >= rowWords(next).length ? null : row))
+  }
 
   // Rows are SVG groups, so they need the keyboard affordances a native button
   // would give for free: Enter or Space selects the row.
@@ -40,45 +78,44 @@ export default function EncoderDecoderViz() {
   }
 
   const controls = [
-    { label: 'Encoder', onClick: () => setMode('encoder'), active: mode === 'encoder' },
-    { label: 'Decoder', onClick: () => setMode('decoder'), active: mode === 'decoder' },
+    ...Object.entries(MODE_INFO).map(([id, m]) => ({ label: m.button, onClick: () => pickMode(id), active: mode === id })),
     { label: 'Clear selection', onClick: () => setSelectedRow(null), disabled: selectedRow == null },
   ]
 
-  const rule =
-    mode === 'encoder'
-      ? 'Encoder: every word sees the whole sentence'
-      : 'Decoder: each word sees itself and the words before it'
-
   const readouts = [
-    { label: 'mode', value: rule },
+    { label: 'mode', value: info.rule },
+    { label: 'cells allowed', value: `${count.allowed} of ${count.total}` },
     {
-      label: 'selected word can see',
-      value: selectedRow != null ? visibleWords(mode, selectedRow).join(', ') : '—',
+      label: mode === 'cross' ? 'selected word can see (input)' : 'selected word can see',
+      value: selectedRow != null ? visibleWords(mode, selectedRow).join(', ') : 'nothing selected',
     },
+    ...(mode === 'cross'
+      ? [{ label: 'and of its own sentence', value: selectedRow != null ? ownWordsSoFar(selectedRow).join(', ') : 'nothing selected' }]
+      : []),
   ]
 
-  const status = selectedRow != null ? `"${SENTENCE[selectedRow]}" attends to the highlighted cells` : 'Click a word to see what it can attend to'
+  const status = selectedRow != null ? `"${rows[selectedRow]}" may look at the highlighted cells` : 'Click a word on the left to see what it may look at'
 
   return (
     <Figure
       eyebrow="Transformers"
-      title={`Attention mask: ${mode === 'encoder' ? 'encoder (full)' : 'decoder (causal)'}`}
+      title={`Attention mask: ${info.title}`}
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis={
-        'Toggle between encoder and decoder. In encoder mode every word sees the whole sentence. Switch to decoder and the upper half goes dark: each word can only look back at itself and earlier words. Click a word to see exactly which words it is allowed to reach.'
-      }
+      tryThis={'Switch between Encoder and Decoder and count what changes. In Decoder, click "the" at the top and then "tired" at the bottom. Then open Cross-attention: what are the rows now, and what are the columns? Click "cruzó".'}
     >
+      <p className={styles.axes}>
+        Rows: {info.rows}. Columns: {info.cols}.
+      </p>
       <svg
         role="group"
         viewBox={`0 0 ${VB_W} ${VB_H}`}
         className={styles.svg}
-        aria-label={`A ${N} by ${N} grid where rows and columns are the words of the sentence. A filled cell means the row word can attend to the column word. ${rule}.`}
+        aria-label={`A grid of ${rows.length} rows by ${cols.length} columns. Rows: ${info.rows}. Columns: ${info.cols}. A filled cell means the row word may look at the column word. ${info.rule}.`}
       >
         {/* column labels, rotated so ten words fit above narrow columns */}
-        {SENTENCE.map((word, col) => (
+        {cols.map((word, col) => (
           <text
             key={col}
             x={colX(col) + CELL / 2}
@@ -94,7 +131,7 @@ export default function EncoderDecoderViz() {
         ))}
 
         {/* row labels */}
-        {SENTENCE.map((word, row) => (
+        {rows.map((word, row) => (
           <text
             key={row}
             x={ROW_LABEL_W - 8}
@@ -110,14 +147,15 @@ export default function EncoderDecoderViz() {
         ))}
 
         {/* grid rows: each row is one clickable hit target covering its label + cells */}
-        {SENTENCE.map((_, row) => (
+        {rows.map((word, row) => (
           <g
             key={row}
             className={styles.row}
+            data-row={row}
             role="button"
             tabIndex={0}
             aria-pressed={selectedRow === row}
-            aria-label={`Show what "${SENTENCE[row]}" can attend to`}
+            aria-label={`Show what "${word}" may look at`}
             onClick={() => setSelectedRow(row)}
             onKeyDown={(e) => onRowKeyDown(e, row)}
           >
@@ -129,11 +167,12 @@ export default function EncoderDecoderViz() {
               fill={selectedRow === row ? color : 'transparent'}
               fillOpacity={selectedRow === row ? 0.1 : 1}
             />
-            {SENTENCE.map((__, col) => {
+            {cols.map((__, col) => {
               const on = canAttend(mode, row, col)
               return (
                 <rect
                   key={col}
+                  data-cell={on ? 'on' : 'off'}
                   x={colX(col)}
                   y={rowY(row)}
                   width={CELL}
@@ -154,13 +193,19 @@ export default function EncoderDecoderViz() {
       <div className={shared.legend}>
         <span className={shared.legendItem}>
           <span className={shared.swatch} style={{ background: color }} />
-          can attend
+          may look
         </span>
         <span className={shared.legendItem}>
           <span className={`${shared.swatch} ${styles.maskedSwatch}`} />
           masked
         </span>
       </div>
+
+      <p className={shared.caption}>
+        The grid shows the rule for what each word may look at, computed for every cell. It does not show how
+        strongly a word attends to the words it is allowed to see. In Cross-attention the output is a Spanish
+        translation of the sentence, nine words for the English ten.
+      </p>
     </Figure>
   )
 }
