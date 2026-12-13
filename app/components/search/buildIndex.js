@@ -11,63 +11,57 @@ import { TOPICS } from '../../topicList'
 // Markdown inline syntax down to plain words.
 export function plainText(md) {
   return md
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/(^|[^*\w])\*([^*\n]+)\*(?=[^*\w]|$)/g, '$1$2')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)\s]*\)/g, '$1')
+    .replaceAll('`', '')
+    .replaceAll('**', '')
+    .replace(/\*([^*\n]+)\*/g, '$1')
+    .replace(/<[^>]*>/g, ' ')
     .replace(/&[a-z]+;/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
+}
+
+const isImport = (line) => line.startsWith('import ')
+const isExport = (line) => line.startsWith('export ')
+const closesBlock = (line) => /[}\]];?\s*$/.test(line)
+const isComponent = (line) => /^\s*<[A-Z]/.test(line)
+const closesComponent = (line) => line.trimEnd().endsWith('/>') || /^\s*<\/[A-Z]/.test(line) || /<\/[A-Z][\w.]*>\s*$/.test(line)
+const HEADING = /^(#{1,6}) (.*)$/
+
+// A prose line with list bullets and table pipes removed.
+function proseLine(line) {
+  return line
+    .replace(/^\s*(?:[-*+]|\d+\.) /, '')
+    .replaceAll('|', ' ')
+}
+
+// Decide what one line of a page is, given what is open. Returns the new state and,
+// when the line carries indexable text or starts a section, what to do with it.
+function readLine(line, state) {
+  if (line.startsWith('```')) return { state: { ...state, fence: !state.fence } }
+  if (state.fence) return { state, text: line }
+  if (state.exportBlock) return { state: { ...state, exportBlock: !/^\}\s*$/.test(line) } }
+  if (state.component) return { state: { ...state, component: !closesComponent(line) } }
+  if (isImport(line)) return { state }
+  if (isExport(line)) return { state: { ...state, exportBlock: !closesBlock(line) } }
+  if (isComponent(line)) return { state: { ...state, component: !closesComponent(line) } }
+  const h = HEADING.exec(line)
+  if (h) return { state, heading: plainText(h[2]) }
+  return { state, text: proseLine(line) }
 }
 
 // One .mdx page into [{ heading, id, text }]. The first section is the h1 and the
 // introduction under it. Imports, exports and JSX component lines are dropped; code
 // blocks are kept, because people search for terms like SELECT or super().
 export function mdxToSections(src) {
-  const lines = src.replace(/\r\n/g, '\n').split('\n')
   const slugger = new GithubSlugger()
   const sections = []
-  let current = null
-  let inExport = false
-  let inFence = false
-  let inJsx = false
-
-  for (const line of lines) {
-    if (line.startsWith('```')) {
-      inFence = !inFence
-      continue
-    }
-    if (!inFence) {
-      if (inExport) {
-        if (/^\}\s*$/.test(line)) inExport = false
-        continue
-      }
-      if (/^import\s/.test(line)) continue
-      if (/^export\s/.test(line)) {
-        if (!/[}\]];?\s*$/.test(line)) inExport = true
-        continue
-      }
-      if (inJsx) {
-        if (/\/>\s*$|^\s*<\/[A-Z]/.test(line)) inJsx = false
-        continue
-      }
-      if (/^\s*<[A-Z]/.test(line)) {
-        if (!/\/>\s*$/.test(line) && !/<\/[A-Z][^>]*>\s*$/.test(line)) inJsx = true
-        continue
-      }
-      const h = /^(#{1,6})\s+(.*)$/.exec(line)
-      if (h) {
-        const heading = plainText(h[2])
-        current = { heading, id: slugger.slug(heading), text: [] }
-        sections.push(current)
-        continue
-      }
-    }
-    if (!current) continue
-    const t = inFence ? line : line.replace(/^\s*(?:[-*+]|\d+\.)\s+/, '').replace(/^\s*\|/, '').replace(/\|/g, ' ')
-    if (t.trim()) current.text.push(t)
+  let state = { fence: false, exportBlock: false, component: false }
+  for (const line of src.replaceAll('\r\n', '\n').split('\n')) {
+    const read = readLine(line, state)
+    state = read.state
+    if (read.heading !== undefined) sections.push({ heading: read.heading, id: slugger.slug(read.heading), text: [] })
+    else if (read.text?.trim() && sections.length > 0) sections[sections.length - 1].text.push(read.text)
   }
   return sections.map((s) => ({ heading: s.heading, id: s.id, text: plainText(s.text.join(' ')) }))
 }

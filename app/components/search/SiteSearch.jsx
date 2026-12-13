@@ -30,10 +30,18 @@ function Excerpt({ text, query }) {
   return (
     <span className={styles.excerpt}>
       {before ? '... ' : ''}
-      {parts.map((p, i) => (p.match ? <mark key={i}>{p.text}</mark> : <span key={i}>{p.text}</span>))}
+      {parts.map((p) => (p.match ? <mark key={p.at}>{p.text}</mark> : <span key={p.at}>{p.text}</span>))}
       {after ? ' ...' : ''}
     </span>
   )
+}
+
+function statusMessage(status, query, results) {
+  if (status === 'loading') return 'Loading the search index...'
+  if (status === 'error') return 'The search index could not be loaded. Check your connection and try again.'
+  if (!query.trim()) return 'Search every topic page. Type a word or two.'
+  if (results.length === 0) return `Nothing matches "${query.trim()}".`
+  return `${results.length} ${results.length === 1 ? 'result' : 'results'}`
 }
 
 export default function SiteSearch() {
@@ -72,6 +80,23 @@ export default function SiteSearch() {
     return () => window.removeEventListener('keydown', onKey)
   })
 
+  // Up and down arrows move between results; the listener sits on the dialog itself.
+  useEffect(() => {
+    const d = dialogRef.current
+    if (!d) return undefined
+    const onListKey = (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+      const links = [...d.querySelectorAll('[data-result] a')]
+      const i = links.indexOf(document.activeElement)
+      if (i === -1) return
+      e.preventDefault()
+      if (e.key === 'ArrowUp' && i === 0) inputRef.current?.focus()
+      else links[Math.min(links.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))]?.focus()
+    }
+    d.addEventListener('keydown', onListKey)
+    return () => d.removeEventListener('keydown', onListKey)
+  }, [])
+
   const results = useMemo(() => (rows && query.trim() ? search(rows, query) : []), [rows, query])
 
   const onInputKey = (e) => {
@@ -87,27 +112,15 @@ export default function SiteSearch() {
       dialogRef.current?.querySelector('[data-result] a')?.focus()
     }
   }
-  const onListKey = (e) => {
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
-    e.preventDefault()
-    const links = [...dialogRef.current.querySelectorAll('[data-result] a')]
-    const i = links.indexOf(document.activeElement)
-    if (e.key === 'ArrowUp' && i <= 0) inputRef.current?.focus()
-    else links[Math.min(links.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))]?.focus()
-  }
 
-  let message = null
-  if (status === 'loading') message = 'Loading the search index...'
-  else if (status === 'error') message = 'The search index could not be loaded. Check your connection and try again.'
-  else if (query.trim() && results.length === 0) message = `Nothing matches "${query.trim()}".`
-  else if (!query.trim()) message = 'Search every topic page. Type a word or two.'
+  const message = statusMessage(status, query, results)
 
   return (
     <>
       <button type="button" className={styles.trigger} onClick={open} aria-haspopup="dialog" aria-keyshortcuts="/" data-testid="search-button">
         Search
       </button>
-      <dialog ref={dialogRef} className={styles.dialog} aria-label="Search the site" data-testid="search-dialog" onClick={(e) => e.target === dialogRef.current && close()}>
+      <dialog ref={dialogRef} className={styles.dialog} aria-label="Search the site" data-testid="search-dialog">
         <div className={styles.bar}>
           <input
             ref={inputRef}
@@ -125,9 +138,9 @@ export default function SiteSearch() {
             Close
           </button>
         </div>
-        <div className={styles.body} onKeyDown={onListKey}>
+        <div className={styles.body}>
           <p className={styles.message} role="status" aria-live="polite">
-            {message ?? `${results.length} ${results.length === 1 ? 'result' : 'results'}`}
+            {message}
           </p>
           {results.length > 0 && (
             <ol className={styles.results}>

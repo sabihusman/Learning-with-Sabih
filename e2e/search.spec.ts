@@ -99,7 +99,7 @@ test.describe('dialog', () => {
     })
     await page.goto('/topics/attention/')
     await expect(page.getByTestId('search-button')).toBeVisible()
-    await page.waitForTimeout(500)
+    await page.waitForLoadState('load')
     expect(fetched).toHaveLength(0)
 
     await page.locator('body').press('/')
