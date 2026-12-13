@@ -133,7 +133,7 @@ export default function InheritanceViz() {
   const readouts = [
     { label: 'selected', value: selected },
     { label: 'call site', value: LEAF },
-    { label: 'resolved in', value: resolved || '—' },
+    { label: 'resolved in', value: resolved || 'not called yet' },
   ]
 
   const detail = resolveMembers(selected)
@@ -154,7 +154,7 @@ export default function InheritanceViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Click any class to see its members color-coded: green for members defined on that class (own), amber for a method it overrides from a parent, grey for members inherited unchanged. Then call a method on AttackGuardBot, the leaf, and watch the lookup walk climb the chain. attack() is found right on the leaf. move() is not on the leaf or GuardBot, so the walk climbs all the way to Robot. reportStatus() is overridden on GuardBot, so the walk stops there and never reaches Robot's version. That early stop is why an override wins."
+      tryThis="Click each class and read which members are its own, which it overrides, and which it inherits. Then call each of the four methods on AttackGuardBot and watch where the lookup stops. For reportStatus(), why does it not reach Robot?"
     >
       <div className={styles.wrap}>
         <div className={`${shared.scroll} ${styles.stageScroll}`}>
@@ -262,6 +262,12 @@ export default function InheritanceViz() {
           </span>
         ))}
       </div>
+
+      <p className={shared.caption}>
+        The class tree is written by hand. The lookup is computed: each walk climbs the parent links until a class
+        defines the method, and the own, overridden and inherited tags come from the same logic. The climb is a
+        model of the rule; a real Java runtime looks methods up in a table built per class.
+      </p>
     </Figure>
   )
 }

@@ -129,7 +129,7 @@ export default function EncapsulationViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Run the same three outside actions in both modes. With a public field, every write lands, including a direct assignment that forces the balance negative, so the account cannot protect its rules. Switch to a private field with withdraw(), replay, and watch the object refuse the writes it must not allow: the direct assignment no longer compiles, and the overdraw is turned away by the guard. That is encapsulation, an object defending its own invariants."
+      tryThis="Step through the three actions with the balance public and note where the account ends up. Reset, switch the balance to private, and step through the same three. Which action is stopped before it runs, and which is refused while it runs?"
     >
       <div className={styles.layout}>
         {/* The class under test. Lines are strings so the guard's <= is not parsed as JSX. */}
@@ -243,7 +243,8 @@ export default function EncapsulationViz() {
       <p className={shared.caption}>
         The balance and the invariant are replayed from the account rules for the current
         mode and step, not typed in per frame, so the readouts always match the actions. The
-        sequence is fixed and deterministic; there is no randomness.
+        sequence is fixed. The does-not-compile step shows what the Java compiler would reject; no code is
+        compiled in your browser.
       </p>
     </Figure>
   )

@@ -1,0 +1,81 @@
+{
+  "topic": "inheritance",
+  "version": 1,
+  "questions": [
+    {
+      "id": "in-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does class CleaningBot extends Robot give CleaningBot?",
+      "options": [
+        "Robot's fields and methods, to which it can add its own and override some",
+        "A private copy of Robot's source code that it can edit freely",
+        "Robot's constructors, so that CleaningBot needs none of its own",
+        "Nothing until each inherited method is declared again in CleaningBot"
+      ],
+      "answer": 0,
+      "explanation": "A subclass object contains the parent's fields, and the subclass can use the parent's methods as its own, add new members, and override methods. Constructors are the exception: they are not inherited, and each subclass constructor starts by calling one of the parent's.",
+      "section": "Extending a class"
+    },
+    {
+      "id": "in-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, reportStatus() is declared in Robot and overridden in GuardBot. You call it on AttackGuardBot, which extends GuardBot and does not declare it. Where does the lookup stop?",
+      "options": [
+        "At GuardBot: the search starts at AttackGuardBot, moves up one class, and takes the first match",
+        "At Robot, because the original declaration always wins",
+        "At AttackGuardBot, because the call was made on that class",
+        "Nowhere: the call fails, because AttackGuardBot does not declare the method"
+      ],
+      "answer": 0,
+      "explanation": "The search begins at the object's actual class and climbs. AttackGuardBot has no reportStatus(), GuardBot does, so the search stops there and Robot's version is never reached. That early stop is what makes an override win.",
+      "section": "How a method call is resolved"
+    },
+    {
+      "id": "in-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "An AttackGuardBot is created. AttackGuardBot extends GuardBot, which extends Robot. In what order do the constructor bodies run?",
+      "options": [
+        "Robot, then GuardBot, then AttackGuardBot",
+        "AttackGuardBot, then GuardBot, then Robot",
+        "Only AttackGuardBot's, because constructors are not inherited",
+        "All three at the same time"
+      ],
+      "answer": 0,
+      "explanation": "Every constructor begins by calling a parent constructor with super(...), written out or inserted by Java. So the chain is entered from the bottom, but each body runs only after the one above it has finished: the object is built from the top down.",
+      "section": "The order of construction"
+    },
+    {
+      "id": "in-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: a subclass inherits everything, so CleaningBot's code can read Robot's private fields directly. Which correction matches the page?",
+      "options": [
+        "The private field is inside every CleaningBot object, but CleaningBot's code cannot name it and must use Robot's methods",
+        "That is right: private means private to the class and to all of its subclasses",
+        "The private field is not part of a CleaningBot object at all, so there is nothing to read",
+        "That is right, as long as CleaningBot is declared in the same file as Robot"
+      ],
+      "answer": 0,
+      "explanation": "The parent's private fields are part of the subclass object, since the parent's methods need them. But private restricts access to the class that declares the member, and a subclass is a different class. It reaches that state the way any other code does, through the parent's methods.",
+      "section": "What is inherited, and what is not"
+    },
+    {
+      "id": "in-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A Stack class is written as class Stack extends ArrayList, to reuse its storage. Code elsewhere receives a Stack as a List and calls add(0, item), inserting at the bottom. Why does the page's rule say this design is wrong?",
+      "options": [
+        "A Stack cannot stand in for a list without breaking its own rules, so it wanted the code but cannot keep the promise of the type",
+        "ArrayList is too slow to be used as the storage for a stack",
+        "A class may extend another only if both are declared in the same package",
+        "Stack should have overridden every ArrayList method, which would have made the design correct"
+      ],
+      "answer": 0,
+      "explanation": "Extending ArrayList says a Stack is a kind of list, usable wherever a list is expected. But list operations such as inserting anywhere contradict what a stack is. The class only wanted the storage. The Liskov substitution principle says not to extend in that case; holding a list as a field is the alternative.",
+      "section": "A subclass makes a promise"
+    }
+  ]
+}
