@@ -65,10 +65,14 @@ test.describe('assessment button placement', () => {
     }
     // a topic without an assessment shows no button; any that still has a static
     // check keeps it (D4). Both lists come from the repo, so rollouts need no edit here.
-    expect(OTHERS.length).toBeGreaterThan(0)
-    await page.goto(`/topics/${OTHERS[0]}/`)
-    await expect(page.locator('nav[aria-label="Topic navigation"]')).toBeVisible()
-    await expect(page.getByTestId('assessment-button')).toHaveCount(0)
+    // Once every topic has an assessment (true since item 57), OTHERS is empty and
+    // the full list above is the whole check.
+    expect(LIVE.length + OTHERS.length).toBe(ALL.length)
+    if (OTHERS.length > 0) {
+      await page.goto(`/topics/${OTHERS[0]}/`)
+      await expect(page.locator('nav[aria-label="Topic navigation"]')).toBeVisible()
+      await expect(page.getByTestId('assessment-button')).toHaveCount(0)
+    }
     for (const slug of OTHERS_WITH_CHECK.slice(0, 3)) {
       await page.goto(`/topics/${slug}/`)
       await expect(page.getByTestId('assessment-button')).toHaveCount(0)
