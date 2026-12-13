@@ -25,12 +25,12 @@ This kind of bug is dangerous because it depends on timing. Most of the time, th
 Three common fixes follow, and the figure runs all of them. The list is not exhaustive: raising the isolation level is a fourth, because at Repeatable Read in PostgreSQL, or at Serializable, the database aborts one of the two updaters and the application retries it.
 
 - One `UPDATE` statement removes the gap. `UPDATE accounts SET balance = balance + 50` reads and writes in a single statement, so whenever it runs it computes from the current value. If the other transaction holds the row lock, the statement waits for it, as it would in PostgreSQL, but it never works from an old read.
-- `SELECT ... FOR UPDATE` takes the lock early. It locks the row at the read, so the second transaction waits before it reads, then reads the updated value and applies its change to that.
+- `SELECT ... FOR UPDATE` takes the lock early. A row lock works like the locks in [Race Conditions and Locks](/topics/race-conditions/), in Systems, held by a transaction in place of a thread. It locks the row at the read, so the second transaction waits before it reads, then reads the updated value and applies its change to that.
 - The version check is optimistic concurrency control: instead of locking, each transaction proceeds and checks for a clash at write time. Give the row a version number, and write only if the version is still the one you read. If it has moved, the write matches no rows, the clash is detected instead of silent, and you retry with the fresh value.
 
 One statement removes the gap, locking moves the wait to the read, and the version check detects the clash that the other two prevent.
 
-Each fix has a cost. `SELECT ... FOR UPDATE` makes transactions queue for each other, and two transactions that lock rows in different orders can deadlock. The version check works only if every write increments the version and the application checks the affected-row count, and under heavy contention one transaction can keep losing and retrying.
+Each fix has a cost. `SELECT ... FOR UPDATE` makes transactions queue for each other, and two transactions that lock rows in different orders can deadlock, the problem [Deadlock](/topics/deadlock/) steps through. PostgreSQL, like most databases, detects the cycle and cancels one of the two transactions with an error. The version check works only if every write increments the version and the application checks the affected-row count, and under heavy contention one transaction can keep losing and retrying.
 
 ## The lost update in action
 
@@ -46,7 +46,7 @@ Run the transactions one after the other instead, with no overlap, and every mod
 
 This is one specific problem that can happen when transactions overlap. Isolation, the I in ACID (atomicity, consistency, isolation, durability), is the guarantee that covers it. Databases offer different isolation levels that control which of these problems can occur, which is the next topic.
 
-Related: [Race Conditions and Locks](/topics/race-conditions/), in Systems, the same lost-update problem outside a database.
+Related, in Systems: [Race Conditions and Locks](/topics/race-conditions/) shows the same lost update between two threads, and [Deadlock](/topics/deadlock/) shows two lock holders each waiting for the other.
 
 ## Where this fits
 
