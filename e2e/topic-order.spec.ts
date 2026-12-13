@@ -52,12 +52,16 @@ const CROSS_LINKS: Array<[string, string, string]> = [
   ['finding-similar-rows', 'Embeddings', '/topics/embeddings/'],
   ['consistent-hashing', 'Hash Tables', '/topics/hash-tables/'],
   ['concurrency', 'Race Conditions and Locks', '/topics/race-conditions/'],
+  ['concurrency', 'Deadlock', '/topics/deadlock/'],
   ['race-conditions', 'Concurrency', '/topics/concurrency/'],
   ['atomicity', 'Isolation Levels', '/topics/isolation-levels/'],
 ]
 for (const [from, name, href] of CROSS_LINKS) {
   test(`${from} links to ${name}`, async ({ page }) => {
     await page.goto(`/topics/${from}/`)
-    await expect(page.locator('article').getByRole('link', { name, exact: true })).toHaveAttribute('href', href)
+    // a page may link the same topic more than once; every such link must point the right way
+    const links = page.locator('article').getByRole('link', { name, exact: true })
+    await expect(links.first()).toBeVisible()
+    for (const link of await links.all()) await expect(link).toHaveAttribute('href', href)
   })
 }
