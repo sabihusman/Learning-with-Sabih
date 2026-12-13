@@ -3,6 +3,7 @@ import styles from './page.module.css'
 import { SECTIONS, TOPICS, pluralTopics } from './topicList'
 import { colorForSection, sectionSlug, SECTION_BLURBS } from './sectionColors'
 import FontSizeControl from './components/FontSizeControl'
+import SiteSearch from './components/search/SiteSearch'
 
 export const metadata = {
   title: 'Learn with Sabih',
@@ -15,6 +16,7 @@ export default function ContentsPage() {
   return (
     <main className={styles.main}>
       <div className={styles.topBar}>
+        <SiteSearch />
         <FontSizeControl />
       </div>
 

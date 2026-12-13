@@ -4,6 +4,7 @@ import TopicNav from './TopicNav'
 import FontSizeControl from '../components/FontSizeControl'
 import ContentsDrawer from '../components/ContentsDrawer'
 import TopicSources from '../components/sources/TopicSources'
+import SiteSearch from '../components/search/SiteSearch'
 
 export default function TopicsLayout({ children }) {
   return (
@@ -14,6 +15,7 @@ export default function TopicsLayout({ children }) {
           &larr; Contents
         </Link>
         <div className={styles.navRight}>
+          <SiteSearch />
           <FontSizeControl />
           <span className={styles.brand}>Learn with Sabih</span>
         </div>
