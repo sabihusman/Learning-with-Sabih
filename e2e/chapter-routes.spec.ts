@@ -33,7 +33,7 @@ test('a chapter page topic row links to the real topic page', async ({ page }) =
 })
 
 test('the chapter page back link returns to the homepage', async ({ page }) => {
-  await page.goto('/chapters/data-and-compression/')
+  await page.goto('/chapters/object-oriented-programming/')
   await page.getByRole('link', { name: /All Chapters/i }).click()
   await expect(page).toHaveURL(/\/$/)
 })

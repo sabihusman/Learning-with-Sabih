@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { trackConsoleErrors } from './util'
 
 // Every topic that ships in the site. Each must load its Figure cleanly, navigated to
-// directly (not via the homepage, which now links to six chapters, not 60 topics - see
+// directly (not via the homepage, which now links to five chapters, not 60 topics - see
 // e2e/homepage.spec.ts for the homepage's own links and e2e/chapter-routes.spec.ts for
 // every topic's link from its chapter page).
 const TOPICS = [
@@ -79,7 +79,7 @@ test('home page loads with its chapter cards and no console errors', async ({ pa
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   const chapterLinks = page.locator('main a[href^="/chapters/"]')
-  expect(await chapterLinks.count()).toBe(6)
+  expect(await chapterLinks.count()).toBe(5)
   await page.waitForLoadState('networkidle')
   expect(errors, `console errors on home: ${errors.join(' | ')}`).toEqual([])
 })
