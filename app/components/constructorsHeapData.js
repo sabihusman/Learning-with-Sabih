@@ -29,21 +29,21 @@ export const STATES = [
     heap: null,
     line: 1,
     highlight: false,
-    status: 'Declare a reference. No object exists yet.',
+    status: 'Declare a local variable that can hold a reference. It has no value yet, and no object exists.',
   },
   {
     slots: [{ name: 'a', ref: false }],
     heap: { name: null },
     line: 1,
     highlight: false,
-    status: 'new allocates space on the heap.',
+    status: 'new allocates space for the object. Its fields start at their defaults: name is null.',
   },
   {
     slots: [{ name: 'a', ref: true }],
     heap: { name: 'Rex' },
     line: 1,
     highlight: false,
-    status: 'The constructor initializes the fields. a holds a reference, not the object.',
+    status: 'The constructor sets the fields, and then a is given the reference. a holds a reference, not the object.',
   },
   {
     slots: [

@@ -104,7 +104,7 @@ export default function ConstructorsHeapViz() {
       speedControl
       status={state.status}
       readouts={readouts}
-      tryThis="Step to the end. Why did a.name change when the code never touched a? Because b = a copied the reference, not the object: both variables name the same box on the heap, so a change through either is a change to the one object."
+      tryThis="Step through one line at a time, watching the two readouts. After the last step, work out what a.name is, and how many objects there are."
     >
       <div className={styles.layout}>
         {/* The code under trace. Lines come from data as strings, rendered in a mono
@@ -252,9 +252,9 @@ export default function ConstructorsHeapViz() {
       </div>
 
       <p className={shared.caption}>
-        References and heap objects are counted straight from the current step, not typed
-        in by hand, so the readout always matches the picture. The trace is a fixed,
-        deterministic sequence; there is no randomness.
+        References and heap objects are counted from the current step, so the readouts always match the picture.
+        The trace is a fixed sequence for this three-line snippet. Drawing variables on a stack and objects on a
+        heap is the usual model for reasoning about Java, not a layout the language requires.
       </p>
     </Figure>
   )

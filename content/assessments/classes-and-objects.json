@@ -1,0 +1,81 @@
+{
+  "topic": "classes-and-objects",
+  "version": 1,
+  "questions": [
+    {
+      "id": "co-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What is the difference between a class and an object?",
+      "options": [
+        "A class is the blueprint that lists fields and methods; an object is one instance made from it",
+        "A class holds data and an object holds methods",
+        "A class is a large object, and an object is a small class",
+        "They are two words for the same thing in Java"
+      ],
+      "answer": 0,
+      "explanation": "The class describes a kind of thing: what data it has and what it can do. An object is one actual thing made from that description with new. One class can produce many objects.",
+      "section": "A class is a blueprint"
+    },
+    {
+      "id": "co-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure you create three robots, then lower the first robot's battery with the direct button. What do you see?",
+      "options": [
+        "Only the first robot's battery falls; the other two are unchanged, and robotCount stays at 3",
+        "All three batteries fall, because they were made from the same class",
+        "Only the first robot's battery falls, and robotCount drops to 2",
+        "Nothing changes, because fields can be changed only through methods"
+      ],
+      "answer": 0,
+      "explanation": "batteryLevel is an instance field, so each robot has its own and a change touches one object. robotCount is static: it counts constructions, belongs to the class, and has nothing to do with any one robot's battery.",
+      "section": "What each object has, and what the class keeps"
+    },
+    {
+      "id": "co-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "A class has a field declared static int robotCount. Ten objects of the class exist. How many robotCount values are there?",
+      "options": [
+        "One, held by the class and shared by all ten objects",
+        "Ten, one in each object",
+        "Eleven, one in each object and one in the class",
+        "None until a method reads it for the first time"
+      ],
+      "answer": 0,
+      "explanation": "A static field belongs to the class. There is exactly one, however many objects exist, including when there are none. Instance fields are the ones each object has for itself.",
+      "section": "What each object has, and what the class keeps"
+    },
+    {
+      "id": "co-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: I made batteryLevel private and added a setter, so the battery can never hold an invalid value now. Which correction matches the page?",
+      "options": [
+        "Only if the setter checks its argument: a setter that stores whatever it is given protects nothing",
+        "That is right: any private field with a setter is automatically kept within its valid range",
+        "That is right, as long as the field also has a getter",
+        "No: a private field cannot be changed at all, even by a setter"
+      ],
+      "answer": 0,
+      "explanation": "Making the field private forces outside code to go through the class's methods. Whether the value stays valid depends on what those methods do. The protection is the check inside the setter, such as refusing a level below 0 or above 100.",
+      "section": "Controlling access"
+    },
+    {
+      "id": "co-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "Inside the Robot class there is a method void drainFrom(Robot other) { other.batteryLevel -= 10; }. batteryLevel is private. Does this compile in Java?",
+      "options": [
+        "Yes: private means private to the class, so Robot's code can reach the private fields of any Robot",
+        "No: a private field can be reached only by the one object that owns it",
+        "No: private fields can be read by other objects but never changed",
+        "Yes, but only if other was created by the same constructor call"
+      ],
+      "answer": 0,
+      "explanation": "Java's private is about where the code is written, not which object it runs on. Any code inside the Robot class may use the private members of any Robot object. It is code outside the class that is shut out.",
+      "section": "Controlling access"
+    }
+  ]
+}
