@@ -1,0 +1,21 @@
+{
+  "topic": "isolation-levels",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Berenson, H., Bernstein, P., Gray, J., Melton, J., O'Neil, E., & O'Neil, P.",
+      "year": 1995,
+      "title": "A Critique of ANSI SQL Isolation Levels",
+      "venue": "Proc. 1995 ACM SIGMOD International Conference on Management of Data",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/223784.223785"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Transaction Isolation",
+      "part": "§13.2"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "topic": "concurrency",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Eswaran, K. P., Gray, J. N., Lorie, R. A., & Traiger, I. L.",
+      "year": 1976,
+      "title": "The Notions of Consistency and Predicate Locks in a Database System",
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/360363.360369"
+      }
+    },
+    {
+      "authors": "Kung, H. T., & Robinson, J. T.",
+      "year": 1981,
+      "title": "On Optimistic Methods for Concurrency Control",
+      "venue": "ACM Transactions on Database Systems",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/319566.319567"
+      }
+    }
+  ]
+}

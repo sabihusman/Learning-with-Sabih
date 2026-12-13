@@ -1,0 +1,22 @@
+{
+  "topic": "linked-list-vs-array",
+  "label": "Further reading",
+  "sources": [
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press",
+      "part": "Ch. 10"
+    },
+    {
+      "authors": "Sedgewick, R., & Wayne, K.",
+      "year": 2011,
+      "title": "Algorithms",
+      "edition": "4th ed.",
+      "venue": "Addison-Wesley",
+      "part": "Ch. 1"
+    }
+  ]
+}

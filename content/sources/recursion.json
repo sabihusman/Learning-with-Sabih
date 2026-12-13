@@ -1,0 +1,24 @@
+{
+  "topic": "recursion",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "McCarthy, J.",
+      "year": 1960,
+      "title": "Recursive functions of symbolic expressions and their computation by machine, Part I",
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/367177.367199"
+      }
+    },
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press",
+      "part": "Chs. 4, 10"
+    }
+  ]
+}

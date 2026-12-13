@@ -1,0 +1,31 @@
+{
+  "topic": "network-stack-and-routing",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Cerf, V. G. & Kahn, R. E.",
+      "year": 1974,
+      "title": "A Protocol for Packet Network Intercommunication",
+      "venue": "IEEE Transactions on Communications",
+      "id": {
+        "kind": "doi",
+        "value": "10.1109/TCOM.1974.1092259"
+      }
+    },
+    {
+      "authors": "Postel, J. (Ed.)",
+      "year": 1981,
+      "title": "Internet Protocol",
+      "id": {
+        "kind": "rfc",
+        "value": "791"
+      }
+    },
+    {
+      "authors": "Saltzer, J. H., Reed, D. P. & Clark, D. D.",
+      "year": 1984,
+      "title": "End-to-End Arguments in System Design",
+      "venue": "ACM Transactions on Computer Systems"
+    }
+  ]
+}

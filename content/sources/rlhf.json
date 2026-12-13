@@ -1,0 +1,36 @@
+{
+  "topic": "rlhf",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Christiano, P. F., Leike, J., Brown, T. B., Martic, M., Legg, S., & Amodei, D.",
+      "year": 2017,
+      "title": "Deep Reinforcement Learning from Human Preferences",
+      "venue": "NeurIPS",
+      "id": {
+        "kind": "arxiv",
+        "value": "1706.03741"
+      }
+    },
+    {
+      "authors": "Stiennon, N., Ouyang, L., Wu, J., Ziegler, D., Lowe, R., Voss, C., Radford, A., Amodei, D., & Christiano, P.",
+      "year": 2020,
+      "title": "Learning to Summarize from Human Feedback",
+      "venue": "NeurIPS",
+      "id": {
+        "kind": "arxiv",
+        "value": "2009.01325"
+      }
+    },
+    {
+      "authors": "Ouyang, L., et al.",
+      "year": 2022,
+      "title": "Training Language Models to Follow Instructions with Human Feedback",
+      "venue": "NeurIPS",
+      "id": {
+        "kind": "arxiv",
+        "value": "2203.02155"
+      }
+    }
+  ]
+}

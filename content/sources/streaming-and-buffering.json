@@ -1,0 +1,25 @@
+{
+  "topic": "streaming-and-buffering",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Huang, T.-Y., Johari, R., McKeown, N., Trunnell, M. & Watson, M.",
+      "year": 2014,
+      "title": "A Buffer-Based Approach to Rate Adaptation: Evidence from a Large Video Streaming Service",
+      "venue": "ACM SIGCOMM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/2619239.2626296"
+      }
+    },
+    {
+      "authors": "Pantos, R. & May, W.",
+      "year": 2017,
+      "title": "HTTP Live Streaming",
+      "id": {
+        "kind": "rfc",
+        "value": "8216"
+      }
+    }
+  ]
+}

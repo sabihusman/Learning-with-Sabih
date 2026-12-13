@@ -1,0 +1,32 @@
+{
+  "topic": "inheritance",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Dahl, O.-J., Myhrhaug, B., & Nygaard, K.",
+      "year": 1970,
+      "title": "SIMULA 67 Common Base Language",
+      "venue": "Norwegian Computing Center, Publication S-22"
+    },
+    {
+      "authors": "Liskov, B. H., & Wing, J. M.",
+      "year": 1994,
+      "title": "A Behavioral Notion of Subtyping",
+      "venue": "ACM Transactions on Programming Languages and Systems",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/197320.197383"
+      }
+    },
+    {
+      "authors": "Cook, W. R., Hill, W. L., & Canning, P. S.",
+      "year": 1990,
+      "title": "Inheritance Is Not Subtyping",
+      "venue": "Proceedings of POPL '90",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/96709.96721"
+      }
+    }
+  ]
+}

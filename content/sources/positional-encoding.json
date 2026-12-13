@@ -1,0 +1,36 @@
+{
+  "topic": "positional-encoding",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I.",
+      "year": 2017,
+      "title": "Attention Is All You Need",
+      "venue": "NeurIPS",
+      "id": {
+        "kind": "arxiv",
+        "value": "1706.03762"
+      }
+    },
+    {
+      "authors": "Su, J., Lu, Y., Pan, S., Murtadha, A., Wen, B., & Liu, Y.",
+      "year": 2021,
+      "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2104.09864"
+      }
+    },
+    {
+      "authors": "Press, O., Smith, N. A., & Lewis, M.",
+      "year": 2022,
+      "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+      "venue": "ICLR",
+      "id": {
+        "kind": "arxiv",
+        "value": "2108.12409"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "topic": "classes-and-objects",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Dahl, O.-J., Myhrhaug, B., & Nygaard, K.",
+      "year": 1970,
+      "title": "SIMULA 67 Common Base Language",
+      "venue": "Norwegian Computing Center, Publication S-22"
+    },
+    {
+      "authors": "Kay, A. C.",
+      "year": 1993,
+      "title": "The Early History of Smalltalk",
+      "venue": "ACM SIGPLAN Notices",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/155360.155364"
+      }
+    },
+    {
+      "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., & Buckley, A.",
+      "year": 2014,
+      "title": "The Java Language Specification, Java SE 8 Edition",
+      "venue": "Addison-Wesley"
+    }
+  ]
+}

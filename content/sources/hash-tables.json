@@ -1,0 +1,34 @@
+{
+  "topic": "hash-tables",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Peterson, W. W.",
+      "year": 1957,
+      "title": "Addressing for random-access storage",
+      "venue": "IBM Journal of Research and Development",
+      "id": {
+        "kind": "doi",
+        "value": "10.1147/rd.12.0130"
+      }
+    },
+    {
+      "authors": "Morris, R.",
+      "year": 1968,
+      "title": "Scatter storage techniques",
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/362851.362882"
+      }
+    },
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press",
+      "part": "Ch. 11"
+    }
+  ]
+}

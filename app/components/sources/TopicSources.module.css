@@ -1,0 +1,87 @@
+/* A quiet block above the topic footer: mono eyebrow label, small serif lines in the
+   muted colour. Wide screens show the list; phones get the same list in a closed
+   disclosure. Only one of the two is ever displayed. */
+.sources {
+  margin: 3rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--fade);
+  margin: 0 0 0.6rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--fade);
+}
+
+.entry {
+  margin: 0 0 0.45rem;
+  padding-left: 1.25em;
+  text-indent: -1.25em;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  color: var(--ink);
+}
+
+.id {
+  color: var(--fade);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 2px;
+}
+
+.id:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.narrow {
+  display: none;
+}
+
+.narrow summary {
+  cursor: pointer;
+  list-style: none;
+  margin: 0;
+}
+
+.narrow summary::-webkit-details-marker {
+  display: none;
+}
+
+.narrow summary::before {
+  content: '+ ';
+}
+
+.narrow[open] summary::before {
+  content: '- ';
+}
+
+.narrow[open] summary {
+  margin-bottom: 0.6rem;
+}
+
+@media (max-width: 560px) {
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+  }
+}

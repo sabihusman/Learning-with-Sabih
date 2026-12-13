@@ -1,0 +1,28 @@
+{
+  "topic": "embeddings",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Bengio, Y., Ducharme, R., Vincent, P., & Jauvin, C.",
+      "year": 2003,
+      "title": "A Neural Probabilistic Language Model",
+      "venue": "Journal of Machine Learning Research"
+    },
+    {
+      "authors": "Mikolov, T., Chen, K., Corrado, G., & Dean, J.",
+      "year": 2013,
+      "title": "Efficient Estimation of Word Representations in Vector Space",
+      "venue": "ICLR 2013 Workshop",
+      "id": {
+        "kind": "arxiv",
+        "value": "1301.3781"
+      }
+    },
+    {
+      "authors": "Pennington, J., Socher, R., & Manning, C. D.",
+      "year": 2014,
+      "title": "GloVe: Global Vectors for Word Representation",
+      "venue": "EMNLP"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "topic": "temperature",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Ackley, D. H., Hinton, G. E., & Sejnowski, T. J.",
+      "year": 1985,
+      "title": "A Learning Algorithm for Boltzmann Machines",
+      "venue": "Cognitive Science"
+    },
+    {
+      "authors": "Holtzman, A., Buys, J., Du, L., Forbes, M., & Choi, Y.",
+      "year": 2020,
+      "title": "The Curious Case of Neural Text Degeneration",
+      "venue": "ICLR"
+    }
+  ]
+}

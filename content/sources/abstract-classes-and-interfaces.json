@@ -1,0 +1,30 @@
+{
+  "topic": "abstract-classes-and-interfaces",
+  "label": "Further reading",
+  "sources": [
+    {
+      "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., & Buckley, A.",
+      "year": 2014,
+      "title": "The Java Language Specification, Java SE 8 Edition",
+      "venue": "Addison-Wesley"
+    },
+    {
+      "authors": "Bloch, J.",
+      "year": 2018,
+      "title": "Effective Java",
+      "edition": "3rd ed.",
+      "venue": "Addison-Wesley",
+      "part": "Item 20"
+    },
+    {
+      "authors": "Liskov, B., & Zilles, S.",
+      "year": 1974,
+      "title": "Programming with Abstract Data Types",
+      "venue": "ACM SIGPLAN Notices",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/800233.807045"
+      }
+    }
+  ]
+}

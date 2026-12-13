@@ -1,0 +1,30 @@
+{
+  "topic": "composition-vs-inheritance",
+  "label": "Further reading",
+  "sources": [
+    {
+      "authors": "Gamma, E., Helm, R., Johnson, R., & Vlissides, J.",
+      "year": 1994,
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "venue": "Addison-Wesley"
+    },
+    {
+      "authors": "Bloch, J.",
+      "year": 2018,
+      "title": "Effective Java",
+      "edition": "3rd ed.",
+      "venue": "Addison-Wesley",
+      "part": "Item 18"
+    },
+    {
+      "authors": "Mikhajlov, L., & Sekerinski, E.",
+      "year": 1998,
+      "title": "A Study of the Fragile Base Class Problem",
+      "venue": "ECOOP '98, Lecture Notes in Computer Science",
+      "id": {
+        "kind": "doi",
+        "value": "10.1007/BFb0054099"
+      }
+    }
+  ]
+}

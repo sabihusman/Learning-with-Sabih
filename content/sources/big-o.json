@@ -1,0 +1,24 @@
+{
+  "topic": "big-o",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Knuth, D. E.",
+      "year": 1976,
+      "title": "Big Omicron and big Omega and big Theta",
+      "venue": "ACM SIGACT News",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/1008328.1008329"
+      }
+    },
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press",
+      "part": "Ch. 3"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "dns",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Mockapetris, P.",
+      "year": 1987,
+      "title": "Domain Names: Concepts and Facilities",
+      "id": {
+        "kind": "rfc",
+        "value": "1034"
+      }
+    },
+    {
+      "authors": "Mockapetris, P.",
+      "year": 1987,
+      "title": "Domain Names: Implementation and Specification",
+      "id": {
+        "kind": "rfc",
+        "value": "1035"
+      }
+    }
+  ]
+}

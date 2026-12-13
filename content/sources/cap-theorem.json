@@ -1,0 +1,36 @@
+{
+  "topic": "cap-theorem",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Gilbert, S. & Lynch, N.",
+      "year": 2002,
+      "title": "Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services",
+      "venue": "ACM SIGACT News",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/564585.564601"
+      }
+    },
+    {
+      "authors": "Brewer, E. A.",
+      "year": 2012,
+      "title": "CAP Twelve Years Later: How the \"Rules\" Have Changed",
+      "venue": "IEEE Computer",
+      "id": {
+        "kind": "doi",
+        "value": "10.1109/MC.2012.37"
+      }
+    },
+    {
+      "authors": "Abadi, D. J.",
+      "year": 2012,
+      "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP Is Only Part of the Story",
+      "venue": "IEEE Computer",
+      "id": {
+        "kind": "doi",
+        "value": "10.1109/MC.2012.33"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "topic": "encryption-and-public-keys",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Diffie, W. & Hellman, M. E.",
+      "year": 1976,
+      "title": "New Directions in Cryptography",
+      "venue": "IEEE Transactions on Information Theory",
+      "id": {
+        "kind": "doi",
+        "value": "10.1109/TIT.1976.1055638"
+      }
+    },
+    {
+      "authors": "Rivest, R. L., Shamir, A. & Adleman, L.",
+      "year": 1978,
+      "title": "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems",
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/359340.359342"
+      }
+    },
+    {
+      "authors": "Cooper, D. et al.",
+      "year": 2008,
+      "title": "Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+      "id": {
+        "kind": "rfc",
+        "value": "5280"
+      }
+    }
+  ]
+}

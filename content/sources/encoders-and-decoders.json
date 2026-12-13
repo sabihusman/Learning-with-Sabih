@@ -1,0 +1,36 @@
+{
+  "topic": "encoders-and-decoders",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I.",
+      "year": 2017,
+      "title": "Attention Is All You Need",
+      "venue": "NeurIPS",
+      "id": {
+        "kind": "arxiv",
+        "value": "1706.03762"
+      }
+    },
+    {
+      "authors": "Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K.",
+      "year": 2019,
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "venue": "NAACL",
+      "id": {
+        "kind": "arxiv",
+        "value": "1810.04805"
+      }
+    },
+    {
+      "authors": "Raffel, C., Shazeer, N., Roberts, A., Lee, K., Narang, S., Matena, M., Zhou, Y., Li, W., & Liu, P. J.",
+      "year": 2020,
+      "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+      "venue": "Journal of Machine Learning Research",
+      "id": {
+        "kind": "arxiv",
+        "value": "1910.10683"
+      }
+    }
+  ]
+}

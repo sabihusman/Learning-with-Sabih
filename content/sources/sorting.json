@@ -1,0 +1,31 @@
+{
+  "topic": "sorting",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Knuth, D. E.",
+      "year": 1973,
+      "title": "The Art of Computer Programming, Vol. 3: Sorting and Searching",
+      "venue": "Addison-Wesley",
+      "part": "Ch. 5"
+    },
+    {
+      "authors": "Knuth, D. E.",
+      "year": 1970,
+      "title": "Von Neumann's first computer program",
+      "venue": "ACM Computing Surveys",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/356580.356581"
+      }
+    },
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press",
+      "part": "Chs. 2, 8"
+    }
+  ]
+}

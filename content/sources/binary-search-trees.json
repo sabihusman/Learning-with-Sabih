@@ -1,0 +1,30 @@
+{
+  "topic": "binary-search-trees",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Hibbard, T. N.",
+      "year": 1962,
+      "title": "Some combinatorial properties of certain trees with applications to searching and sorting",
+      "venue": "Journal of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/321105.321108"
+      }
+    },
+    {
+      "authors": "Adelson-Velsky, G. M., & Landis, E. M.",
+      "year": 1962,
+      "title": "An algorithm for the organization of information",
+      "venue": "Doklady Akademii Nauk SSSR"
+    },
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press",
+      "part": "Chs. 12, 13"
+    }
+  ]
+}

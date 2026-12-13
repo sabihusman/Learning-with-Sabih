@@ -1,0 +1,33 @@
+{
+  "topic": "entropy-and-compression",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Shannon, C. E.",
+      "year": 1948,
+      "title": "A Mathematical Theory of Communication",
+      "venue": "Bell System Technical Journal",
+      "id": {
+        "kind": "doi",
+        "value": "10.1002/j.1538-7305.1948.tb01338.x"
+      }
+    },
+    {
+      "authors": "Huffman, D. A.",
+      "year": 1952,
+      "title": "A Method for the Construction of Minimum-Redundancy Codes",
+      "venue": "Proceedings of the IRE",
+      "id": {
+        "kind": "doi",
+        "value": "10.1109/JRPROC.1952.273898"
+      }
+    },
+    {
+      "authors": "Cover, T. M., & Thomas, J. A.",
+      "year": 2006,
+      "title": "Elements of Information Theory",
+      "edition": "2nd ed.",
+      "venue": "Wiley"
+    }
+  ]
+}

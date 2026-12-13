@@ -1,0 +1,21 @@
+{
+  "topic": "window-functions",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Eisenberg, A., Melton, J., Kulkarni, K. G., Michels, J.-E., & Zemke, F.",
+      "year": 2004,
+      "title": "SQL:2003 Has Been Published",
+      "venue": "ACM SIGMOD Record",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/974121.974142"
+      }
+    },
+    {
+      "authors": "ISO/IEC",
+      "title": "Database languages: SQL",
+      "venue": "ISO/IEC 9075"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "topic": "broadcasting",
+  "label": "Further reading",
+  "sources": [
+    {
+      "authors": "Harris, C. R., et al.",
+      "year": 2020,
+      "title": "Array programming with NumPy",
+      "venue": "Nature",
+      "id": {
+        "kind": "doi",
+        "value": "10.1038/s41586-020-2649-2"
+      }
+    },
+    {
+      "authors": "NumPy Developers",
+      "title": "Broadcasting",
+      "venue": "NumPy documentation"
+    }
+  ]
+}

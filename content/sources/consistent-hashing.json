@@ -1,0 +1,26 @@
+{
+  "topic": "consistent-hashing",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Karger, D., Lehman, E., Leighton, T., Panigrahy, R., Levine, M. & Lewin, D.",
+      "year": 1997,
+      "title": "Consistent Hashing and Random Trees: Distributed Caching Protocols for Relieving Hot Spots on the World Wide Web",
+      "venue": "ACM STOC",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/258533.258660"
+      }
+    },
+    {
+      "authors": "DeCandia, G. et al.",
+      "year": 2007,
+      "title": "Dynamo: Amazon's Highly Available Key-value Store",
+      "venue": "ACM SOSP",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/1294261.1294281"
+      }
+    }
+  ]
+}

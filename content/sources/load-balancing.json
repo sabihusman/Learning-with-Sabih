@@ -1,0 +1,18 @@
+{
+  "topic": "load-balancing",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Mitzenmacher, M.",
+      "year": 2001,
+      "title": "The Power of Two Choices in Randomized Load Balancing",
+      "venue": "IEEE Transactions on Parallel and Distributed Systems"
+    },
+    {
+      "authors": "Eisenbud, D. E. et al.",
+      "year": 2016,
+      "title": "Maglev: A Fast and Reliable Software Network Load Balancer",
+      "venue": "USENIX NSDI"
+    }
+  ]
+}

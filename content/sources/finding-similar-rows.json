@@ -1,0 +1,22 @@
+{
+  "topic": "finding-similar-rows",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Malkov, Yu. A., & Yashunin, D. A.",
+      "year": 2018,
+      "title": "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs",
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "id": {
+        "kind": "arxiv",
+        "value": "1603.09320"
+      }
+    },
+    {
+      "authors": "Levy, O., & Goldberg, Y.",
+      "year": 2014,
+      "title": "Neural Word Embedding as Implicit Matrix Factorization",
+      "venue": "Advances in Neural Information Processing Systems"
+    }
+  ]
+}

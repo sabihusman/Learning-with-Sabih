@@ -1,0 +1,32 @@
+{
+  "topic": "tokenization",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Sennrich, R., Haddow, B., & Birch, A.",
+      "year": 2016,
+      "title": "Neural Machine Translation of Rare Words with Subword Units",
+      "venue": "ACL",
+      "id": {
+        "kind": "arxiv",
+        "value": "1508.07909"
+      }
+    },
+    {
+      "authors": "Kudo, T., & Richardson, J.",
+      "year": 2018,
+      "title": "SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing",
+      "venue": "EMNLP 2018 System Demonstrations",
+      "id": {
+        "kind": "arxiv",
+        "value": "1808.06226"
+      }
+    },
+    {
+      "authors": "Gage, P.",
+      "year": 1994,
+      "title": "A New Algorithm for Data Compression",
+      "venue": "The C Users Journal"
+    }
+  ]
+}

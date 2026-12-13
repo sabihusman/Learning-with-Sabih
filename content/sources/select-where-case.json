@@ -1,0 +1,21 @@
+{
+  "topic": "select-where-case",
+  "label": "Further reading",
+  "sources": [
+    {
+      "authors": "Chamberlin, D. D., & Boyce, R. F.",
+      "year": 1974,
+      "title": "SEQUEL: A Structured English Query Language",
+      "venue": "Proc. 1974 ACM SIGFIDET Workshop on Data Description, Access and Control",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/800296.811515"
+      }
+    },
+    {
+      "authors": "ISO/IEC",
+      "title": "Database languages: SQL",
+      "venue": "ISO/IEC 9075"
+    }
+  ]
+}

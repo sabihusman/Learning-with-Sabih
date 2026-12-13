@@ -1,0 +1,34 @@
+{
+  "topic": "heaps-and-priority-queues",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Williams, J. W. J.",
+      "year": 1964,
+      "title": "Algorithm 232: Heapsort",
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/512274.512284"
+      }
+    },
+    {
+      "authors": "Floyd, R. W.",
+      "year": 1964,
+      "title": "Algorithm 245: Treesort 3",
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/355588.365103"
+      }
+    },
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press",
+      "part": "Ch. 6"
+    }
+  ]
+}

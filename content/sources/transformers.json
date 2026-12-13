@@ -1,0 +1,36 @@
+{
+  "topic": "transformers",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I.",
+      "year": 2017,
+      "title": "Attention Is All You Need",
+      "venue": "NeurIPS",
+      "id": {
+        "kind": "arxiv",
+        "value": "1706.03762"
+      }
+    },
+    {
+      "authors": "Clark, K., Khandelwal, U., Levy, O., & Manning, C. D.",
+      "year": 2019,
+      "title": "What Does BERT Look At? An Analysis of BERT's Attention",
+      "venue": "ACL 2019 Workshop BlackboxNLP",
+      "id": {
+        "kind": "arxiv",
+        "value": "1906.04341"
+      }
+    },
+    {
+      "authors": "Voita, E., Talbot, D., Moiseev, F., Sennrich, R., & Titov, I.",
+      "year": 2019,
+      "title": "Analyzing Multi-Head Self-Attention: Specialized Heads Do the Heavy Lifting, the Rest Can Be Pruned",
+      "venue": "ACL",
+      "id": {
+        "kind": "arxiv",
+        "value": "1905.09418"
+      }
+    }
+  ]
+}

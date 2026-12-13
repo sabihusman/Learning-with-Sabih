@@ -1,0 +1,32 @@
+{
+  "topic": "encapsulation",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Parnas, D. L.",
+      "year": 1972,
+      "title": "On the Criteria To Be Used in Decomposing Systems into Modules",
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/361598.361623"
+      }
+    },
+    {
+      "authors": "Liskov, B., & Zilles, S.",
+      "year": 1974,
+      "title": "Programming with Abstract Data Types",
+      "venue": "ACM SIGPLAN Notices",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/800233.807045"
+      }
+    },
+    {
+      "authors": "Meyer, B.",
+      "year": 1988,
+      "title": "Object-Oriented Software Construction",
+      "venue": "Prentice Hall"
+    }
+  ]
+}
