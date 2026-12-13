@@ -6,18 +6,29 @@ export const metadata = {
 
 # Classes and objects
 
-A class is a blueprint for a kind of thing. It defines what data that thing has, stored in fields, and what it can do, defined by methods. For a robot, a class might include fields like a `name` and a `batteryLevel`, plus methods like `reportStatus()` or `move()`. The class itself is not a robot; it is the plan for making robots.
+In languages such as Java, programs are built from objects, and every object is made from a class. This page covers what each of those is and what belongs to which.
 
-An object is a real instance created from a class, usually with `new` in Java. Each object gets its own copy of the fields. If you create three robots from one `Robot` class, you get three independent objects. Lowering one robot's battery does not change the others, because their fields live in separate objects.
+## A class is a blueprint
+
+A class describes a kind of thing. It says what data such a thing holds, in fields, and what it can do, in methods. For a robot, the class might have fields for a `name` and a `batteryLevel`, and methods such as `reportStatus()`. The class is not a robot. It is the plan for making robots.
+
+This is how class-based languages work, Java among them. It is not the only way to build objects: some languages have objects with no classes at all. The rest of this chapter is about the class-based kind.
+
+## An object is one instance
+
+An object is one thing made from a class, created in Java with `new`. Three robots made from one `Robot` class are three separate objects.
 
 ```java
 class Robot {
-  String name;
-  int batteryLevel;
+  static int robotCount = 0;   // one value, held by the class
+
+  String name;                 // one per object
+  int batteryLevel;            // one per object
 
   Robot(String name, int batteryLevel) {
     this.name = name;
     this.batteryLevel = batteryLevel;
+    robotCount++;
   }
 
   void reportStatus() {
@@ -30,15 +41,24 @@ Robot r2 = new Robot("Nova", 80);
 r1.batteryLevel -= 30;  // only r1 changes
 ```
 
-Encapsulation is the idea that an object should control its own state. In Java, you can make fields `private` so outside code cannot change them directly. Access goes through methods like a getter or a setter, which can enforce rules ("`batteryLevel` cannot go below 0 or above 100"). This prevents invalid states.
+## What each object has, and what the class keeps
 
-In the figure below, edit the class blueprint, stamp out robot objects, change one robot's battery to see the others unchanged, then mark a field private to see direct access blocked while the method still works.
+Each object has its own copy of the instance fields. `r1` and `r2` each have a `name` and a `batteryLevel`, so lowering one robot's battery leaves the other alone.
 
-## Building robots from the blueprint
+Two things are not copied. Methods are not: there is one `reportStatus()`, held by the class, and it runs on whichever object it is called on. And a field marked `static` is not: it belongs to the class, and there is exactly one of it however many objects exist. `robotCount` above is a single number that every construction adds to.
+
+Before you press anything: after three robots have been made, how many `batteryLevel` values exist, and how many `robotCount` values?
 
 <ClassesObjectsViz />
 
-The objects are real state: each card's fields live in its own object,
-updates change only that object, and the private-mode refusal is an actual
-guard in the code. The class blueprint panel is a description of the class,
-not source code being compiled or run.
+## Controlling access
+
+By default, code anywhere can change a robot's fields directly, including to values that make no sense, such as a battery level of 500. Marking a field `private` stops code outside the class from touching it. Access then goes through the class's own methods.
+
+A method does not make a field safe just by existing. A setter that stores whatever it is given protects nothing. The protection comes from the check inside the method, such as refusing a level below 0 or above 100.
+
+One detail of Java is easy to miss. `private` means private to the class, not to the object. Code inside `Robot` can read and change the private fields of any `Robot`, not only its own. The Encapsulation topic takes this further.
+
+## Summary
+
+A class is a blueprint: it lists fields and methods. An object is one instance made from it with `new`. Each object has its own instance fields, so changing one object does not change another. Methods are held once by the class, and so is a `static` field, which all objects share. A `private` field can be reached only by the class's own code, and it is the checks in that code that keep an object's state valid.

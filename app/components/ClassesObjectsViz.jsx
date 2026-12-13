@@ -105,6 +105,7 @@ export default function ClassesObjectsViz() {
 
   const readouts = [
     { label: 'instances', value: objects.length },
+    { label: 'Robot.robotCount (static)', value: objects.length },
     { label: 'blueprint default', value: `${defaultBattery}%` },
     { label: 'access', value: isPrivate ? 'private' : 'public' },
   ]
@@ -121,7 +122,7 @@ export default function ClassesObjectsViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis="The left panel is the Robot class: a blueprint listing the fields (name, batteryLevel) and a method (reportStatus). Adjust the blueprint's default batteryLevel, then press new Robot(...) to stamp instances into object memory on the right. Each object carries its own copy of the fields, so change one robot's battery with its direct field control and the others do not move. Now flip batteryLevel to private: direct external writes bounce off as blocked, while the object's own methods (charge, reportStatus) still work. That is encapsulation: the class controls access to its own state."
+      tryThis="Press new Robot(...) three times and watch robotCount in the blueprint. Lower one robot's battery with the direct button and check the others. Then switch batteryLevel to private and try the direct button and charge() again."
     >
       <div className={styles.stage}>
         {/* CLASS BLUEPRINT */}
@@ -172,6 +173,15 @@ export default function ClassesObjectsViz() {
               </button>
             </div>
           </div>
+
+          {/* a static field belongs to the class: one value, however many objects exist */}
+          <div className={styles.sectionLabel}>static field (one for the class)</div>
+          <ul className={styles.members}>
+            <li className={styles.member} data-testid="static-field">
+              <span className={styles.memberName}>robotCount = {objects.length}</span>
+              <span className={styles.memberType}>static int</span>
+            </li>
+          </ul>
 
           <div className={styles.sectionLabel}>methods</div>
           <ul className={styles.members}>
@@ -264,6 +274,13 @@ export default function ClassesObjectsViz() {
           </div>
         </div>
       </div>
+
+      <p className={shared.caption}>
+        Each card is a separate object with its own name and batteryLevel, and a change touches only that object.
+        robotCount is a single value held by the class and raised by the constructor. The blueprint panel describes
+        the class; it is not source code being compiled, and the refusal in private mode is a check in this figure
+        standing in for the compiler&apos;s error.
+      </p>
     </Figure>
   )
 }

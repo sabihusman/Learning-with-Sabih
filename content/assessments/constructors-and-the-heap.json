@@ -1,0 +1,81 @@
+{
+  "topic": "constructors-and-the-heap",
+  "version": 1,
+  "questions": [
+    {
+      "id": "rh-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Which three things happen in Dog a = new Dog(\"Rex\")?",
+      "options": [
+        "A variable is declared, an object is allocated, and the constructor sets its fields",
+        "A class is defined, compiled, and then loaded into memory",
+        "An object is copied, renamed, and then deleted",
+        "A variable is declared, set to null, and then removed"
+      ],
+      "answer": 0,
+      "explanation": "Dog a declares a variable that can hold a reference. new sets aside memory for the object. The constructor fills in its fields, and the variable is then given the reference to it.",
+      "section": "Three steps in one line"
+    },
+    {
+      "id": "rh-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "The figure runs Dog a = new Dog(\"Rex\"); Dog b = a; b.name = \"Max\"; What is a.name at the end, and how many Dog objects are there?",
+      "options": [
+        "\"Max\", and one object",
+        "\"Rex\", and two objects",
+        "\"Max\", and two objects",
+        "\"Rex\", and one object"
+      ],
+      "answer": 0,
+      "explanation": "Dog b = a copies the reference, not the dog, so a and b refer to the same single object. Changing the name through b changes that one object, and reading it through a shows the change.",
+      "section": "Two names, one object"
+    },
+    {
+      "id": "rh-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "In Java, a class has a field Dog resident that is never assigned, and a method has a local variable Dog visitor that is never assigned. What happens when each is printed?",
+      "options": [
+        "The field prints null; reading the local variable does not compile",
+        "Both print null",
+        "Neither compiles",
+        "The field does not compile; the local variable prints null"
+      ],
+      "answer": 0,
+      "explanation": "Fields get a default value: null for a reference, 0 for a number, false for a boolean. Local variables get no default, and the compiler refuses code that reads one before it has been assigned.",
+      "section": "What a variable holds before it is set"
+    },
+    {
+      "id": "rh-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: Dog b = a makes a second dog, so I can change b without affecting a. Which correction matches the page?",
+      "options": [
+        "It copies the reference, not the object: a and b name one dog, and a change through either shows through both",
+        "That is right: assignment always makes an independent copy of the object",
+        "That is right, as long as the Dog class has a constructor",
+        "It moves the dog: after the line, a no longer refers to anything"
+      ],
+      "answer": 0,
+      "explanation": "Assigning one reference variable to another gives two variables that refer to the same object. These are aliases. To get a second, independent dog, the code would have to create one with new and copy the fields across.",
+      "section": "Copying a reference"
+    },
+    {
+      "id": "rh-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A constructor's first line is registry.add(this), and its second line sets this.name. Another thread reads the registry between those two lines. What can it see?",
+      "options": [
+        "The new object with name still null, because the object exists and this refers to it before the fields are set",
+        "Nothing, because an object cannot be referred to until its constructor has finished",
+        "The object with name already set, because fields are set before the constructor body runs",
+        "A compile error, because this cannot be used inside a constructor"
+      ],
+      "answer": 0,
+      "explanation": "The object is allocated, with its fields at their defaults, before the constructor body starts, and this refers to it throughout. Handing this out early lets other code see a half-built object. A constructor should finish its own work first.",
+      "section": "While the constructor is running"
+    }
+  ]
+}
