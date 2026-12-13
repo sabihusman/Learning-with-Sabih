@@ -1,0 +1,145 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.5rem 0 0;
+  flex-wrap: wrap;
+}
+
+.textInput {
+  flex: 1;
+  min-width: 12rem;
+  max-width: 24rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875rem;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.4rem 0.55rem;
+}
+
+.textInput:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.sectionLabel {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fade);
+  margin: 1rem 0 0.4rem;
+}
+
+.sql {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  background: #f4f2ec;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.input {
+  text-decoration: underline;
+  text-decoration-color: var(--fade);
+  text-underline-offset: 3px;
+}
+
+.char[data-role='data'] {
+  background: #e6f2ec;
+  color: #1f6f5c;
+}
+
+.char[data-role='code'],
+.char[data-role='comment'] {
+  background: #fbecea;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.key {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 2px;
+  border: 1px solid var(--rule);
+}
+
+.keyData {
+  background: #e6f2ec;
+}
+
+.keyCode {
+  background: #fbecea;
+}
+
+.bound {
+  margin: 0.4rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--fade);
+}
+
+.boundValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #1f6f5c;
+  background: #e6f2ec;
+  padding: 0 0.25rem;
+  border-radius: 2px;
+}
+
+.table {
+  border-collapse: collapse;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--ink);
+  min-width: 100%;
+  /* room for all seven rows, so the figure does not jump between inputs */
+  margin-bottom: 0;
+}
+
+.table th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--fade);
+  padding: 0.3rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.table td {
+  padding: 0.3rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.table tr[data-leak='yes'] td {
+  background: #fbecea;
+  color: var(--accent);
+}
+
+.empty {
+  color: var(--fade);
+  font-style: italic;
+}
+
+.error {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+/* room for the header and all seven rows, so the figure keeps its height between inputs */
+.results {
+  min-height: 15.5rem;
+}

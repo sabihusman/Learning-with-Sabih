@@ -1,0 +1,81 @@
+{
+  "topic": "sql-injection",
+  "version": 1,
+  "questions": [
+    {
+      "id": "sq-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What is SQL injection?",
+      "options": [
+        "Input pasted into a query's text ends a string early, so part of the input is run as SQL",
+        "A database running out of memory because a query returns too many rows",
+        "A slow query that blocks other queries from running",
+        "A user typing a name that the database does not recognise"
+      ],
+      "answer": 0,
+      "explanation": "When input is glued into the text of a query, a quote in the input can end the string value, and what follows is read as SQL. The user then writes part of the query.",
+      "section": "The quote that ends the string"
+    },
+    {
+      "id": "sq-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, with the input pasted into the text, you type x' OR 1=1 -- . How many of the 7 orders come back?",
+      "options": [
+        "All 7, unpaid ones included, because -- turns the rest of the query into a comment",
+        "None, because no customer is called x",
+        "Only the 5 paid ones, because the paid check still applies",
+        "The page shows an error, because the input contains a quote"
+      ],
+      "answer": 0,
+      "explanation": "The quote ends the string, OR 1=1 makes the condition true for every row, and -- comments out the application's own AND paid = 1. Every order comes back.",
+      "section": "What the database read"
+    },
+    {
+      "id": "sq-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Why does a parameterized query stop SQL injection?",
+      "options": [
+        "The query text never changes, and the input is passed separately, so it can only ever be compared as a value",
+        "It removes every quote from the input before pasting it into the query",
+        "It runs the query twice and compares the two results",
+        "It refuses any input that contains letters other than a to z"
+      ],
+      "answer": 0,
+      "explanation": "With a placeholder the structure of the query is fixed before any input arrives. The input fills the value slot and nothing else, so it cannot end a string, add OR, or start a comment. It also does not need to strip characters: o'brien stays o'brien.",
+      "section": "Placeholders keep data as data"
+    },
+    {
+      "id": "sq-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: SQL injection only matters if someone is attacking us; normal users will never trigger it. Which correction matches the page?",
+      "options": [
+        "A real customer named o'brien breaks the pasted query with a syntax error, so it is a correctness bug too",
+        "That is right: ordinary input never contains anything SQL would read as code",
+        "That is right, as long as the database account has limited permissions",
+        "It is the reverse: only ordinary users trigger it, because attackers use placeholders"
+      ],
+      "answer": 0,
+      "explanation": "Apostrophes appear in ordinary names and words. Pasted into a query, one ends the string and the query fails. Placeholders fix the bug and the vulnerability at once.",
+      "section": "Not only an attack"
+    },
+    {
+      "id": "sq-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A report page lets the user choose which column to sort by, and the code builds ORDER BY from that choice. Placeholders are already used for every value. What else is needed?",
+      "options": [
+        "Check the chosen column against a fixed list of allowed names, because a placeholder cannot stand for a column name",
+        "Nothing: placeholders already protect every part of the query",
+        "Put the column name in a placeholder as well, which makes it safe",
+        "Remove quotes from the column name, which is enough because column names never contain quotes"
+      ],
+      "answer": 0,
+      "explanation": "A placeholder stands for a value, not for part of the query's structure, so ORDER BY ? does not choose a column. When the structure has to vary, the application picks from a fixed list of allowed names and rejects anything else.",
+      "section": "Where placeholders do not reach"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "topic": "sql-injection",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "rain.forest.puppy",
+      "year": 1998,
+      "title": "NT Web Technology Vulnerabilities",
+      "venue": "Phrack Magazine"
+    },
+    {
+      "authors": "Halfond, W. G. J., Viegas, J., & Orso, A.",
+      "year": 2006,
+      "title": "A Classification of SQL-Injection Attacks and Countermeasures",
+      "venue": "Proc. IEEE International Symposium on Secure Software Engineering"
+    },
+    {
+      "authors": "OWASP Foundation",
+      "title": "SQL Injection Prevention Cheat Sheet",
+      "venue": "OWASP Cheat Sheet Series"
+    }
+  ]
+}

@@ -62,6 +62,7 @@ import S_select_where_case from '../../../content/sources/select-where-case.json
 import S_sharding from '../../../content/sources/sharding.json'
 import S_sorting from '../../../content/sources/sorting.json'
 import S_sql_vs_nosql_modeling from '../../../content/sources/sql-vs-nosql-modeling.json'
+import S_sql_injection from '../../../content/sources/sql-injection.json'
 import S_streaming_and_buffering from '../../../content/sources/streaming-and-buffering.json'
 import S_tcp_and_udp from '../../../content/sources/tcp-and-udp.json'
 import S_temperature from '../../../content/sources/temperature.json'
@@ -132,6 +133,7 @@ export const SOURCES = {
   'sharding': S_sharding,
   'sorting': S_sorting,
   'sql-vs-nosql-modeling': S_sql_vs_nosql_modeling,
+  'sql-injection': S_sql_injection,
   'streaming-and-buffering': S_streaming_and_buffering,
   'tcp-and-udp': S_tcp_and_udp,
   'temperature': S_temperature,
