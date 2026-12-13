@@ -1,4 +1,5 @@
 import IsolationLevelsViz from '@/app/components/IsolationLevelsViz'
+import MvccViz from '@/app/components/MvccViz'
 
 export const metadata = {
   title: 'Isolation levels: what transactions see - Learn with Sabih',
@@ -6,30 +7,68 @@ export const metadata = {
 
 # Isolation levels: what transactions see
 
-A transaction is a unit of work: a group of database steps that should be treated together. Atomicity keeps one transaction from finishing halfway. Concurrency is what happens when many transactions run at the same time and touch the same data. The isolation level controls how much those transactions are allowed to affect each other. Stricter isolation means fewer surprises, but usually less speed.
+A transaction is a group of database steps treated as one unit of work. When many transactions run at once and touch the same data, the isolation level decides how much each is allowed to see of what the others are doing.
 
-The four standard isolation levels, from least strict to most strict, are Read Uncommitted, Read Committed, Repeatable Read, and Serializable. Each level is meant to allow or prevent certain kinds of interference between transactions.
+## Four ways to interfere
 
-A dirty read happens when you read a change made by another transaction before that transaction commits. If that other transaction rolls back, you read something that never really became part of the database. A non-repeatable read happens when you read a row, another transaction changes and commits it, then reading the same row again gives a different value.
+The SQL standard describes interference between transactions by naming things that can go wrong.
 
-A phantom read is similar, but it affects a set of rows instead of one row. You run a query, another transaction adds or removes rows that match it and commits, then running the same query again returns a different set. A serialization anomaly is broader: several transactions each look correct alone, but running them at the same time produces a result that no one-at-a-time ordering could have produced. Write skew is one example.
+- **Dirty read.** You read a change another transaction has made but not committed. If that transaction rolls back, you have read something that was never part of the database.
+- **Non-repeatable read.** You read a row, another transaction changes it and commits, and reading the same row again gives a different value.
+- **Phantom read.** The same, for a set of rows. You run a query, another transaction adds or removes rows that match it and commits, and the same query returns a different set.
+- **Serialization anomaly.** Several transactions each look correct alone, but running them together produces a result that no one-at-a-time order could have produced. Write skew is one example.
 
-The general pattern is simple. As you move up the isolation levels, the database prevents more of these problems. Serializable is the strictest level, and it prevents all four.
+## The four levels
 
-Real databases do not always match the textbook chart exactly. This topic uses PostgreSQL, which is stricter than the SQL standard in two important places. First, the SQL standard allows dirty reads at Read Uncommitted, but PostgreSQL never allows dirty reads at any isolation level. PostgreSQL offers all four level names, but internally it implements only three distinct behaviors, so Read Uncommitted behaves the same as Read Committed.
+The standard's four levels, from least strict to most, are Read Uncommitted, Read Committed, Repeatable Read, and Serializable. Each is defined by which of the first three problems it must prevent. Moving up the levels prevents more of them, and Serializable prevents all four.
 
-Second, the SQL standard allows phantom reads at Repeatable Read, but PostgreSQL prevents them. PostgreSQL's Repeatable Read uses snapshot isolation, which gives a stronger guarantee than the standard requires. This matters because the rules people memorize from the standard are minimum guarantees. A real database is allowed to be safer. The practical skill is knowing what your actual database does, not only what the textbook says it may do.
+That list of problems is a useful map, not a full definition. The first three were written before some modern techniques existed, and a database can prevent all three and still allow a serialization anomaly. That is why the fourth entry is needed, and why the standard's own description is known to be incomplete.
 
-Serializable is the only level that stops serialization anomalies. In PostgreSQL, it does this by watching for dangerous dependencies between transactions. If the database detects a pattern that could produce an invalid concurrent result, it may cancel one transaction with an error, and the application may need to retry it.
+Stricter levels cost something, but not always speed. A strict level may make transactions wait, or it may cancel one and ask the application to retry.
 
-In the figure, pick an isolation level and one of the four problems, then step through a two-transaction timeline. Watch whether the problem happens or is prevented at that level. The two stricter-than-standard PostgreSQL cases are the ones worth watching closely: no dirty reads at Read Uncommitted, and no phantom reads at Repeatable Read.
+## What PostgreSQL does
 
-The figure is a scripted, hand-authored walkthrough of two transactions, not a live database. The result shown for each level-and-problem combination is taken from the official PostgreSQL documentation table on transaction isolation. The step-by-step values in the timeline are illustrative, chosen to make each case easy to follow.
+Real databases do not have to match the standard's chart, as long as they are at least as strict. This topic uses PostgreSQL, which is stricter in two places.
 
-## Stepping through the timeline
+It never allows dirty reads, at any level. It accepts all four level names but has only three behaviours, so Read Uncommitted behaves as Read Committed. And its Repeatable Read prevents phantom reads, which the standard would allow there.
+
+Serializable is the only level that stops serialization anomalies. PostgreSQL does this by watching for dangerous patterns of dependency between transactions. When it finds one it cancels a transaction with an error, and the application retries it.
+
+Before you step through: at Read Committed, a row is read twice in one transaction, and another transaction changes it and commits in between. Will the two reads agree?
 
 <IsolationLevelsViz />
 
+## How it works: versions and snapshots
+
+PostgreSQL gets this behaviour without making readers wait for writers. The method is called multi-version concurrency control, MVCC for short.
+
+An update does not overwrite a row. It writes a new version of the row and leaves the old one in place. Each version records which transaction wrote it. A version written by a transaction that has not committed is invisible to everyone else, which is why dirty reads cannot happen.
+
+A transaction reads through a snapshot: a record of which transactions had committed at one moment. A statement sees, for each row, the newest version that was committed before its snapshot was taken.
+
+The two commonest levels differ in one thing only, which is when the snapshot is taken.
+
+- **Read Committed** takes a new snapshot for every statement.
+- **Repeatable Read** takes one snapshot at the transaction's first statement and uses it until the end.
+
+Before you step through: T1 reads a balance three times while T2 changes it and commits between the second and third reads. Under each level, what will the third read return?
+
+<MvccViz />
+
+## Reading the versions
+
+Under Read Committed, T1 reads 100, 100, and then 150. Its third statement takes a fresh snapshot after T2 has committed, so it sees T2's version. That is a non-repeatable read, and at this level it is allowed.
+
+Under Repeatable Read, T1 reads 100 all three times. Its snapshot was taken at its first read, before T2 committed, and it never takes another. T2's version is in the table the whole time. T1 simply does not look at it.
+
+The last step shows the price of the older snapshot. Under Read Committed, T1's own update works from the latest version and writes 160. Under Repeatable Read, T1 is about to change a row on the strength of a version that is no longer the latest. PostgreSQL refuses, with a serialization error, and T1 has to start again. A stricter level here means a retry.
+
+Old versions do not stay forever. Once no running transaction can still see a version, a background process removes it.
+
 ## Where this fits
 
-The database chapter has three topics on transactions, each about a different way things go wrong. [Atomicity: All or Nothing](/topics/atomicity/) covers one transaction that fails partway through. [Concurrency and the Lost Update](/topics/concurrency/) covers two transactions that write the same row, so one update is lost. This topic covers what concurrent transactions can see of each other's unfinished work.
+The database chapter has three topics on transactions, each about a different way things go wrong. [Atomicity: All or Nothing](/topics/atomicity/) covers one transaction that fails partway through. [Concurrency and the Lost Update](/topics/concurrency/) covers two transactions that write the same row, so one update is lost. This topic covers what concurrent transactions can see of each other's work.
+
+## Summary
+
+Isolation levels decide what concurrent transactions see of each other. The standard names four problems, dirty reads, non-repeatable reads, phantom reads, and serialization anomalies, and four levels that prevent more of them as they get stricter. PostgreSQL is stricter than the standard in two places. It works by keeping several versions of each row and letting each statement see the newest version committed before its snapshot. Read Committed takes a snapshot per statement; Repeatable Read takes one per transaction, and refuses an update based on an out-of-date version.
