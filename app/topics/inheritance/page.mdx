@@ -6,15 +6,29 @@ export const metadata = {
 
 # Inheritance
 
-A class can extend another class, which means it inherits the parent's fields and methods. The subclass starts with everything the parent has, then adds its own features or changes some behavior. In Java:
+A class can be built on top of another class. The new class, the subclass, gets what the parent provides and then adds to it or changes it.
+
+## Extending a class
+
+In Java a class extends another with one word:
 
 ```java
 class CleaningBot extends Robot { }
 ```
 
-This is useful because shared behavior lives in one place instead of being copied into every class. A `Robot` parent can hold common fields like `name` and `batteryLevel`, plus a shared method like `reportStatus()`. Specialized robots can then extend it. A `CleaningBot` might add a `dustBinLevel` field and a `clean()` method. A `GuardBot` might add an `alarmEnabled` field and a `patrol()` method. The common parts stay in `Robot`; each subclass defines only what makes it different.
+Shared behavior then lives in one place. A `Robot` parent can hold fields such as `name` and `batteryLevel` and a method such as `reportStatus()`. A `CleaningBot` adds a `clean()` method. A `GuardBot` adds `patrol()`. Each subclass states only what makes it different.
 
-A subclass can also override a parent method by defining a method with the same name and signature, replacing the parent's version for that subclass's objects. If `CleaningBot` overrides `reportStatus()`, then calling it on a `CleaningBot` runs the `CleaningBot` version.
+## What is inherited, and what is not
+
+A subclass object contains every field the parent declares, and the subclass can call the parent's methods as its own. Three things do not come along the way people expect.
+
+- **Constructors are not inherited.** A subclass has to declare its own, and each one starts by running a parent constructor.
+- **Private members are not accessible.** A parent's private field is there inside every subclass object, but the subclass's code cannot name it. It has to go through the parent's methods like any other code.
+- **Static methods and fields are not overridden.** If a subclass declares a field, or a static method, with the same name as one in the parent, the new one hides the old. Which one is used is then decided by the declared type of the variable, at compile time, not by the object's class.
+
+## Overriding a method
+
+A subclass can override a parent method by declaring one with the same name and parameters. Its version then replaces the parent's for objects of the subclass.
 
 ```java
 class Robot {
@@ -27,16 +41,39 @@ class CleaningBot extends Robot {
 }
 ```
 
-Method lookup is the mechanism behind this. When you call a method on an object, Java first looks in the object's actual class. If it is not there, Java searches the parent, then the grandparent, and keeps climbing until it finds a match. That climb is how inherited methods are found and why overrides win.
+Not every method can be overridden. Methods marked `final`, `static`, or `private` cannot, and an override may not be less accessible than the method it replaces.
 
-Deep inheritance chains can get fragile and hard to reason about, which a later topic on composition addresses.
+## How a method call is resolved
 
-In the figure below, click classes in a small robot family tree to see own vs inherited vs overridden members, and call a method to watch the lookup climb the chain until it finds an implementation.
+When a method is called on an object, Java starts at the object's actual class. If the method is declared there, that version runs. If not, the search moves to the parent, then the grandparent, and so on up. The first match wins, which is why an override beats the version above it.
 
-## Climbing the lookup chain
+Before you call anything: `reportStatus()` is declared in `Robot` and overridden in `GuardBot`. Called on an `AttackGuardBot`, which version runs?
 
 <InheritanceViz />
 
-The robot class tree is hand-authored, but the lookup is not: every walk you
-watch is a real climb up the parent pointers, and the own, inherited, or
-overridden tag on each member is resolved by that same logic, not typed in.
+## The order of construction
+
+Because every constructor begins by running a parent constructor, an object is built from the top of the chain down. For an `AttackGuardBot`, `Robot`'s constructor body runs first, then `GuardBot`'s, then `AttackGuardBot`'s.
+
+The call to the parent is written `super(...)`, and it has to come first. If a constructor does not write it, Java inserts a call to the parent's constructor with no arguments.
+
+```java
+class GuardBot extends Robot {
+  GuardBot(String name) {
+    super(name);            // Robot's constructor runs first
+    this.alarmEnabled = true;
+  }
+}
+```
+
+## A subclass makes a promise
+
+Inheritance in Java does two jobs at once. It reuses the parent's code, and it declares that the subclass is a kind of the parent, so a `CleaningBot` can be used anywhere a `Robot` is expected.
+
+That second job carries an obligation. Code written against `Robot` relies on how a `Robot` behaves. If a subclass overrides a method so that those expectations no longer hold, say a `move()` that silently does nothing, every piece of code that receives it as a `Robot` can break. The compiler will not object, because the types match.
+
+The rule is called the Liskov substitution principle: an object of a subclass should be usable wherever the parent is expected, without the code that uses it having to know. A class that only wants another class's code, and cannot keep that promise, should not extend it. The Composition vs Inheritance topic covers the alternative.
+
+## Summary
+
+A subclass extends a parent, gets its fields and methods, and adds or overrides. Constructors are not inherited, private members are not accessible to the subclass, and fields and static methods are hidden, not overridden. A method call is resolved starting from the object's actual class and moving up, so an override wins. Objects are constructed from the top of the chain down, each constructor calling `super(...)` first. A subclass should behave so that it can stand in for its parent.

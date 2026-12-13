@@ -18,12 +18,36 @@ If `balance` is a public field, the class cannot enforce its own rule. Any code 
 
 Encapsulation fixes this by changing who is allowed to touch the data. Make `balance` private and it can only be changed from inside the class. Outside code must go through a method like `withdraw()`, and that method is where the rules live: the amount must be positive and no larger than the balance, or the withdrawal is refused. Both halves of that check matter. Without the positive check, `withdraw(-100)` would pass the size test and add $100 to the account: no balance goes negative, but a withdrawal has added money. Outside code can no longer write the field at all, so every change it makes goes through this one check.
 
-The figure runs the same three actions against both versions. With a public field, all three land: the legitimate withdrawal, the direct write to -$500, and an overdraw on top of it. The account ends deep in an impossible state. With a private field, the direct write is not even a legal program, the compiler rejects it, and the overdraw is refused by the guard inside `withdraw()`. The account ends at $60 and the invariant holds.
+This is the point of `private`. It is not about secrecy. It is about responsibility. When outside code cannot write a field, only the class's own code has to be correct for the invariant to hold.
 
-This is the real point of `private`. It is not about secrecy, it is about responsibility. When only the class can modify its own fields, only the class needs to be correct for the invariant to hold. Everyone else can be wrong safely.
-
-One note on the figure: the "does not compile" step is simulated. The figure shows what the Java compiler would reject if `balance` were private; no code is actually being compiled in your browser.
+Before you step through: with the balance private, one of the three actions never runs at all. Which one?
 
 ## Public field vs private field
 
 <EncapsulationViz />
+
+## What private does and does not cover
+
+In Java, `private` is private to the class, not to the object. Code inside `BankAccount` can read and write the balance of any `BankAccount`, not only its own. A `transferTo(BankAccount other)` method is allowed to change `other.balance` directly, so it has to respect the invariant too.
+
+`private` is also not the only door. Classes nested inside `BankAccount` can reach its private fields, and so can reflection, a Java feature that lets a program inspect and change objects by name. For everyday code the rule holds: code outside the class cannot write the field.
+
+## Leaking the inside
+
+A private field can still be exposed if the class hands out a reference to something changeable inside it. Suppose the account keeps its history in a private list:
+
+```java
+private List<Transaction> history = new ArrayList<>();
+
+List<Transaction> getHistory() {
+  return history;          // hands out the real list
+}
+```
+
+The field is private, but any caller can now write `account.getHistory().clear()` and wipe the record. The keyword is in place and the protection is gone. This is called exposing the representation. The fix is to return a copy, or a view that cannot be modified.
+
+So encapsulation is wider than a keyword. It means no outside code can put the object into a state its rules forbid, by any route. A setter that stores whatever it is given, or a getter that hands out the inside, defeats it while `private` is still written on the field.
+
+## Summary
+
+An invariant is a rule an object must always satisfy. With a public field, any code can break it. Making the field private forces outside code through the class's methods, and the checks in those methods are what defend the rule. In Java `private` is scoped to the class, so all of the class's own code shares the responsibility. A private field is still exposed if the class returns a reference to a changeable object it holds, so encapsulation means closing every route, not only writing the keyword.

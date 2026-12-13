@@ -7,6 +7,7 @@
 export const ASSESSMENTS = {
   'gradient-descent': () => import('../../../content/assessments/gradient-descent.json'),
   indexes: () => import('../../../content/assessments/indexes.json'),
+  inheritance: () => import('../../../content/assessments/inheritance.json'),
   'hash-tables': () => import('../../../content/assessments/hash-tables.json'),
   'isolation-levels': () => import('../../../content/assessments/isolation-levels.json'),
   joins: () => import('../../../content/assessments/joins.json'),
