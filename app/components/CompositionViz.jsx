@@ -155,7 +155,7 @@ export default function CompositionViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Left, by inheritance: add FlyingRobot and SwimmingRobot, then a robot that does both needs its own FlyingSwimmingRobot with the flight and swim code copied in (amber dup tags). Add the Dig capability and the class count explodes, one class per combination. Press Change base class to watch a change in Robot ripple down and break the combined subclasses. Right, by composition: snap FlightModule and SwimModule into one Robot and it gains both capabilities with no new class. Upgrade a module and only that module changes. Same goal, two very different shapes."
+      tryThis="On the left, add FlyingRobot and SwimmingRobot, then the robot that does both, then the Dig capability, and watch the class count. Press Change base class. On the right, build the same robot by snapping modules in, then upgrade one module. Compare the two class counts."
     >
       <div className={styles.columns}>
         {/* ── INHERITANCE SIDE ──────────────────────────────────────────── */}
@@ -276,6 +276,11 @@ export default function CompositionViz() {
           </div>
         </section>
       </div>
+      <p className={shared.caption}>
+        The class counts and the duplicate tags are computed from the capabilities you add. The breakage when the
+        base class changes is scripted to show a fragile base class; it is not computed from how the classes
+        behave.
+      </p>
     </Figure>
   )
 }

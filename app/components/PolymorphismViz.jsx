@@ -8,6 +8,7 @@ import { usePacedInterval } from './usePacedInterval'
 import { useAnimationSpeedRef } from './animationSpeed'
 import { prefersReducedMotion } from './motion'
 import { BLUE, AMBER, PURPLE, LINE } from './vizPalette'
+import shared from './vizShared.module.css'
 import styles from './PolymorphismViz.module.css'
 
 // Three concrete robot types, each overriding activate(). Colors match the rest of
@@ -174,7 +175,7 @@ export default function PolymorphismViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Every slot is declared as type Robot, but each holds a different concrete robot. Press activate() and the same call travels to each one, yet each runs its own overridden activate(): the CleaningBot sweeps, the GuardBot sweeps a sensor ring, the ChefBot sends up heat. Now press Shuffle to move the objects into different slots and activate() again. The behavior follows the object, not the slot or the declared Robot type. That runtime choice of which activate() to run is dynamic dispatch."
+      tryThis="Press activate() and watch what each robot does. Press Shuffle to move the objects into different slots, then activate() again. Does a robot's behavior stay with its slot or go with the object?"
     >
       <div className={styles.loopBar}>
         <span className={styles.loopCode}>for (Robot bot : bots) bot.activate();</span>
@@ -217,6 +218,11 @@ export default function PolymorphismViz() {
           activate()
         </div>
       </div>
+      <p className={shared.caption}>
+        Which behavior runs is looked up from each object&apos;s actual type when the call is made, which is why
+        shuffling moves the behavior with the robot. The behaviors themselves, the animation and message for each
+        type, are written by hand.
+      </p>
     </Figure>
   )
 }

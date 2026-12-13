@@ -1,0 +1,81 @@
+{
+  "topic": "polymorphism",
+  "version": 1,
+  "questions": [
+    {
+      "id": "pm-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Robot r = new GuardBot(); r.activate(); GuardBot overrides activate(). Which version runs?",
+      "options": [
+        "GuardBot's, because an overridden method is chosen from the object's actual class while the program runs",
+        "Robot's, because the variable is declared as Robot",
+        "Both, Robot's first and then GuardBot's",
+        "Neither: the call does not compile, because Robot and GuardBot are different types"
+      ],
+      "answer": 0,
+      "explanation": "This is dynamic dispatch. The declared type, Robot, decides which methods may be called; the object's actual class, GuardBot, decides which version of an overridden instance method runs.",
+      "section": "Treating them all as the parent"
+    },
+    {
+      "id": "pm-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the second figure, r is declared as Robot and holds a GuardBot. The overloads are inspect(Robot r) and inspect(GuardBot r). Which does inspect(r) call?",
+      "options": [
+        "inspect(Robot r), because overloads are chosen by the compiler from the declared type",
+        "inspect(GuardBot r), because the object is a GuardBot",
+        "Both, one after the other",
+        "Neither: the call is ambiguous and does not compile"
+      ],
+      "answer": 0,
+      "explanation": "The compiler picks an overload before the program runs, and all it knows is that r is a Robot. The object's actual class matters only for overridden instance methods such as r.activate().",
+      "section": "Reading the two lanes"
+    },
+    {
+      "id": "pm-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Which of these is resolved from the object's actual class at run time in Java?",
+      "options": [
+        "A call to an overridden instance method",
+        "A call to a static method",
+        "A read of a field",
+        "The choice among overloaded methods"
+      ],
+      "answer": 0,
+      "explanation": "Dynamic dispatch applies to overridden instance methods. Static and private methods, field accesses, and the choice of overload are all settled by the compiler from declared types.",
+      "section": "Not everything is decided at run time"
+    },
+    {
+      "id": "pm-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: polymorphism just means overriding methods in subclasses. Which correction matches the page?",
+      "options": [
+        "Overriding is one kind; overloading and generics are two more kinds of polymorphism",
+        "That is right: overriding is the only kind of polymorphism Java has",
+        "It is the reverse: polymorphism means overloading, and overriding is a separate idea",
+        "Polymorphism means a class having several constructors, which is unrelated to overriding"
+      ],
+      "answer": 0,
+      "explanation": "Subtype polymorphism is overriding with dynamic dispatch. Ad hoc polymorphism is one name for several methods chosen by argument type, which is overloading. Parametric polymorphism is code written once with a type as a parameter, which is generics, as in List<Robot>.",
+      "section": "Three things called polymorphism"
+    },
+    {
+      "id": "pm-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A new DeliveryBot overrides activate() to throw an error because delivery is not ready yet. It is added to the list of robots that a working loop activates. What happens?",
+      "options": [
+        "It compiles, and the loop fails at run time when it reaches the DeliveryBot",
+        "The compiler rejects DeliveryBot, because its activate() does not match Robot's",
+        "The loop skips the DeliveryBot, because its activate() cannot run",
+        "Robot's activate() runs in its place, because the override failed"
+      ],
+      "answer": 0,
+      "explanation": "The types match, so the compiler is satisfied. The loop trusted every robot's activate() to behave like a robot's, and dynamic dispatch runs the DeliveryBot's version, which throws. Adding a subclass without changing the loop works only if the override keeps the parent's promise.",
+      "section": "What dynamic dispatch buys, and what it asks"
+    }
+  ]
+}
