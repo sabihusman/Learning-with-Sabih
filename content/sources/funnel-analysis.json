@@ -1,0 +1,12 @@
+{
+  "topic": "funnel-analysis",
+  "label": "Further reading",
+  "sources": [
+    {
+      "authors": "Kohavi, R., Tang, D., & Xu, Y.",
+      "year": 2020,
+      "title": "Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing",
+      "venue": "Cambridge University Press"
+    }
+  ]
+}

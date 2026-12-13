@@ -1,0 +1,18 @@
+{
+  "topic": "beam-search",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Lowerre, B. T.",
+      "year": 1976,
+      "title": "The Harpy Speech Recognition System",
+      "venue": "PhD dissertation, Carnegie Mellon University"
+    },
+    {
+      "authors": "Holtzman, A., Buys, J., Du, L., Forbes, M., & Choi, Y.",
+      "year": 2020,
+      "title": "The Curious Case of Neural Text Degeneration",
+      "venue": "ICLR"
+    }
+  ]
+}

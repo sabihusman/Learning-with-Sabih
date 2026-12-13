@@ -1,0 +1,18 @@
+{
+  "topic": "activation-functions",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Nair, V., & Hinton, G. E.",
+      "year": 2010,
+      "title": "Rectified Linear Units Improve Restricted Boltzmann Machines",
+      "venue": "ICML"
+    },
+    {
+      "authors": "Glorot, X., Bordes, A., & Bengio, Y.",
+      "year": 2011,
+      "title": "Deep Sparse Rectifier Neural Networks",
+      "venue": "AISTATS"
+    }
+  ]
+}

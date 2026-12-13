@@ -1,0 +1,33 @@
+{
+  "topic": "replication",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Gray, J., Helland, P., O'Neil, P. E. & Shasha, D.",
+      "year": 1996,
+      "title": "The Dangers of Replication and a Solution",
+      "venue": "ACM SIGMOD",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/233269.233330"
+      }
+    },
+    {
+      "authors": "DeCandia, G. et al.",
+      "year": 2007,
+      "title": "Dynamo: Amazon's Highly Available Key-value Store",
+      "venue": "ACM SOSP",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/1294261.1294281"
+      }
+    },
+    {
+      "authors": "Kleppmann, M.",
+      "year": 2017,
+      "title": "Designing Data-Intensive Applications",
+      "venue": "O'Reilly",
+      "part": "Ch. 5"
+    }
+  ]
+}

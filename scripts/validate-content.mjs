@@ -117,10 +117,56 @@ for (const slug of REGISTERED) {
   if (!files.includes(`${slug}.json`)) errors.push(`registry.js lists "${slug}" but content/assessments/${slug}.json does not exist`)
 }
 
+
+// ── Sources lines (content/sources/<slug>.json) ──────────────────────────────────
+// One file per topic, every topic covered, the registry listing exactly these files,
+// 1 to 4 entries each, no dashes, and identifiers in a form that links correctly.
+const SRC_DIR = join(ROOT, 'content', 'sources')
+const LABELS = ['Sources', 'Further reading']
+const ID_FORMAT = { doi: /^10\.\d{4,9}\/\S+$/, arxiv: /^\d{4}\.\d{4,5}$/, rfc: /^\d{1,5}$/ }
+const srcFiles = existsSync(SRC_DIR) ? readdirSync(SRC_DIR).filter((f) => f.endsWith('.json')) : []
+const srcRegistry = readFileSync(join(ROOT, 'app', 'components', 'sources', 'registry.js'), 'utf8')
+const SRC_REGISTERED = new Set([...srcRegistry.matchAll(/content\/sources\/([a-z0-9-]+)\.json/g)].map((m) => m[1]))
+for (const file of srcFiles) {
+  const slug = file.replace(/\.json$/, '')
+  const where = `sources/${file}`
+  let data
+  try {
+    data = JSON.parse(readFileSync(join(SRC_DIR, file), 'utf8'))
+  } catch (e) {
+    err(where, `is not valid JSON (${e.message})`)
+    continue
+  }
+  if (data.topic !== slug) err(where, `"topic" is "${data.topic}", expected "${slug}"`)
+  if (!SLUGS.has(slug)) err(where, 'does not match any topic in app/topicList.js')
+  if (!SRC_REGISTERED.has(slug)) err(where, 'not listed in app/components/sources/registry.js')
+  if (!LABELS.includes(data.label)) err(where, `label must be one of ${LABELS.join(', ')}`)
+  if (DASH.test(JSON.stringify(data))) err(where, 'contains an em or en dash')
+  const list = Array.isArray(data.sources) ? data.sources : []
+  if (list.length < 1 || list.length > 4) err(where, `has ${list.length} sources, expected 1 to 4`)
+  list.forEach((s, i) => {
+    const at = `${where} source ${i + 1}`
+    if (!s.authors || typeof s.authors !== 'string') err(at, 'needs authors')
+    if (!s.title || typeof s.title !== 'string') err(at, 'needs a title')
+    if (s.year !== undefined && !(Number.isInteger(s.year) && s.year > 1800 && s.year <= new Date().getFullYear())) err(at, `year ${s.year} is not a plausible year`)
+    if (s.id !== undefined) {
+      const fmt = ID_FORMAT[s.id?.kind]
+      if (!fmt) err(at, `identifier kind must be one of ${Object.keys(ID_FORMAT).join(', ')}`)
+      else if (!fmt.test(String(s.id.value))) err(at, `${s.id.kind} "${s.id.value}" is not in the expected form`)
+    }
+  })
+}
+for (const slug of SLUGS) {
+  if (!srcFiles.includes(`${slug}.json`)) errors.push(`content/sources/${slug}.json is missing: every topic has a Sources line`)
+}
+for (const slug of SRC_REGISTERED) {
+  if (!srcFiles.includes(`${slug}.json`)) errors.push(`sources/registry.js lists "${slug}" but content/sources/${slug}.json does not exist`)
+}
+
 for (const w of warnings) console.warn(`warning  ${w}`)
 if (errors.length) {
   for (const e of errors) console.error(`error    ${e}`)
   console.error(`\nvalidate-content: ${errors.length} error(s) in ${files.length} assessment file(s)`)
   process.exit(1)
 }
-console.log(`validate-content: ${files.length} assessment file(s) OK${warnings.length ? `, ${warnings.length} warning(s)` : ''}`)
+console.log(`validate-content: ${files.length} assessment file(s) and ${srcFiles.length} source file(s) OK${warnings.length ? `, ${warnings.length} warning(s)` : ''}`)

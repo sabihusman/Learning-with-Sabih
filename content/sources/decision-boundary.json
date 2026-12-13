@@ -1,0 +1,24 @@
+{
+  "topic": "decision-boundary",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Cox, D. R.",
+      "year": 1958,
+      "title": "The Regression Analysis of Binary Sequences",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "id": {
+        "kind": "doi",
+        "value": "10.1111/j.2517-6161.1958.tb00292.x"
+      }
+    },
+    {
+      "authors": "Hastie, T., Tibshirani, R., & Friedman, J.",
+      "year": 2009,
+      "title": "The Elements of Statistical Learning",
+      "edition": "2nd ed.",
+      "venue": "Springer",
+      "part": "Ch. 4"
+    }
+  ]
+}

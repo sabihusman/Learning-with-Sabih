@@ -1,0 +1,32 @@
+{
+  "topic": "polymorphism",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Cardelli, L., & Wegner, P.",
+      "year": 1985,
+      "title": "On Understanding Types, Data Abstraction, and Polymorphism",
+      "venue": "ACM Computing Surveys",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/6041.6042"
+      }
+    },
+    {
+      "authors": "Liskov, B. H., & Wing, J. M.",
+      "year": 1994,
+      "title": "A Behavioral Notion of Subtyping",
+      "venue": "ACM Transactions on Programming Languages and Systems",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/197320.197383"
+      }
+    },
+    {
+      "authors": "Dahl, O.-J., Myhrhaug, B., & Nygaard, K.",
+      "year": 1970,
+      "title": "SIMULA 67 Common Base Language",
+      "venue": "Norwegian Computing Center, Publication S-22"
+    }
+  ]
+}

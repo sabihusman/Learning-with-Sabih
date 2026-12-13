@@ -1,0 +1,23 @@
+{
+  "topic": "relational-model",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Codd, E. F.",
+      "year": 1970,
+      "title": "A Relational Model of Data for Large Shared Data Banks",
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/362384.362685"
+      }
+    },
+    {
+      "authors": "Ramakrishnan, R., & Gehrke, J.",
+      "year": 2003,
+      "title": "Database Management Systems",
+      "edition": "3rd ed.",
+      "venue": "McGraw-Hill"
+    }
+  ]
+}

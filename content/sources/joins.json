@@ -1,0 +1,22 @@
+{
+  "topic": "joins",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Codd, E. F.",
+      "year": 1970,
+      "title": "A Relational Model of Data for Large Shared Data Banks",
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/362384.362685"
+      }
+    },
+    {
+      "authors": "Graefe, G.",
+      "year": 1993,
+      "title": "Query Evaluation Techniques for Large Databases",
+      "venue": "ACM Computing Surveys"
+    }
+  ]
+}

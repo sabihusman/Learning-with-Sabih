@@ -1,0 +1,32 @@
+{
+  "topic": "neural-networks",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "McCulloch, W. S., & Pitts, W.",
+      "year": 1943,
+      "title": "A Logical Calculus of the Ideas Immanent in Nervous Activity",
+      "venue": "Bulletin of Mathematical Biophysics"
+    },
+    {
+      "authors": "Rumelhart, D. E., Hinton, G. E., & Williams, R. J.",
+      "year": 1986,
+      "title": "Learning representations by back-propagating errors",
+      "venue": "Nature",
+      "id": {
+        "kind": "doi",
+        "value": "10.1038/323533a0"
+      }
+    },
+    {
+      "authors": "LeCun, Y., Bengio, Y., & Hinton, G.",
+      "year": 2015,
+      "title": "Deep learning",
+      "venue": "Nature",
+      "id": {
+        "kind": "doi",
+        "value": "10.1038/nature14539"
+      }
+    }
+  ]
+}

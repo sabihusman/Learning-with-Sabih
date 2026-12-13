@@ -1,0 +1,23 @@
+{
+  "topic": "percentiles-and-tail-latency",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Dean, J. & Barroso, L. A.",
+      "year": 2013,
+      "title": "The Tail at Scale",
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/2408776.2408794"
+      }
+    },
+    {
+      "authors": "Kleppmann, M.",
+      "year": 2017,
+      "title": "Designing Data-Intensive Applications",
+      "venue": "O'Reilly",
+      "part": "Ch. 1"
+    }
+  ]
+}

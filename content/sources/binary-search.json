@@ -1,0 +1,20 @@
+{
+  "topic": "binary-search",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Knuth, D. E.",
+      "year": 1973,
+      "title": "The Art of Computer Programming, Vol. 3: Sorting and Searching",
+      "venue": "Addison-Wesley",
+      "part": "§6.2.1."
+    },
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "topic": "sql-vs-nosql-modeling",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Kleppmann, M.",
+      "year": 2017,
+      "title": "Designing Data-Intensive Applications",
+      "venue": "O'Reilly",
+      "part": "Ch. 2"
+    },
+    {
+      "authors": "Cattell, R.",
+      "year": 2011,
+      "title": "Scalable SQL and NoSQL Data Stores",
+      "venue": "ACM SIGMOD Record",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/1978915.1978919"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "topic": "normalization",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Codd, E. F.",
+      "year": 1971,
+      "title": "Further Normalization of the Data Base Relational Model",
+      "venue": "IBM Research Report RJ909"
+    },
+    {
+      "authors": "Ramakrishnan, R., & Gehrke, J.",
+      "year": 2003,
+      "title": "Database Management Systems",
+      "edition": "3rd ed.",
+      "venue": "McGraw-Hill"
+    }
+  ]
+}

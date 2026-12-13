@@ -1,0 +1,34 @@
+{
+  "topic": "tcp-and-udp",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Postel, J.",
+      "year": 1980,
+      "title": "User Datagram Protocol",
+      "id": {
+        "kind": "rfc",
+        "value": "768"
+      }
+    },
+    {
+      "authors": "Eddy, W. (Ed.)",
+      "year": 2022,
+      "title": "Transmission Control Protocol",
+      "id": {
+        "kind": "rfc",
+        "value": "9293"
+      }
+    },
+    {
+      "authors": "Jacobson, V.",
+      "year": 1988,
+      "title": "Congestion Avoidance and Control",
+      "venue": "ACM SIGCOMM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/52324.52356"
+      }
+    }
+  ]
+}

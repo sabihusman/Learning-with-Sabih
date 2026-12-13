@@ -1,0 +1,22 @@
+{
+  "topic": "race-conditions",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Dijkstra, E. W.",
+      "year": 1965,
+      "title": "Solution of a Problem in Concurrent Programming Control",
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/365559.365617"
+      }
+    },
+    {
+      "authors": "Lamport, L.",
+      "year": 1974,
+      "title": "A New Solution of Dijkstra's Concurrent Programming Problem",
+      "venue": "Communications of the ACM"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "topic": "why-models-struggle-with-math",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Cobbe, K., Kosaraju, V., Bavarian, M., Chen, M., Jun, H., Kaiser, L., Plappert, M., Tworek, J., Hilton, J., Nakano, R., Hesse, C., & Schulman, J.",
+      "year": 2021,
+      "title": "Training Verifiers to Solve Math Word Problems",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2110.14168"
+      }
+    },
+    {
+      "authors": "Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., & Zhou, D.",
+      "year": 2022,
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "venue": "NeurIPS",
+      "id": {
+        "kind": "arxiv",
+        "value": "2201.11903"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "topic": "dynamic-programming",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Bellman, R.",
+      "year": 1957,
+      "title": "Dynamic Programming",
+      "venue": "Princeton University Press"
+    },
+    {
+      "authors": "Michie, D.",
+      "year": 1968,
+      "title": "'Memo' functions and machine learning",
+      "venue": "Nature",
+      "id": {
+        "kind": "doi",
+        "value": "10.1038/218019a0"
+      }
+    },
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press",
+      "part": "Ch. 14"
+    }
+  ]
+}

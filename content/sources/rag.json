@@ -1,0 +1,26 @@
+{
+  "topic": "rag",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., & Kiela, D.",
+      "year": 2020,
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "venue": "NeurIPS",
+      "id": {
+        "kind": "arxiv",
+        "value": "2005.11401"
+      }
+    },
+    {
+      "authors": "Karpukhin, V., Oğuz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., & Yih, W.",
+      "year": 2020,
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "venue": "EMNLP",
+      "id": {
+        "kind": "arxiv",
+        "value": "2004.04906"
+      }
+    }
+  ]
+}

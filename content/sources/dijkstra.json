@@ -1,0 +1,24 @@
+{
+  "topic": "dijkstra",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Dijkstra, E. W.",
+      "year": 1959,
+      "title": "A note on two problems in connexion with graphs",
+      "venue": "Numerische Mathematik",
+      "id": {
+        "kind": "doi",
+        "value": "10.1007/BF01386390"
+      }
+    },
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press",
+      "part": "Ch. 22"
+    }
+  ]
+}

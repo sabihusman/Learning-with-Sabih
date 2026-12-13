@@ -1,0 +1,26 @@
+{
+  "topic": "query-planning",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Selinger, P. G., Astrahan, M. M., Chamberlin, D. D., Lorie, R. A., & Price, T. G.",
+      "year": 1979,
+      "title": "Access Path Selection in a Relational Database Management System",
+      "venue": "Proc. 1979 ACM SIGMOD International Conference on Management of Data",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/582095.582099"
+      }
+    },
+    {
+      "authors": "Chaudhuri, S.",
+      "year": 1998,
+      "title": "An Overview of Query Optimization in Relational Systems",
+      "venue": "Proc. ACM PODS",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/275487.275492"
+      }
+    }
+  ]
+}

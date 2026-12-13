@@ -1,0 +1,33 @@
+{
+  "topic": "tensors",
+  "label": "Further reading",
+  "sources": [
+    {
+      "authors": "Kolda, T. G., & Bader, B. W.",
+      "year": 2009,
+      "title": "Tensor Decompositions and Applications",
+      "venue": "SIAM Review",
+      "id": {
+        "kind": "doi",
+        "value": "10.1137/07070111X"
+      }
+    },
+    {
+      "authors": "Harris, C. R., et al.",
+      "year": 2020,
+      "title": "Array programming with NumPy",
+      "venue": "Nature",
+      "id": {
+        "kind": "doi",
+        "value": "10.1038/s41586-020-2649-2"
+      }
+    },
+    {
+      "authors": "Goodfellow, I., Bengio, Y., & Courville, A.",
+      "year": 2016,
+      "title": "Deep Learning",
+      "venue": "MIT Press",
+      "part": "Ch. 2"
+    }
+  ]
+}

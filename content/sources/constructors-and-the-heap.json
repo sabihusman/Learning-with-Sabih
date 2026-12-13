@@ -1,0 +1,28 @@
+{
+  "topic": "constructors-and-the-heap",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., & Buckley, A.",
+      "year": 2014,
+      "title": "The Java Language Specification, Java SE 8 Edition",
+      "venue": "Addison-Wesley"
+    },
+    {
+      "authors": "Choi, J.-D., Gupta, M., Serrano, M., Sreedhar, V. C., & Midkiff, S. P.",
+      "year": 1999,
+      "title": "Escape Analysis for Java",
+      "venue": "Proceedings of OOPSLA '99",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/320384.320386"
+      }
+    },
+    {
+      "authors": "Dahl, O.-J., Myhrhaug, B., & Nygaard, K.",
+      "year": 1970,
+      "title": "SIMULA 67 Common Base Language",
+      "venue": "Norwegian Computing Center, Publication S-22"
+    }
+  ]
+}

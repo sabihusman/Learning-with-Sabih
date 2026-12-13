@@ -1,0 +1,26 @@
+{
+  "topic": "attention",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Bahdanau, D., Cho, K., & Bengio, Y.",
+      "year": 2015,
+      "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+      "venue": "ICLR",
+      "id": {
+        "kind": "arxiv",
+        "value": "1409.0473"
+      }
+    },
+    {
+      "authors": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I.",
+      "year": 2017,
+      "title": "Attention Is All You Need",
+      "venue": "NeurIPS",
+      "id": {
+        "kind": "arxiv",
+        "value": "1706.03762"
+      }
+    }
+  ]
+}

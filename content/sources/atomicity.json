@@ -1,0 +1,22 @@
+{
+  "topic": "atomicity",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Gray, J.",
+      "year": 1981,
+      "title": "The Transaction Concept: Virtues and Limitations",
+      "venue": "Proc. 7th International Conference on Very Large Data Bases (VLDB)"
+    },
+    {
+      "authors": "Haerder, T., & Reuter, A.",
+      "year": 1983,
+      "title": "Principles of Transaction-Oriented Database Recovery",
+      "venue": "ACM Computing Surveys",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/289.291"
+      }
+    }
+  ]
+}

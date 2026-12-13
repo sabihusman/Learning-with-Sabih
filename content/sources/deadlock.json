@@ -1,0 +1,16 @@
+{
+  "topic": "deadlock",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Coffman, E. G., Elphick, M. J. & Shoshani, A.",
+      "year": 1971,
+      "title": "System Deadlocks",
+      "venue": "ACM Computing Surveys",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/356586.356588"
+      }
+    }
+  ]
+}

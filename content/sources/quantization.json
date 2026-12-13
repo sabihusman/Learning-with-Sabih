@@ -1,0 +1,36 @@
+{
+  "topic": "quantization",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Jacob, B., Kligys, S., Chen, B., Zhu, M., Tang, M., Howard, A., Adam, H., & Kalenichenko, D.",
+      "year": 2018,
+      "title": "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference",
+      "venue": "CVPR",
+      "id": {
+        "kind": "arxiv",
+        "value": "1712.05877"
+      }
+    },
+    {
+      "authors": "Dettmers, T., Lewis, M., Belkada, Y., & Zettlemoyer, L.",
+      "year": 2022,
+      "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+      "venue": "NeurIPS",
+      "id": {
+        "kind": "arxiv",
+        "value": "2208.07339"
+      }
+    },
+    {
+      "authors": "Frantar, E., Ashkboos, S., Hoefler, T., & Alistarh, D.",
+      "year": 2023,
+      "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+      "venue": "ICLR",
+      "id": {
+        "kind": "arxiv",
+        "value": "2210.17323"
+      }
+    }
+  ]
+}

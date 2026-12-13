@@ -1,0 +1,33 @@
+{
+  "topic": "gradient-descent",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Robbins, H., & Monro, S.",
+      "year": 1951,
+      "title": "A Stochastic Approximation Method",
+      "venue": "The Annals of Mathematical Statistics",
+      "id": {
+        "kind": "doi",
+        "value": "10.1214/aoms/1177729586"
+      }
+    },
+    {
+      "authors": "Dauphin, Y. N., Pascanu, R., Gulcehre, C., Cho, K., Ganguli, S., & Bengio, Y.",
+      "year": 2014,
+      "title": "Identifying and attacking the saddle point problem in high-dimensional non-convex optimization",
+      "venue": "NeurIPS",
+      "id": {
+        "kind": "arxiv",
+        "value": "1406.2572"
+      }
+    },
+    {
+      "authors": "Goodfellow, I., Bengio, Y., & Courville, A.",
+      "year": 2016,
+      "title": "Deep Learning",
+      "venue": "MIT Press",
+      "part": "Ch. 8"
+    }
+  ]
+}

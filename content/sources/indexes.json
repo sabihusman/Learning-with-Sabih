@@ -1,0 +1,26 @@
+{
+  "topic": "indexes",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Bayer, R., & McCreight, E. M.",
+      "year": 1972,
+      "title": "Organization and Maintenance of Large Ordered Indexes",
+      "venue": "Acta Informatica",
+      "id": {
+        "kind": "doi",
+        "value": "10.1007/BF00288683"
+      }
+    },
+    {
+      "authors": "Comer, D.",
+      "year": 1979,
+      "title": "The Ubiquitous B-Tree",
+      "venue": "ACM Computing Surveys",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/356770.356776"
+      }
+    }
+  ]
+}

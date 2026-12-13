@@ -1,0 +1,22 @@
+{
+  "topic": "confusion-matrix",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Powers, D. M. W.",
+      "year": 2011,
+      "title": "Evaluation: From Precision, Recall and F-Measure to ROC, Informedness, Markedness & Correlation",
+      "venue": "Journal of Machine Learning Technologies",
+      "id": {
+        "kind": "arxiv",
+        "value": "2010.16061"
+      }
+    },
+    {
+      "authors": "Fawcett, T.",
+      "year": 2006,
+      "title": "An introduction to ROC analysis",
+      "venue": "Pattern Recognition Letters"
+    }
+  ]
+}

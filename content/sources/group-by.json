@@ -1,0 +1,18 @@
+{
+  "topic": "group-by",
+  "label": "Further reading",
+  "sources": [
+    {
+      "authors": "ISO/IEC",
+      "title": "Database languages: SQL",
+      "venue": "ISO/IEC 9075"
+    },
+    {
+      "authors": "Ramakrishnan, R., & Gehrke, J.",
+      "year": 2003,
+      "title": "Database Management Systems",
+      "edition": "3rd ed.",
+      "venue": "McGraw-Hill"
+    }
+  ]
+}

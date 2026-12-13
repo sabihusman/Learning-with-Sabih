@@ -1,0 +1,30 @@
+{
+  "topic": "graph-traversal",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Moore, E. F.",
+      "year": 1959,
+      "title": "The shortest path through a maze",
+      "venue": "Proceedings of the International Symposium on the Theory of Switching"
+    },
+    {
+      "authors": "Tarjan, R.",
+      "year": 1972,
+      "title": "Depth-first search and linear graph algorithms",
+      "venue": "SIAM Journal on Computing",
+      "id": {
+        "kind": "doi",
+        "value": "10.1137/0201010"
+      }
+    },
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press",
+      "part": "Ch. 20"
+    }
+  ]
+}

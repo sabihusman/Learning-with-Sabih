@@ -3,6 +3,7 @@ import styles from './layout.module.css'
 import TopicNav from './TopicNav'
 import FontSizeControl from '../components/FontSizeControl'
 import ContentsDrawer from '../components/ContentsDrawer'
+import TopicSources from '../components/sources/TopicSources'
 
 export default function TopicsLayout({ children }) {
   return (
@@ -19,6 +20,7 @@ export default function TopicsLayout({ children }) {
       </nav>
       <div className={styles.container}>
         <article className={styles.prose}>{children}</article>
+        <TopicSources />
         <TopicNav />
       </div>
     </>
