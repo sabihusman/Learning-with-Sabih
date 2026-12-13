@@ -6,22 +6,56 @@ export const metadata = {
 
 # Abstract classes and interfaces
 
-Inheritance and polymorphism showed what a subclass receives and how one call can mean many behaviors. This topic is about the other direction: what a type can demand from its implementers. Java has two ways to write that demand, and the difference between them is what each contract is allowed to carry.
+Inheritance and polymorphism showed what a subclass receives. This topic is about the other direction: what a type can demand of the classes that build on it. Java has two ways to write that demand. What follows describes Java's rules; other languages draw these lines differently.
 
-An abstract class is a partial class. It can hold real state, like a `battery` field, and real behavior, like a working `charge()` method. But it can also leave a method abstract, a signature with no body, and that is the demand: any concrete subclass must implement `doJob()` or it will not compile. An abstract class says "here is what all Robots share, and here is what each of you must fill in."
+## An abstract class
 
-An interface strips the contract down further. It names the methods an implementer must provide and, in its pure form, nothing else. It carries no instance state, so there is no `battery` that each robot carries around. An interface says only "whatever you are, you can do this."
+An abstract class is a partly finished class. It can hold real state, such as a `battery` field, and real behavior, such as a working `charge()` method. It can also declare a method with no body, marked `abstract`. That is the demand: a concrete subclass must implement `doJob()` or it will not compile.
 
-That thinness is what buys the interface its superpower. A class can extend only one class, abstract or not, because inheriting state and behavior from two parents creates conflicts. But a class can implement any number of interfaces, because a promise to provide methods creates no conflict over state. Since Java 8 there is one exception: if two interfaces give the same method a default body, the class will not compile until it overrides that method and picks a winner. In the figure, `GuardBot` can take `Alarmed` alongside `Robot`, but only in interface mode.
+An abstract class can have constructors, and they run when a subclass object is created, as in the Inheritance topic.
 
-The line has blurred in one place. Since Java 8, interfaces can carry default methods, implemented behavior that implementers inherit unless they override it. Turn on the `charge()` body and watch the contract: in abstract class mode the method is written plainly, and in interface mode the same method needs the `default` keyword. That keyword is the marker that says implementers get this body for free.
+## An interface
 
-The state rule is the one that stays absolute. Add the `battery` field in interface mode and it still compiles, but the figure attaches a note: the field is implicitly a constant shared by every implementer, not per-object data. You can see the consequence inside `charge()`. In abstract class mode its body sets `battery`. In interface mode it cannot, because a constant cannot be reassigned, so the body does something else.
+An interface is a thinner contract. It lists methods an implementing class must provide. It carries no per-object state: there is no `battery` that each robot has for itself. A field written in an interface is a constant, one value shared by every implementer. An interface has no constructors.
 
-Both kinds of contract share one last restriction: neither can be instantiated. Press try `new Robot()` in either mode and the same thing happens, because a contract is not a thing, it is a shape for things.
+## One parent class, many interfaces
 
-A rough rule for choosing: use an abstract class when the implementers are close relatives that share state and code, and an interface when unrelated classes just need to make the same promise.
+A Java class can extend only one class, abstract or not. If it could extend two, and both supplied a field or a method of the same name, something would have to decide which one the subclass gets. Java's designers avoided the question by allowing one parent class.
 
-## Building against a contract
+A class can implement any number of interfaces, because a list of required methods creates no such clash.
+
+## Where the line has blurred
+
+Since Java 8 an interface method can have a body, marked `default`. Implementers get that body unless they override it. Interfaces can also have `static` methods, and since Java 9 `private` ones.
+
+Default methods bring back a small version of the clash. If two interfaces give the same method a default body, a class implementing both will not compile until it overrides the method and chooses. If a parent class and an interface both supply the method, the parent class's version wins without any error.
+
+Before you try the toggles: with `Robot` as an interface, add a `battery` field to it. Will each robot get its own battery?
 
 <AbstractInterfaceViz />
+
+## What the figure shows about state
+
+The state rule is the one that has not blurred. Add `battery` in interface mode and the code still compiles, but the field is a shared constant, not per-object data. The consequence shows inside `charge()`. In abstract class mode its body sets `battery`. In interface mode it cannot, because a constant cannot be reassigned.
+
+## Neither can be created directly
+
+`new Robot()` is refused for an abstract class and for an interface alike. A contract with parts missing is not a complete thing to make.
+
+Java does allow one form that looks like an exception:
+
+```java
+Robot r = new Robot() {
+  void doJob() { System.out.println("patrol"); }
+};
+```
+
+This does not create a `Robot`. It declares a nameless subclass on the spot, supplies the missing method, and creates one object of that subclass.
+
+## Choosing between them
+
+The usual advice is to reach for an interface first. An interface asks the least of its implementers, and a class that already has a parent can still implement it. Use an abstract class when implementers need to share fields or constructor logic, often as a partial implementation that sits behind an interface.
+
+## Summary
+
+An abstract class is a partial class: it can hold per-object state, constructors, and finished methods, and can leave methods abstract for subclasses to supply. An interface lists required methods and holds no per-object state; its fields are shared constants. A Java class extends one class and implements any number of interfaces. Default methods let interfaces carry behavior, which brings back conflicts the class must resolve. Neither kind can be created with `new`, except through a nameless subclass. Prefer an interface unless shared state is needed.

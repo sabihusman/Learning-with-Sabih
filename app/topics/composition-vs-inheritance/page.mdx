@@ -6,11 +6,23 @@ export const metadata = {
 
 # Composition vs inheritance
 
-There are two common ways to build capability. **Inheritance** is an is-a relationship: a `GuardBot` IS A `Robot`. **Composition** is a has-a relationship: a robot HAS A flight module. With composition, a class holds other objects as fields and delegates work to them.
+There are two common ways to give a class a capability. It can inherit it, or it can hold an object that has it. This topic compares the two.
 
-Inheritance strains when capabilities need mixing. If you need a robot that flies, one that swims, and one that does both, subclassing pushes you toward awkward trees and duplicated code: `FlyingRobot`, `SwimmingRobot`, `FlyingSwimmingRobot`, and so on. Each new combination needs a new class. Changes in a base class can also ripple down and break subclasses in surprising ways, sometimes called the fragile base class problem.
+## Is-a and has-a
 
-Composition shines because you can snap capabilities together. A `Robot` can hold a list of modules like `FlightModule` and `SwimModule`. Any robot can have any mix, modules can be added or swapped at runtime, and no new class is needed per combination. Changing one module usually does not force changes in unrelated modules.
+**Inheritance** is described as an is-a relationship: a `GuardBot` is a `Robot`. **Composition** is a has-a relationship: a robot has a flight module. With composition, a class keeps other objects as fields and passes work on to them, which is called delegation.
+
+## Where inheritance strains
+
+Inheritance strains when capabilities need to be mixed. Suppose you need a robot that flies, one that swims, and one that does both. With a single parent per class, as in Java, each combination needs a class of its own: `FlyingRobot`, `SwimmingRobot`, `FlyingSwimmingRobot`, and the flying and swimming code is written twice. Three independent capabilities give seven combinations.
+
+Some languages ease this with features that let a class take behavior from several sources. In Java, with one parent class, the combinations multiply.
+
+A second strain is the fragile base class. Subclasses depend on details of how the parent works. A change in the parent that looks harmless can break subclasses that relied on the old behavior.
+
+## Composing instead
+
+With composition, a `Robot` holds a list of modules. Any robot can have any mix, and no new class is needed per combination.
 
 ```java
 interface Module { void activate(Robot r); }
@@ -25,12 +37,28 @@ class Robot {
 }
 ```
 
-"Favor composition over inheritance" is common advice and a good default, but inheritance is still right when there is a true is-a relationship and shared core behavior. The skill is choosing, not always avoiding inheritance.
+Two ideas in this code have names. Putting a behavior behind an interface so that different versions can be plugged in is the Strategy pattern. And `Robot` depends only on the `Module` interface, never on `FlightModule` or `SwimModule` by name. Depending on an abstraction in place of a concrete class is the Dependency Inversion principle.
 
-In the figure below, grow an inheritance tree on one side and watch combinations multiply and a base-class change ripple, then build the same robot on the other side by snapping modules in and out cleanly.
-
-In the figure, the class counts and the duplicate tags come from the real capability lists as you add and combine modules. The broken outcome when an inheritance combination ripples is scripted to show the fragile base problem, not computed from how the classes actually behave. The figure shows that combining subclasses turns fragile; it does not model the specific reason any one combination breaks.
-
-## Trees vs snapped-in modules
+Before you build anything: with flying, swimming, and digging as capabilities, how many classes does the inheritance side need to cover every combination, and how many does the composition side need?
 
 <CompositionViz />
+
+## What composition costs
+
+Composition is not free.
+
+- **Forwarding.** The outer class has to pass each request on to the object that does the work. In the code above that is the loop in `activateAll()`.
+- **The interface becomes the shared dependency.** Changing one module leaves the others alone only while `Module` itself stays the same. Change the interface and every module has to change, just as a base-class change reaches every subclass.
+- **Modules need a way back.** A module sees itself, not the robot it belongs to. That is why `activate` takes the `Robot` as an argument, and it ties every module to `Robot`.
+
+Swapping modules while the program runs is possible in this design because `Robot` keeps them in a list it can change. That is a choice this design made. A class that receives its parts once and never changes them is composed too. Swapping also gives up some checking: a robot missing a module it needs is found when the program runs, not when it compiles.
+
+## Choosing
+
+"Favor composition over inheritance" is common advice and a sound default. Inheritance is still right in some cases, and the test is stricter than whether "is a" sounds natural in English. The question from the Inheritance topic is the one to ask: can an object of the subclass be used everywhere the parent is expected, with nothing going wrong? A square is a rectangle in geometry, but a `Square` class that extends a `Rectangle` with separate width and height setters cannot keep that promise.
+
+When the answer is yes and the classes share core behavior, inherit. When a class only wants another's code, hold it as a field.
+
+## Summary
+
+Inheritance gives a class its parent's behavior by being a kind of the parent; composition gives it behavior by holding objects and delegating to them. With one parent per class, mixing capabilities by inheritance needs a class per combination, and base-class changes can break subclasses. Composition avoids both, at the cost of forwarding code and a shared interface that everything depends on. Plugging behaviors in behind an interface is the Strategy pattern, and depending on the interface is Dependency Inversion. Inherit only when the subclass can stand in for the parent everywhere.

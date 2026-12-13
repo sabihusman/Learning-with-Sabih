@@ -1,0 +1,81 @@
+{
+  "topic": "abstract-classes-and-interfaces",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ai-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What can a Java abstract class have that an interface cannot?",
+      "options": [
+        "Per-object fields and constructors",
+        "Methods that implementing classes must provide",
+        "A name that other classes can refer to",
+        "Methods with no body"
+      ],
+      "answer": 0,
+      "explanation": "An abstract class is a partial class: it can hold state that each object has for itself, and constructors that run when a subclass object is made. An interface has neither; a field in an interface is a constant shared by every implementer.",
+      "section": "An abstract class"
+    },
+    {
+      "id": "ai-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, Robot is an interface and you add a battery field to it. What happens?",
+      "options": [
+        "It compiles, but battery is a constant shared by every implementer, so no robot has its own",
+        "It does not compile, because interfaces cannot declare fields",
+        "It compiles, and each robot gets its own battery to change",
+        "It compiles only if every implementer declares battery again"
+      ],
+      "answer": 0,
+      "explanation": "Fields in a Java interface are implicitly constants: one value, shared, and not reassignable. That is why charge() in interface mode cannot set battery, while in abstract class mode it can.",
+      "section": "What the figure shows about state"
+    },
+    {
+      "id": "ai-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Why can a Java class implement many interfaces but extend only one class?",
+      "options": [
+        "Two parent classes could both supply a field or method of the same name, and Java avoids having to decide between them",
+        "Interfaces are smaller in memory, so a class can afford to hold many of them",
+        "Extending a class is slower than implementing an interface",
+        "A class with two parents could never be created with new"
+      ],
+      "answer": 0,
+      "explanation": "Inheriting from two classes raises the question of which version of a shared member the subclass gets. Java's designers avoided it by allowing one parent class. A list of methods to provide raises no such question, though default methods have brought back a small version of it.",
+      "section": "One parent class, many interfaces"
+    },
+    {
+      "id": "ai-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate sees Robot r = new Robot() { void doJob() { } }; where Robot is abstract, and says: so abstract classes can be created with new after all. Which correction matches the page?",
+      "options": [
+        "This declares a nameless subclass that supplies doJob(), and creates one object of that subclass, not a Robot",
+        "That is right: new works on an abstract class as long as it is followed by braces",
+        "It does not compile, because new can never appear next to an abstract class's name",
+        "It creates a Robot whose abstract methods are filled in with empty defaults by the compiler"
+      ],
+      "answer": 0,
+      "explanation": "The braces define an anonymous subclass on the spot. The object created belongs to that subclass, which is complete because it supplies the missing method. Robot itself is still never created directly.",
+      "section": "Neither can be created directly"
+    },
+    {
+      "id": "ai-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "GuardBot extends Robot and implements Alarmed. Robot has a method describe(), and Alarmed has a default method describe(). GuardBot declares neither. What does describe() run on a GuardBot?",
+      "options": [
+        "Robot's describe(): a parent class's method wins over an interface default, with no error",
+        "Alarmed's describe(), because the interface default is more specific",
+        "Nothing: it does not compile until GuardBot overrides describe()",
+        "Both, Robot's first and then Alarmed's"
+      ],
+      "answer": 0,
+      "explanation": "When a parent class and an interface both supply a method, the class's version wins silently. The compile error the page mentions arises only when two interfaces both give the method a default body.",
+      "section": "Where the line has blurred"
+    }
+  ]
+}

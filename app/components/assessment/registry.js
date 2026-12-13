@@ -5,6 +5,7 @@
 // scripts/validate-content.mjs fails the build if this list and the files in
 // content/assessments/ disagree.
 export const ASSESSMENTS = {
+  'abstract-classes-and-interfaces': () => import('../../../content/assessments/abstract-classes-and-interfaces.json'),
   'gradient-descent': () => import('../../../content/assessments/gradient-descent.json'),
   indexes: () => import('../../../content/assessments/indexes.json'),
   inheritance: () => import('../../../content/assessments/inheritance.json'),
@@ -43,6 +44,7 @@ export const ASSESSMENTS = {
   normalization: () => import('../../../content/assessments/normalization.json'),
   'network-stack-and-routing': () => import('../../../content/assessments/network-stack-and-routing.json'),
   'caching-layers': () => import('../../../content/assessments/caching-layers.json'),
+  polymorphism: () => import('../../../content/assessments/polymorphism.json'),
   'percentiles-and-tail-latency': () => import('../../../content/assessments/percentiles-and-tail-latency.json'),
   'positional-encoding': () => import('../../../content/assessments/positional-encoding.json'),
   'load-balancing': () => import('../../../content/assessments/load-balancing.json'),
@@ -50,6 +52,7 @@ export const ASSESSMENTS = {
   'streaming-and-buffering': () => import('../../../content/assessments/streaming-and-buffering.json'),
   'tcp-and-udp': () => import('../../../content/assessments/tcp-and-udp.json'),
   'classes-and-objects': () => import('../../../content/assessments/classes-and-objects.json'),
+  'composition-vs-inheritance': () => import('../../../content/assessments/composition-vs-inheritance.json'),
   'constructors-and-the-heap': () => import('../../../content/assessments/constructors-and-the-heap.json'),
   'consistent-hashing': () => import('../../../content/assessments/consistent-hashing.json'),
   'race-conditions': () => import('../../../content/assessments/race-conditions.json'),

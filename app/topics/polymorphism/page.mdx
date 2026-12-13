@@ -1,4 +1,5 @@
 import PolymorphismViz from '@/app/components/PolymorphismViz'
+import DispatchLanesViz from '@/app/components/DispatchLanesViz'
 
 export const metadata = {
   title: 'Polymorphism - Learn with Sabih',
@@ -6,7 +7,11 @@ export const metadata = {
 
 # Polymorphism
 
-Different objects can respond to the same method call in their own way. If `CleaningBot`, `GuardBot`, and `ChefBot` all extend `Robot` and each overrides `activate()`, then calling `activate()` does something different depending on which robot it is.
+Polymorphism means one piece of code working with values of more than one type. The kind this chapter has been building toward lets different objects answer the same method call in their own way.
+
+## One call, many behaviors
+
+If `CleaningBot`, `GuardBot`, and `ChefBot` all extend `Robot` and each overrides `activate()`, then calling `activate()` does something different depending on which robot receives it.
 
 ```java
 class Robot {
@@ -20,17 +25,15 @@ class CleaningBot extends Robot {
 class GuardBot extends Robot {
   @Override void activate() { System.out.println("Arming sensors and patrol route"); }
 }
-
-class ChefBot extends Robot {
-  @Override void activate() { System.out.println("Preheating oven and checking recipes"); }
-}
 ```
 
-The power move is that you can treat them all as their shared parent type. A variable of type `Robot` can hold any subclass instance, and code that uses it does not need to know which specific robot it has.
+## Treating them all as the parent
+
+A variable of type `Robot` can hold an object of any subclass, and code that uses the variable does not need to know which one it has.
 
 ```java
 Robot r = new GuardBot();   // declared Robot, actual GuardBot
-r.activate();               // calls GuardBot.activate()
+r.activate();               // runs GuardBot's activate()
 
 List<Robot> bots = List.of(new CleaningBot(), new GuardBot(), new ChefBot());
 for (Robot bot : bots) {
@@ -38,17 +41,45 @@ for (Robot bot : bots) {
 }
 ```
 
-This works because of dynamic dispatch. Which version of `activate()` runs is decided at runtime by the object's actual type, not the variable's declared type. The behavior travels with the object, even when you store it in a `Robot` variable.
+This works because of dynamic dispatch. For an overridden instance method, the version that runs is chosen while the program runs, from the object's actual class, not from the variable's declared type.
 
-Why it matters: you can write one loop that works across many robot types, and later add a `DeliveryBot` that overrides `activate()` without changing the loop. The new behavior appears automatically when the new object is in the list.
-
-In the figure below, send one `activate()` call to a row of different robots all typed as `Robot` and watch each respond in its own way, then shuffle them to see the behavior follow the object, not the variable type.
-
-## One call, many robots
+Before you press anything: every slot in the figure is declared as `Robot`. After a shuffle, will a slot do what it did before, or what its new robot does?
 
 <PolymorphismViz />
 
-The dispatch is real: which behavior runs is looked up from the object's
-actual type at call time, which is why shuffling the robots moves the
-behavior with them. The behaviors themselves, the animations and messages for
-each type, are hand-authored and deterministic.
+## What dynamic dispatch buys, and what it asks
+
+One loop works across many robot types, and a new `DeliveryBot` that overrides `activate()` works in that loop with no change to it. Something still has to create the new robot and put it in the list, but the code that uses robots stays as it was.
+
+The benefit depends on the promise from the Inheritance topic. The loop relies on `activate()` doing what a robot's `activate()` is meant to do. An override that throws an error, or does nothing, compiles without complaint and breaks the code that trusted it.
+
+## Not everything is decided at run time
+
+Dynamic dispatch applies to overridden instance methods. Several other choices are settled by the compiler, from declared types, before the program runs.
+
+- **Overloading.** Several methods can share a name and differ in their parameter types. Which one a call uses is picked from the declared types of the arguments.
+- **Static and private methods, and fields.** These are never dispatched on the object's class. The declared type decides.
+
+Overloading and overriding sound alike and behave in opposite ways. With `Robot r = new GuardBot()`, a call to an overloaded `inspect(r)` is chosen by the word `Robot`. A call to the overridden `r.activate()` is chosen by the object, a `GuardBot`.
+
+Before you change anything: `r` is declared as `Robot` and holds a `GuardBot`. There are two overloads, `inspect(Robot r)` and `inspect(GuardBot r)`. Which one does `inspect(r)` call?
+
+<DispatchLanesViz />
+
+## Reading the two lanes
+
+With the variable declared as `Robot`, the compile-time lane says `inspect(Robot r)` whatever object is put in it. The compiler only knows the declared type. Change the object from `GuardBot` to `CleaningBot` and only the run-time lane moves.
+
+Declare the variable as `GuardBot` and the compile-time lane switches to `inspect(GuardBot r)`, while the run-time lane stays where the object puts it. A `NightGuardBot`, which does not override `activate()`, runs `GuardBot`'s version: the search starts at the actual class and moves up to the first class that has the method.
+
+## Three things called polymorphism
+
+The word covers more than overriding. Three kinds appear in ordinary Java.
+
+- **Subtype polymorphism.** Code written for a parent type works with any subclass. This is overriding and dynamic dispatch, the subject of most of this page.
+- **Ad hoc polymorphism.** One name stands for several separate methods, chosen by argument type. This is overloading.
+- **Parametric polymorphism.** Code is written once with a type left as a parameter. This is generics. `List<Robot>` above is a list written once and used here for robots.
+
+## Summary
+
+Polymorphism lets one piece of code work with several types. With overriding, a call on a parent-typed variable runs the version belonging to the object's actual class, chosen at run time. That lets new subclasses work in existing code, provided their overrides behave as the parent's callers expect. Overloads, static and private methods, and fields are resolved at compile time from declared types. Overriding, overloading, and generics are three different kinds of polymorphism.

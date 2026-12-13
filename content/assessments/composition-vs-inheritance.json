@@ -1,0 +1,81 @@
+{
+  "topic": "composition-vs-inheritance",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ci-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What is composition?",
+      "options": [
+        "A class holds other objects as fields and passes work on to them",
+        "A class extends several parent classes at once",
+        "A class copies the code of another class into its own body",
+        "Two classes are merged into one by the compiler"
+      ],
+      "answer": 0,
+      "explanation": "Composition is a has-a relationship. A robot holds a flight module and delegates flying to it, in place of becoming a kind of flying robot by inheritance.",
+      "section": "Is-a and has-a"
+    },
+    {
+      "id": "ci-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "With one parent class per class, three independent capabilities (fly, swim, dig) must cover every combination by inheritance. How many capability classes are needed?",
+      "options": [
+        "7, one for each non-empty combination",
+        "3, one per capability",
+        "6, one per capability and one per pair",
+        "1, since a single class can inherit all three"
+      ],
+      "answer": 0,
+      "explanation": "Each robot needs exactly one class, so every mix needs its own: three singles, three pairs, and one with all three. With composition the count stays at one Robot class plus a module per capability.",
+      "section": "Where inheritance strains"
+    },
+    {
+      "id": "ci-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "In the page's code, Robot refers only to the Module interface, never to FlightModule or SwimModule. What is this called?",
+      "options": [
+        "Dependency Inversion: depending on an abstraction in place of a concrete class",
+        "The fragile base class problem",
+        "Overloading, because Module has several implementations",
+        "Encapsulation, because the modules are private"
+      ],
+      "answer": 0,
+      "explanation": "Robot depends on the interface, and the concrete modules depend on it too, so new modules can be added without touching Robot. Plugging different versions in behind that interface is the Strategy pattern.",
+      "section": "Composing instead"
+    },
+    {
+      "id": "ci-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: with composition, changing one module never forces changes elsewhere. Which correction matches the page?",
+      "options": [
+        "Only while the Module interface stays the same; changing the interface forces every module to change",
+        "That is right: modules are fully independent whatever changes",
+        "It is the reverse: with composition every change forces changes in every module",
+        "That is right, but only for modules that are added while the program runs"
+      ],
+      "answer": 0,
+      "explanation": "The interface is the shared dependency. Changing what is inside one module leaves the others alone. Changing the interface reaches every implementer, just as a base-class change reaches every subclass.",
+      "section": "What composition costs"
+    },
+    {
+      "id": "ci-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A Square class extends Rectangle, which has separate setWidth and setHeight methods. Code that receives a Rectangle sets its width to 4 and its height to 5 and expects an area of 20. What does the page's test say about this design?",
+      "options": [
+        "It fails: a Square cannot keep its sides equal and still behave as callers expect a Rectangle to, so it should not extend Rectangle",
+        "It is fine, because a square is a rectangle in geometry",
+        "It is fine as long as Square overrides both setters",
+        "It fails only because Square should have been declared final"
+      ],
+      "answer": 0,
+      "explanation": "The test is whether the subclass can be used everywhere the parent is expected with nothing going wrong. A Square that keeps its sides equal breaks the caller's expectation of an area of 20, whatever its setters do. That it sounds like an is-a in English does not decide it.",
+      "section": "Choosing"
+    }
+  ]
+}

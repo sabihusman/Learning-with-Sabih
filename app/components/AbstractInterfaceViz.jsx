@@ -90,7 +90,7 @@ export default function AbstractInterfaceViz() {
       controls={controls}
       status={verdict.message}
       readouts={readouts}
-      tryThis="Every toggle below is live: nothing to step through. Start by removing doJob() from GuardBot and watch the compile error name it. Switch to interface and add battery back: it compiles, because an interface field is a constant every implementer shares, not per-object state. Switch back to abstract class and turn on Alarmed: extending two classes is illegal, but the same toggle in interface mode is fine, because a class can implement any number of interfaces. Press try new Robot() any time to see why neither kind of contract can be instantiated directly."
+      tryThis="Remove doJob() from GuardBot and read the error. Switch to interface and add the battery field back: what does the note say? Turn on Alarmed in each mode. Press try new Robot() in each mode."
     >
       <div className={shared.group}>
         <span className={shared.groupLabel}>contract kind</span>
