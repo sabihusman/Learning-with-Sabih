@@ -10,6 +10,8 @@ export const metadata = {
 
 Some data is expensive to get. A database query, a disk read, a call to another service: each costs time, and the cost repeats every time you ask. A cache is a small, fast store that sits in front of the slow one and keeps recent answers, so a repeated question can be answered without the slow trip.
 
+This topic is about one cache and the decisions inside it: what to keep, what to evict, and how writes reach the origin. [Where caches live: browser to database](/topics/caching-layers/) covers the other half, several caches stacked between a user and a database.
+
 ## A small memory in front of a slow one
 
 The slow store is called the origin. A request for a key the cache holds is a hit, answered from the cache. A request for a key it does not hold is a miss: the answer is fetched from the origin, and a copy is kept.
