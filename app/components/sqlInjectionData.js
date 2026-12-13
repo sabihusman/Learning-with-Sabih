@@ -76,7 +76,7 @@ function readWhile(text, i, test) {
 
 const isSpace = (c) => c === ' ' || c === '\t' || c === '\n'
 const isDigit = (c) => c >= '0' && c <= '9'
-const isNameChar = (c) => /[A-Za-z0-9_]/.test(c)
+const isNameChar = (c) => /\w/.test(c)
 
 export function tokenize(text) {
   const tokens = []
@@ -86,7 +86,8 @@ export function tokenize(text) {
     if (isSpace(c)) {
       i += 1
     } else if (text.startsWith('--', i)) {
-      const end = text.indexOf('\n', i) === -1 ? text.length : text.indexOf('\n', i)
+      const newline = text.indexOf('\n', i)
+      const end = newline === -1 ? text.length : newline
       tokens.push({ kind: 'comment', value: text.slice(i, end), start: i, end })
       i = end
     } else if (c === "'") {
@@ -200,7 +201,7 @@ export function runLookup(input, mode) {
     const tokens = tokenize(whereText).map((t) => ({ ...t, start: t.start + offset, end: t.end + offset }))
     const roles = inputRoles(input, tokens)
     const where = parseWhere(tokens)
-    return { mode, sql, bound: null, rows: ORDERS.filter(where), error: null, roles }
+    return { mode, sql, bound: null, rows: ORDERS.filter((row) => where(row)), error: null, roles }
   } catch (e) {
     if (!(e instanceof SqlSyntaxError)) throw e
     return { mode, sql, bound: null, rows: [], error: e.message, roles: null }

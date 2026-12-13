@@ -10,7 +10,7 @@ import styles from './SqlInjectionViz.module.css'
 // value inside a string, or read as code.
 function UnsafeSql({ sql, input, roles }) {
   const [start, end] = inputSpan(input)
-  const chars = [...sql.slice(start, end)]
+  const chars = Array.from(sql.slice(start, end))
   return (
     <pre className={styles.sql} data-testid="sql-text">
       {sql.slice(0, start)}
@@ -39,6 +39,19 @@ function SafeSql({ sql, bound }) {
   )
 }
 
+function statusLine(result, leaked, input) {
+  if (result.error) return `The database rejects the query: ${result.error}.`
+  if (leaked.length > 0) return `The query returned ${result.rows.length} rows, ${leaked.length} of them not this customer's paid orders. Part of the input was read as code.`
+  if (result.rows.length === 0) return `No customer is named ${JSON.stringify(input)}, so no rows come back.`
+  const n = result.rows.length
+  return `The query returned this customer's ${n} paid ${n === 1 ? 'order' : 'orders'}.`
+}
+
+function codeCharsText(mode, result, codeChars) {
+  if (mode === 'safe') return 0
+  return result.roles ? codeChars : 'query rejected'
+}
+
 export default function SqlInjectionViz() {
   const [input, setInput] = useState('ana')
   const [mode, setMode] = useState('unsafe')
@@ -47,17 +60,13 @@ export default function SqlInjectionViz() {
   const leaked = result.error ? [] : leakedRows(input, result.rows)
   const codeChars = result.roles ? result.roles.filter((r) => r === 'code' || r === 'comment').length : 0
 
-  let status
-  if (result.error) status = `The database rejects the query: ${result.error}.`
-  else if (leaked.length > 0) status = `The query returned ${result.rows.length} rows, ${leaked.length} of them not this customer's paid orders. Part of the input was read as code.`
-  else if (result.rows.length === 0) status = `No customer is named ${JSON.stringify(input)}, so no rows come back.`
-  else status = `The query returned this customer's ${result.rows.length} paid ${result.rows.length === 1 ? 'order' : 'orders'}.`
+  const status = statusLine(result, leaked, input)
 
   const readouts = [
     { label: 'query built by', value: MODES.find((m) => m.id === mode).label.toLowerCase() },
     { label: 'rows returned', value: result.error ? 'error' : result.rows.length },
     { label: 'rows that should not show', value: result.error ? 'none' : leaked.length },
-    { label: 'input characters read as code', value: mode === 'safe' ? 0 : result.roles ? codeChars : 'query rejected' },
+    { label: 'input characters read as code', value: codeCharsText(mode, result, codeChars) },
   ]
 
   return (
@@ -94,11 +103,11 @@ export default function SqlInjectionViz() {
         <div className={shared.legend}>
           <span className={shared.legendItem}>
             <span className={`${styles.key} ${styles.keyData}`} />
-            input read as a value
+            <span>input read as a value</span>
           </span>
           <span className={shared.legendItem}>
             <span className={`${styles.key} ${styles.keyCode}`} />
-            input read as code
+            <span>input read as code</span>
           </span>
         </div>
       )}
