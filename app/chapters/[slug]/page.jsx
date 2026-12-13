@@ -4,7 +4,7 @@ import { SECTIONS, SECTION_ORDER, pluralTopics } from '../../topicList'
 import { colorForSection, sectionSlug, SECTION_BLURBS } from '../../sectionColors'
 import styles from './page.module.css'
 
-// One static page per section, at /chapters/<slug>/. Only the six real sections ever
+// One static page per section, at /chapters/<slug>/. Only the real sections ever
 // exist - dynamicParams: false makes any other slug 404 at build/request time instead
 // of attempting a render this static export cannot serve.
 export const dynamicParams = false

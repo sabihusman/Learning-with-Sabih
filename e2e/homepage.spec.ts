@@ -14,7 +14,7 @@ test('the hero headline and dynamic subline render', async ({ page }) => {
   await expect(page.getByText(expectedSubline)).toBeVisible()
 })
 
-test('all six chapter cards render with their real topic count and link to the right chapter route', async ({ page }) => {
+test('every chapter card renders with their real topic count and link to the right chapter route', async ({ page }) => {
   await page.goto('/')
   const cards = page.locator('main a[href^="/chapters/"]')
   expect(await cards.count()).toBe(SECTIONS.length)

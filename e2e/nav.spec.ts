@@ -33,9 +33,9 @@ test('first topic has no previous', async ({ page }) => {
 })
 
 test('last topic has no next', async ({ page }) => {
-  await page.goto('/topics/entropy-and-compression/')
+  await page.goto('/topics/composition-vs-inheritance/')
   const nav = topicNav(page)
   await expect(nav).toBeVisible()
-  await expect(nav).toContainText('Composition vs Inheritance') // previous still present
+  await expect(nav).toContainText('Abstract Classes and Interfaces') // previous still present
   await expect(nav).not.toContainText('Next')
 })

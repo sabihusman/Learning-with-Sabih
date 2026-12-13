@@ -38,18 +38,17 @@ test('every SECTION_ORDER entry has a matching SECTION_BLURBS entry', () => {
   }
 })
 
-test('sectionSlug produces the six expected chapter slugs', () => {
+test('sectionSlug produces the five expected chapter slugs', () => {
   expect(SECTION_ORDER.map(sectionSlug)).toEqual([
     'ai-and-ml',
     'algorithms-and-data-structures',
     'databases-and-sql',
     'systems-and-networking',
     'object-oriented-programming',
-    'data-and-compression',
   ])
 })
 
-test('sectionSlug produces six distinct slugs, so every /chapters/<slug>/ route is unique', () => {
+test('sectionSlug produces five distinct slugs, so every /chapters/<slug>/ route is unique', () => {
   const slugs = SECTION_ORDER.map(sectionSlug)
   expect(new Set(slugs).size).toBe(slugs.length)
 })

@@ -8,7 +8,6 @@ export const SECTION_COLORS = {
   'Databases and SQL': { color: '#8f621c' },
   'Systems and Networking': { color: '#1f6f5c' },
   'Object-Oriented Programming': { color: '#7b4b78' },
-  'Data and Compression': { color: '#46628f' },
 }
 
 const FALLBACK_COLOR = '#c0392b'
@@ -36,7 +35,6 @@ export const SECTION_BLURBS = {
   'Databases and SQL': 'Joins, indexes, query plans and transactions, watch queries run against live tables.',
   'Systems and Networking': 'Caches, load balancers, shards and packets, the machinery behind every request.',
   'Object-Oriented Programming': 'Classes, inheritance and polymorphism as moving diagrams, not definitions.',
-  'Data and Compression': 'Drag probabilities and watch a Huffman code chase the entropy floor.',
 }
 
 // Guard: every SECTION_ORDER entry must have a color. Enforced by
