@@ -43,6 +43,7 @@ import S_isolation_levels from '../../../content/sources/isolation-levels.json'
 import S_joins from '../../../content/sources/joins.json'
 import S_linked_list_vs_array from '../../../content/sources/linked-list-vs-array.json'
 import S_load_balancing from '../../../content/sources/load-balancing.json'
+import S_loss_functions from '../../../content/sources/loss-functions.json'
 import S_network_stack_and_routing from '../../../content/sources/network-stack-and-routing.json'
 import S_neural_networks from '../../../content/sources/neural-networks.json'
 import S_normalization from '../../../content/sources/normalization.json'
@@ -115,6 +116,7 @@ export const SOURCES = {
   'joins': S_joins,
   'linked-list-vs-array': S_linked_list_vs_array,
   'load-balancing': S_load_balancing,
+  'loss-functions': S_loss_functions,
   'network-stack-and-routing': S_network_stack_and_routing,
   'neural-networks': S_neural_networks,
   'normalization': S_normalization,

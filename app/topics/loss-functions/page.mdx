@@ -1,0 +1,58 @@
+import LossFunctionsViz from '@/app/components/LossFunctionsViz'
+
+export const metadata = {
+  title: 'Loss functions - Learn with Sabih',
+}
+
+# Loss functions
+
+Training a model means making a number smaller. That number is the loss, and choosing how to compute it is choosing what the model counts as a mistake, and how much each mistake costs.
+
+## The loss is the definition of wrong
+
+A loss function takes the model's prediction and the right answer and returns one number: zero for a perfect prediction, more for a worse one. Gradient descent, from the first topic, then moves the model's numbers in whatever direction makes that number fall.
+
+Two models trained on the same data with different losses can end up making different predictions. The loss says which errors matter, how much more a big error matters than a small one, and when a prediction is good enough to stop improving.
+
+## Three losses for a yes-or-no answer
+
+Take a model that answers a yes-or-no question. It produces a score, and the sigmoid function turns the score into p, the probability it gives to yes. Suppose the right answer is yes.
+
+- **Squared error** charges (1 - p)², the squared gap between the prediction and the answer. It is the usual loss for predicting numbers, used here on a probability.
+- **Cross-entropy** charges -ln(p): close to 0 when p is close to 1, and growing without limit as p goes to 0. The Neural Networks topic used this one.
+- **Hinge** works on the score itself, not on p. It charges nothing once the score is at least 1, and grows in a straight line as the score falls below that. It is the loss behind support vector machines.
+
+Before you drag the prediction: if the model gives yes a probability of 0.01, which loss charges the most, and does squared error charge much more than it did at 0.2?
+
+<LossFunctionsViz />
+
+## Reading the charts
+
+At p = 0.01, confidently wrong, squared error charges 0.980. It can never charge more than 1. Cross-entropy charges 4.605 and hinge 5.595, and both keep rising as p falls further.
+
+The second chart matters more for training. It shows the push: the size of the loss's gradient with respect to the score, which is what gradient descent follows.
+
+- **Cross-entropy:** the push is exactly 1 - p, so the more wrong the prediction, the harder it is corrected.
+- **Hinge:** the push is a constant 1 until the score reaches 1, then nothing.
+- **Squared error:** the push rises to a peak of 0.296 at about p = 0.33, then fades as the prediction gets worse. At p = 0.01 it pushes with 0.020. On the probability, squared error barely notices a confident mistake, because the sigmoid's slope is almost flat there.
+
+The table counts the cost. Starting from p = 0.01 and taking gradient steps of size 1 on that one example, cross-entropy gets the answer right in 6 steps and hinge in 5. Squared error takes 59.
+
+## Why classifiers use cross-entropy
+
+Cross-entropy pairs with the sigmoid so that the push on the score is simply the prediction minus the answer. That is easy to compute, it never fades for a wrong answer, and it shrinks smoothly as the prediction becomes right. It also rewards honest probabilities: a model that says 0.7 about cases that come true 70% of the time does better under cross-entropy than one that exaggerates. The same idea, extended to many classes, is the loss used to train language models to predict the next word.
+
+Hinge loss stops pushing once an answer is right by a margin, at a probability of about 0.73 in the figure. That makes models trained with it ignore examples that are already well separated, and their scores are not probabilities.
+
+## Losses for numbers
+
+When the model predicts a number, such as a price, the two common losses behave differently with large mistakes.
+
+- **Squared error** charges the square of the miss. One prediction off by 10 costs as much as a hundred predictions off by 1, so a few outliers can dominate training. A model trained on it predicts the average.
+- **Absolute error** charges the size of the miss. Large misses count, but no more than in proportion, and a model trained on it predicts the middle value, the median.
+
+Neither is right in general. The choice depends on how much a large miss actually costs in the problem at hand.
+
+## Summary
+
+A loss function turns a prediction and the right answer into one number, and training makes that number smaller. For yes-or-no answers, squared error is capped at 1 and its push fades when the model is confidently wrong. Cross-entropy grows without limit and pushes with the prediction minus the answer. Hinge stops caring once an answer is right by a margin. For numbers, squared error lets large misses dominate where absolute error does not. Choosing a loss is choosing what counts as a mistake.

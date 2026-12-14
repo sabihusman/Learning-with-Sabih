@@ -1,0 +1,81 @@
+{
+  "topic": "loss-functions",
+  "version": 1,
+  "questions": [
+    {
+      "id": "lf-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does a loss function do in training?",
+      "options": [
+        "Turns a prediction and the right answer into one number that training tries to make smaller",
+        "Removes the training examples the model gets wrong",
+        "Chooses how many layers the model should have",
+        "Converts the model's score into a probability"
+      ],
+      "answer": 0,
+      "explanation": "The loss is zero for a perfect prediction and larger for worse ones. Gradient descent moves the model's numbers in whatever direction makes it fall, so the loss defines what training treats as a mistake.",
+      "section": "The loss is the definition of wrong"
+    },
+    {
+      "id": "lf-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure the answer is yes. You drag the prediction from 0.2 to 0.01. What happens to the squared error charge?",
+      "options": [
+        "It rises only a little, from 0.640 to 0.980, because it can never pass 1",
+        "It rises about twentyfold, like the drop in probability",
+        "It falls, because the prediction is now confident",
+        "It becomes infinite, because the prediction is almost 0"
+      ],
+      "answer": 0,
+      "explanation": "Squared error is (1 - p)², which can be at most 1. Going from 0.2 to 0.01 takes it from 0.640 to 0.980, while cross-entropy goes from 1.609 to 4.605 and keeps growing as p falls further.",
+      "section": "Reading the charts"
+    },
+    {
+      "id": "lf-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "With a sigmoid output and cross-entropy loss, how hard does training push on the score of a single prediction?",
+      "options": [
+        "By the prediction minus the answer, so a confident wrong answer gets the strongest push",
+        "By a fixed amount, whatever the prediction",
+        "By nothing at all once the prediction is below one half",
+        "By the square of the prediction, so small predictions barely move"
+      ],
+      "answer": 0,
+      "explanation": "The gradient of cross-entropy with respect to the score is p - y. For a yes answer predicted at 0.01 that is -0.99, close to the largest possible push, and it shrinks smoothly as the prediction becomes right.",
+      "section": "Why classifiers use cross-entropy"
+    },
+    {
+      "id": "lf-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: squared error punishes big mistakes hardest, so on a classifier's probability it will fix a confident wrong answer fastest. Which correction matches the page?",
+      "options": [
+        "On a probability its push fades near 0: from p = 0.01 it needs 59 steps where cross-entropy needs 6",
+        "That is right: squared error always gives the strongest push to the worst prediction",
+        "That is right, but only for answers that are no, not for answers that are yes",
+        "Squared error cannot be used on a probability at all"
+      ],
+      "answer": 0,
+      "explanation": "The charge is capped at 1, and the push goes through the sigmoid's slope, which is almost flat at a confident prediction. At p = 0.01 squared error pushes with 0.020, against 0.990 for cross-entropy, so it is slowest exactly where the model is most wrong.",
+      "section": "Reading the charts"
+    },
+    {
+      "id": "lf-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A model predicts delivery times. A few orders are delayed by days, far beyond the usual hours. Trained with squared error, its typical predictions come out too long. What would the page suggest?",
+      "options": [
+        "Try absolute error: squared error lets those few large misses dominate and pulls predictions toward the average",
+        "Switch to cross-entropy, because it is the loss used for classifiers",
+        "Use hinge loss, so that predictions within an hour of the truth stop counting",
+        "Keep squared error and add more layers, because the loss does not affect what is predicted"
+      ],
+      "answer": 0,
+      "explanation": "Squared error charges the square of each miss, so a delay of days outweighs many ordinary orders and the model predicts the average, pulled up by the outliers. Absolute error grows only in proportion and leads to the median, which those few delays barely move.",
+      "section": "Losses for numbers"
+    }
+  ]
+}
