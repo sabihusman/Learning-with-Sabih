@@ -1,0 +1,60 @@
+import BackpropViz from '@/app/components/BackpropViz'
+
+export const metadata = {
+  title: 'Backpropagation - Learn with Sabih',
+}
+
+# Backpropagation
+
+Training needs the gradient of the loss for every weight in the network. The Neural Networks topic worked one out by hand. Backpropagation is the method that finds all of them at once, at about the cost of running the network one more time.
+
+## The chain rule as bookkeeping
+
+A weight deep inside a network affects the loss only through everything after it. Change the weight a little and the neuron it feeds changes, which changes the neurons that one feeds, and so on to the output. The chain rule says the effect is the product of the small effects along the way. Where a neuron feeds several others, the effects along each route are added.
+
+Done separately for each weight, that means walking every route from the weight to the output, again and again. Most of that work repeats: two weights that feed the same neuron share every route after it. Backpropagation does the shared part once.
+
+## Forward, then backward
+
+Backpropagation runs in two passes.
+
+1. **Forward.** Each neuron computes its weighted sum and its output, layer by layer, ending at the prediction and the loss. Every value is kept.
+2. **Backward.** Starting at the output, each neuron gets an error: how much the loss would change if that neuron's weighted sum changed a little. Each layer's errors are worked out from the layer after it, so every neuron's error is computed once.
+
+Three rules cover the backward pass:
+
+- **The output's error** is the prediction minus the answer, for a sigmoid output with cross-entropy loss, the pairing from the Loss Functions topic.
+- **A hidden neuron's error** is the sum, over the neurons it feeds, of the weight times that neuron's error, multiplied by the slope of its own activation.
+- **A weight's gradient** is the value flowing into it times the error at the neuron it feeds.
+
+Before you step through: the backward pass starts at the output. Which layer's errors does it need before it can work out the errors in the first hidden layer?
+
+<BackpropViz />
+
+## Reading the passes
+
+With tanh, the forward pass ends at a prediction of 0.739 for an answer of 1, a loss of 0.303. The output's error is 0.739 - 1 = -0.261.
+
+The backward pass carries that error to h4 and h5 through their weights and slopes, giving -0.071 and 0.127. The first hidden layer takes its errors from those two: -0.027 at h1, 0.053 at h2, 0.007 at h3.
+
+Every gradient then takes one multiplication. The weight from x1 to h1 gets 1.000 × -0.027 = -0.027. The weight from h4 to the output gets 0.834 × -0.261 = -0.218.
+
+## Why it is cheap
+
+For this network, the backward pass finds all 14 gradients with 27 multiplications. Walking every route separately for each weight takes 68. The gap grows quickly with size. For a network of three hidden layers of 100 neurons each, the counts are 50,500 against about 305 million.
+
+The backward pass touches each weight a fixed number of times, the same as the forward pass does. That is why training a network with millions of weights is practical at all. The idea is not limited to layers: deep-learning libraries record whatever calculation the forward pass performs and run it backward the same way. This is called reverse-mode automatic differentiation.
+
+## When the gradient vanishes
+
+Every hidden neuron's error is multiplied by the slope of its activation. When the slope is close to zero, the error is too, and so is the gradient of every weight feeding that neuron.
+
+Raise the bias of h1 to 3 with tanh, and its weighted sum becomes 4.1. The tanh curve is almost flat there, with a slope of 0.001, so h1's error and the gradients of the two weights into it vanish. h1 still passes its value forward, and the weights out of it still get gradients. The neuron works, but it has stopped learning.
+
+ReLU has a slope of exactly 0 for any weighted sum below zero. Already at the start, h2 and h5 are switched off for this input, and 7 of the 14 weights get no gradient at all from it. Lower the bias of h1 to -2 and it switches off too. A neuron that is off for every input in the data never learns again; this is called a dead ReLU.
+
+In a deep network, an error travelling back through many layers is multiplied by many slopes and many weights. If those products are mostly below 1, the gradient shrinks layer by layer, and the early layers barely train. If they are mostly above 1, it can blow up. These are the vanishing and exploding gradient problems. Activations like ReLU, careful starting weights, normalization layers, and the residual connections in the Transformers topic all exist partly to keep gradients a workable size.
+
+## Summary
+
+Backpropagation finds the gradient of the loss for every weight. The forward pass computes and keeps every neuron's value. The backward pass starts from the output's error and works back layer by layer, giving each neuron an error once, from the errors of the neurons it feeds and the slope of its own activation. Each weight's gradient is then its incoming value times the error ahead of it. This costs about as much as one more forward pass. A flat activation slope stops the error at that neuron, which is how gradients vanish and how ReLU neurons die.

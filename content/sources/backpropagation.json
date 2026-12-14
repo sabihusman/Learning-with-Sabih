@@ -1,0 +1,26 @@
+{
+  "topic": "backpropagation",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Rumelhart, D. E., Hinton, G. E., & Williams, R. J.",
+      "year": 1986,
+      "title": "Learning representations by back-propagating errors",
+      "venue": "Nature",
+      "id": { "kind": "doi", "value": "10.1038/323533a0" }
+    },
+    {
+      "authors": "Goodfellow, I., Bengio, Y., & Courville, A.",
+      "year": 2016,
+      "title": "Deep Learning",
+      "venue": "MIT Press",
+      "part": "Ch. 6"
+    },
+    {
+      "authors": "Glorot, X., & Bengio, Y.",
+      "year": 2010,
+      "title": "Understanding the difficulty of training deep feedforward neural networks",
+      "venue": "AISTATS"
+    }
+  ]
+}

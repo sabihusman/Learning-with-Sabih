@@ -71,6 +71,7 @@ export const ASSESSMENTS = {
   transformers: () => import('../../../content/assessments/transformers.json'),
   broadcasting: () => import('../../../content/assessments/broadcasting.json'),
   attention: () => import('../../../content/assessments/attention.json'),
+  backpropagation: () => import('../../../content/assessments/backpropagation.json'),
   'beam-search': () => import('../../../content/assessments/beam-search.json'),
   'neural-networks': () => import('../../../content/assessments/neural-networks.json'),
   rlhf: () => import('../../../content/assessments/rlhf.json'),

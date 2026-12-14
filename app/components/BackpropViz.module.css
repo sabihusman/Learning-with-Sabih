@@ -1,0 +1,40 @@
+.svg {
+  width: 100%;
+  max-width: 600px;
+  min-width: 420px;
+  height: auto;
+  display: block;
+  margin: 0.5rem auto 0;
+}
+
+.edge {
+  cursor: pointer;
+  outline: none;
+}
+
+.edge:focus-visible line:last-child {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--ink);
+  min-width: 3ch;
+}
+
+.gradient {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.8rem;
+  background: #f4f2ec;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  /* two lines, so the figure keeps its height as the selection changes */
+  min-height: 3.6em;
+}
