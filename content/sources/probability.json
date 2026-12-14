@@ -1,0 +1,40 @@
+{
+  "topic": "probability",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Blitzstein, J. K., & Hwang, J.",
+      "year": 2019,
+      "title": "Introduction to Probability",
+      "edition": "2nd ed.",
+      "venue": "CRC Press",
+      "part": "Ch. 2"
+    },
+    {
+      "authors": "Altman, D. G., & Bland, J. M.",
+      "year": 1994,
+      "title": "Diagnostic tests 2: Predictive values",
+      "venue": "BMJ"
+    },
+    {
+      "authors": "Gigerenzer, G., & Hoffrage, U.",
+      "year": 1995,
+      "title": "How to improve Bayesian reasoning without instruction: Frequency formats",
+      "venue": "Psychological Review",
+      "id": {
+        "kind": "doi",
+        "value": "10.1037/0033-295X.102.4.684"
+      }
+    },
+    {
+      "authors": "Dean, J., & Barroso, L. A.",
+      "year": 2013,
+      "title": "The Tail at Scale",
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/2408776.2408794"
+      }
+    }
+  ]
+}

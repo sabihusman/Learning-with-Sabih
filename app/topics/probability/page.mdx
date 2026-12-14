@@ -1,0 +1,85 @@
+import BaseRateViz from '@/app/components/BaseRateViz'
+
+export const metadata = {
+  title: 'Probability for builders - Learn with Sabih',
+}
+
+# Probability for builders
+
+A test that is right 99% of the time can still be wrong about most of the people it flags. That is not a paradox. It follows from two ideas this topic covers: conditional probability and base rates. Both come up again in [Confusion Matrix](/topics/confusion-matrix/), where the share of flagged items that are real depends on how common they are, and in [Percentiles and Tail Latency](/topics/percentiles-and-tail-latency/), where small chances add up across many requests.
+
+## Probability as a share of cases
+
+A probability is a number from 0 to 1 for how likely something is. One plain way to read it is as a share of cases: a probability of 0.01 means that out of a large number of similar cases, about 1 in 100 turns out that way.
+
+Counting cases is often the easiest way to reason about probability, and the figure on this page does exactly that, with 10,000 people.
+
+## Conditional probability
+
+A conditional probability is the chance of one thing among only the cases where another thing is true. It is written P(A | B) and read "the probability of A given B": of all the cases where B holds, the share where A holds too.
+
+Order matters. P(positive | has the condition) is the share of sick people who test positive. P(has the condition | positive) is the share of positive results that belong to sick people. The two can be very different, and mixing them up is one of the most common mistakes in reasoning about tests.
+
+A test is described by two conditional probabilities:
+
+- **Sensitivity** is P(positive | has the condition): how many sick people it catches.
+- **Specificity** is P(negative | does not have the condition): how many healthy people it correctly clears.
+
+## The base rate
+
+The base rate is how common the condition is in the group being tested, before any test result is known. It is also called the prevalence.
+
+When a condition is rare, the healthy people vastly outnumber the sick ones. Even a small error rate applied to a very large healthy group can produce as many false alarms as there are real cases.
+
+Before you look at the grid: 1% of 10,000 people have a condition, and a test with 99% sensitivity and 99% specificity is given to everyone. Of the people who test positive, about what share actually have the condition?
+
+<BaseRateViz />
+
+## Reading the grid
+
+With 10,000 people and a base rate of 1%, 100 people have the condition and 9,900 do not.
+
+- The test catches 99 of the 100: 99 true positives and 1 false negative.
+- It wrongly flags 1% of the 9,900 healthy people: 99 false positives.
+
+So 198 people test positive, and only 99 of them have the condition. A positive result is right 50% of the time, although the test is right about 99% of all the people it tests.
+
+The base rate moves that number more than anything else. With the same test, the chance that a positive result is right is:
+
+- **9.0%** when 0.1% of people have the condition.
+- **50.0%** when 1% have it.
+- **96.1%** when 20% have it.
+
+A negative result, by contrast, is almost always right when the condition is rare: 99.99% at a base rate of 1%.
+
+## Bayes' rule
+
+Bayes' rule turns the probabilities that describe a test into the probability that matters to the person holding a result:
+
+P(has it | positive) = P(positive | has it) × P(has it) / P(positive)
+
+The bottom line, P(positive), counts every way of testing positive: the sick people the test catches plus the healthy people it wrongly flags. With the numbers above:
+
+P(has it | positive) = 0.99 × 0.01 / (0.99 × 0.01 + 0.01 × 0.99) = 0.5
+
+This is the grid's 99 / (99 + 99) written as probabilities. Experiments on how people reason about such problems found that far more of them reached the right answer when the same information was given as counts of people, as in the grid, than as percentages.
+
+## At least one
+
+Many systems care about whether something happens at least once among many tries. If each try goes wrong with probability p, and the tries are independent of each other, the chance that none of n tries goes wrong is (1 - p) multiplied by itself n times. So the chance that at least one goes wrong is:
+
+P(at least one) = 1 - (1 - p)ⁿ
+
+Small chances add up quickly. If a request is slow 1% of the time, a page that needs 100 such requests and waits for all of them will be slowed by at least one about 63% of the time: 1 - 0.99¹⁰⁰ ≈ 0.634. This is why the [Percentiles](/topics/percentiles-and-tail-latency/) topic says a slow tail in one service affects a much larger share of user actions. Real requests are not always independent, so this is a guide to the size of the effect, not an exact count.
+
+## Where this shows up
+
+- **Spam filters and fraud alerts.** When real spam or fraud is a small share of all messages or payments, even an accurate detector produces many false alarms. That is why precision falls as the thing being detected gets rarer, as the [Confusion Matrix](/topics/confusion-matrix/) topic shows.
+- **Monitoring alerts.** An alert that fires on a rare failure, with a small false-alarm rate per check, can still page someone mostly for nothing.
+- **Medical screening.** Screening a whole population for a rare disease produces many false positives, which is why a positive screening result is usually followed by a second, different test.
+
+In each case the fix is not only a better test. It is knowing the base rate and reporting how often a positive result is right, not just how often the test is right.
+
+## Summary
+
+A probability can be read as a share of cases. A conditional probability, P(A | B), is the share of B's cases where A also holds, and reversing it changes its meaning. A test's sensitivity and specificity describe it; how often a positive result is right also depends on the base rate. When a condition is rare, a 99% accurate test can be right only half the time it says yes, and Bayes' rule gives the exact number. For independent events, the chance of at least one in n tries is 1 - (1 - p)ⁿ, which grows quickly with n.
