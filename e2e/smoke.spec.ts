@@ -38,6 +38,7 @@ const TOPICS = [
   { slug: 'dynamic-programming', name: 'Dynamic Programming' },
   { slug: 'relational-model', name: 'Tables and the Relational Model' },
   { slug: 'select-where-case', name: 'SELECT, WHERE and CASE' },
+  { slug: 'sql-injection', name: 'SQL Injection and Safe Queries' },
   { slug: 'joins', name: 'Joins' },
   { slug: 'group-by', name: 'GROUP BY and Aggregation' },
   { slug: 'window-functions', name: 'Window Functions' },

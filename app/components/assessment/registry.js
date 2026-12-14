@@ -49,6 +49,7 @@ export const ASSESSMENTS = {
   'positional-encoding': () => import('../../../content/assessments/positional-encoding.json'),
   'load-balancing': () => import('../../../content/assessments/load-balancing.json'),
   sharding: () => import('../../../content/assessments/sharding.json'),
+  'sql-injection': () => import('../../../content/assessments/sql-injection.json'),
   'streaming-and-buffering': () => import('../../../content/assessments/streaming-and-buffering.json'),
   'tcp-and-udp': () => import('../../../content/assessments/tcp-and-udp.json'),
   'classes-and-objects': () => import('../../../content/assessments/classes-and-objects.json'),

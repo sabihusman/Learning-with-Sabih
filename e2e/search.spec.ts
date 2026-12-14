@@ -102,9 +102,12 @@ test.describe('dialog', () => {
     await page.waitForLoadState('load')
     expect(fetched).toHaveLength(0)
 
-    await page.locator('body').press('/')
+    // the "/" shortcut is attached once the page has hydrated, so retry until it opens
     const dialog = page.getByTestId('search-dialog')
-    await expect(dialog).toBeVisible()
+    await expect(async () => {
+      await page.locator('body').press('/')
+      await expect(dialog).toBeVisible({ timeout: 500 })
+    }).toPass()
     const input = dialog.getByRole('searchbox', { name: 'Search topics' })
     await expect(input).toBeFocused()
     await input.fill('leftmost prefix')
