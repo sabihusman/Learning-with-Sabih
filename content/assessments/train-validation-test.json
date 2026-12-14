@@ -1,0 +1,81 @@
+{
+  "topic": "train-validation-test",
+  "version": 1,
+  "questions": [
+    {
+      "id": "tv-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What is the validation set for?",
+      "options": [
+        "Choosing between models, such as which degree or penalty to use",
+        "Fitting the model's own coefficients",
+        "Giving the final estimate of how the chosen model will do, once, at the end",
+        "Replacing the training set when the training data runs out"
+      ],
+      "answer": 0,
+      "explanation": "The training set fits each model, the validation set compares models so one can be chosen, and the test set is looked at once afterwards to estimate how the chosen model will perform on new data.",
+      "section": "Three sets, three jobs"
+    },
+    {
+      "id": "tv-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, choosing by the test set, the search swaps a degree 4 curve for a degree 10 curve because its test error drops from 0.054 to 0.052. What happens to its error on new data?",
+      "options": [
+        "It rises from 0.076 to 0.163: the new curve fits the 15 test points by luck",
+        "It falls a little, because a lower test error always means a better model",
+        "It stays the same, because both curves were fitted to the same training data",
+        "It cannot be known without a second test set"
+      ],
+      "answer": 0,
+      "explanation": "The degree 10 curve was kept for doing well on those particular test points. Its wiggles pass near them and away from the trend, so on 2,000 new points its error doubles while the reported number improves.",
+      "section": "Reading the run"
+    },
+    {
+      "id": "tv-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Why does choosing a model by its test error make the test error an unreliable estimate?",
+      "options": [
+        "The test set has helped choose the model, so the winner's score is partly luck on those particular points",
+        "The test set is always smaller than the training set, so its errors are always larger",
+        "Test error is measured with a different formula from validation error",
+        "Models that are compared on the test set are trained for less time"
+      ],
+      "answer": 0,
+      "explanation": "Picking the best of many models on one data set favours models that happen to fit that data's noise. The winning score is biased low. A data set that took part in the choice cannot also give an unbiased estimate of the result.",
+      "section": "Why the test set must stay unseen"
+    },
+    {
+      "id": "tv-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: I never trained on the test set, so there can be no leakage, even though I picked my final settings by looking at test scores. Which correction matches the page?",
+      "options": [
+        "Choosing settings by test score lets the test set shape the model, so its error is no longer an honest estimate",
+        "That is right: leakage only happens when test rows are used to fit coefficients",
+        "That is right, as long as the test set is larger than the validation set",
+        "Leakage only matters for deep learning models, not for simple curves"
+      ],
+      "answer": 0,
+      "explanation": "Every choice made by looking at a data set uses it as part of training, one decision at a time. In 240 repeats of the figure's experiment, choosing by test error reported a figure that was too low three times out of four.",
+      "section": "How typical that is"
+    },
+    {
+      "id": "tv-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A team scales every feature using the mean and spread of the whole data set, then splits it into training and test sets. Their test score turns out better than their results after launch. What went wrong?",
+      "options": [
+        "The scaling was computed with the test rows, so information from the test set leaked into training",
+        "Scaling features always makes test scores worse, so the launch results are the unusual ones",
+        "The test set was too large, which makes scores optimistic",
+        "Nothing: the order of scaling and splitting makes no difference"
+      ],
+      "answer": 0,
+      "explanation": "Any step fitted to data, scaling included, should be fitted on the training set alone and then applied to the rest. Computing it over all the data lets the test rows influence the model before the split, which makes the test score optimistic.",
+      "section": "Other ways test data leaks"
+    }
+  ]
+}

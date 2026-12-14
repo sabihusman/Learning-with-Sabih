@@ -20,6 +20,7 @@ const TOPICS = [
   { slug: 'neural-networks', name: 'Neural Networks' },
   { slug: 'activation-functions', name: 'Why Activations Matter' },
   { slug: 'overfitting', name: 'Overfitting and Generalization' },
+  { slug: 'train-validation-test', name: 'Train, Validation and Test Sets' },
   { slug: 'decision-boundary', name: 'Decision Boundary' },
   { slug: 'rlhf', name: 'RLHF' },
   { slug: 'temperature', name: 'Temperature and Sampling' },
