@@ -18,6 +18,7 @@ const TOPICS = [
   { slug: 'transformers', name: 'Transformers and Multi-Head Attention' },
   { slug: 'encoders-and-decoders', name: 'Encoders and Decoders' },
   { slug: 'neural-networks', name: 'Neural Networks' },
+  { slug: 'loss-functions', name: 'Loss Functions' },
   { slug: 'activation-functions', name: 'Why Activations Matter' },
   { slug: 'overfitting', name: 'Overfitting and Generalization' },
   { slug: 'train-validation-test', name: 'Train, Validation and Test Sets' },

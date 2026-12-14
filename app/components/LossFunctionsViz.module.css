@@ -1,0 +1,39 @@
+.label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fade);
+  margin: 1rem 0 0.4rem;
+  text-align: center;
+}
+
+.value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--ink);
+  min-width: 3ch;
+}
+
+.table {
+  border-collapse: collapse;
+  margin: 1rem auto 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--ink);
+  min-width: 320px;
+}
+
+.table th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--fade);
+  padding: 0.3rem 0.7rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.table td {
+  padding: 0.3rem 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}

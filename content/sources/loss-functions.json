@@ -1,0 +1,26 @@
+{
+  "topic": "loss-functions",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Goodfellow, I., Bengio, Y., & Courville, A.",
+      "year": 2016,
+      "title": "Deep Learning",
+      "venue": "MIT Press",
+      "part": "Ch. 6"
+    },
+    {
+      "authors": "Cortes, C., & Vapnik, V.",
+      "year": 1995,
+      "title": "Support-Vector Networks",
+      "venue": "Machine Learning"
+    },
+    {
+      "authors": "Bishop, C. M.",
+      "year": 2006,
+      "title": "Pattern Recognition and Machine Learning",
+      "venue": "Springer",
+      "part": "Ch. 4"
+    }
+  ]
+}
