@@ -1,0 +1,62 @@
+import LeakageViz from '@/app/components/LeakageViz'
+
+export const metadata = {
+  title: 'Train, validation and test sets - Learn with Sabih',
+}
+
+# Train, validation and test sets
+
+A model is only useful if it works on data it has not seen. The usual way to find out is to hold some data back. This topic is about how to hold it back, and how easily the held-back data stops being unseen.
+
+## Three sets, three jobs
+
+The data is split into three parts before any model is built.
+
+- **Training set.** The model's own numbers, such as the coefficients of a curve, are fitted to this data.
+- **Validation set.** Used to choose between models: which degree, how strong a penalty, which features. Every comparison is made on validation error.
+- **Test set.** Used once, after every choice has been made, to estimate how the chosen model will do on new data.
+
+The Overfitting topic showed why training error alone is no guide: a flexible enough model can fit its training points almost perfectly and still predict badly. Held-out data fixes that, but only while it stays held out.
+
+## Why the test set must stay unseen
+
+Each time a choice is made by looking at a data set, that data set starts to shape the model. Choose the degree that does best on the test set, and the test set has helped train the model, one decision at a time. The test error of the winner is then no longer an estimate of anything. It is the score of a model picked partly for doing well on those particular points.
+
+With many choices and a small test set, the winner can be a model that happens to fit those few points by luck. Its test error looks excellent, and its error on new data does not.
+
+This is a form of leakage: information from the data meant for the final check finds its way into the model.
+
+Before you press anything: the search will try 72 settings. If each new setting is kept only when it scores better on the test set, will the kept model's error on new data always go down as well?
+
+<LeakageViz />
+
+## Reading the run
+
+Choosing by the test set, the search first keeps a degree 2 curve, then a degree 4 curve. At the 22nd setting another degree 4 curve, with a small penalty, scores 0.054 on the test set and takes over; its error on new data is 0.076. At the 23rd setting a degree 10 curve with almost no penalty scores 0.052 on the 15 test points, and replaces it. The reported error improved a little. The error on new data went from 0.076 to 0.163, more than twice as bad. The kept curve's wiggles pass close to the test points and nowhere near the trend.
+
+Choosing by validation, the search settles on a degree 3 curve. Its validation error is 0.093, and its test error, looked at once at the end, is 0.070. Its error on new data is 0.070. The test set did its job because nothing was chosen with it.
+
+## How typical that is
+
+The data in the figure was picked because it shows the effect clearly. Repeating the whole experiment on 240 different draws of validation and test data gives a steadier picture:
+
+- **Choosing by the test set:** the reported error was too low in 75% of the draws, by 0.024 on average.
+- **Choosing by validation and testing once:** the reported error was off by 0.002 on average.
+- **The models themselves:** the ones chosen by the test set were also worse on new data, 0.083 against 0.073 on average, because they were partly chosen for fitting noise in 15 points.
+
+## Other ways test data leaks
+
+Choosing by test error is the obvious leak. Others are quieter.
+
+- **Preparing data before splitting it.** Scaling every column by the mean of all the data, or keeping the features that correlate best with the answer across all the data, uses the test rows before the split. Fit such steps on the training set alone.
+- **Copies across the split.** The same customer, patient or photo in both training and test lets the model recognise the case. Split by the thing that repeats, not by row.
+- **Time.** A model meant to predict next month should be tested on data from after its training data, not on a random sample of the same months.
+- **Reusing one test set for years.** A benchmark that many teams tune against becomes a validation set for all of them.
+
+## When there is little data
+
+Setting aside a validation set and a test set costs data the model could learn from. Cross-validation is the common answer for the validation part: the training data is split into several folds, each model is trained several times with a different fold held out, and the validation errors are averaged. A separate test set is still kept back for the end.
+
+## Summary
+
+The training set fits the model, the validation set chooses between models, and the test set estimates the result once at the end. Any choice made by looking at the test set makes its error an optimistic score instead of an estimate. With many choices and a small test set, it can pick a model that fits the test points by luck and does worse on new data. Leaks also come from preparing data before splitting it, from the same case appearing on both sides, from ignoring time order, and from reusing one test set too often.

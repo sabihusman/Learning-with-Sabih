@@ -4,7 +4,7 @@
 // least-squares solve via the normal equations, with a tiny ridge for numerical
 // stability at high degree. No ML library; this is plain JS.
 
-function mulberry32(seed) {
+export function mulberry32(seed) {
   let a = seed >>> 0
   return () => {
     a = (a + 0x6d2b79f5) >>> 0
@@ -16,7 +16,7 @@ function mulberry32(seed) {
 }
 
 // Box-Muller, paired with a PRNG so noise is reproducible.
-function gauss(rng) {
+export function gauss(rng) {
   const u1 = Math.max(rng(), 1e-9)
   const u2 = rng()
   return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2)

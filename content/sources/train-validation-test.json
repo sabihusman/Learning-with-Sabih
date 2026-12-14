@@ -1,0 +1,26 @@
+{
+  "topic": "train-validation-test",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Hastie, T., Tibshirani, R., & Friedman, J.",
+      "year": 2009,
+      "title": "The Elements of Statistical Learning",
+      "edition": "2nd ed.",
+      "venue": "Springer",
+      "part": "Ch. 7"
+    },
+    {
+      "authors": "Cawley, G. C., & Talbot, N. L. C.",
+      "year": 2010,
+      "title": "On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation",
+      "venue": "Journal of Machine Learning Research"
+    },
+    {
+      "authors": "Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O.",
+      "year": 2012,
+      "title": "Leakage in Data Mining: Formulation, Detection, and Avoidance",
+      "venue": "ACM Transactions on Knowledge Discovery from Data"
+    }
+  ]
+}

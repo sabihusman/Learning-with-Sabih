@@ -68,6 +68,7 @@ import S_tcp_and_udp from '../../../content/sources/tcp-and-udp.json'
 import S_temperature from '../../../content/sources/temperature.json'
 import S_tensors from '../../../content/sources/tensors.json'
 import S_tokenization from '../../../content/sources/tokenization.json'
+import S_train_validation_test from '../../../content/sources/train-validation-test.json'
 import S_transformers from '../../../content/sources/transformers.json'
 import S_why_models_struggle_with_math from '../../../content/sources/why-models-struggle-with-math.json'
 import S_window_functions from '../../../content/sources/window-functions.json'
@@ -139,6 +140,7 @@ export const SOURCES = {
   'temperature': S_temperature,
   'tensors': S_tensors,
   'tokenization': S_tokenization,
+  'train-validation-test': S_train_validation_test,
   'transformers': S_transformers,
   'why-models-struggle-with-math': S_why_models_struggle_with_math,
   'window-functions': S_window_functions,
