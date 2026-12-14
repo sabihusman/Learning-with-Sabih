@@ -7,7 +7,10 @@
       "year": 1986,
       "title": "Learning representations by back-propagating errors",
       "venue": "Nature",
-      "id": { "kind": "doi", "value": "10.1038/323533a0" }
+      "id": {
+        "kind": "doi",
+        "value": "10.1038/323533a0"
+      }
     },
     {
       "authors": "Goodfellow, I., Bengio, Y., & Courville, A.",
@@ -21,6 +24,12 @@
       "year": 2010,
       "title": "Understanding the difficulty of training deep feedforward neural networks",
       "venue": "AISTATS"
+    },
+    {
+      "authors": "Bengio, Y., Simard, P., & Frasconi, P.",
+      "year": 1994,
+      "title": "Learning long-term dependencies with gradient descent is difficult",
+      "venue": "IEEE Transactions on Neural Networks"
     }
   ]
 }

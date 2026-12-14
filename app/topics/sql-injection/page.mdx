@@ -6,7 +6,7 @@ export const metadata = {
 
 # SQL injection and safe queries
 
-Most applications build SQL queries that include something a user typed: a name to look up, a search term, an id from a web address. How that text gets into the query decides whether the user can only supply a value, or can rewrite the query.
+Most applications build SQL (Structured Query Language) queries that include something a user typed: a name to look up, a search term, an id from a web address. How that text gets into the query decides whether the user can only supply a value, or can rewrite the query.
 
 ## Building a query from input
 
@@ -44,7 +44,7 @@ Before you try the presets: with `x' OR '1'='1` pasted in, will the page show no
 
 `x' OR '1'='1` returns 5 rows: every paid order in the table, for every customer. SQL applies `AND` before `OR`, so the condition reads as `customer = 'x' OR ('1'='1' AND paid = 1)`. The second half is true for every paid order.
 
-`x' OR 1=1 --` goes further and returns all 7 rows, unpaid orders included. The two dashes start a comment, so the rest of the line, including the application's own `AND paid = 1`, is ignored.
+`x' OR 1=1 --` goes further and returns all 7 rows, unpaid orders included. The two dashes start a comment, so the rest of the line, including the application's own `AND paid = 1`, is ignored. That is how standard SQL, PostgreSQL and SQLite read `--`. MySQL treats it as a comment only when a space follows the dashes, so there an attacker would add one, typing `x' OR 1=1 -- ` instead.
 
 Neither input needed to know a password or break into anything. Each one changed the question the application asked.
 
@@ -71,7 +71,7 @@ With the placeholder, `o'brien` is just a value and the query finds their order.
 A placeholder stands for a value. It cannot stand for part of the query's structure.
 
 - **Table and column names, and sort direction.** `ORDER BY ?` does not let a user choose the column to sort by. When a query has to vary in its structure, the application should choose from a fixed list of allowed names, and reject anything else.
-- **Wildcards inside a value.** In `WHERE name LIKE ?`, a bound value of `%` still matches every name, because `%` and `_` mean something to `LIKE`. That cannot change the query, but it can return more rows than intended, so a value meant literally should have those characters escaped.
+- **Wildcards inside a value.** In `WHERE name LIKE ?`, a bound value of `%` still matches every name, because `%` and `_` mean something to `LIKE`. That cannot change the query, but it can return more rows than intended, so a value meant literally should have those characters escaped, and the escape character itself as well.
 - **SQL built inside the database.** A stored procedure that assembles a query from its arguments and runs it is injectable in the same way, one level down.
 
 ## Other layers

@@ -10,7 +10,7 @@ Training a model means making a number smaller. That number is the loss, and cho
 
 ## The loss is the definition of wrong
 
-A loss function takes the model's prediction and the right answer and returns one number: zero for a perfect prediction, more for a worse one. Gradient descent, from the first topic, then moves the model's numbers in whatever direction makes that number fall.
+A loss function takes the model's prediction and the right answer and returns one number: small, often zero, for a good prediction, and larger for a worse one. Gradient descent, from the first topic, then moves the model's numbers in whatever direction makes that number fall.
 
 Two models trained on the same data with different losses can end up making different predictions. The loss says which errors matter, how much more a big error matters than a small one, and when a prediction is good enough to stop improving.
 
@@ -48,8 +48,8 @@ Hinge loss stops pushing once an answer is right by a margin, at a probability o
 
 When the model predicts a number, such as a price, the two common losses behave differently with large mistakes.
 
-- **Squared error** charges the square of the miss. One prediction off by 10 costs as much as a hundred predictions off by 1, so a few outliers can dominate training. A model trained on it predicts the average.
-- **Absolute error** charges the size of the miss. Large misses count, but no more than in proportion, and a model trained on it predicts the middle value, the median.
+- **Squared error** charges the square of the miss. One prediction off by 10 costs as much as a hundred predictions off by 1, so a few outliers can dominate training. Given enough data, a model trained on it predicts, for each input, the average of the answers seen for inputs like it.
+- **Absolute error** charges the size of the miss. Large misses count, but no more than in proportion, and a model trained on it predicts the middle value of those answers, the median.
 
 Neither is right in general. The choice depends on how much a large miss actually costs in the problem at hand.
 

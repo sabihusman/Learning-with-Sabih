@@ -18,6 +18,11 @@
       "authors": "OWASP Foundation",
       "title": "SQL Injection Prevention Cheat Sheet",
       "venue": "OWASP Cheat Sheet Series"
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Pattern Matching",
+      "part": "§9.7"
     }
   ]
 }

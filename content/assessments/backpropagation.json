@@ -44,7 +44,7 @@
         "It rounds every gradient to one decimal place"
       ],
       "answer": 0,
-      "explanation": "Weights that feed the same neuron share every route after it. Backpropagation does that shared work once per neuron. For the figure's network that is 27 multiplications against 68; for three hidden layers of 100 it is about 50,500 against 305 million.",
+      "explanation": "Weights that feed the same neuron share every route after it. Backpropagation does that shared work once per neuron. For the figure's network that is 27 multiplications against 68; for 100 inputs, three hidden layers of 100 and one output it is about 50,500 against 305 million.",
       "section": "Why it is cheap"
     },
     {

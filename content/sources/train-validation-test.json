@@ -21,6 +21,14 @@
       "year": 2012,
       "title": "Leakage in Data Mining: Formulation, Detection, and Avoidance",
       "venue": "ACM Transactions on Knowledge Discovery from Data"
+    },
+    {
+      "authors": "James, G., Witten, D., Hastie, T., & Tibshirani, R.",
+      "year": 2021,
+      "title": "An Introduction to Statistical Learning",
+      "edition": "2nd ed.",
+      "venue": "Springer",
+      "part": "Ch. 5"
     }
   ]
 }
