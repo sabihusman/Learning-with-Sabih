@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Figure from './Figure'
 import { ACTIVATIONS, B, LAYERS, STEPS, W, X, Y, backward, costForShape, withBias } from './backpropData'
-import { INK, FADE, ACCENT, BLUE, AMBER, RULE, MONO } from './vizPalette'
+import { FADE, ACCENT, BLUE, AMBER, RULE, MONO } from './vizPalette'
 import { r2 } from './vizRound'
 import shared from './vizShared.module.css'
 import styles from './BackpropViz.module.css'
@@ -133,7 +133,7 @@ export default function BackpropViz() {
           )}
           {LAYERS.map((n, l) =>
             Array.from({ length: n }, (_, j) => {
-              const isCurrent = current && current.layer === l && current.node === j
+              const isCurrent = current?.layer === l && current?.node === j
               const fwd = seenForward(l, j)
               const bwd = l > 0 && seenBackward(l, j)
               const cx = COL_X[l]

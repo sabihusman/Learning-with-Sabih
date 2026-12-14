@@ -43,9 +43,10 @@ export function forward(act, biases = B) {
   for (let l = 0; l < W.length; l += 1) {
     const zl = W[l].map((row, j) => row.reduce((s, w, i) => s + w * a[l][i], biases[l][j]))
     z.push(zl)
-    a.push(l === W.length - 1 ? zl.map(sigmoid) : zl.map(f))
+    const fn = l === W.length - 1 ? sigmoid : f
+    a.push(zl.map((v) => fn(v)))
   }
-  return { z, a, p: a[a.length - 1][0] }
+  return { z, a, p: a.at(-1)[0] }
 }
 
 export const lossOf = (p) => -Math.log(p) // the answer is yes
