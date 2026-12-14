@@ -3,25 +3,10 @@
 // ridge-regularised polynomial fits, and a large fresh sample standing in for the
 // data the model will meet after it ships.
 
-function mulberry32(seed) {
-  let a = seed >>> 0
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0
-    let t = a
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-function gauss(rng) {
-  const u1 = Math.max(rng(), 1e-9)
-  const u2 = rng()
-  return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2)
-}
+import { mulberry32, gauss, truth } from './overfittingData'
 
 // the same trend as the Overfitting topic
-export const truth = (x) => Math.sin(2 * Math.PI * x * 0.8) + 0.4 * x
+export { truth }
 export const NOISE = 0.25
 
 function sample(n, seed, spread = false) {
@@ -47,7 +32,9 @@ function solve(a, b) {
   const m = a.map((row, i) => [...row, b[i]])
   for (let c = 0; c < n; c += 1) {
     let p = c
-    for (let r = c + 1; r < n; r += 1) if (Math.abs(m[r][c]) > Math.abs(m[p][c])) p = r
+    for (let r = c + 1; r < n; r += 1) {
+      if (Math.abs(m[r][c]) > Math.abs(m[p][c])) p = r
+    }
     ;[m[c], m[p]] = [m[p], m[c]]
     for (let r = c + 1; r < n; r += 1) {
       const f = m[r][c] / m[c][c]

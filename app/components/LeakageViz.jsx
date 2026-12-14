@@ -43,7 +43,7 @@ export default function LeakageViz() {
 
   const protocol = PROTOCOLS.find((p) => p.id === protocolId)
   const steps = EXPERIMENT.history(protocolId, tried)
-  const now = steps[steps.length - 1]
+  const now = steps.at(-1)
   const kept = now.best
   const chooseKey = protocol.picksBy
 
