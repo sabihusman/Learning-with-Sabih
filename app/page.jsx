@@ -2,8 +2,7 @@ import Link from 'next/link'
 import styles from './page.module.css'
 import { SECTIONS, TOPICS, pluralTopics } from './topicList'
 import { colorForSection, sectionSlug, SECTION_BLURBS } from './sectionColors'
-import FontSizeControl from './components/FontSizeControl'
-import SiteSearch from './components/search/SiteSearch'
+import SiteHeader from './components/SiteHeader'
 
 export const metadata = {
   title: 'Learn with Sabih',
@@ -14,11 +13,9 @@ export default function ContentsPage() {
   const chapterCount = SECTIONS.length
 
   return (
+    <>
+    <SiteHeader />
     <main className={styles.main}>
-      <div className={styles.topBar}>
-        <SiteSearch />
-        <FontSizeControl />
-      </div>
 
       <header className={styles.hero}>
         <span className={styles.circleLarge} aria-hidden="true" />
@@ -61,5 +58,6 @@ export default function ContentsPage() {
         })}
       </div>
     </main>
+    </>
   )
 }

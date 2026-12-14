@@ -25,7 +25,7 @@ test('a jumped-to heading sits below the sticky nav', async ({ page }) => {
   await page.goto('/topics/hash-tables/')
   const id = await page.locator('article h2').first().getAttribute('id')
   await page.goto(`/topics/hash-tables/#${id}`)
-  const navBottom = await page.locator('nav[class*="layout_nav"]').evaluate((el) => el.getBoundingClientRect().bottom)
+  const navBottom = await page.locator('header').first().evaluate((el) => el.getBoundingClientRect().bottom)
   const headTop = await page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top)
   expect(headTop).toBeGreaterThanOrEqual(navBottom - 1)
 })
