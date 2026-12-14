@@ -6,6 +6,7 @@ import S_abstract_classes_and_interfaces from '../../../content/sources/abstract
 import S_activation_functions from '../../../content/sources/activation-functions.json'
 import S_atomicity from '../../../content/sources/atomicity.json'
 import S_attention from '../../../content/sources/attention.json'
+import S_backpropagation from '../../../content/sources/backpropagation.json'
 import S_beam_search from '../../../content/sources/beam-search.json'
 import S_big_o from '../../../content/sources/big-o.json'
 import S_binary_search from '../../../content/sources/binary-search.json'
@@ -79,6 +80,7 @@ export const SOURCES = {
   'activation-functions': S_activation_functions,
   'atomicity': S_atomicity,
   'attention': S_attention,
+  'backpropagation': S_backpropagation,
   'beam-search': S_beam_search,
   'big-o': S_big_o,
   'binary-search': S_binary_search,

@@ -1,0 +1,81 @@
+{
+  "topic": "backpropagation",
+  "version": 1,
+  "questions": [
+    {
+      "id": "bp-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "In backpropagation, how is a single weight's gradient worked out once the backward pass has run?",
+      "options": [
+        "The value flowing into the weight times the error at the neuron it feeds",
+        "The weight itself times the learning rate",
+        "The loss divided by the number of weights in the network",
+        "The difference between the weight and its starting value"
+      ],
+      "answer": 0,
+      "explanation": "After the forward pass every neuron's value is known, and after the backward pass every neuron's error is known. Each weight's gradient is then one multiplication: the value coming in times the error at the far end.",
+      "section": "Forward, then backward"
+    },
+    {
+      "id": "bp-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, with tanh, you raise the bias of h1 until its weighted sum is about 4. What happens to the gradients of the two weights into h1?",
+      "options": [
+        "They shrink to almost zero, because tanh is nearly flat there and h1's error is multiplied by that slope",
+        "They grow, because a larger weighted sum means a larger error",
+        "Nothing changes, because the gradient does not depend on the activation",
+        "They become exactly the gradients of the weights out of h1"
+      ],
+      "answer": 0,
+      "explanation": "A hidden neuron's error is multiplied by its activation's slope. At a weighted sum of 4.1 the slope of tanh is 0.001, so h1's error, and the gradients of the weights feeding it, all but vanish. The weights out of h1 still get gradients.",
+      "section": "When the gradient vanishes"
+    },
+    {
+      "id": "bp-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Why is backpropagation much cheaper than working out each weight's gradient on its own?",
+      "options": [
+        "Each neuron's error is computed once and shared by every weight that feeds it, instead of walking every route again for each weight",
+        "It only computes gradients for the weights in the last layer",
+        "It skips the forward pass by reusing values from the previous step of training",
+        "It rounds every gradient to one decimal place"
+      ],
+      "answer": 0,
+      "explanation": "Weights that feed the same neuron share every route after it. Backpropagation does that shared work once per neuron. For the figure's network that is 27 multiplications against 68; for three hidden layers of 100 it is about 50,500 against 305 million.",
+      "section": "Why it is cheap"
+    },
+    {
+      "id": "bp-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: backpropagation sends the input backwards through the network to see which inputs caused the mistake. Which correction matches the page?",
+      "options": [
+        "It sends the error backwards: each neuron's error is built from the errors of the neurons it feeds, starting at the output",
+        "That is right: the inputs are recomputed from the output and compared with the originals",
+        "It sends the weights backwards, swapping each layer with the one before it",
+        "Nothing is sent backwards; the gradients are found by trying small changes to each weight"
+      ],
+      "answer": 0,
+      "explanation": "The forward pass carries values from the inputs to the output. The backward pass carries errors the other way, from the output's error back through the weights and activation slopes. Trying small changes to each weight works, but is far slower; the figure's tests use it only as a check.",
+      "section": "Forward, then backward"
+    },
+    {
+      "id": "bp-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A deep network with sigmoid activations trains well in its last layers but barely changes its first layers. What is the likely cause, given the page?",
+      "options": [
+        "Vanishing gradients: the error is multiplied by many small activation slopes on its way back, so little reaches the first layers",
+        "The first layers have already reached the best possible weights",
+        "Backpropagation only updates the last layers of a network",
+        "The learning rate is applied only to the first layers"
+      ],
+      "answer": 0,
+      "explanation": "Each layer the error passes through multiplies it by that layer's slopes and weights. The sigmoid's slope is at most 0.25, so after many layers the error can shrink to almost nothing. ReLU-like activations, careful starting weights, normalization and residual connections are common remedies.",
+      "section": "When the gradient vanishes"
+    }
+  ]
+}
