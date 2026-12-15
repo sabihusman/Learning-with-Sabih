@@ -3,12 +3,12 @@
 import { useState } from 'react'
 import Figure from './Figure'
 import { GRID, GROUPS, POPULATION, PRESETS, counts, exact, runs } from './probabilityData'
-import { ACCENT, AMBER, RULE } from './vizPalette'
+import { ACCENT, ACCENT_SOFT, AMBER, RULE } from './vizPalette'
 import shared from './vizShared.module.css'
 import styles from './BaseRateViz.module.css'
 
 const PREVALENCES = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5]
-const FILL = { tp: ACCENT, fn: '#e3b7b1', fp: AMBER, tn: '#ebe8e0' }
+const FILL = { tp: ACCENT, fn: ACCENT_SOFT, fp: AMBER, tn: '#ebe8e0' }
 const pct = (x, d = 1) => `${(100 * x).toFixed(d)}%`
 const num = (x) => x.toLocaleString('en-US')
 const CELL = 4
