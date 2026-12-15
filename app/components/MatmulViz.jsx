@@ -134,7 +134,7 @@ export default function MatmulViz() {
         </svg>
       </div>
       <p className={shared.caption}>
-        Light blue marks the row of A and the column of B in use; the darker cells are the pair being multiplied. A dot in the
+        Light blue marks the row of A and the column of B in use; the red-outlined cells are the pair being multiplied. A dot in the
         result is an entry not yet started. Counts are for the plain method, one multiplication for every row, column and
         inner index: m × n × p in all.
       </p>
