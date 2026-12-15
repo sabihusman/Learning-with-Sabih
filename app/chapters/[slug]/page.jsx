@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SECTIONS, SECTION_ORDER, pluralTopics } from '../../topicList'
 import { colorForSection, sectionSlug, SECTION_BLURBS } from '../../sectionColors'
+import SiteHeader from '../../components/SiteHeader'
 import styles from './page.module.css'
 
 // One static page per section, at /chapters/<slug>/. Only the real sections ever
@@ -32,6 +33,8 @@ export default async function ChapterPage({ params }) {
   const color = colorForSection(section.name)
 
   return (
+    <>
+    <SiteHeader />
     <main className={styles.main} style={{ '--chapter-color': color }}>
       <Link href="/" className={styles.backLink}>
         &larr; All Chapters
@@ -62,5 +65,6 @@ export default async function ChapterPage({ params }) {
         ))}
       </ol>
     </main>
+    </>
   )
 }

@@ -8,14 +8,6 @@
   font-size: calc(1rem * var(--read-scale, 1));
 }
 
-.topBar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 1.25rem;
-  margin-bottom: 1.5rem;
-}
-
 .hero {
   position: relative;
   overflow: hidden;
