@@ -1,0 +1,78 @@
+import VectorsViz from '@/app/components/VectorsViz'
+
+export const metadata = {
+  title: 'Vectors and dot products - Learn with Sabih',
+}
+
+# Vectors and dot products
+
+Much of machine learning comes down to one question asked millions of times: how similar are these two lists of numbers? This topic covers the tools for answering it: vectors, the dot product, magnitude, and cosine similarity. [Embeddings](/topics/embeddings/) uses them to say which words are close in meaning, and [Attention](/topics/attention/) uses the dot product to decide which words in a sentence should look at each other.
+
+## What a vector is
+
+A vector is an ordered list of numbers, such as (3, 4). Each number is an entry, and the number of entries is the vector's dimension. (3, 4) has dimension 2, so it can be drawn as an arrow from the origin to the point 3 across and 4 up. A word embedding might have dimension 768: it cannot be drawn, but every calculation on this page works the same way.
+
+Vectors are also the one-dimensional case of the tensors in [Tensors](/topics/tensors/).
+
+## Magnitude
+
+The magnitude of a vector is its length as an arrow. Square each entry, add the squares, and take the square root:
+
+|(3, 4)| = √(3² + 4²) = √25 = 5
+
+In two dimensions this is Pythagoras' theorem, and the same formula works for any dimension. It is written with bars, |a|, and is also called the norm.
+
+"Length" can mean two different things. Sometimes it means the magnitude; sometimes, as in "a vector of length 768", it means the number of entries. When [Attention](/topics/attention/) divides by the square root of d, the length of the vectors, it means the number of entries.
+
+## The dot product
+
+The dot product of two vectors with the same dimension multiplies them entry by entry and adds the results. It gives one number:
+
+a · b = a₁b₁ + a₂b₂ + ... + aₙbₙ
+
+For a = (3, 4) and b = (4, 3):
+
+a · b = 3 × 4 + 4 × 3 = 24
+
+The dot product also has a geometric meaning. It equals the two magnitudes multiplied together, multiplied by the cosine of the angle between the arrows:
+
+a · b = |a| |b| cos θ
+
+So the sign tells you about direction. It is positive when the vectors point roughly the same way, zero when they are at right angles, and negative when they point roughly opposite ways.
+
+## Cosine similarity
+
+The dot product mixes two things: how well the directions agree and how long the vectors are. Double the length of b and the dot product doubles, though b points exactly where it did before.
+
+Cosine similarity removes the lengths by dividing them out:
+
+cosine similarity = a · b / (|a| |b|)
+
+The result is the cosine of the angle between the vectors, always between -1 and 1. It is 1 when they point the same way, 0 at right angles, and -1 when they point in opposite directions.
+
+If every vector is first scaled to magnitude 1, the dot product and the cosine similarity are the same number. Search systems often store vectors scaled this way, so that a dot product, which is quick to compute, gives the cosine directly.
+
+Before you move the vectors: a = (3, 4) and b = (4, 3) have a dot product of 24. If b doubles to (8, 6), what happens to the dot product, and what happens to the cosine similarity?
+
+<VectorsViz />
+
+## The worked example
+
+With a = (3, 4) and b = (4, 3):
+
+- **Dot product:** 3 × 4 + 4 × 3 = 24.
+- **Magnitudes:** both are 5.
+- **Cosine similarity:** 24 / (5 × 5) = 0.96, an angle of about 16°. The vectors point almost the same way.
+
+Now double b to (8, 6). The dot product doubles to 48, and so does b's magnitude, to 10. The cosine similarity is 48 / (5 × 10) = 0.96, unchanged, because the direction did not change.
+
+Turn b to (-4, 3) and the dot product is 3 × -4 + 4 × 3 = 0: the vectors are at right angles. Point it at (-3, -4) and the dot product is -25, with a cosine of -1.
+
+## Which one to use
+
+- **Dot product** when length should count. In [Attention](/topics/attention/) the dot product of a query and a key is used directly, scaled only by the square root of the dimension, so a longer query or key can give a stronger match.
+- **Cosine similarity** when only direction should count. Comparing two documents by the words they contain is the classic case: a long document and a short one on the same subject point the same way, though the long one has a bigger magnitude. [Embeddings](/topics/embeddings/) compares words the same way.
+
+## Summary
+
+A vector is an ordered list of numbers, and its dimension is how many there are. Its magnitude is the square root of the sum of its squared entries. The dot product multiplies two vectors entry by entry and adds the results; it equals the product of the magnitudes and the cosine of the angle between them, so it is positive, zero or negative as the vectors point together, at right angles, or apart. Cosine similarity divides out the magnitudes and keeps only the direction, from -1 to 1. Use the dot product when length should count and cosine similarity when it should not; for vectors scaled to magnitude 1 they are the same.

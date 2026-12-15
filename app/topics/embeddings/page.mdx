@@ -28,7 +28,7 @@ To look at them at all, the dimensions have to be squashed down to two or three 
 
 Two refinements matter in practice.
 
-The first is how closeness is measured. The scene uses straight-line distance. Most real systems use cosine similarity instead, which compares the directions of two vectors and ignores their lengths. The two can disagree, because a vector's length often reflects something other than meaning, such as how common the word is.
+The first is how closeness is measured. The scene uses straight-line distance. Most real systems use cosine similarity instead, which compares the directions of two vectors and ignores their lengths; [Vectors and Dot Products](/topics/vectors-and-dot-products/) works through it. The two can disagree, because a vector's length often reflects something other than meaning, such as how common the word is.
 
 The second is what closeness means. Vectors are learned from how words are used, so words used in the same kinds of sentences sit close together even when their meanings are opposed. "Hot" and "cold" appear in nearly the same contexts and usually have nearby vectors. Closeness says two words are related in usage. It does not say they mean the same thing.
 

@@ -19,6 +19,7 @@ const TOPICS = [
   { slug: 'encoders-and-decoders', name: 'Encoders and Decoders' },
   { slug: 'neural-networks', name: 'Neural Networks' },
   { slug: 'loss-functions', name: 'Loss Functions' },
+  { slug: 'vectors-and-dot-products', name: 'Vectors and Dot Products' },
   { slug: 'how-computers-run-code', name: 'How Computers Run Code' },
   { slug: 'probability', name: 'Probability for Builders' },
   { slug: 'backpropagation', name: 'Backpropagation' },

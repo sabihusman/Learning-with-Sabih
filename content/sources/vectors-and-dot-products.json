@@ -1,0 +1,38 @@
+{
+  "topic": "vectors-and-dot-products",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Strang, G.",
+      "year": 2016,
+      "title": "Introduction to Linear Algebra",
+      "edition": "5th ed.",
+      "venue": "Wellesley-Cambridge Press",
+      "part": "Ch. 1"
+    },
+    {
+      "authors": "Goodfellow, I., Bengio, Y., & Courville, A.",
+      "year": 2016,
+      "title": "Deep Learning",
+      "venue": "MIT Press",
+      "part": "Ch. 2"
+    },
+    {
+      "authors": "Manning, C. D., Raghavan, P., & Schütze, H.",
+      "year": 2008,
+      "title": "Introduction to Information Retrieval",
+      "venue": "Cambridge University Press",
+      "part": "Ch. 6.3"
+    },
+    {
+      "authors": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I.",
+      "year": 2017,
+      "title": "Attention Is All You Need",
+      "venue": "Advances in Neural Information Processing Systems 30",
+      "id": {
+        "kind": "arxiv",
+        "value": "1706.03762"
+      }
+    }
+  ]
+}
