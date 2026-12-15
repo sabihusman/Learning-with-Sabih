@@ -1,0 +1,72 @@
+import RunCodeViz from '@/app/components/RunCodeViz'
+
+export const metadata = {
+  title: 'How computers run code - Learn with Sabih',
+}
+
+# How computers run code
+
+When you run a program, the operating system (OS) turns it into a process, gives it memory, and shares the processor between it and everything else that is running. This topic covers what a process is, how its memory is laid out, what a thread adds, and how one processor core takes turns between them. It is the ground under [Race Conditions and Locks](/topics/race-conditions/) and [Deadlock](/topics/deadlock/), which both start from threads sharing memory.
+
+## Programs and processes
+
+A program is a file of instructions. A process is a program while it runs: the instructions plus everything the OS keeps for that run, including its memory, the files it has open, and the state of its registers. Run the same program twice and you get two processes, each with its own copy of everything.
+
+Each process sees its own address space, a private range of memory addresses that starts out looking the same in every process. The OS and the hardware map those addresses onto real memory, a scheme called virtual memory. Because each process has its own map, one process cannot read or change another's memory by accident. Processes that need to share data have to ask the OS for a channel, such as a pipe, a network socket, or a region of shared memory set up on purpose.
+
+## What is in a process's memory
+
+A process's address space is divided into regions with different jobs:
+
+- **Code:** the program's instructions.
+- **Static data:** global variables, which exist for the whole run.
+- **Heap:** memory the program asks for while running, for data that must outlive the function that made it. [References, the Heap, and Aliasing](/topics/constructors-and-the-heap/) shows objects being created there.
+- **Stack:** one frame per function call that has not finished, holding its local variables and where to return. [Recursion and the Call Stack](/topics/recursion/) shows it growing and shrinking.
+
+In the classic layout for a process with one thread, the heap and the stack grow toward each other from opposite ends of the free space between them, so either can use it.
+
+## Threads
+
+A thread is one sequence of instructions running inside a process. A process starts with one thread and can create more. Each thread has its own:
+
+- **registers,** including the program counter, which holds the address of the next instruction, and the stack pointer, which marks the top of the thread's stack;
+- **stack,** so each thread has its own local variables and its own chain of unfinished calls.
+
+Everything else belongs to the process and is shared by all of its threads: the code, the static data, the heap, and the open files.
+
+## Why threads share memory and processes do not
+
+Threads in one process share one address space. A value one thread writes to the heap is there for the next thread that reads it, with no copying and no request to the OS. That makes threads cheap to create and quick to cooperate. It is also why two threads can corrupt shared data when their steps interleave, which is the problem [Race Conditions and Locks](/topics/race-conditions/) takes on.
+
+Processes each have their own address space. A bug that scribbles over memory in one process cannot reach another, and a process that crashes leaves the others running. The price is that sharing anything takes a deliberate channel through the OS, which is slower and more work to set up.
+
+So the choice between threads and processes is a trade between easy sharing and isolation.
+
+## Context switching
+
+A processor core runs one thread at a time. To give many threads a turn, the OS switches between them, often many times a second. Each switch is a context switch:
+
+- The OS saves the registers of the thread that was running, so it can later continue exactly where it stopped.
+- It loads the saved registers of the next thread, whose program counter says where that thread left off.
+- If the next thread belongs to a different process, the OS also switches to that process's memory map.
+
+A switch happens when a thread's time slice runs out, signalled by a timer, or when the thread has to wait, for example for a file to be read or a lock to be released.
+
+Switching takes time that does no useful work for the program. Saving and loading registers costs on the order of microseconds. The larger cost is often indirect: the next thread finds the processor's caches full of the previous thread's data, and runs slowly until they refill. A switch between threads of the same process is cheaper than one between processes, because the memory map stays the same.
+
+Before you step through: T1 adds 1 to the shared count, then T2 runs the same line. Will T2 see the count T1 wrote? And when B1, in another process, runs that line, what count will it start from?
+
+<RunCodeViz />
+
+## What the steps show
+
+- **The heap is shared within a process.** T1 writes 1 to process A's count, and after the switch T2 reads that 1 and writes 2. Neither thread had to send the value anywhere.
+- **Another process has its own copy.** B1 runs the same line and finds its own count at 0. Process A's count stays at 2.
+- **Each thread has its own stack.** T1 and T2 each add 1 to a local variable i, and each ends with its own i equal to 1.
+- **Two kinds of switch.** A switch from T1 to T2 saves and loads registers but keeps the memory map. A switch to B1 changes the memory map as well.
+
+The OS can switch between any two instructions. The figure fixes the order, but a real schedule depends on timers, waits, and what else is running, so it differs from run to run. When two threads both touch shared data, that varying order is how a race condition happens.
+
+## Summary
+
+A process is a running program with its own address space, laid out as code, static data, a heap, and a stack. A thread is one sequence of instructions inside a process, with its own registers and stack; threads in one process share its code, data, and heap, while separate processes share nothing unless the OS sets up a channel. One core runs one thread at a time, and a context switch saves one thread's registers and loads another's, also changing the memory map when the next thread is in a different process. Switches cost time directly and through cold caches, and their timing is not under the program's control, which is why shared data needs the care that [Race Conditions and Locks](/topics/race-conditions/) describes.

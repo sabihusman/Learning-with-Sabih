@@ -1,0 +1,36 @@
+{
+  "topic": "how-computers-run-code",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Arpaci-Dusseau, R. H., & Arpaci-Dusseau, A. C.",
+      "year": 2018,
+      "title": "Operating Systems: Three Easy Pieces",
+      "edition": "Version 1.00",
+      "venue": "Arpaci-Dusseau Books",
+      "part": "Ch. 4, 6, 13 and 26"
+    },
+    {
+      "authors": "Bryant, R. E., & O'Hallaron, D. R.",
+      "year": 2016,
+      "title": "Computer Systems: A Programmer's Perspective",
+      "edition": "3rd ed.",
+      "venue": "Pearson",
+      "part": "Ch. 8, 9 and 12"
+    },
+    {
+      "authors": "Silberschatz, A., Galvin, P. B., & Gagne, G.",
+      "year": 2018,
+      "title": "Operating System Concepts",
+      "edition": "10th ed.",
+      "venue": "Wiley",
+      "part": "Ch. 3 and 4"
+    },
+    {
+      "authors": "Li, C., Ding, C., & Shen, K.",
+      "year": 2007,
+      "title": "Quantifying the cost of context switch",
+      "venue": "Workshop on Experimental Computer Science (ExpCS)"
+    }
+  ]
+}

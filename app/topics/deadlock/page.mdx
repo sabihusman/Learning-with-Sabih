@@ -6,7 +6,7 @@ export const metadata = {
 
 # Deadlock
 
-The last topic used a lock to stop two threads from corrupting shared data. A thread is one sequence of instructions running inside a program, and several threads can run at once over the same memory. Locks prevent races on the data they guard, but they introduce a new way to get stuck. If a thread needs more than one lock, and two threads reach for the same locks in different orders, they can end up waiting on each other forever. That is deadlock.
+The last topic used a lock to stop two threads from corrupting shared data. A thread is one sequence of instructions running inside a program, and several threads can run at once over the same memory, as [How Computers Run Code](/topics/how-computers-run-code/) shows. Locks prevent races on the data they guard, but they introduce a new way to get stuck. If a thread needs more than one lock, and two threads reach for the same locks in different orders, they can end up waiting on each other forever. That is deadlock.
 
 ## Two threads, two locks
 
