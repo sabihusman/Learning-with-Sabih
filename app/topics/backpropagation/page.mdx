@@ -21,6 +21,8 @@ Backpropagation runs in two passes.
 1. **Forward.** Each neuron computes its weighted sum and its output, layer by layer, ending at the prediction and the loss. Every value is kept.
 2. **Backward.** Starting at the output, each neuron gets an error: how much the loss would change if that neuron's weighted sum changed a little. Each layer's errors are worked out from the layer after it, so every neuron's error is computed once.
 
+Done for a whole layer at a time, most of the work in each pass is matrix multiplication: one per layer going forward and two per layer going back, as [Matrix Multiplication](/topics/matrix-multiplication/) shows.
+
 Three rules cover the backward pass:
 
 - **The output's error** is the prediction minus the answer, for a sigmoid output with cross-entropy loss, the pairing from the Loss Functions topic.

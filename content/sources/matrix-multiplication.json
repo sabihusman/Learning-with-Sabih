@@ -1,0 +1,37 @@
+{
+  "topic": "matrix-multiplication",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Strang, G.",
+      "year": 2016,
+      "title": "Introduction to Linear Algebra",
+      "edition": "5th ed.",
+      "venue": "Wellesley-Cambridge Press",
+      "part": "Ch. 2.4"
+    },
+    {
+      "authors": "Goodfellow, I., Bengio, Y., & Courville, A.",
+      "year": 2016,
+      "title": "Deep Learning",
+      "venue": "MIT Press",
+      "part": "Ch. 2, 6.5 and 12.1"
+    },
+    {
+      "authors": "Strassen, V.",
+      "year": 1969,
+      "title": "Gaussian elimination is not optimal",
+      "venue": "Numerische Mathematik"
+    },
+    {
+      "authors": "Jouppi, N. P., et al.",
+      "year": 2017,
+      "title": "In-Datacenter Performance Analysis of a Tensor Processing Unit",
+      "venue": "Proceedings of the 44th Annual International Symposium on Computer Architecture (ISCA)",
+      "id": {
+        "kind": "arxiv",
+        "value": "1704.04760"
+      }
+    }
+  ]
+}

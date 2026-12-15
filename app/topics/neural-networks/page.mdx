@@ -17,7 +17,7 @@ The weights say how much each input counts. The bias shifts the total up or down
 
 ## Layers
 
-Neurons are arranged in layers. The first layer reads the raw inputs, such as pixel values or measurements. Its outputs are the inputs of the next layer, and so on to the output.
+Neurons are arranged in layers. The first layer reads the raw inputs, such as pixel values or measurements. Its outputs are the inputs of the next layer, and so on to the output. A whole layer's weighted sums are computed at once as a matrix multiplication, which [Matrix Multiplication](/topics/matrix-multiplication/) works through.
 
 In trained networks, later layers often respond to larger patterns built from what earlier layers detect. That is a tendency seen in practice, not a guarantee, and the patterns a neuron responds to are often not ones a person could name.
 
