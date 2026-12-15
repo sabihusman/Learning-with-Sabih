@@ -49,7 +49,7 @@ Before you step through: the result has 4 entries, and each is a dot product of 
 
 Each of the m × p entries is a dot product of n pairs: n multiplications and n - 1 additions. So the whole product takes m × n × p multiplications and nearly as many additions. The example takes 2 × 3 × 2 = 12 multiplications and 8 additions.
 
-The count grows with all three sizes at once. Multiplying two 1,000 × 1,000 matrices takes a billion multiplications; doubling every size multiplies the work by eight. Methods that need fewer multiplications exist, Strassen's being the best known, but the plain method, run on hardware built for it, is what neural network libraries mostly use.
+The count grows with all three sizes at once. Multiplying two 1,000 × 1,000 matrices takes a billion multiplications; doubling every size multiplies the work by eight. Strassen (1969) showed that methods needing fewer multiplications exist; the counts on this page are for the plain method.
 
 ## Why it dominates neural network compute
 
