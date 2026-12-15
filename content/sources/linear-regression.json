@@ -1,0 +1,41 @@
+{
+  "topic": "linear-regression",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "James, G., Witten, D., Hastie, T., & Tibshirani, R.",
+      "year": 2021,
+      "title": "An Introduction to Statistical Learning",
+      "edition": "2nd ed.",
+      "venue": "Springer",
+      "part": "Ch. 3.1, 3.3 and 4.3"
+    },
+    {
+      "authors": "Goodfellow, I., Bengio, Y., & Courville, A.",
+      "year": 2016,
+      "title": "Deep Learning",
+      "venue": "MIT Press",
+      "part": "Ch. 4.3, 5.1.4 and 5.9"
+    },
+    {
+      "authors": "LeCun, Y., Bottou, L., Orr, G. B., & Müller, K.-R.",
+      "year": 1998,
+      "title": "Efficient BackProp",
+      "venue": "Neural Networks: Tricks of the Trade, Lecture Notes in Computer Science 1524, Springer",
+      "id": {
+        "kind": "doi",
+        "value": "10.1007/3-540-49430-8_2"
+      }
+    },
+    {
+      "authors": "Galton, F.",
+      "year": 1886,
+      "title": "Regression towards mediocrity in hereditary stature",
+      "venue": "Journal of the Anthropological Institute of Great Britain and Ireland",
+      "id": {
+        "kind": "doi",
+        "value": "10.2307/2841583"
+      }
+    }
+  ]
+}

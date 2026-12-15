@@ -1,0 +1,81 @@
+{
+  "topic": "linear-regression",
+  "version": 1,
+  "questions": [
+    {
+      "id": "lr-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "A line predicts ŷ = 2x + 1. For the point (3, 9), what is the residual?",
+      "options": [
+        "2, because the line predicts 7 and the point is 2 above it",
+        "-2, because the line predicts 11",
+        "4, the residual squared",
+        "9, the point's y value"
+      ],
+      "answer": 0,
+      "explanation": "The line predicts 2 × 3 + 1 = 7. The residual is y - ŷ = 9 - 7 = 2: the point sits 2 above the line.",
+      "section": "Residuals and squared error"
+    },
+    {
+      "id": "lr-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does fitting a line by least squares choose?",
+      "options": [
+        "The slope and intercept that make the mean squared error smallest",
+        "The line through the first and last points",
+        "The line that passes through as many points as possible",
+        "The steepest line that stays below every point"
+      ],
+      "answer": 0,
+      "explanation": "Least squares scores every possible line by the mean of its squared residuals and picks the line with the lowest score. It need not pass through any of the points.",
+      "section": "Residuals and squared error"
+    },
+    {
+      "id": "lr-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "Gradient descent starts from the flat line y = 0 on the eight points, with a step size of 0.02. Where does it end up?",
+      "options": [
+        "On the same line as the formula, y = x + 1.75",
+        "On a different line, because it started somewhere else",
+        "Nowhere: it never settles",
+        "On the flat line at the mean, y = 6.25"
+      ],
+      "answer": 0,
+      "explanation": "The mean squared error of a line has a single valley, so every downhill path ends at the same place: the least-squares line. It takes 529 steps to get within 0.0001 of the best error.",
+      "section": "Fitting it by gradient descent"
+    },
+    {
+      "id": "lr-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: one wrong point out of eight cannot change a fitted line much, because the other seven outvote it. What is wrong?",
+      "options": [
+        "Squaring makes a large residual dominate the mean, so one far-off point can pull the line a long way",
+        "Nothing: least squares ignores points that do not fit",
+        "Least squares gives every point exactly the same influence on the slope",
+        "The line always passes through every point, so one wrong point changes everything"
+      ],
+      "answer": 0,
+      "explanation": "Moving one point from (8, 10) to (8, 2) cuts the best slope from 1 to 0.33. Its residual is large, and its square outweighs the small squares of the other seven.",
+      "section": "One point can drag the line"
+    },
+    {
+      "id": "lr-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "You fit price against floor area by gradient descent. Floor areas run from 900 to 1,500 square feet, and the fit crawls: any larger step size blows up. What is the standard fix?",
+      "options": [
+        "Shift the floor areas so their mean is zero, then use a larger step",
+        "Use a smaller step size and wait longer",
+        "Square the floor areas before fitting",
+        "Start from a different line"
+      ],
+      "answer": 0,
+      "explanation": "Inputs far from zero tangle the slope and intercept, so the largest safe step is small. Centring the inputs untangles them: on the page's eight points, the fit drops from 529 steps to 19.",
+      "section": "Fitting it by gradient descent"
+    }
+  ]
+}

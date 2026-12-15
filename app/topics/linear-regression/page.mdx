@@ -1,0 +1,66 @@
+import RegressionViz from '@/app/components/RegressionViz'
+
+export const metadata = {
+  title: 'Linear regression - Learn with Sabih',
+}
+
+# Linear regression
+
+Many models predict a number: a price, a delivery time, tomorrow's demand. The simplest such model is a straight line, and fitting one to data is called linear regression. It is the usual first example of learning from data, and the home example of [Gradient Descent](/topics/gradient-descent/): the model has two numbers, the loss says how wrong they are, and training moves them until the loss is as small as it can be. This topic fits a line by a formula and by gradient descent, and shows that both reach the same answer.
+
+## A line has two numbers
+
+The model is
+
+ŷ = w x + b
+
+where x is the input, ŷ (read "y hat") is the prediction, w is the slope, and b is the intercept, where the line crosses x = 0. Learning the model means choosing w and b. Every line on the page is one choice of the two.
+
+## Residuals and squared error
+
+For a point (x, y), the residual is y - ŷ: how far the point sits above or below the line. A good line has small residuals.
+
+To score a line with one number, square each residual and take the mean. That is the mean squared error, the usual loss for predicting numbers. Squaring makes every residual count as positive, and makes a large miss count far more than a small one: a residual of 4 costs 16 times as much as a residual of 1. [Loss Functions](/topics/loss-functions/) compares it with the absolute error, which does not square.
+
+Fitting by least squares means choosing the line with the smallest mean squared error.
+
+## The best line has a formula
+
+For one input, the best line can be written down directly. With x̄ and ȳ the means of the x and y values,
+
+- w = Σ(x - x̄)(y - ȳ) / Σ(x - x̄)²
+- b = ȳ - w x̄
+
+The second line says the best line always passes through the point of means, (x̄, ȳ).
+
+Take the eight points (1, 3), (2, 4), (3, 4), (4, 6), (5, 7), (6, 7), (7, 9) and (8, 10). The means are x̄ = 4.5 and ȳ = 6.25. Both sums come to 42, so w = 1 and b = 6.25 - 4.5 = 1.75. The best line is y = x + 1.75, with a mean squared error of 0.1875. For comparison, a flat line at the mean, y = 6.25, has a mean squared error of 5.4375: knowing x cuts the error by more than 96%.
+
+Before you step: gradient descent starts from the flat line y = 0. Will it find the same line as the formula, or a different one?
+
+<RegressionViz />
+
+## Fitting it by gradient descent
+
+Gradient descent finds the same line. Each step measures how the mean squared error changes as w and b change, and moves both a little downhill. The mean squared error of a line has one valley and no other low points, so there is nowhere else for the steps to end up.
+
+With a step size of 0.02, the first step does most of the work: the line tilts to y = 1.335x + 0.25 and the error falls from 44.5 to 0.777. The rest is slow. After 100 steps the line is y = 1.12x + 1.07, and it takes 529 steps to come within 0.0001 of the best error. The slope and the intercept pull against each other: raising the line at the right end means tilting it, which also moves it at the left.
+
+A larger step does not fix this. Above a step size of about 0.038, each step overshoots further than the last and the fit blows up. Shifting the x values so their mean is zero untangles the two numbers: then a step size of 0.15 is safe, and the fit gets there in 19 steps. Centring the inputs like this is a standard step before training.
+
+With a formula available, why use gradient descent at all? The formula grows into a system of equations when there are many inputs, and solving it gets expensive for very large problems. Gradient descent only needs the slope of the loss, so the same method trains models with millions of numbers, including [Neural Networks](/topics/neural-networks/).
+
+## One point can drag the line
+
+Switch the figure to the outlier: the last point moves from (8, 10) down to (8, 2). The best line becomes y = 0.33x + 3.75. One point out of eight has cut the slope to a third.
+
+Squaring is the reason. That point's residual is large, so its square dominates the mean, and the best line gives up a little on all the other points to get closer to it. Before trusting a fitted line, look at the points: one bad measurement can change the answer. A loss that does not square, such as the absolute error in [Loss Functions](/topics/loss-functions/), is pulled less.
+
+## Lines, curves and classes
+
+A line is only right when the relationship is roughly straight. The same method fits curves by adding powers of x as extra inputs, which is how [Overfitting and Generalization](/topics/overfitting/) fits its polynomials, and that is where too much flexibility starts to fit the noise.
+
+The name comes from Francis Galton, who in 1886 found that the children of very tall parents tended to be tall but closer to the average than their parents. He called this regression towards mediocrity, and the word stayed with the method. Logistic regression, despite the name, is a classifier: [Decision Boundary](/topics/decision-boundary/) covers it.
+
+## Summary
+
+Linear regression fits a line, ŷ = w x + b, to points by choosing the slope and intercept that make the mean squared error smallest. For one input the best line has a formula and passes through the point of means. Gradient descent reaches the same line because the error has a single valley, though with uncentred inputs it gets there slowly. Squaring makes large residuals dominate, so a single outlier can drag the line a long way.
