@@ -69,12 +69,12 @@
       "prompt": "You compare documents by word counts. A short article and a much longer report cover the same subject in the same proportions. Which measure rates them as most alike, and why?",
       "options": [
         "Cosine similarity, because it ignores the report's larger magnitude and compares only direction",
-        "The dot product, because the report's longer vector gives a larger score",
+        "The dot product, because the report's larger-magnitude vector gives a larger score",
         "Magnitude, because similar documents have similar lengths",
         "Neither: vectors of different lengths cannot be compared"
       ],
       "answer": 0,
-      "explanation": "Same proportions means the same direction. The report's vector is longer, which would inflate a dot product, but cosine similarity divides the magnitudes out and gives a value near 1.",
+      "explanation": "Same proportions means the same direction. The report's vector has a larger magnitude, which would inflate a dot product, but cosine similarity divides the magnitudes out and gives a value near 1.",
       "section": "Which one to use"
     }
   ]

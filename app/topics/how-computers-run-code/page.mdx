@@ -20,7 +20,7 @@ A process's address space is divided into regions with different jobs:
 
 - **Code:** the program's instructions.
 - **Static data:** global variables, which exist for the whole run.
-- **Heap:** memory the program asks for while running, for data that must outlive the function that made it. [References, the Heap, and Aliasing](/topics/constructors-and-the-heap/) shows objects being created there.
+- **Heap:** memory the program asks for while running, for data whose lifetime is not tied to a single function call. [References, the Heap, and Aliasing](/topics/constructors-and-the-heap/) shows objects being created there.
 - **Stack:** one frame per function call that has not finished, holding its local variables and where to return. [Recursion and the Call Stack](/topics/recursion/) shows it growing and shrinking.
 
 In the classic layout for a process with one thread, the heap and the stack grow toward each other from opposite ends of the free space between them, so either can use it.
@@ -44,7 +44,7 @@ So the choice between threads and processes is a trade between easy sharing and 
 
 ## Context switching
 
-A processor core runs one thread at a time. To give many threads a turn, the OS switches between them, often many times a second. Each switch is a context switch:
+A processor core runs one thread at a time. Many modern cores use simultaneous multithreading and run two at once, but each of those two hardware threads still runs one thread at a time, and the rest of this section applies to each. To give many threads a turn, the OS switches between them, often many times a second. Each switch is a context switch:
 
 - The OS saves the registers of the thread that was running, so it can later continue exactly where it stopped.
 - It loads the saved registers of the next thread, whose program counter says where that thread left off.
@@ -69,4 +69,4 @@ The OS can switch between any two instructions. The figure fixes the order, but 
 
 ## Summary
 
-A process is a running program with its own address space, laid out as code, static data, a heap, and a stack. A thread is one sequence of instructions inside a process, with its own registers and stack; threads in one process share its code, data, and heap, while separate processes share nothing unless the OS sets up a channel. One core runs one thread at a time, and a context switch saves one thread's registers and loads another's, also changing the memory map when the next thread is in a different process. Switches cost time directly and through cold caches, and their timing is not under the program's control, which is why shared data needs the care that [Race Conditions and Locks](/topics/race-conditions/) describes.
+A process is a running program with its own address space, laid out as code, static data, a heap, and a stack. A thread is one sequence of instructions inside a process, with its own registers and stack; threads in one process share its code, data, and heap, while separate processes share nothing unless the OS sets up a channel. Each core, or each hardware thread on a core with simultaneous multithreading, runs one thread at a time, and a context switch saves one thread's registers and loads another's, also changing the memory map when the next thread is in a different process. Switches cost time directly and through cold caches, and their timing is not under the program's control, which is why shared data needs the care that [Race Conditions and Locks](/topics/race-conditions/) describes.
