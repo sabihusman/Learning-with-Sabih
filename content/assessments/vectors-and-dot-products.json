@@ -1,0 +1,81 @@
+{
+  "topic": "vectors-and-dot-products",
+  "version": 1,
+  "questions": [
+    {
+      "id": "vd-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What is the dot product of (2, 1, 3) and (1, 4, 0)?",
+      "options": [
+        "6",
+        "7",
+        "(2, 4, 0)",
+        "14"
+      ],
+      "answer": 0,
+      "explanation": "Multiply entry by entry and add: 2 × 1 + 1 × 4 + 3 × 0 = 2 + 4 + 0 = 6. The dot product is one number, not a vector.",
+      "section": "The dot product"
+    },
+    {
+      "id": "vd-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What is the magnitude of (6, 8)?",
+      "options": [
+        "10",
+        "14",
+        "100",
+        "48"
+      ],
+      "answer": 0,
+      "explanation": "Square each entry, add, and take the square root: √(36 + 64) = √100 = 10.",
+      "section": "Magnitude"
+    },
+    {
+      "id": "vd-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "a = (3, 4) and b = (4, 3) have a dot product of 24 and a cosine similarity of 0.96. If b becomes (8, 6), what are the dot product and the cosine similarity?",
+      "options": [
+        "48 and 0.96",
+        "48 and 1.92",
+        "24 and 0.96",
+        "24 and 0.48"
+      ],
+      "answer": 0,
+      "explanation": "Doubling b doubles the dot product and b's magnitude. Cosine similarity divides the magnitudes out, so it stays at 48 / (5 × 10) = 0.96: the direction did not change.",
+      "section": "The worked example"
+    },
+    {
+      "id": "vd-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: a dot product of 0 means the two vectors are unrelated because one of them must be all zeros. What is the better reading?",
+      "options": [
+        "The vectors are at right angles; neither needs to be zero, as with (3, 4) and (-4, 3)",
+        "The vectors point in opposite directions",
+        "The vectors are identical",
+        "The vectors have different dimensions"
+      ],
+      "answer": 0,
+      "explanation": "a · b = |a| |b| cos θ, so the dot product is 0 whenever the angle is 90°. (3, 4) · (-4, 3) = -12 + 12 = 0. Opposite directions give a negative dot product.",
+      "section": "The dot product"
+    },
+    {
+      "id": "vd-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "You compare documents by word counts. A short article and a much longer report cover the same subject in the same proportions. Which measure rates them as most alike, and why?",
+      "options": [
+        "Cosine similarity, because it ignores the report's larger magnitude and compares only direction",
+        "The dot product, because the report's longer vector gives a larger score",
+        "Magnitude, because similar documents have similar lengths",
+        "Neither: vectors of different lengths cannot be compared"
+      ],
+      "answer": 0,
+      "explanation": "Same proportions means the same direction. The report's vector is longer, which would inflate a dot product, but cosine similarity divides the magnitudes out and gives a value near 1.",
+      "section": "Which one to use"
+    }
+  ]
+}

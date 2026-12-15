@@ -45,6 +45,7 @@ import S_joins from '../../../content/sources/joins.json'
 import S_linked_list_vs_array from '../../../content/sources/linked-list-vs-array.json'
 import S_load_balancing from '../../../content/sources/load-balancing.json'
 import S_loss_functions from '../../../content/sources/loss-functions.json'
+import S_vectors_and_dot_products from '../../../content/sources/vectors-and-dot-products.json'
 import S_how_computers_run_code from '../../../content/sources/how-computers-run-code.json'
 import S_probability from '../../../content/sources/probability.json'
 import S_network_stack_and_routing from '../../../content/sources/network-stack-and-routing.json'
@@ -121,6 +122,7 @@ export const SOURCES = {
   'linked-list-vs-array': S_linked_list_vs_array,
   'load-balancing': S_load_balancing,
   'loss-functions': S_loss_functions,
+  'vectors-and-dot-products': S_vectors_and_dot_products,
   'how-computers-run-code': S_how_computers_run_code,
   probability: S_probability,
   'network-stack-and-routing': S_network_stack_and_routing,

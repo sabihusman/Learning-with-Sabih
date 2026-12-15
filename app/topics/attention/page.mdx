@@ -41,7 +41,8 @@ to other words.
 To score how well one word matches another, the model takes the dot product of the
 first word's query with the second word's key: multiply the two vectors element by
 element and add the products. The result is a single number, and a bigger number
-means a closer match.
+means a closer match. [Vectors and Dot Products](/topics/vectors-and-dot-products/)
+shows why the dot product measures how well two vectors line up.
 
 Raw scores are not weights yet. First, each score is divided by the square root of
 d, the length of the vectors. This scaling keeps the scores from growing large,

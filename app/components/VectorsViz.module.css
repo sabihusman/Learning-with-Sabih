@@ -1,0 +1,31 @@
+.plot {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 1rem auto 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.handle {
+  cursor: grab;
+}
+
+.handle:focus-visible {
+  outline: none;
+  stroke-width: 3;
+}
+
+.sum {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.8rem;
+  background: #f4f2ec;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
