@@ -1,0 +1,81 @@
+{
+  "topic": "probability",
+  "version": 1,
+  "questions": [
+    {
+      "id": "pb-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "A test has 99% sensitivity. What does that number tell you?",
+      "options": [
+        "Of the people who have the condition, 99% test positive",
+        "Of the people who test positive, 99% have the condition",
+        "The test gives the right answer for 99% of all people",
+        "Of the people without the condition, 99% test negative"
+      ],
+      "answer": 0,
+      "explanation": "Sensitivity is P(positive | has the condition): it starts from the sick people and asks how many the test catches. The share of positives who are sick is a different conditional probability, and depends on the base rate too.",
+      "section": "Conditional probability"
+    },
+    {
+      "id": "pb-2",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "1% of 10,000 people have a condition. A test with 99% sensitivity and 99% specificity is given to everyone. About how many positive results are there, and how many of them belong to people with the condition?",
+      "options": [
+        "About 198 positives, 99 of them with the condition",
+        "About 100 positives, 99 of them with the condition",
+        "About 9,900 positives, 99 of them with the condition",
+        "About 198 positives, 196 of them with the condition"
+      ],
+      "answer": 0,
+      "explanation": "100 people have the condition and the test catches 99 of them. It also wrongly flags 1% of the 9,900 healthy people, another 99. So 198 test positive and half of them have the condition.",
+      "section": "Reading the grid"
+    },
+    {
+      "id": "pb-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: the test is 99% accurate, so if you test positive there is a 99% chance you have the condition. What is wrong with this?",
+      "options": [
+        "It ignores the base rate: when the condition is rare, false positives from the many healthy people can match or outnumber the true ones",
+        "Nothing: accuracy and the chance a positive is right are the same number",
+        "It should use specificity instead, which makes the chance 1%",
+        "A positive result can never be more than 50% likely to be right"
+      ],
+      "answer": 0,
+      "explanation": "Accuracy describes the test across everyone. The chance that a positive is right is P(has it | positive), which by Bayes' rule also depends on how common the condition is. With a 1% base rate it is 50%; with 20% it is about 96%.",
+      "section": "The base rate"
+    },
+    {
+      "id": "pb-4",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "In Bayes' rule, P(has it | positive) = P(positive | has it) × P(has it) / P(positive). What does P(positive) count?",
+      "options": [
+        "Every way of testing positive: the sick people the test catches plus the healthy people it wrongly flags",
+        "Only the sick people who test positive",
+        "Only the healthy people who test positive",
+        "The share of people who have the condition"
+      ],
+      "answer": 0,
+      "explanation": "The bottom of the fraction is all positive results, true and false. Dividing the true positives by it gives the share of positives that are right, the grid's 99 / (99 + 99).",
+      "section": "Bayes' rule"
+    },
+    {
+      "id": "pb-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "Each backend call is slow 1% of the time, independently. A page waits for 100 such calls in parallel. About how often is the page slowed by at least one of them?",
+      "options": [
+        "About 63% of the time",
+        "About 1% of the time",
+        "About 10% of the time",
+        "Every time"
+      ],
+      "answer": 0,
+      "explanation": "The chance that none of the 100 calls is slow is 0.99 to the power 100, about 0.366, so the chance that at least one is slow is about 0.634. Small chances add up quickly across many independent tries.",
+      "section": "At least one"
+    }
+  ]
+}

@@ -25,7 +25,7 @@ Precision asks: when the filter says "spam," how often is it right? Precision = 
 
 Recall asks: out of all the spam that exists, how much did the filter catch? Recall = TP / (TP + FN). High recall means little spam slips through.
 
-Recall depends only on the spam itself, but precision also depends on how common spam is: run the same filter on a mailbox with less spam and its false alarms make up a larger share of what it flags, so precision falls while recall holds. Neither measure uses the true negatives, the wanted emails correctly left alone, so neither says how well the filter treats wanted mail overall, and neither compares the filter with guessing. When the filter flags nothing at all, precision has nothing to divide by, which is why the figure shows it as n/a.
+Recall depends only on the spam itself, but precision also depends on how common spam is: run the same filter on a mailbox with less spam and its false alarms make up a larger share of what it flags, so precision falls while recall holds. [Probability for Builders](/topics/probability/) works through why, with base rates and Bayes' rule. Neither measure uses the true negatives, the wanted emails correctly left alone, so neither says how well the filter treats wanted mail overall, and neither compares the filter with guessing. When the filter flags nothing at all, precision has nothing to divide by, which is why the figure shows it as n/a.
 
 ## The threshold trade-off
 
