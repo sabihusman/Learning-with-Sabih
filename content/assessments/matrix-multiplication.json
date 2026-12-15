@@ -1,0 +1,81 @@
+{
+  "topic": "matrix-multiplication",
+  "version": 1,
+  "questions": [
+    {
+      "id": "mm-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "A is 4 × 3 and B is 3 × 5. What is the shape of A times B?",
+      "options": [
+        "4 × 5",
+        "3 × 3",
+        "5 × 4",
+        "It cannot be multiplied"
+      ],
+      "answer": 0,
+      "explanation": "The inner sizes, 3 and 3, match, and the outer sizes give the result: 4 rows from A and 5 columns from B.",
+      "section": "Why the inner sizes must match"
+    },
+    {
+      "id": "mm-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "How is the entry in row 2, column 1 of A times B found?",
+      "options": [
+        "The dot product of row 2 of A with column 1 of B",
+        "Row 2 of A times row 1 of B, entry by entry, with no adding",
+        "The entry in row 2, column 1 of A times the same entry of B",
+        "The sum of all of A's row 2 plus all of B's column 1"
+      ],
+      "answer": 0,
+      "explanation": "Each entry of the product pairs one row of A with one column of B, multiplies the pairs, and adds them. Multiplying matching entries only is a different operation.",
+      "section": "Rows times columns"
+    },
+    {
+      "id": "mm-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "How many multiplications does the plain method take to multiply a 2 × 3 matrix by a 3 × 2 matrix?",
+      "options": [
+        "12",
+        "6",
+        "4",
+        "36"
+      ],
+      "answer": 0,
+      "explanation": "The result has 2 × 2 = 4 entries, and each is a dot product of 3 pairs, so 4 × 3 = 12 multiplications: m × n × p = 2 × 3 × 2.",
+      "section": "What it costs"
+    },
+    {
+      "id": "mm-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: since 2 × 3 times 3 × 2 works, 3 × 2 times 2 × 3 must give the same answer. What is wrong?",
+      "options": [
+        "Both products exist, but the second is 3 × 3 with different entries: matrix multiplication depends on order",
+        "Nothing: matrix multiplication gives the same result in either order",
+        "The second product does not exist, because the inner sizes do not match",
+        "The second product is the same 2 × 2 matrix, transposed"
+      ],
+      "answer": 0,
+      "explanation": "3 × 2 times 2 × 3 has matching inner sizes, so it exists, but the outer sizes make it 3 × 3. In general A times B is not B times A.",
+      "section": "Why the inner sizes must match"
+    },
+    {
+      "id": "mm-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A layer with 512 inputs and 256 neurons runs on a batch of 64 examples. About how many multiplications does its matrix multiplication take, and how does that compare with adding the biases?",
+      "options": [
+        "About 8.4 million, against about 16,000 bias additions",
+        "About 33,000, the same as the bias additions",
+        "About 131,000, twice the bias additions",
+        "About 8.4 million, the same as the bias additions"
+      ],
+      "answer": 0,
+      "explanation": "The batch is 64 × 512 and the weights 512 × 256, so 64 × 512 × 256 = 8,388,608 multiplications. The biases add once per output, 64 × 256 = 16,384 times, about 500 times less.",
+      "section": "Why it dominates neural network compute"
+    }
+  ]
+}

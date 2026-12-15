@@ -1,0 +1,69 @@
+import MatmulViz from '@/app/components/MatmulViz'
+
+export const metadata = {
+  title: 'Matrix multiplication - Learn with Sabih',
+}
+
+# Matrix multiplication
+
+A neural network spends most of its arithmetic on one operation: multiplying matrices. This topic covers how the operation works, why the shapes have to fit, how much work it takes, and why it dominates the cost of running and training a network. It supports [Neural Networks](/topics/neural-networks/), where a whole layer is computed as one matrix multiplication, and [Backpropagation](/topics/backpropagation/), where the backward pass is more of them. Each entry of the result is a dot product, the operation in [Vectors and Dot Products](/topics/vectors-and-dot-products/).
+
+## Rows times columns
+
+A matrix is a grid of numbers in rows and columns. Its shape is written rows × columns, so a 2 × 3 matrix has 2 rows and 3 columns; [Tensors](/topics/tensors/) covers shapes in general.
+
+To multiply A by B, each entry of the result takes one row of A and one column of B, multiplies them entry by entry, and adds the products: the dot product of that row with that column. The entry in row i and column j of the result comes from row i of A and column j of B.
+
+## Why the inner sizes must match
+
+A row of A has as many entries as A has columns. A column of B has as many entries as B has rows. Their dot product only exists if those two numbers are equal.
+
+So an m × n matrix can multiply an n × p matrix, and the result is m × p: the inner sizes, n and n, must match, and the outer sizes, m and p, give the shape of the result. A 2 × 3 matrix times a 3 × 2 matrix gives a 2 × 2 matrix. A 2 × 3 matrix times another 2 × 3 matrix cannot be multiplied at all.
+
+Order matters. A 3 × 2 matrix times a 2 × 3 matrix is allowed too, but it gives a 3 × 3 result with different numbers. In general A times B is not B times A, even when both exist.
+
+## A worked example
+
+Take
+
+- A = [[1, 2, 3], [4, 5, 6]], which is 2 × 3, and
+- B = [[7, 8], [9, 10], [11, 12]], which is 3 × 2.
+
+The inner sizes are both 3, so the product is 2 × 2. The entry in row 1, column 1 is row 1 of A times column 1 of B:
+
+1 × 7 + 2 × 9 + 3 × 11 = 7 + 18 + 33 = 58
+
+The other three entries come the same way:
+
+- Row 1, column 2: 1 × 8 + 2 × 10 + 3 × 12 = 64.
+- Row 2, column 1: 4 × 7 + 5 × 9 + 6 × 11 = 139.
+- Row 2, column 2: 4 × 8 + 5 × 10 + 6 × 12 = 154.
+
+So A times B = [[58, 64], [139, 154]].
+
+Before you step through: the result has 4 entries, and each is a dot product of 3 pairs. How many multiplications does the whole product take?
+
+<MatmulViz />
+
+## What it costs
+
+Each of the m × p entries is a dot product of n pairs: n multiplications and n - 1 additions. So the whole product takes m × n × p multiplications and nearly as many additions. The example takes 2 × 3 × 2 = 12 multiplications and 8 additions.
+
+The count grows with all three sizes at once. Multiplying two 1,000 × 1,000 matrices takes a billion multiplications; doubling every size multiplies the work by eight. Methods that need fewer multiplications exist, Strassen's being the best known, but the plain method, run on hardware built for it, is what neural network libraries mostly use.
+
+## Why it dominates neural network compute
+
+A layer of a network has a weight for every pair of an input and a neuron, so its weights form a matrix with one row per input and one column per neuron. Put a batch of examples in a matrix too, one row per example, and the whole layer's weighted sums for the whole batch are a single matrix multiplication. The bias is then added and the activation applied, once per output.
+
+Count the work for a batch of 32 examples, a layer with 1,024 inputs and 1,024 neurons:
+
+- **The matrix multiplication:** 32 × 1,024 × 1,024, about 33.5 million multiplications.
+- **Bias and activation:** one each per output, 32 × 1,024, about 33,000 of each.
+
+The matrix multiplication is about a thousand times the rest. Training adds the backward pass, which for each layer is two more matrix multiplications of the same size: one passes the errors back to the layer's inputs, and one gives the gradient of every weight. Together, forward and backward, training costs roughly three times the forward multiplication.
+
+This is why hardware for neural networks is built around matrix multiplication. Graphics processing units (GPUs) run many multiply-adds in parallel, and Google's Tensor Processing Unit (TPU) is built around a large matrix multiply unit.
+
+## Summary
+
+Multiplying an m × n matrix by an n × p matrix gives an m × p matrix, each entry the dot product of a row of the first with a column of the second. The inner sizes must match, and order matters. The plain method takes m × n × p multiplications, so the cost grows with every size at once. A network layer applied to a batch is one matrix multiplication, and the backward pass adds two more per layer, which is why matrix multiplication is most of the arithmetic in running and training networks and why their hardware is built around it.
