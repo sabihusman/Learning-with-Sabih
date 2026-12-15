@@ -6,7 +6,7 @@ export const metadata = {
 
 # Race conditions and locks
 
-A thread is one sequence of instructions running inside a program. A program can run several threads at once, truly in parallel on separate processor cores or taking turns on one, and they all share the program's memory. When two threads touch the same piece of data, the result can depend on the order their steps happen to interleave. That is a race condition: the same code, run twice, can give different answers depending on timing you do not control.
+A thread is one sequence of instructions running inside a program. A program can run several threads at once, truly in parallel on separate processor cores or taking turns on one, and they all share the program's memory. [How Computers Run Code](/topics/how-computers-run-code/) shows what threads share, what each keeps to itself, and how a core switches between them. When two threads touch the same piece of data, the result can depend on the order their steps happen to interleave. That is a race condition: the same code, run twice, can give different answers depending on timing you do not control.
 
 ## Three steps per increment
 

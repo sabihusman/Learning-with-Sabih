@@ -1,0 +1,81 @@
+{
+  "topic": "how-computers-run-code",
+  "version": 1,
+  "questions": [
+    {
+      "id": "rc-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Two threads run in the same process. Which of these do they share?",
+      "options": [
+        "The heap and the global variables",
+        "Their stacks",
+        "Their program counters",
+        "Nothing: each thread has a private copy of all memory"
+      ],
+      "answer": 0,
+      "explanation": "Threads in one process share its address space: code, static data and heap. Each thread keeps its own registers, including the program counter, and its own stack.",
+      "section": "Threads"
+    },
+    {
+      "id": "rc-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does the operating system save when it switches a core from one thread to another?",
+      "options": [
+        "The outgoing thread's registers, including its program counter and stack pointer, so it can resume where it stopped",
+        "A full copy of the process's heap",
+        "Nothing: the next thread starts again from its first instruction",
+        "The contents of the processor's caches"
+      ],
+      "answer": 0,
+      "explanation": "A context switch saves the running thread's registers and loads the next thread's. The program counter says where to continue and the stack pointer where the thread's stack is. Memory stays where it is.",
+      "section": "Context switching"
+    },
+    {
+      "id": "rc-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "In the figure, T1 and T2 have each added 1 to process A's count, so it is 2. Now B1, in process B, runs count = count + 1. What does B1 read, and what is process A's count afterwards?",
+      "options": [
+        "B1 reads 0 and writes 1; process A's count stays 2",
+        "B1 reads 2 and writes 3; process A's count becomes 3",
+        "B1 reads 2 and writes 3; process A's count stays 2",
+        "B1 cannot run until T1 and T2 finish"
+      ],
+      "answer": 0,
+      "explanation": "Process B has its own address space, so its count is a separate variable that starts at 0. Nothing B1 does can change process A's memory.",
+      "section": "What the steps show"
+    },
+    {
+      "id": "rc-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: threads and processes are the same thing, except processes are bigger. Which correction matters most?",
+      "options": [
+        "Threads in a process share one address space; separate processes each have their own and share nothing unless the OS sets up a channel",
+        "Processes run on separate computers, threads on one",
+        "Only processes can run in parallel on several cores",
+        "Threads cannot have local variables"
+      ],
+      "answer": 0,
+      "explanation": "The difference that matters is memory. Shared memory makes threads cheap to cooperate but open to race conditions; separate memory makes processes isolated but slower to share data.",
+      "section": "Why threads share memory and processes do not"
+    },
+    {
+      "id": "rc-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A program starts four worker processes instead of four threads. Each worker runs total = total + 1 a thousand times, where total is a global variable set to 0 at the start. What does each worker see at the end?",
+      "options": [
+        "1000: each process has its own total",
+        "4000: they all add to one total",
+        "Somewhere below 4000, because updates are lost to races",
+        "0: global variables cannot change in a worker process"
+      ],
+      "answer": 0,
+      "explanation": "Each process has its own copy of every global, so each counts to 1000 on its own. Four threads would share one total and, without a lock, could lose updates and end below 4000.",
+      "section": "Why threads share memory and processes do not"
+    }
+  ]
+}
