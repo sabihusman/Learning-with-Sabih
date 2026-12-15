@@ -26,7 +26,8 @@ Code map: [CODEMAP.md](CODEMAP.md)
 ## Team rules
 
 - Two AIs: Muse and Claude Code. Hand off through GitHub issues and PRs.
-  Labels: `for-muse`, `for-claude`, `needs-sabih`. One owner per issue.
+  Labels: `for-muse`, `for-claude`, `needs-sabih`, `blocked`,
+  `live-check`. One owner per issue.
   An issue states task, scope, done test, and links.
 - One branch, one PR per job. Never push to main.
 - Cross-review before merge. Muse claim-reviews Claude Code's PRs:
@@ -36,8 +37,13 @@ Code map: [CODEMAP.md](CODEMAP.md)
 - No self-merge. Merge only when checks are green, cross-review passed,
   and Sabih gave explicit go-ahead for that PR. CI green alone is not
   merge permission. The non-author merges.
-- Every PR updates this file's state plus one log line. Parallel PRs will
+- Every PR updates this file's state plus one log line: what changed,
+  files touched, tests run, live check needed or not. Parallel PRs will
   conflict here; whoever merges later rebases and keeps both log lines.
+- After merge, the non-author does a live check and comments pass or fail
+  on the PR. Small fail: hotfix PR. Live site broken: revert first, then
+  fix. Pre-merge cross-review stays required unless Sabih suspends it for
+  a named PR.
 - Report merged, deployed, and live-verified separately. Never call
   unverified work done.
 - Sabih's picks are law. A recommendation is not a pick. Decisions go to
