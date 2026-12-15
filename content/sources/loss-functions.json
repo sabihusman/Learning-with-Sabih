@@ -21,6 +21,14 @@
       "title": "Pattern Recognition and Machine Learning",
       "venue": "Springer",
       "part": "Ch. 4"
+    },
+    {
+      "authors": "Hastie, T., Tibshirani, R., & Friedman, J.",
+      "year": 2009,
+      "title": "The Elements of Statistical Learning",
+      "edition": "2nd ed.",
+      "venue": "Springer",
+      "part": "Ch. 12"
     }
   ]
 }

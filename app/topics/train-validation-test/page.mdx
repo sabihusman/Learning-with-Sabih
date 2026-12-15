@@ -20,7 +20,7 @@ The Overfitting topic showed why training error alone is no guide: a flexible en
 
 ## Why the test set must stay unseen
 
-Each time a choice is made by looking at a data set, that data set starts to shape the model. Choose the degree that does best on the test set, and the test set has helped train the model, one decision at a time. The test error of the winner is then no longer an estimate of anything. It is the score of a model picked partly for doing well on those particular points.
+Each time a choice is made by looking at a data set, that data set starts to shape the model. Choose the degree that does best on the test set, and the test set has helped train the model, one decision at a time. The test error of the winner is then a biased estimate, and the bias runs one way: it is too optimistic. It is the score of a model picked partly for doing well on those particular points.
 
 With many choices and a small test set, the winner can be a model that happens to fit those few points by luck. Its test error looks excellent, and its error on new data does not.
 
@@ -40,8 +40,8 @@ Choosing by validation, the search settles on a degree 3 curve. Its validation e
 
 The data in the figure was picked because it shows the effect clearly. Repeating the whole experiment on 240 different draws of validation and test data gives a steadier picture:
 
-- **Choosing by the test set:** the reported error was too low in 75% of the draws, by 0.024 on average.
-- **Choosing by validation and testing once:** the reported error was off by 0.002 on average.
+- **Choosing by the test set:** the reported error was lower than the error on new data in 75% of the draws. Averaged over all 240 draws, it was 0.024 lower.
+- **Choosing by validation and testing once:** averaged over all 240 draws, the reported error was 0.002 lower than the error on new data, close to an honest estimate.
 - **The models themselves:** the ones chosen by the test set were also worse on new data, 0.083 against 0.073 on average, because they were partly chosen for fitting noise in 15 points.
 
 ## Other ways test data leaks

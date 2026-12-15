@@ -14,7 +14,7 @@
         "Converts the model's score into a probability"
       ],
       "answer": 0,
-      "explanation": "The loss is zero for a perfect prediction and larger for worse ones. Gradient descent moves the model's numbers in whatever direction makes it fall, so the loss defines what training treats as a mistake.",
+      "explanation": "The loss is small, often zero, for a good prediction and larger for worse ones. Gradient descent moves the model's numbers in whatever direction makes it fall, so the loss defines what training treats as a mistake.",
       "section": "The loss is the definition of wrong"
     },
     {

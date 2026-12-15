@@ -175,8 +175,9 @@ export default function BackpropViz() {
         Inputs {X.join(' and ')}, answer {Y}; the output uses a sigmoid and cross-entropy loss, so its error is the
         prediction minus the answer. Every value and error is computed from the hand-set weights shown. For this network
         the backward pass finds all 14 weight gradients with {SMALL.backprop} multiplications; following every path from
-        each weight separately takes {SMALL.paths}. For a network of {BIG_SHAPE.length - 2} hidden layers of 100 the
-        counts are {BIG.backprop.toLocaleString('en-US')} and {BIG.paths.toLocaleString('en-US')}.
+        each weight separately, with nothing shared, takes {SMALL.paths}. For 100 inputs, {BIG_SHAPE.length - 2} hidden
+        layers of 100 and one output the counts are {BIG.backprop.toLocaleString('en-US')} and{' '}
+        {BIG.paths.toLocaleString('en-US')}. Bias gradients are the errors themselves and are not counted.
       </p>
     </Figure>
   )
