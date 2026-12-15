@@ -50,7 +50,7 @@ cosine similarity = a · b / (|a| |b|)
 
 The result is the cosine of the angle between the vectors, always between -1 and 1. It is 1 when they point the same way, 0 at right angles, and -1 when they point in opposite directions.
 
-If every vector is first scaled to magnitude 1, the dot product and the cosine similarity are the same number. Search systems often store vectors scaled this way, so that a dot product, which is quick to compute, gives the cosine directly.
+If every vector is first scaled to magnitude 1, the dot product and the cosine similarity are the same number. The classic vector model of document search stores document vectors scaled this way, so that a dot product, which is quick to compute, gives the cosine directly.
 
 Before you move the vectors: a = (3, 4) and b = (4, 3) have a dot product of 24. If b doubles to (8, 6), what happens to the dot product, and what happens to the cosine similarity?
 
@@ -70,7 +70,7 @@ Turn b to (-4, 3) and the dot product is 3 × -4 + 4 × 3 = 0: the vectors are a
 
 ## Which one to use
 
-- **Dot product** when length should count. In [Attention](/topics/attention/) the dot product of a query and a key is used directly, scaled only by the square root of the dimension, so a longer query or key can give a stronger match.
+- **Dot product** when length should count. In [Attention](/topics/attention/) the dot product of a query and a key is used directly, scaled only by the square root of the dimension. Because a dot product grows with the magnitudes, a longer query or key can give a stronger match.
 - **Cosine similarity** when only direction should count. Comparing two documents by the words they contain is the classic case: a long document and a short one on the same subject point the same way, though the long one has a bigger magnitude. [Embeddings](/topics/embeddings/) compares words the same way.
 
 ## Summary
