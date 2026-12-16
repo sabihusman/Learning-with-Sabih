@@ -37,16 +37,20 @@ const toPosix = (p) => p.replaceAll('\\', '/')
 
 // ── Topics and their files ────────────────────────────────────────────────────
 
-export function loadTopics() {
-  const src = read('app/topicList.js')
+// Split text into lines, LF or CRLF (a Windows checkout has CRLF).
+const lines = (text) => text.split(/\r?\n/)
+
+// Parse the topic table inside app/topicList.js's template string.
+export function parseTopicList(src) {
   const block = src.slice(src.indexOf('`') + 1, src.indexOf('`', src.indexOf('`') + 1))
-  return block
-    .trim()
-    .split('\n')
-    .map((row) => {
-      const [section, , , , slug] = row.split('|')
-      return { section, slug }
-    })
+  return lines(block.trim()).map((row) => {
+    const [section, , , , slug] = row.split('|').map((c) => c.trim())
+    return { section, slug }
+  })
+}
+
+export function loadTopics() {
+  return parseTopicList(read('app/topicList.js'))
 }
 
 // Resolve an import to a repo-relative file inside app/, or null.
@@ -157,8 +161,7 @@ export function loadAreaRows() {
   const path = 'docs/AREAS.md'
   if (!existsSync(join(ROOT, path))) return []
   const chapters = new Set(loadTopics().map((t) => t.section))
-  return read(path)
-    .split('\n')
+  return lines(read(path))
     .filter((l) => l.startsWith('|') && !/^\|\s*-/.test(l))
     .slice(1)
     .map((l) => l.split('|').slice(1, -1).map((c) => c.trim()))
@@ -196,8 +199,8 @@ export function changedFiles(baseRef) {
   } catch {
     base = 'HEAD'
   }
-  const tracked = git(['diff', '--name-only', base]).split('\n')
-  const untracked = git(['ls-files', '--others', '--exclude-standard']).split('\n')
+  const tracked = lines(git(['diff', '--name-only', base]))
+  const untracked = lines(git(['ls-files', '--others', '--exclude-standard']))
   return [...new Set([...tracked, ...untracked].filter(Boolean))].sort(byName)
 }
 
@@ -279,8 +282,9 @@ function run(name, extraArgs, log) {
 }
 
 function tail(file, n) {
-  const lines = readFileSync(file, 'utf8').replace(/\x1b\[[0-9;]*m/g, '').trimEnd().split('\n')
-  return lines.slice(-n).join('\n')
+  return lines(readFileSync(file, 'utf8').replace(/\x1b\[[0-9;]*m/g, '').trimEnd())
+    .slice(-n)
+    .join('\n')
 }
 
 function parseArgs(argv) {
