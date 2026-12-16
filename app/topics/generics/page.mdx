@@ -47,7 +47,7 @@ Generics are checked by the compiler and then erased. At run time a `List<String
 
 Erasure has visible limits. Code cannot ask at run time whether a list is a `List<String>`, and a generic class cannot write `new T()`, because `T` no longer exists when the code runs.
 
-## A `List<Integer>` is not a `List<Number>`
+## Why a list of integers is not a list of numbers
 
 `Integer` is a subtype of `Number`, but `List<Integer>` is not a subtype of `List<Number>`. If it were, this could happen:
 
