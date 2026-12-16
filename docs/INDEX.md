@@ -94,6 +94,13 @@ Learn's actual picks. "none" means Learn does not have it.
   updates learnwithsabih.com | check: the merger curls the page and
   its links back; Muse checks the live page in a browser | revert: a
   revert PR, which redeploys on merge.
+- Structure, proposed on #272 and pending Sabih's pick: areas as
+  modules **on**, in the light form. The areas are the AREAS rows (one
+  per chapter, plus shell, content, assessment, sources, tooling and
+  docs); no folders move except picked splits; and a file goes on the
+  split list at 3 or more conflicts a month, with size over 300 lines
+  as the tiebreaker. The alternative is **none**, treating Learn as
+  too small for module rules.
 - Rhythm, values proposed on #272 and pending Sabih's pick:
   - check-in interval: Claude Code at session start and after each
     merge (no timer); Muse every 30 minutes while Tier 3 runs;
