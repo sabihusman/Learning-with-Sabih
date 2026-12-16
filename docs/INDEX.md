@@ -7,7 +7,7 @@ Code map: [CODEMAP.md](CODEMAP.md)
 
 ## State (2026-12-16)
 
-- Live site: learnwithsabih.com. 82 topics. Linear Regression (#258)
+- Live site: learnwithsabih.com. 83 topics. Linear Regression (#258)
   and Trees and Ensembles (#261) merged and live on 2026-12-15;
   Union-Find (#270) merged and live on 2026-12-16 (Muse's claim review
   of #270 still to do, on the live page). Message Queues (#276) and
@@ -15,6 +15,8 @@ Code map: [CODEMAP.md](CODEMAP.md)
   #264 and #265 (Sabih's option A), with Claude Code's code-review fixes.
   HTTP and APIs (#279) merged and live on 2026-12-16, after DNS in
   Systems; Muse's claim review is still to do, on the live page.
+  Equality: equals and hashCode (#281) merged and live on 2026-12-16,
+  after Polymorphism: OOP completion piece 1 of 4.
 - Tier 2 is merged and live: Probability for Builders, How Computers Run
   Code, Vectors and Dot Products, Matrix Multiplication (#250 to #253),
   plus claim-review fixes (#254, #255).
@@ -47,9 +49,11 @@ Code map: [CODEMAP.md](CODEMAP.md)
   rebase their own branch.
 - Labels exist: `for-muse`, `for-claude`, `for-duet`, `needs-sabih`,
   `blocked`, `live-check`. Issue #260 is closed (superseded).
-- The other five Tier 3 items are unassigned until Sabih picks:
-  Data and Compression, TLS in Action, Consensus in One Page, OOP
-  completion, Software practice.
+- OOP completion is in progress (Claude Code): equals and hashCode is
+  done; Generics, Exceptions and SOLID callouts follow, one PR each.
+- The other four Tier 3 items are unassigned until Sabih picks:
+  Data and Compression, TLS in Action, Consensus in One Page, Software
+  practice.
 - Known flags: Data and Compression needs a new chapter home (Entropy
   moved into Algorithms on Dec 13). TLS in Action depends on an Encryption
   rebuild that has not been checked yet.
@@ -135,6 +139,10 @@ is made.
   HTTP and APIs (merged as #279). The other Tier 3 items stay parked:
   Data and Compression, TLS in Action, Consensus in One Page, OOP
   completion, Software practice.
+- 2026-12-16, chat with Claude Code: Claude Code builds Tier 3 item
+  OOP completion, one PR per piece: equals and hashCode (#281),
+  Generics, Exceptions, then SOLID callouts in Inheritance,
+  Polymorphism and Composition vs Inheritance.
 - 2026-12-16, chat with Claude Code (option A): targeted tests. Before
   pushing, each AI runs only the specs the PR could break (see CODEMAP,
   step 7), not the full suite. CI's full run on every PR stays the
@@ -184,3 +192,6 @@ is made.
 - 2026-12-16: #279 HTTP and APIs merged on Sabih's go-ahead; live with
   82 topics, linked from DNS and TCP and UDP. Files: docs/INDEX.md.
   Docs only.
+- 2026-12-16: #281 Equality: equals and hashCode merged on Sabih's
+  go-ahead; live with 83 topics, linked from Polymorphism and Hash
+  Tables. Files: docs/INDEX.md. Docs only.
