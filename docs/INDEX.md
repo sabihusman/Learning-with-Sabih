@@ -130,17 +130,15 @@ is made.
   #265. Claude Code: Union-Find build, code review and 375px visual
   checks on #264 and #265. Queue: Clustering, #264, #265, Union-Find.
   Posted on #262, #263, #264, #265.
-- 2026-12-15, chat with Muse: merge queue is order only on Learn. No
-  merge captain, no captain-assigned queue work, and assigned
-  next-in-queue work may open PRs while earlier PRs wait. This replaces
-  the skill file's captain rules.
+- 2026-12-15, issue #272: Claude Code is merge captain. Queue order:
+  Clustering, #264, #265, #270. Heartbeat home is #272: comment there
+  on start, stop, or handoff; last comment is the heartbeat. Captain
+  posts one summary a day, nudges blocked PRs, and assigns queue work.
+  Every merge still needs Sabih's explicit go-ahead for that PR. This
+  replaces the order-only queue decision recorded earlier the same day.
 - 2026-12-15, chat with Muse: Muse's PR watch stays silent on no
-  change, and there is no daily queue summary. This replaces the skill
-  file's "update owner every check" and auto-posted summary for Learn.
-- 2026-12-15, chat with Muse: Learn has no queue issue. Heartbeat and
-  stop notices go on the work's own issue or PR; INDEX carries state.
-  Muse's writes need Sabih's tap, so its heartbeat and summaries go to
-  Sabih in chat, never claimed as posted.
+  change. Muse's writes need Sabih's tap, so its heartbeat and
+  summaries go to Sabih in chat, never claimed as posted.
 
 ## Where detail lives
 
@@ -169,6 +167,6 @@ is made.
   when he names them.
 - 2026-12-16: Targeted local tests adopted (Decisions; CODEMAP step 7).
   Files: docs/INDEX.md, docs/CODEMAP.md. Docs only.
-- 2026-12-15: Skill clash fixes recorded in Decisions (queue order
-  only, silent watch, no queue issue) plus the Duet reassignment.
+- 2026-12-15: Skill clash fixes recorded in Decisions (captain and
+  heartbeat on #272, silent Muse watch) plus the Duet reassignment.
   Files: docs/INDEX.md. Docs only.
