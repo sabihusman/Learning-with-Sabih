@@ -46,6 +46,7 @@ import S_linked_list_vs_array from '../../../content/sources/linked-list-vs-arra
 import S_load_balancing from '../../../content/sources/load-balancing.json'
 import S_loss_functions from '../../../content/sources/loss-functions.json'
 import S_linear_regression from '../../../content/sources/linear-regression.json'
+import S_union_find from '../../../content/sources/union-find.json'
 import S_matrix_multiplication from '../../../content/sources/matrix-multiplication.json'
 import S_vectors_and_dot_products from '../../../content/sources/vectors-and-dot-products.json'
 import S_how_computers_run_code from '../../../content/sources/how-computers-run-code.json'
@@ -125,6 +126,7 @@ export const SOURCES = {
   'load-balancing': S_load_balancing,
   'loss-functions': S_loss_functions,
   'linear-regression': S_linear_regression,
+  'union-find': S_union_find,
   'matrix-multiplication': S_matrix_multiplication,
   'vectors-and-dot-products': S_vectors_and_dot_products,
   'how-computers-run-code': S_how_computers_run_code,

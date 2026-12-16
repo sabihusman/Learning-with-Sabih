@@ -1,0 +1,56 @@
+import UnionFindViz from '@/app/components/UnionFindViz'
+
+export const metadata = {
+  title: 'Union-Find - Learn with Sabih',
+}
+
+# Union-Find
+
+Links between computers in a network arrive one at a time, and after each one someone asks: are these two computers connected, directly or through others? A search from one of them, as in [Graph Traversal](/topics/graph-traversal/), answers once, but running a fresh search after every new link repeats most of the work. Union-Find, also called a disjoint-set structure, keeps track of which items are connected as links are added, and answers each question by following a few pointers.
+
+## One parent pointer per item
+
+Every item stores one pointer, to its parent. An item whose pointer points at itself is a root. Following parents from any item always ends at a root, and the items that reach the same root form one set. Drawn out, each set is a tree with the root at the top, and the whole structure is a forest of such trees.
+
+Two operations work on the forest:
+
+- **find(x)** follows parent pointers from x until it reaches a root, and returns that root. Two items are connected exactly when find gives the same root for both.
+- **union(a, b)** joins the sets holding a and b. It finds both roots and, if they differ, points one root at the other. Nothing else changes.
+
+Each pointer followed is one hop, so the cost of a find is the number of hops from the item to its root.
+
+## Plain union can build chains
+
+Plain union always points the first item's root at the second's, whatever the trees look like. Start with twelve items, each its own root, and apply union(0, 1), union(1, 2), union(2, 3) and union(3, 4). Each union points the old root at a new item, so the five items form a single chain, 0 to 1 to 2 to 3 to 4, and find(0) now takes 4 hops. In general, a run of unions on n items can build one chain n items long, and a find from its bottom walks every pointer.
+
+The figure applies those four unions and six more from a fixed list. With both fixes off, the tallest tree reaches 5 hops, and the last union's two finds take 7 hops between them.
+
+Before you step: switch on union by size and apply the same first four unions. How many hops will find(0) take then?
+
+<UnionFindViz />
+
+## Union by size
+
+The first fix keeps a count of the items in each tree and always points the smaller tree's root at the larger tree's root. In the figure, union(1, 2) now points 2 at the root of the two-item tree instead of the other way round, and the first four unions build a star: every item one hop from the root.
+
+A node only moves one level further from its root when its tree is joined under a tree at least as large, which at least doubles the size of the tree it is in. A tree of n items can only double so many times, so with union by size no item is ever more than log₂ n hops from its root. For twelve items, log₂ 12 is about 3.6, so no find takes more than 3 hops. Over the same ten unions the tallest tree reaches 3 hops, against 5 with plain union. Union by rank, a close relative, tracks an upper bound on each tree's height instead of its size, and gives the same guarantee.
+
+## Path compression
+
+The second fix uses the work a find has already done. Once find(x) has reached the root, it goes back along the path and points every item on it straight at the root. The next find from any of them takes one hop.
+
+In the figure, with path compression alone, the ninth union, union(0, 9), starts by walking the four-hop chain from 0. Compression then re-points 0, 1 and 2 at the root, 4, and 3 already pointed there. The tallest tree drops from 4 hops to 2, and the last union's finds take 4 hops instead of 7. Compression never moves an item to a different set: every pointer it changes points at the root the item already had.
+
+## Together: nearly constant time
+
+Either fix on its own keeps the cost of each operation, averaged over a long run of operations, to about the logarithm of the number of items. Used together they do far better. Tarjan proved in 1975 that a run of m operations on n items then takes time proportional to m multiplied by α(n), where α is the inverse of the very fast-growing Ackermann function. α(n) grows so slowly that it is below 5 for any number of items that could arise in practice, so each operation costs, in effect, a constant number of steps.
+
+## Connected components
+
+Back to the network. Each new link is a union of its two computers, and the question "are these two connected?" is a pair of finds whose roots are compared. The number of roots is the number of connected components: groups of computers that can all reach each other and none outside. In the figure, the ten unions bring twelve components down to two, one of ten items and one of two, and that count is right whichever fixes are on, because the fixes change the shape of the trees but never which items share a root.
+
+The tree structure goes back to Galler and Fischer, who used it in 1964 to work out which variables in a program are declared to share storage: another case of items joined two at a time into groups.
+
+## Summary
+
+Union-Find keeps a forest in which every item points to a parent and each tree is one set. find follows pointers to the root, and union points one root at the other. Plain union can build long chains, so a find can take as many hops as there are items. Union by size keeps every item within log₂ n hops of its root, and path compression points every item on a find's path straight at the root. Together they make each operation cost, in effect, a constant number of steps: the inverse Ackermann function, which stays below 5 in practice.

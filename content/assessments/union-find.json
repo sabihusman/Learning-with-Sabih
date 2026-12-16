@@ -1,0 +1,81 @@
+{
+  "topic": "union-find",
+  "version": 1,
+  "questions": [
+    {
+      "id": "uf-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "How does Union-Find tell whether two items are connected?",
+      "options": [
+        "It runs find on both and checks whether they reach the same root",
+        "It checks whether one item's parent is the other item",
+        "It searches every pointer in the forest",
+        "It compares the sizes of their trees"
+      ],
+      "answer": 0,
+      "explanation": "Every item in a set reaches that set's one root by following parents, so two items are connected exactly when find returns the same root for both.",
+      "section": "One parent pointer per item"
+    },
+    {
+      "id": "uf-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does union(a, b) change when a and b are in different sets?",
+      "options": [
+        "One root's parent pointer, which now points at the other root",
+        "The parent pointers of every item in both sets",
+        "The parent pointer of a, which now points at b",
+        "Nothing until the next find"
+      ],
+      "answer": 0,
+      "explanation": "Union finds the two roots and points one at the other. Every item in the joined tree now reaches the same root, so one pointer is enough.",
+      "section": "One parent pointer per item"
+    },
+    {
+      "id": "uf-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "Twelve separate items, union by size on. Apply union(0, 1), union(1, 2), union(2, 3) and union(3, 4). How many hops does find(0) take?",
+      "options": [
+        "1: the smaller tree always joins under the larger root, so all five sit one hop from it",
+        "4: the five items form a chain",
+        "0: item 0 stays a root",
+        "2: the tree is two levels deep"
+      ],
+      "answer": 0,
+      "explanation": "Each new single item joins under the root of the bigger tree, which is item 1 after the first union. The five items form a star around 1, so find(0) takes one hop. Plain union would have built a four-hop chain.",
+      "section": "Union by size"
+    },
+    {
+      "id": "uf-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "Path compression re-points items during a find. Can that move an item into a different set?",
+      "options": [
+        "No: every pointer it changes points at the root the item already had",
+        "Yes, it can merge two sets that were never joined",
+        "Yes, it can split a long chain into two sets",
+        "Only when union by size is off"
+      ],
+      "answer": 0,
+      "explanation": "Compression only shortens paths. Each item on the path is pointed straight at the root it was already reaching, so every set stays exactly as it was.",
+      "section": "Path compression"
+    },
+    {
+      "id": "uf-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A network tracks 1,000,000 computers with union by size and no path compression. What is the most hops any find can take?",
+      "options": [
+        "19, because no item is more than log₂ n hops from its root and log₂ 1,000,000 is about 19.9",
+        "999,999, the length of the longest possible chain",
+        "1,000, the square root of the number of items",
+        "4, the inverse Ackermann bound"
+      ],
+      "answer": 0,
+      "explanation": "With union by size an item moves one level further from its root only when its tree at least doubles, so depth is at most log₂ n. log₂ 1,000,000 is about 19.93, and hops are whole numbers, so at most 19.",
+      "section": "Union by size"
+    }
+  ]
+}

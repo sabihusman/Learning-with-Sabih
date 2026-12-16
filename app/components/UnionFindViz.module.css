@@ -1,0 +1,26 @@
+/* Union-Find: a forest of parent pointers. Items glide to their new places and
+   pointers redraw when a union or a path compression changes the forest. */
+
+.forest {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  min-width: 260px;
+  height: auto;
+  margin: 0.75rem auto 0;
+}
+
+.node {
+  transition: transform 0.35s ease;
+}
+
+.pointer {
+  transition: d 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node,
+  .pointer {
+    transition: none;
+  }
+}
