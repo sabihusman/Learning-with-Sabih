@@ -102,5 +102,5 @@ Follow the shape of PR #253 (Matrix Multiplication):
    checks, passed review, and Sabih's explicit go-ahead for that PR.
 
 Shared files in steps 5 and 7 mean parallel topic PRs conflict.
-Whoever merges later rebases their own branch onto main and fixes the
-topic count and listings.
+When a PR is next in the queue, its author merges main into it (no
+rebase, no force push) and fixes the topic count and listings.
