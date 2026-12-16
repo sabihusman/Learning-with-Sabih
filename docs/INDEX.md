@@ -71,9 +71,9 @@ Learn's actual picks. "none" means Learn does not have it.
   reviewer, builder (Clustering); Claude Duet = stopped 2026-12-15, no
   current role. Captain: Claude Code. Checker: Muse.
 - Paths: INDEX `docs/INDEX.md` | CODEMAP `docs/CODEMAP.md` (kept by
-  hand) | AREAS none | log none (the update log below) | gate: no
-  single script; `npm run validate:content`, `npm run build`, eslint,
-  then the targeted Playwright specs (CODEMAP step 7).
+  hand) | AREAS `docs/AREAS.md` | log none (the update log below) |
+  gate: `npm run gate` (`scripts/gate.mjs`: validate, build, eslint,
+  then the targeted Playwright specs; CODEMAP step 7).
 - Queue: engine captain (issue #272) | cap 3 open PRs (Sabih,
   2026-12-16)
   ([#272](https://github.com/sabihusman/Learning-with-Sabih/issues/272#issuecomment-7760954330), question 2) | batch none | cross-check on, timing

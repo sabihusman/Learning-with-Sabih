@@ -28,6 +28,9 @@ npm-debug.log*
 /playwright-report/
 /playwright/.cache/
 
+# local gate logs and temporary Playwright configs (scripts/gate.mjs)
+/.gate/
+
 # local build scratch
 .buildtmp/
 .npmcache/
