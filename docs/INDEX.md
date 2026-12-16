@@ -7,7 +7,7 @@ Code map: [CODEMAP.md](CODEMAP.md)
 
 ## State (2026-12-16)
 
-- Live site: learnwithsabih.com. 84 topics. Linear Regression (#258)
+- Live site: learnwithsabih.com. 85 topics. Linear Regression (#258)
   and Trees and Ensembles (#261) merged and live on 2026-12-15;
   Union-Find (#270) merged and live on 2026-12-16 (Muse's claim review
   of #270 still to do, on the live page). Message Queues (#276) and
@@ -18,7 +18,8 @@ Code map: [CODEMAP.md](CODEMAP.md)
   Equality: equals and hashCode (#281) merged and live on 2026-12-16,
   after Polymorphism: OOP completion piece 1 of 4. Generics (#283)
   merged and live on 2026-12-16, after Abstract Classes and
-  Interfaces: piece 2 of 4.
+  Interfaces: piece 2 of 4. Exceptions (#285) merged and live on
+  2026-12-16, after Generics: piece 3 of 4.
 - Tier 2 is merged and live: Probability for Builders, How Computers Run
   Code, Vectors and Dot Products, Matrix Multiplication (#250 to #253),
   plus claim-review fixes (#254, #255).
@@ -51,14 +52,46 @@ Code map: [CODEMAP.md](CODEMAP.md)
   rebase their own branch.
 - Labels exist: `for-muse`, `for-claude`, `for-duet`, `needs-sabih`,
   `blocked`, `live-check`. Issue #260 is closed (superseded).
-- OOP completion is in progress (Claude Code): equals and hashCode and
-  Generics are done; Exceptions and SOLID callouts follow.
+- OOP completion is in progress (Claude Code): equals and hashCode,
+  Generics and Exceptions are done; SOLID callouts follow.
 - The other four Tier 3 items are unassigned until Sabih picks:
   Data and Compression, TLS in Action, Consensus in One Page, Software
   practice.
 - Known flags: Data and Compression needs a new chapter home (Entropy
   moved into Algorithms on Dec 13). TLS in Action depends on an Encryption
   rebuild that has not been checked yet.
+
+## Settings
+
+Filled in from the multi-ai-workflow skill's section 13 template with
+Learn's actual picks. "none" means Learn does not have it.
+
+- Team: Claude Code = captain, lead builder, code reviewer, index
+  keeper (as merger); Muse = checker (live site in a browser), claim
+  reviewer, builder (Clustering); Claude Duet = stopped 2026-12-15, no
+  current role. Captain: Claude Code. Checker: Muse.
+- Paths: INDEX `docs/INDEX.md` | CODEMAP `docs/CODEMAP.md` (kept by
+  hand) | AREAS none | log none (the update log below) | gate: no
+  single script; `npm run validate:content`, `npm run build`, eslint,
+  then the targeted Playwright specs (CODEMAP step 7).
+- Queue: engine captain (issue #272) | cap pending Sabih's pick
+  ([#272](https://github.com/sabihusman/Learning-with-Sabih/issues/272#issuecomment-7760954330), question 2) | batch none | cross-check on, timing
+  pending Sabih's pick (question 1).
+- Tests: T0 local before push: validate, build, eslint, targeted specs
+  | T1 PR gate: CI full suite on every PR (build, lint, link-check,
+  test) plus SonarCloud | T2 none (no nightly) | budget none set (CI
+  test job about 5 to 6 min) | targets: 375 px and 800 px, checked by
+  Playwright screenshots and the phone cases in `sources.spec` |
+  shared resources none (each local run uses its own port and config
+  file).
+- Shipping: a merge to main runs the "Deploy to Hetzner" workflow and
+  updates learnwithsabih.com | check: the merger curls the page and
+  its links back; Muse checks the live page in a browser | revert: a
+  revert PR, which redeploys on merge.
+- Rhythm: Claude Code checks in at session start and after each merge
+  (no timer); Muse watches every 30 minutes while Tier 3 item 6 runs;
+  roll call and stale window pending Sabih's pick (question 3);
+  summary one a day on #272; time zone America/Chicago.
 
 ## Team rules
 
@@ -96,6 +129,10 @@ Code map: [CODEMAP.md](CODEMAP.md)
   unverified work done.
 - Sabih's picks are law. A recommendation is not a pick. Decisions go to
   Sabih as lettered options: what each enables, what he gives up.
+- Comment name prefix (2026-12-16, [#272](https://github.com/sabihusman/Learning-with-Sabih/issues/272)): every AI
+  comment on an issue or PR starts with the AI's name and a colon, such
+  as "Claude Code:" or "Muse:". All AIs post through one shared
+  account, so the account name does not say who wrote it.
 - Short plain language. No jargon without a plain explanation. Acronyms
   expanded at first use.
 - Privacy: no secrets, emails, or private data in issues, PRs, or docs.
@@ -145,6 +182,25 @@ is made.
   OOP completion, one PR per piece: equals and hashCode (#281),
   Generics, Exceptions, then SOLID callouts in Inheritance,
   Polymorphism and Composition vs Inheritance.
+- 2026-12-16, chat with Claude Code: parts of the multi-ai-workflow
+  skill not adopted for Learn, one line each. A dated pick here beats
+  the skill.
+  - Merge main into a branch: not adopted; later mergers rebase their
+    own branch (2026-12-15, #259).
+  - Nightly full suite and test tiers: not adopted; CI runs the full
+    suite on every PR and stays the gate, targeted specs locally.
+  - Batching and GitHub's merge queue: not adopted; one PR merges at a
+    time on Sabih's go-ahead.
+  - AREAS file: not adopted yet, revisit later; CODEMAP and the
+    targeted list cover test selection for now.
+  - Codemap script: not adopted; CODEMAP is kept by hand.
+  - Log fragments: not adopted yet, revisit later; the merger updates
+    INDEX after the live check.
+  - Size cap (about 400 lines, one open PR per AI): not adopted; topic
+    PRs run larger, and an AI may hold more than one open PR when the
+    queue assigns it.
+  - Still open, waiting on Sabih's pick on [#272](https://github.com/sabihusman/Learning-with-Sabih/issues/272#issuecomment-7760954330): when claim
+    review happens, the queue cap, roll call and stale window.
 - 2026-12-16, chat with Claude Code (option A): targeted tests. Before
   pushing, each AI runs only the specs the PR could break (see CODEMAP,
   step 7), not the full suite. CI's full run on every PR stays the
@@ -202,3 +258,8 @@ is made.
   CI caught a heading whose code (`List<Integer>`) slugged differently
   in the search index and on the page; search.spec is now in the
   targeted list in CODEMAP. Files: docs/INDEX.md, docs/CODEMAP.md.
+- 2026-12-16: #285 Exceptions merged on Sabih's go-ahead; live with 85
+  topics, linked from Recursion and Inheritance. Settings section
+  added from the multi-ai-workflow skill, the comment name prefix
+  adopted, and the skill rules not adopted recorded in Decisions.
+  Files: docs/INDEX.md. Docs only.
