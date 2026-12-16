@@ -29,7 +29,14 @@ Code map: [CODEMAP.md](CODEMAP.md)
   Labels: `for-muse`, `for-claude`, `needs-sabih`, `blocked`,
   `live-check`. One owner per issue.
   An issue states task, scope, done test, and links.
-- One branch, one PR per job. Never push to main.
+- Issue check-in: check Issues at session start, before claiming new
+  work, and after each merge. Muse also checks every 30 minutes while
+  Tier 3 item 6 runs. Claim only your own label. Comment claim and ETA.
+  If blocked, comment the blocker and relabel `needs-sabih`. Never sit
+  on assigned work silently. Issue template: goal, limits, done means,
+  report back, privacy line.
+- One branch, one PR per job. Never push to main. Own branch only; never
+  switch another AI's folder or branch.
 - Cross-review before merge. Muse claim-reviews Claude Code's PRs:
   recompute every worked number, check Sources and the 5-question
   assessment on the rendered page, not extracted text. Claude Code
@@ -65,6 +72,6 @@ Code map: [CODEMAP.md](CODEMAP.md)
 
 ## Update log
 
-- 2026-12-15 — Two-AI team system adopted. INDEX and CODEMAP created.
+- 2026-12-15 — Two-AI team system adopted. INDEX, CODEMAP, and AGENTS.md created. Issue check-in rule added.
   Tier 3 item 6 split: Clustering to Muse, Regression and Trees to
   Claude Code.
