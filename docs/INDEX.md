@@ -125,6 +125,23 @@ is made.
   "the non-author merges" for Claude Code's PRs. Cross-review and the
   post-merge live check by another AI still apply.
 
+- 2026-12-15, chat with Muse: Claude Duet done for the day; its work
+  reassigned. Muse: Clustering plus fixes and renumbering on #264 and
+  #265. Claude Code: Union-Find build, code review and 375px visual
+  checks on #264 and #265. Queue: Clustering, #264, #265, Union-Find.
+  Posted on #262, #263, #264, #265.
+- 2026-12-15, chat with Muse: merge queue is order only on Learn. No
+  merge captain, no captain-assigned queue work, and assigned
+  next-in-queue work may open PRs while earlier PRs wait. This replaces
+  the skill file's captain rules.
+- 2026-12-15, chat with Muse: Muse's PR watch stays silent on no
+  change, and there is no daily queue summary. This replaces the skill
+  file's "update owner every check" and auto-posted summary for Learn.
+- 2026-12-15, chat with Muse: Learn has no queue issue. Heartbeat and
+  stop notices go on the work's own issue or PR; INDEX carries state.
+  Muse's writes need Sabih's tap, so its heartbeat and summaries go to
+  Sabih in chat, never claimed as posted.
+
 ## Where detail lives
 
 - [CODEMAP.md](CODEMAP.md): where code and content live, how to add a topic.
@@ -152,3 +169,6 @@ is made.
   when he names them.
 - 2026-12-16: Targeted local tests adopted (Decisions; CODEMAP step 7).
   Files: docs/INDEX.md, docs/CODEMAP.md. Docs only.
+- 2026-12-15: Skill clash fixes recorded in Decisions (queue order
+  only, silent watch, no queue issue) plus the Duet reassignment.
+  Files: docs/INDEX.md. Docs only.
