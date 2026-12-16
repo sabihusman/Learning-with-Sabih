@@ -1,6 +1,7 @@
 # Learn with Sabih: code map
 
 One map, kept here only. State and rules live in [INDEX.md](INDEX.md).
+Areas, their test ids and hot files: [AREAS.md](AREAS.md).
 
 ## Layout
 
@@ -32,6 +33,7 @@ One map, kept here only. State and rules live in [INDEX.md](INDEX.md).
   `chapter-routes.spec.ts`, `assessment-ui.spec.ts`, `nav.spec.ts`.
 - `scripts/validate-content.mjs`: content validation.
   `scripts/check-bare-ip-redirect.sh`: redirect check.
+  `scripts/gate.mjs`: the local gate, run as `npm run gate` (step 7).
 - `.github/workflows/`: `ci.yml`, `e2e.yml`, `deploy.yml`.
 - Root docs: `HANDOFF.md`, `TECH-SPEC.md`, `INFRA-NOTES.md`,
   `AUDIT-REPORT.md`, `AUDIT-NOTES.md`. Team state: `docs/INDEX.md`.
@@ -94,6 +96,11 @@ Follow the shape of PR #253 (Matrix Multiplication):
    - the logic spec of every existing page the PR edits, such as pages
      that gain a link back;
    - `npm run validate:content` and `npm run build` first.
+   `npm run gate` runs all of this in one go: validate, build, eslint,
+   then the specs that [AREAS.md](AREAS.md) and the changed files pick,
+   on its own port with its own temporary config. It prints `PASS`, or
+   `FAIL` plus the last 60 log lines. `npm run gate -- --list` shows
+   which specs it would run.
    Run the full suite locally only to chase a CI failure. Use your own
    port and your own temporary config file, so two runs never share one.
 8. Do not edit `docs/INDEX.md` in a topic PR. The merger updates it
