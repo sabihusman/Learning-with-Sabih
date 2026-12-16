@@ -1,0 +1,72 @@
+import HttpViz from '@/app/components/HttpViz'
+
+export const metadata = {
+  title: 'HTTP and APIs - Learn with Sabih',
+}
+
+# HTTP and APIs
+
+Almost everything a browser or an app fetches travels as an HTTP (Hypertext Transfer Protocol) request and response. The client sends a request naming what it wants and what it wants done; the server sends back a response that says how it went and carries any data. An API (application programming interface) on the web is a set of such requests that a server agrees to answer. This topic follows one request through its whole life, then looks at what the methods and status codes promise. It builds on [DNS](/topics/dns/), which finds the server's address, and [TCP and UDP](/topics/tcp-and-udp/), which carries the bytes.
+
+## Before the first byte
+
+A request cannot leave until the client has somewhere to send it. On a new connection, three things happen first, and each costs at least one round trip: a message out and its reply back.
+
+- **DNS lookup.** The client asks a DNS resolver for the server's address. If the resolver has the answer cached, that is one round trip; [DNS](/topics/dns/) shows the longer walk when it does not.
+- **TCP handshake.** The client and server exchange the opening messages of a TCP connection: one round trip before any data can follow.
+- **TLS handshake.** For HTTPS, the two sides agree on keys for encryption. TLS (Transport Layer Security) version 1.3 does this in one round trip. [Encryption and Public Keys](/topics/encryption-and-public-keys/) covers the certificates it checks.
+
+Only then does the request go out, and its response comes back: a fourth round trip. On a network where a round trip takes 50 milliseconds, the first response arrives after about 200 milliseconds even if the server answers instantly.
+
+The client then keeps the connection open and the address cached. The next request to the same server needs one round trip, not four, so reuse saves three round trips on every later request.
+
+## The request
+
+A request has four parts:
+
+- **Method:** what to do, such as GET to read or DELETE to remove.
+- **Target:** which resource, written as a path such as `/notes/1`.
+- **Headers:** name and value pairs with details, such as `Host`, the server's name, and `Content-Type`, the format of any body.
+- **Body:** data sent along, such as the text of a new note. Many requests have none.
+
+Written out in HTTP/1.1 form, a request to create a note looks like this:
+
+```
+POST /notes HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+
+{"text":"Water the plants"}
+```
+
+## The response
+
+The response starts with a status code, a three-digit number whose first digit gives its class:
+
+- **2xx, success:** 200 OK; 201 Created, with a `Location` header naming the new resource; 204 No Content, done with nothing to send back.
+- **3xx, redirection:** 301 Moved Permanently, with a `Location` header saying where the resource now lives.
+- **4xx, client error:** the request itself was wrong. 404 Not Found; 405 Method Not Allowed, with an `Allow` header listing the methods that do work.
+- **5xx, server error:** the request may have been fine, but the server failed. 500 Internal Server Error.
+
+The class tells a client what kind of outcome it has even when it does not know the specific code: a 4xx says the request needs to change, while a 5xx says the fault is on the server's side. Headers and an optional body follow the status.
+
+Before you step through it: you send DELETE /notes/2 and get 204. You send the same request again. What status comes back, and has DELETE broken its promise to be idempotent?
+
+<HttpViz />
+
+## What the methods promise
+
+Two properties decide what a client, a browser or a proxy may safely do with a request:
+
+- **Safe:** the request asks only to read and does not change the server. GET is safe, so a browser may fetch a link ahead of time or a crawler may follow it.
+- **Idempotent:** sending the request many times has the same effect on the server as sending it once. GET, PUT and DELETE are idempotent; POST is not.
+
+Idempotent is about the server's state, not the response. The second DELETE /notes/2 returns 404, because the note is already gone, but the server ends up exactly as it was after the first. That is why a client that loses its connection mid-request may resend a PUT or a DELETE without fear, but must think before resending a POST: each POST to `/notes` here creates another note.
+
+## Resources and REST
+
+The notes API follows the style called REST (Representational State Transfer), set out by Roy Fielding in 2000. Each thing the server manages is a resource with its own address: `/notes` is the collection, `/notes/1` one note. The same few methods act on every resource, so a client that knows how to read one resource knows how to read all of them. What travels is a representation of the resource, here JSON (JavaScript Object Notation) text, not the resource itself. And each request carries everything the server needs to answer it, so the server keeps no session state between one request and the next.
+
+## Summary
+
+An HTTP request names a method, a target, headers and an optional body; the response carries a status code, headers and an optional body. A new connection pays one round trip each for DNS, TCP and TLS 1.3 before the request's own round trip, four in all, while a reused connection pays one. The first digit of the status code gives its class: success, redirection, client error or server error. GET is safe, and GET, PUT and DELETE are idempotent, meaning that repeating them leaves the server as one request would, even when the response differs; POST is neither. REST builds APIs from resources with addresses, a few shared methods and representations such as JSON.

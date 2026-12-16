@@ -1,0 +1,81 @@
+{
+  "topic": "http-and-apis",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ha-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "A response comes back with status 404. What does the first digit tell the client?",
+      "options": [
+        "It is a client error: the request itself needs to change",
+        "It is a server error: the server failed while handling a good request",
+        "It is a redirect: the resource has moved",
+        "It is a success with nothing to send back"
+      ],
+      "answer": 0,
+      "explanation": "Status codes are grouped by their first digit: 2xx success, 3xx redirection, 4xx client error, 5xx server error. 404 Not Found is a client error: the target names no resource the server has.",
+      "section": "The response"
+    },
+    {
+      "id": "ha-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Which of these is part of an HTTP request?",
+      "options": [
+        "A method, a target, headers and an optional body",
+        "A status code, headers and an optional body",
+        "Only a URL; everything else is added by the server",
+        "A method and a status code"
+      ],
+      "answer": 0,
+      "explanation": "The request says what to do (the method) to which resource (the target), with details in headers and any data in the body. The status code belongs to the response.",
+      "section": "The request"
+    },
+    {
+      "id": "ha-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "A client's first request to a server needs a DNS lookup, a TCP handshake and a TLS 1.3 handshake before the request itself. About how many round trips pass before the response arrives, and how many does the next request on the same connection need?",
+      "options": [
+        "4 for the first, 1 for the next",
+        "1 for the first, 1 for the next",
+        "4 for the first, 4 for the next",
+        "3 for the first, 0 for the next"
+      ],
+      "answer": 0,
+      "explanation": "DNS, TCP and TLS 1.3 each take one round trip, and the request and response take a fourth. Once the connection is open and the name cached, the next request needs only its own round trip.",
+      "section": "Before the first byte"
+    },
+    {
+      "id": "ha-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "DELETE /notes/2 returns 204 the first time and 404 the second. A classmate says this proves DELETE is not idempotent. What is wrong?",
+      "options": [
+        "Idempotent means the same effect on the server, not the same response; after either request the note is gone",
+        "Nothing: an idempotent method must always return the same status code",
+        "The second request should have returned 204 too, so the server is broken",
+        "DELETE was never meant to be idempotent; only GET is"
+      ],
+      "answer": 0,
+      "explanation": "The server ends in the same state whether DELETE /notes/2 is sent once or twice: no note 2. The second response differs because there is nothing left to delete, which idempotence allows.",
+      "section": "What the methods promise"
+    },
+    {
+      "id": "ha-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "An app's connection drops before it reads the server's reply. Which request can it resend without risk of doing the work twice?",
+      "options": [
+        "PUT /notes/1 with the new text, because PUT is idempotent",
+        "POST /notes with a new note, because the first one probably failed",
+        "Any request, because the server ignores duplicates",
+        "None, because HTTP requests can never be repeated"
+      ],
+      "answer": 0,
+      "explanation": "Repeating a PUT leaves the note with the same text as one PUT would. Repeating the POST may create a second note if the first reached the server, so it needs care, such as checking first.",
+      "section": "What the methods promise"
+    }
+  ]
+}
