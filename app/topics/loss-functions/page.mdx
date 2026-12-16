@@ -51,7 +51,7 @@ When the model predicts a number, such as a price, the two common losses behave 
 - **Squared error** charges the square of the miss. One prediction off by 10 costs as much as a hundred predictions off by 1, so a few outliers can dominate training. Given enough data, a model trained on it predicts, for each input, the average of the answers seen for inputs like it.
 - **Absolute error** charges the size of the miss. Large misses count, but no more than in proportion, and a model trained on it predicts the middle value of those answers, the median.
 
-Neither is right in general. The choice depends on how much a large miss actually costs in the problem at hand.
+Neither is right in general. The choice depends on how much a large miss actually costs in the problem at hand. [Linear Regression](/topics/linear-regression/) shows one outlier dragging a line fitted with squared error.
 
 ## Summary
 

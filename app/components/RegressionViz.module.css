@@ -1,0 +1,32 @@
+.sliders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0.25rem 0 0;
+}
+
+.slider {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.label {
+  white-space: nowrap;
+}
+
+.value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--ink);
+  min-width: 3.5em;
+}
+
+.plot {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  min-width: 260px;
+  height: auto;
+  margin: 1rem auto 0;
+}
