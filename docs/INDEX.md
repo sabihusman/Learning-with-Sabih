@@ -28,21 +28,18 @@ Code map: [CODEMAP.md](CODEMAP.md)
     live page is still open.
 - Claude Duet is the third AI. Assigned: issue #262 Message Queues (one
   PR) and issue #263 Algorithms completion, Topological Sort then
-  Union-Find (two PRs). Label: `for-duet`. Open: #264 Message Queues
-  and #265 Topological Sort (draft). Both conflict with main and wait
-  on fixes from Claude Code's code review (two status-line bugs on
-  #264; label overlap and small text at phone width on #265).
-  Union-Find not opened yet. Issue #266 tracks Muse's live check of
-  Duet's pages.
-- Merge queue: Muse's Clustering PR (not opened yet), then Duet's PRs,
-  in the order Sabih approves them.
+  Union-Find (two PRs). Label: `for-duet`. Duet stopped on 2026-12-15
+  and Sabih reassigned its work: Muse carries #264 Message Queues and
+  #265 Topological Sort, and Claude Code built Union-Find (#270). Issue
+  #266 tracks Muse's live check of these pages.
+- Merge queue, captain and heartbeats: pinned issue #272. Order:
+  Clustering, #264, #265, #270.
 - Team docs (this file, CODEMAP, AGENTS.md) merged in #259 on
   2026-12-16. Sabih settled the two rule conflicts on 2026-12-15: the
   merger updates this file after the live check, and later mergers
   rebase their own branch.
 - Labels exist: `for-muse`, `for-claude`, `for-duet`, `needs-sabih`,
-  `blocked`, `live-check`. Issue #260 is superseded by this file plus
-  #262 and #263 and can be closed.
+  `blocked`, `live-check`. Issue #260 is closed (superseded).
 - The other six Tier 3 items are unassigned until Sabih picks:
   Data and Compression, HTTP and APIs, TLS in Action, Consensus in One
   Page, OOP completion, Software practice.
@@ -116,6 +113,13 @@ is made.
 - 2026-12-15, PR #259: the merger updates this file after the live
   check; later mergers rebase their own branch onto main. These
   replace the skill file's "every PR updates INDEX" and "never rebase".
+- 2026-12-16, chat with Claude Code: Claude Code is merge captain.
+  The queue and every AI's heartbeat live on the pinned issue #272
+  (start, stop and handoff comments go there). The captain keeps the
+  order, nudges blocked PRs and posts one queue summary a day. Every
+  merge still needs Sabih's explicit go-ahead for that PR; the
+  captain never merges on green alone. Issue #260 is closed as
+  superseded.
 - 2026-12-16, chat with Claude Code (option A): targeted tests. Before
   pushing, each AI runs only the specs the PR could break (see CODEMAP,
   step 7), not the full suite. CI's full run on every PR stays the
@@ -152,3 +156,5 @@ is made.
   when he names them.
 - 2026-12-16: Targeted local tests adopted (Decisions; CODEMAP step 7).
   Files: docs/INDEX.md, docs/CODEMAP.md. Docs only.
+- 2026-12-16: Merge captain (Claude Code) and queue issue #272 recorded
+  in Decisions; #260 closed. Files: docs/INDEX.md. Docs only.
