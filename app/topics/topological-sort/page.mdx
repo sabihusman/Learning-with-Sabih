@@ -43,9 +43,9 @@ Kahn's algorithm detects this without any extra search. Taking Programming, Disc
 
 ## The depth-first alternative
 
-Depth-first search gives a second way to sort. A node finishes when the search has explored everything reachable from it and backs out. Every course that depends on a node finishes before that node does, so listing the nodes in reverse order of finishing puts each one ahead of everything that depends on it.
+Depth-first search gives a second way to sort. A node finishes when the search has explored everything reachable from it and backs out. In a directed acyclic graph, every course that depends on a node finishes before that node does, so listing the nodes in reverse order of finishing puts each one ahead of everything that depends on it.
 
-Run on the figure's graph, starting from Programming and taking each course's arrows in a fixed order, it produces Discrete Math, Programming, Data Structures, Algorithms, Databases, Architecture, Systems, Capstone. That is a different order from Kahn's, and it is also valid. Depth-first search detects a cycle in its own way: an arrow that leads back to a node whose exploration has not yet finished. Both methods take time proportional to the number of nodes plus the number of edges.
+Run on the figure's graph, starting from Programming, then starting again from Discrete Math, which Programming's search never reaches, and taking each course's arrows in a fixed order, it produces Discrete Math, Programming, Data Structures, Algorithms, Databases, Architecture, Systems, Capstone. That is a different order from Kahn's, and it is also valid. Depth-first search detects a cycle in its own way: an arrow that leads back to a node whose exploration has not yet finished. Both methods take time proportional to the number of nodes plus the number of edges.
 
 ## Where it is used
 
