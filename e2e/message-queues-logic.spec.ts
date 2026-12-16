@@ -138,6 +138,34 @@ test.describe('the figure', () => {
     await expect(fig.getByTestId('mq-held')).toHaveText('holds 1')
   })
 
+  test('the status line: equal rates hold a backlog, a blocked burst waits, capacity stays above depth', async ({ page }) => {
+    const { fig, step: stepBtn } = await openFigure(page, '/topics/message-queues/')
+    // equal rates after a burst: the backlog neither grows nor drains
+    // (retry the first fill until the page has hydrated and the label shows it)
+    await expect(async () => {
+      await fig.getByRole('slider', { name: /^Producer/ }).fill('4')
+      await expect(fig.locator('label[for="mq-producer"]')).toContainText('4 per tick', { timeout: 500 })
+    }).toPass()
+    await clickTimes(stepBtn, 3)
+    await fig.getByRole('button', { name: 'Burst +12' }).click()
+    await clickTimes(stepBtn, 6)
+    await expect(readoutValue(page, 'depth')).toHaveText('16 of 20')
+    await expect(fig).toContainText('The rates are equal, so the backlog of 12 stays where it is.')
+    await expect(fig).not.toContainText('draining')
+
+    // a burst pressed while the producer is blocked waits for the hand-over
+    await fig.getByRole('button', { name: 'Reset' }).click()
+    await fig.getByRole('slider', { name: /^Producer/ }).fill('8')
+    await fig.getByRole('slider', { name: /^Capacity/ }).fill('10')
+    await clickTimes(stepBtn, 2)
+    await expect(fig.getByTestId('mq-held')).toHaveText('holds 2')
+    await fig.getByRole('button', { name: 'Burst +12' }).click()
+    await expect(fig).toContainText('arrives once the producer has handed over what it holds')
+
+    // capacity cannot go below the messages already waiting
+    await expect(fig.getByRole('slider', { name: /^Capacity/ })).toHaveAttribute('min', '10')
+  })
+
   test('Run advances the clock and Pause stops it', async ({ page }) => {
     const { fig } = await openFigure(page, '/topics/message-queues/')
     await fig.getByRole('button', { name: 'Run' }).click()

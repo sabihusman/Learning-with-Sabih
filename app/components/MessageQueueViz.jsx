@@ -87,6 +87,8 @@ export default function MessageQueueViz() {
   }
 
   const d = depth(sim)
+  // capacity cannot be set below the messages already waiting
+  const capMin = Math.max(CAPACITY_RANGE[0], Math.ceil(d / 5) * 5)
   const full = d >= settings.capacity
   const modeLabel = MODES.find((m) => m.id === settings.mode).label
 
@@ -112,9 +114,14 @@ export default function MessageQueueViz() {
   else if (sim.held > 0) status = `Queue full: the producer is blocked holding ${sim.held}.`
   else if (full && settings.mode === 'drop' && gap > 0) status = `Queue full: ${gap} dropped each tick while the gap lasts.`
   else if (gap > 0) status = `Producer is ${gap} a tick faster: the queue grows by ${gap} a tick.`
-  else if (d > settings.producer) status = `Consumer has ${-gap} a tick spare: the queue is draining.`
+  else if (gap < 0 && d > settings.producer) status = `Consumer has ${-gap} a tick spare: the queue is draining.`
+  else if (gap === 0 && d > settings.producer) status = `The rates are equal, so the backlog of ${d - settings.producer} stays where it is.`
   else status = 'The consumer keeps up: the queue holds steady.'
-  if (sim.burstPending) status += ` A burst of ${BURST} arrives on the next tick.`
+  if (sim.burstPending)
+    status +=
+      sim.held > 0
+        ? ` A burst of ${BURST} arrives once the producer has handed over what it holds.`
+        : ` A burst of ${BURST} arrives on the next tick.`
 
   // graph window: the last WINDOW ticks
   const start = Math.max(0, sim.tick - WINDOW)
@@ -162,9 +169,10 @@ export default function MessageQueueViz() {
       <div className={styles.sliders}>
         <Slider id="mq-producer" label="Producer" unit="per tick" value={settings.producer} range={PRODUCER_RANGE} onChange={set('producer')} />
         <Slider id="mq-consumer" label="Consumer" unit="per tick" value={settings.consumer} range={CONSUMER_RANGE} onChange={set('consumer')} />
-        <Slider id="mq-capacity" label="Capacity" unit="messages" value={settings.capacity} range={CAPACITY_RANGE} step={5} onChange={set('capacity')} />
+        <Slider id="mq-capacity" label="Capacity" unit="messages" value={settings.capacity} range={[capMin, CAPACITY_RANGE[1]]} step={5} onChange={set('capacity')} />
       </div>
 
+      <div className={shared.scroll}>
       <svg
         viewBox={`0 0 ${VB_W} ${VB_H}`}
         className={styles.svg}
@@ -174,21 +182,21 @@ export default function MessageQueueViz() {
         data-depth={d}
       >
         {/* ── PIPELINE ─────────────────────────────────────────────────────── */}
-        <text x={PROD_X} y={ROW_Y - 7} fontSize={10} fill={FADE} fontFamily={MONO} letterSpacing="0.08em">
+        <text x={PROD_X} y={ROW_Y - 7} fontSize={11} fill={FADE} fontFamily={MONO} letterSpacing="0.08em">
           PRODUCER
         </text>
         <rect x={PROD_X} y={ROW_Y} width={BOX_W} height={ROW_H} rx={6} fill={sim.held > 0 ? AMBER_BG : PANEL} stroke={sim.held > 0 ? AMBER_STROKE : RULE} />
-        <text x={PROD_X + BOX_W / 2} y={ROW_Y + 15} fontSize={10} fill={INK} fontFamily={MONO} textAnchor="middle">
+        <text x={PROD_X + BOX_W / 2} y={ROW_Y + 15} fontSize={11} fill={INK} fontFamily={MONO} textAnchor="middle">
           {`${settings.producer}/tick`}
         </text>
-        <text x={PROD_X + BOX_W / 2} y={ROW_Y + 29} fontSize={10} fill={sim.held > 0 ? AMBER : FADE} fontFamily={MONO} textAnchor="middle" data-testid="mq-held">
+        <text x={PROD_X + BOX_W / 2} y={ROW_Y + 29} fontSize={11} fill={sim.held > 0 ? AMBER : FADE} fontFamily={MONO} textAnchor="middle" data-testid="mq-held">
           {sim.held > 0 ? `holds ${sim.held}` : 'sending'}
         </text>
 
-        <text x={Q_X} y={ROW_Y - 7} fontSize={10} fill={full ? ACCENT : FADE} fontFamily={MONO} letterSpacing="0.08em">
+        <text x={Q_X} y={ROW_Y - 7} fontSize={11} fill={full ? ACCENT : FADE} fontFamily={MONO} letterSpacing="0.08em">
           {full ? 'QUEUE (FULL)' : 'QUEUE'}
         </text>
-        <text x={Q_X + Q_W} y={ROW_Y - 7} fontSize={10} fill={FADE} fontFamily={MONO} textAnchor="end">
+        <text x={Q_X + Q_W} y={ROW_Y - 7} fontSize={11} fill={FADE} fontFamily={MONO} textAnchor="end">
           oldest leaves first ›
         </text>
         {slots.map((i) => {
@@ -210,34 +218,34 @@ export default function MessageQueueViz() {
           )
         })}
 
-        <text x={CONS_X} y={ROW_Y - 7} fontSize={10} fill={FADE} fontFamily={MONO} letterSpacing="0.08em">
+        <text x={CONS_X} y={ROW_Y - 7} fontSize={11} fill={FADE} fontFamily={MONO} letterSpacing="0.08em">
           CONSUMER
         </text>
         <rect x={CONS_X} y={ROW_Y} width={BOX_W} height={ROW_H} rx={6} fill={PANEL} stroke={RULE} />
-        <text x={CONS_X + BOX_W / 2} y={ROW_Y + 15} fontSize={10} fill={INK} fontFamily={MONO} textAnchor="middle">
+        <text x={CONS_X + BOX_W / 2} y={ROW_Y + 15} fontSize={11} fill={INK} fontFamily={MONO} textAnchor="middle">
           {`${settings.consumer}/tick`}
         </text>
-        <text x={CONS_X + BOX_W / 2} y={ROW_Y + 29} fontSize={10} fill={OK} fontFamily={MONO} textAnchor="middle">
+        <text x={CONS_X + BOX_W / 2} y={ROW_Y + 29} fontSize={11} fill={OK} fontFamily={MONO} textAnchor="middle">
           {`${sim.delivered} done`}
         </text>
         {sim.dropped > 0 && (
           <g>
             <rect x={PROD_X} y={ROW_Y + ROW_H + 6} width={BOX_W} height={16} rx={3} fill={ERR_BG} stroke={ACCENT} strokeDasharray="2 2" />
-            <text x={PROD_X + BOX_W / 2} y={ROW_Y + ROW_H + 17} fontSize={10} fill={ACCENT} fontFamily={MONO} textAnchor="middle">
+            <text x={PROD_X + BOX_W / 2} y={ROW_Y + ROW_H + 17} fontSize={11} fill={ACCENT} fontFamily={MONO} textAnchor="middle">
               {`${sim.dropped} dropped`}
             </text>
           </g>
         )}
 
         {/* ── DEPTH OVER TIME ──────────────────────────────────────────────── */}
-        <text x={G_X} y={G_Y - 6} fontSize={10} fill={FADE} fontFamily={MONO} letterSpacing="0.08em">
+        <text x={G_X} y={G_Y - 6} fontSize={11} fill={FADE} fontFamily={MONO} letterSpacing="0.08em">
           QUEUE DEPTH OVER TIME
         </text>
         <rect x={G_X} y={G_Y} width={G_W} height={G_H} fill="#ffffff" stroke={RULE} />
         {[0, 10, 20, 30].map((v) => (
           <g key={`y-${v}`}>
             <line x1={G_X} x2={G_X + G_W} y1={r2(gy(v))} y2={r2(gy(v))} stroke={RULE} strokeWidth={0.6} />
-            <text x={G_X - 4} y={r2(gy(v) + 3.5)} fontSize={10} fill={FADE} fontFamily={MONO} textAnchor="end">
+            <text x={G_X - 4} y={r2(gy(v) + 3.5)} fontSize={11} fill={FADE} fontFamily={MONO} textAnchor="end">
               {v}
             </text>
           </g>
@@ -251,24 +259,27 @@ export default function MessageQueueViz() {
           strokeWidth={1}
           strokeDasharray="4 3"
         />
-        <text x={G_X + G_W - 4} y={r2(gy(settings.capacity) - 4)} fontSize={10} fill={ACCENT} fontFamily={MONO} textAnchor="end">
+        <text x={G_X + G_W - 4} y={r2(gy(settings.capacity) - 4)} fontSize={11} fill={ACCENT} fontFamily={MONO} textAnchor="end">
           capacity
         </text>
         {points.length > 1 && <polyline points={points.join(' ')} fill="none" stroke={BLUE} strokeWidth={1.8} strokeLinejoin="round" />}
         <circle cx={r2(gx(sim.tick, start))} cy={r2(gy(d))} r={3} fill={BLUE} />
-        <text x={G_X} y={G_Y + G_H + 14} fontSize={10} fill={FADE} fontFamily={MONO}>
+        <text x={G_X} y={G_Y + G_H + 14} fontSize={11} fill={FADE} fontFamily={MONO}>
           {`tick ${start}`}
         </text>
-        <text x={G_X + G_W} y={G_Y + G_H + 14} fontSize={10} fill={FADE} fontFamily={MONO} textAnchor="end">
+        <text x={G_X + G_W} y={G_Y + G_H + 14} fontSize={11} fill={FADE} fontFamily={MONO} textAnchor="end">
           {`tick ${start + WINDOW}`}
         </text>
       </svg>
+      </div>
 
       <p className={shared.caption}>
         Every number comes from the tick-by-tick simulation: the consumer takes the oldest waiting messages, then the
         producer adds its new ones, up to the capacity. Rates are whole messages per tick and nothing is random, so the
         same settings and presses always give the same run. Real brokers handle messages one at a time, often across
-        many consumers, and store them durably, which this single queue does not model.
+        many consumers, and store them durably, which this single queue does not model. A blocked producer makes nothing new on
+        the tick it hands over what it held, so a full queue in block mode dips and refills. Capacity cannot be set below
+        the messages already waiting; press Reset to start smaller.
       </p>
     </Figure>
   )

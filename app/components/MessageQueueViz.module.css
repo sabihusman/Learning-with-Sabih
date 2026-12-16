@@ -4,6 +4,8 @@
 
 .svg {
   width: 100%;
+  /* below this the 11-unit labels drop under about 9.5 px, so the drawing scrolls inside its frame instead */
+  min-width: 400px;
   max-width: 600px;
   height: auto;
   display: block;
