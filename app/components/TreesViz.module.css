@@ -1,0 +1,8 @@
+.plot {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  min-width: 260px;
+  height: auto;
+  margin: 1rem auto 0;
+}

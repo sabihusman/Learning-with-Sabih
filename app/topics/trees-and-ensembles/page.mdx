@@ -1,0 +1,70 @@
+import TreesViz from '@/app/components/TreesViz'
+
+export const metadata = {
+  title: 'Trees and ensembles - Learn with Sabih',
+}
+
+# Trees and ensembles
+
+A decision tree classifies by asking a short series of yes-or-no questions, each about one measurement: is y above 4.35? Is x below 6? Where a straight-line model such as the one in [Decision Boundary](/topics/decision-boundary/) draws one line across the page, a tree cuts the page into boxes. One tree overfits easily. Many trees that vote, an ensemble, fix much of that. The best-known tree ensemble is the random forest.
+
+## A tree is a series of questions
+
+Each question in a tree is a split: one measurement compared with one threshold. Points that answer yes go one way and the rest go the other, and each side can be split again. A side that is not split any further is a leaf, and it predicts the class that most of its training points belong to.
+
+The depth of a tree is the largest number of questions on any path from the top to a leaf. A tree of depth 1 asks one question and has two leaves; a tree of depth 3 can have up to eight.
+
+Because every question compares one measurement with a threshold, the boundaries a tree draws are always horizontal or vertical. A tree can still follow a curve, but only as a staircase of small steps.
+
+## Choosing a split
+
+A tree is grown one split at a time, and each split is chosen greedily: the best question for the points in hand, without looking ahead. "Best" means the split that leaves the two sides as pure as possible, each side mostly one class.
+
+Purity is measured here by Gini impurity. With p the share of a group in one class, it is 2p(1 - p) for two classes: 0 for a group that is all one class, and 0.5 for an even mix. A split is scored by the impurity of each side, weighted by how many points that side holds.
+
+In the figure, 33 of the 60 training points are blue, so the whole set has an impurity of 2 × 0.55 × 0.45 = 0.495. The best first question is whether y is at most 4.35:
+
+- **Yes:** 20 points, 3 of them blue, impurity 0.255.
+- **No:** 40 points, 30 of them blue, impurity 0.375.
+
+Weighted by size, (20 × 0.255 + 40 × 0.375) / 60 = 0.335. No other single question does better.
+
+Before you step: as the tree grows deeper, the share of training points it gets right keeps rising. Does the share of new points it gets right rise with it?
+
+<TreesViz />
+
+## Deeper is not better
+
+Every extra level fits the training points better, until a fully grown tree, 9 levels and 19 leaves here, gets all 60 right. New points tell a different story:
+
+- **Depth 1:** 78.3% of the training points right, 77.5% of 400 new points.
+- **Depth 3:** 86.7% of the training points, 81.0% of new points, the best of any single tree here.
+- **Fully grown:** 100% of the training points, 71.0% of new points.
+
+The deep tree has given some leaves to single points that sit on the wrong side of the pattern, noise that new points do not share. This is the pattern [Overfitting and Generalization](/topics/overfitting/) describes, with depth in place of polynomial degree. The usual remedy for a single tree is to stop it early or cut it back, choosing the depth by its score on a validation set, as [Train, Validation and Test Sets](/topics/train-validation-test/) explains.
+
+A deep tree is also unstable: change a few training points and the early splits can change, and every split below them changes with them.
+
+## Many trees vote
+
+An ensemble trains many models and combines their answers. For trees, the classic method is bagging, short for bootstrap aggregating. Each tree is grown on a bootstrap sample: as many points as the training set, drawn from it at random with replacement, so some points appear more than once and others not at all. The first sample in the figure leaves out 25 of the 60 points. The trees then vote, and the majority wins.
+
+A random forest adds one more source of difference. At each split, a tree may only choose among a random subset of the measurements. With two measurements, as here, each split considers one of them, picked at random. This keeps the trees from all making the same first split, so their mistakes are less alike.
+
+Each tree in the forest is grown fully and overfits on its own. One such tree gets 71.3% of the new points right. But their mistakes differ, and in the vote they partly cancel:
+
+- **5 trees:** 78.3% of new points.
+- **25 trees:** 82.8%.
+- **50 trees:** 84.5%, better than the best single tree.
+
+Averaging many models whose errors are not alike lowers the variance of the prediction: the part of the error that comes from which training points happened to be drawn.
+
+Boosting is the other main way to combine trees. It grows small trees one after another, each fitted to the mistakes the earlier trees still make, and adds them up.
+
+## What trees are good at
+
+A tree compares one measurement with a threshold at a time, so it does not care about units or scale, and it needs none of the input centring that [Linear Regression](/topics/linear-regression/) needs for gradient descent. A small tree can be read as a list of rules, which makes it easy to explain. A forest gives up that readability for accuracy: fifty trees voting cannot be read the same way.
+
+## Summary
+
+A decision tree classifies by a series of yes-or-no questions on one measurement at a time, chosen greedily to make each side as pure as possible, measured here by Gini impurity. Its boundaries are horizontal and vertical steps. A deep tree fits its training points perfectly and new points worse: here 100% against 71.0%, while depth 3 gets 81.0%. A random forest grows many deep trees on bootstrap samples, with each split limited to a random subset of the measurements, and lets them vote. Their mistakes partly cancel, and 50 trees reach 84.5% on the same new points.
