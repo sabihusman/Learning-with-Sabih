@@ -24,6 +24,7 @@ export const ASSESSMENTS = {
   generics: () => import('../../../content/assessments/generics.json'),
   'equals-and-hashcode': () => import('../../../content/assessments/equals-and-hashcode.json'),
   'http-and-apis': () => import('../../../content/assessments/http-and-apis.json'),
+  'rate-limiting': () => import('../../../content/assessments/rate-limiting.json'),
   'union-find': () => import('../../../content/assessments/union-find.json'),
   'trees-and-ensembles': () => import('../../../content/assessments/trees-and-ensembles.json'),
   'linear-regression': () => import('../../../content/assessments/linear-regression.json'),

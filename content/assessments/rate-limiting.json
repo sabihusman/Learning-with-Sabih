@@ -1,0 +1,81 @@
+{
+  "topic": "rate-limiting",
+  "version": 1,
+  "questions": [
+    {
+      "id": "rl-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does one token represent in the figure?",
+      "options": [
+        "One request the bucket can admit",
+        "One request waiting in a queue",
+        "One second since the last request",
+        "One request that was refused"
+      ],
+      "answer": 0,
+      "explanation": "Each admitted request spends one token. A request is refused when there are no tokens to spend.",
+      "section": "The token bucket"
+    },
+    {
+      "id": "rl-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "A client receives 429 with Retry-After: 3. What does the value 3 say?",
+      "options": [
+        "Three requests are already waiting",
+        "Wait three seconds before a follow-up request",
+        "Send three requests together on retry",
+        "The server has three tokens reserved"
+      ],
+      "answer": 1,
+      "explanation": "An integer Retry-After value gives a delay in seconds. Waiting does not reserve a token for the client.",
+      "section": "What the client sees"
+    },
+    {
+      "id": "rl-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "An empty bucket can hold six tokens and refills by two each tick. At the next tick it receives five requests. How many are allowed and how many are refused?",
+      "options": [
+        "Five allowed, none refused",
+        "Six allowed, none refused",
+        "Two allowed, three refused",
+        "None allowed, five refused"
+      ],
+      "answer": 2,
+      "explanation": "The tick adds two tokens before the batch. The first two requests spend them, so three arrive at an empty bucket.",
+      "section": "Step through a burst"
+    },
+    {
+      "id": "rl-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A fixed window allows six requests per minute. A teammate says this rule makes it impossible to admit twelve requests in a few seconds. How could twelve get through?",
+      "options": [
+        "Send twelve just before the current minute ends",
+        "Keep six requests queued until the server doubles the limit",
+        "Split the requests across two servers that share a counter",
+        "Send six just before the window ends and six just after the next one begins"
+      ],
+      "answer": 3,
+      "explanation": "Each group of six counts against a different fixed window, even when the groups arrive close to each other.",
+      "section": "The fixed-window boundary"
+    },
+    {
+      "id": "rl-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "Requests from one signed-in client can reach either of two gateways. Each gateway keeps an independent bucket per client. How can the service enforce one quota for that client across both gateways?",
+      "options": [
+        "Use shared bucket state keyed by account and update it atomically when admitting a request",
+        "Use the same refill settings on both gateways and leave their state separate",
+        "Use the address of each gateway as the bucket key",
+        "Make each gateway start every request with a full bucket"
+      ],
+      "answer": 0,
+      "explanation": "Separate buckets can each admit work for the same client. A shared, atomically updated bucket charges every admitted request against the same allowance.",
+      "section": "Where the limit runs"
+    }
+  ]
+}

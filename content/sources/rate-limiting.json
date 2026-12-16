@@ -1,0 +1,36 @@
+{
+  "topic": "rate-limiting",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Nottingham, M., & Fielding, R.",
+      "year": 2012,
+      "title": "Additional HTTP Status Codes",
+      "part": "Section 4",
+      "id": {
+        "kind": "rfc",
+        "value": "6585"
+      }
+    },
+    {
+      "authors": "Fielding, R., Nottingham, M., & Reschke, J. (Eds.)",
+      "year": 2022,
+      "title": "HTTP Semantics",
+      "part": "Section 10.2.3",
+      "id": {
+        "kind": "rfc",
+        "value": "9110"
+      }
+    },
+    {
+      "authors": "Amazon Web Services",
+      "title": "Throttle requests to your REST APIs for better throughput in API Gateway",
+      "venue": "Amazon API Gateway Developer Guide"
+    },
+    {
+      "authors": "Kahbazi, A., Balliauw, M., & Anderson, R.",
+      "title": "Rate limiting middleware in ASP.NET Core",
+      "venue": "Microsoft Learn"
+    }
+  ]
+}

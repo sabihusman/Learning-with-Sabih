@@ -67,6 +67,8 @@ Idempotent is about the server's state, not the response. The second DELETE /not
 
 The notes API follows the style called REST (Representational State Transfer), set out by Roy Fielding in 2000. Each thing the server manages is a resource with its own address: `/notes` is the collection, `/notes/1` one note. The same few methods act on every resource, so a client that knows how to read one resource knows how to read all of them. What travels is a representation of the resource, here JSON (JavaScript Object Notation) text, not the resource itself. And each request carries everything the server needs to answer it, so the server keeps no session state between one request and the next.
 
+[Rate Limiting](/topics/rate-limiting/) shows how a server decides when a client has sent too many requests.
+
 ## Summary
 
 An HTTP request names a method, a target, headers and an optional body; the response carries a status code, headers and an optional body. A new connection pays one round trip each for DNS, TCP and TLS 1.3 before the request's own round trip, four in all, while a reused connection pays one. The first digit of the status code gives its class: success, redirection, client error or server error. GET is safe, and GET, PUT and DELETE are idempotent, meaning that repeating them leaves the server as one request would, even when the response differs; POST is neither. REST builds APIs from resources with addresses, a few shared methods and representations such as JSON.
