@@ -150,14 +150,14 @@ export default function TopologicalSortViz() {
               <rect
                 x={r2(c.x - BOX.w / 2)}
                 y={r2(c.y - BOX.h / 2)}
-                width={BOX.w}
-                height={BOX.h}
+                width={r2(BOX.w)}
+                height={r2(BOX.h)}
                 rx={5}
                 fill={FILL[st]}
                 stroke={STROKE[st]}
                 strokeWidth={st === 'waiting' ? 1.2 : 2}
               />
-              <text x={c.x} y={r2(c.y + 4)} textAnchor="middle" className={styles.courseLabel} fill={st === 'taken' ? CARD : INK}>
+              <text x={r2(c.x)} y={r2(c.y + 4)} textAnchor="middle" className={styles.courseLabel} fill={st === 'taken' ? CARD : INK}>
                 {c.label}
               </text>
               {pos >= 0 ? (
