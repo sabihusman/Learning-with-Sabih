@@ -1,0 +1,81 @@
+{
+  "topic": "union-find",
+  "version": 1,
+  "questions": [
+    {
+      "id": "uf-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "In Union-Find, how do you tell whether two items are in the same group?",
+      "options": [
+        "Find the root of each; they are in the same group exactly when the roots are the same item",
+        "Check whether one item's parent pointer points at the other",
+        "Search the group's list of members for both items",
+        "Run a breadth-first search between them"
+      ],
+      "answer": 0,
+      "explanation": "Each group is a tree of parent pointers ending at a root that names it. Two items share a group exactly when find returns the same root for both; their own pointers may point anywhere in the tree.",
+      "section": "One pointer per item"
+    },
+    {
+      "id": "uf-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does path compression do?",
+      "options": [
+        "After a find reaches the root, it points every item on the way straight at the root",
+        "It merges the two smallest groups whenever a find runs",
+        "It stores each group's members in a list for faster lookups",
+        "It puts the shorter tree under the taller one during a union"
+      ],
+      "answer": 0,
+      "explanation": "The first find from deep in a tree still climbs every pointer, but it leaves each item it passed pointing at the root, so the next find from any of them takes one hop. Putting the shorter tree under the taller is union by rank.",
+      "section": "Path compression"
+    },
+    {
+      "id": "uf-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "With plain union and no path compression, A sits 6 pointers below its root. You call find(A), then find(A) again. How many hops does the second call take?",
+      "options": [
+        "6, because nothing in the tree changed",
+        "1, because the first find remembered the root",
+        "0, because A is now a root",
+        "3, half of the first"
+      ],
+      "answer": 0,
+      "explanation": "Without path compression, find only reads the pointers; it changes none of them. The second find climbs the same 6 pointers. With path compression on, the second find takes 1 hop.",
+      "section": "How a plain union builds a tall tree"
+    },
+    {
+      "id": "uf-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: union just points one item at another, so it is always a single step and the trees never matter. What is wrong?",
+      "options": [
+        "Union must first find both roots, and plain union can build a chain, so later finds can take about n hops",
+        "Nothing: union and find always take one step each",
+        "Union copies every member of one group into the other, so it is always slow",
+        "Union points the two items at each other, which creates a cycle"
+      ],
+      "answer": 0,
+      "explanation": "union(x, y) links roots, not the items themselves, so it starts with two finds. In the figure, plain union leaves A 6 pointers deep, and five finds cost 24 hops; union by rank keeps the tallest tree at 2 and the same finds cost 11.",
+      "section": "How a plain union builds a tall tree"
+    },
+    {
+      "id": "uf-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "Kruskal's algorithm looks at the edges of a weighted graph from cheapest to dearest. How does it use Union-Find to decide whether to keep an edge?",
+      "options": [
+        "It finds the roots of the edge's two ends and keeps the edge only if they differ, then unions them",
+        "It keeps the edge only if both ends are roots",
+        "It runs path compression on every node after each edge",
+        "It keeps the edge if the two ends have the same rank"
+      ],
+      "answer": 0,
+      "explanation": "Different roots mean the ends are not yet connected, so the edge joins two groups without forming a loop; union then merges them. Same root means the edge would close a cycle, so it is skipped.",
+      "section": "Where it is used"
+    }
+  ]
+}
