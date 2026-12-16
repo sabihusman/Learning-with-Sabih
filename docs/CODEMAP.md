@@ -89,8 +89,8 @@ Follow the shape of PR #253 (Matrix Multiplication):
    **Before pushing, run only the targeted specs** (Sabih, 2026-12-16).
    CI runs the full suite on every PR and stays the merge gate:
    - the new or changed topic's `e2e/<name>-logic.spec.ts`;
-   - the shared specs: `smoke`, `sources`, `heading-anchors`, `nav` and
-     `topic-order`;
+   - the shared specs: `smoke`, `sources`, `heading-anchors`, `nav`,
+     `topic-order` and `search` (it checks every heading's anchor);
    - the logic spec of every existing page the PR edits, such as pages
      that gain a link back;
    - `npm run validate:content` and `npm run build` first.
