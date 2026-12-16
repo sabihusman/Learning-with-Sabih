@@ -85,6 +85,17 @@ Follow the shape of PR #253 (Matrix Multiplication):
    or name topics: `smoke` (one list entry), `sources` and
    `heading-anchors` (`toHaveLength(N)`), and `nav` if the topic lands
    at either end of the site order.
+
+   **Before pushing, run only the targeted specs** (Sabih, 2026-12-16).
+   CI runs the full suite on every PR and stays the merge gate:
+   - the new or changed topic's `e2e/<name>-logic.spec.ts`;
+   - the shared specs: `smoke`, `sources`, `heading-anchors`, `nav` and
+     `topic-order`;
+   - the logic spec of every existing page the PR edits, such as pages
+     that gain a link back;
+   - `npm run validate:content` and `npm run build` first.
+   Run the full suite locally only to chase a CI failure. Use your own
+   port and your own temporary config file, so two runs never share one.
 8. Do not edit `docs/INDEX.md` in a topic PR. The merger updates it
    after the live check: state plus one log line.
 9. One branch, one PR. Cross-review by another AI. Merge only on green

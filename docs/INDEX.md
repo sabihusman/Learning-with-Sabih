@@ -116,6 +116,10 @@ is made.
 - 2026-12-15, PR #259: the merger updates this file after the live
   check; later mergers rebase their own branch onto main. These
   replace the skill file's "every PR updates INDEX" and "never rebase".
+- 2026-12-16, chat with Claude Code (option A): targeted tests. Before
+  pushing, each AI runs only the specs the PR could break (see CODEMAP,
+  step 7), not the full suite. CI's full run on every PR stays the
+  merge gate. CI itself is unchanged.
 - 2026-12-16, chat with Claude Code (option A): Claude Code may merge
   its own PRs when Sabih names the PR in his go-ahead. This replaces
   "the non-author merges" for Claude Code's PRs. Cross-review and the
@@ -146,3 +150,5 @@ is made.
   skill: every owner decision goes in INDEX with its date and where it
   was made. Sabih chose option A: Claude Code may merge its own PRs
   when he names them.
+- 2026-12-16: Targeted local tests adopted (Decisions; CODEMAP step 7).
+  Files: docs/INDEX.md, docs/CODEMAP.md. Docs only.
