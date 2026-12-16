@@ -3,7 +3,7 @@ name: multi-ai-workflow
 description: "Use when two or more AIs share one GitHub repo: roles, issue handoffs, index and code map, token saving, merge queue, test tiers, backlog order, red PRs, peer review, roll calls, owner status, checks after merge. Any stack, any project type."
 ---
 # Multi-AI Workflow
-Skill version: 2026-12-16c. Every edit changes this line here and in each file under `references/`.
+Skill version: 2026-12-16d. Every edit changes this line here, in each file under `references/`, and `VERSION` in `scripts/wf_common.py`.
 Project agnostic: no project names, numbers, people, languages or repo rules in this skill. Local picks live in the project's INDEX Settings. A dated owner pick in INDEX Rules beats this skill.
 
 ## Read only what the job needs
@@ -14,7 +14,7 @@ This file: every AI, every session. A builder with an assigned issue needs nothi
 | Run the queue: assign, order, merge, roll call, owner status, stuck PR, owner pick | `references/captain.md` |
 | Write, size or groom issues; split an owner brief; handle changed requirements | `references/issues.md` |
 | Review a PR, or check the shipped result | `references/review.md` |
-| Set up or adopt the skill; keep INDEX, CODEMAP, AREAS; change test tiers; split a file | `references/setup.md` |
+| Set up or adopt the skill; set up the scripts; keep INDEX, CODEMAP, AREAS; change test tiers; split a file | `references/setup.md` |
 | Fill in an issue, queue body, owner status, log fragment or INDEX Settings | `references/templates.md` |
 
 Never read a reference file "in case". Read one again only when its version line has changed.
@@ -48,14 +48,15 @@ Never read a reference file "in case". Read one again only when its version line
 Issue -> assigned -> ack -> branch + worktree -> local gate PASS -> PR -> checks green -> captain merges -> shipped check -> done comment.
 - Work only on issues assigned to you. No captain: claim only your own label, with a claim + ETA comment.
 - One issue = one PR = one area, about 400 changed lines or fewer. One open PR per AI.
-- Run the local gate before every push. CI is never the first place a cheap error shows up.
+- Run the gate before every push: `python <skill folder>/scripts/gate.py` (exact command in INDEX Settings). Put its PASS line in the PR. CI is never the first place a cheap error shows up.
+- The scripts in `scripts/` are run, never read. `--help` says how to use one.
 - Before opening a PR: read the queue issue body and INDEX Rules again. Queue closed or cap reached: post the branch name as "ready, not opened" and open nothing.
 - Every PR adds one log fragment (`docs/log/<branch>.md`). Never edit INDEX in a feature PR.
 - Version numbers are given at merge; a branch says "(next)". Never predict an issue or PR number: read it from what the create command returns.
 - Merge main in only when your PR is next. Never rebase or force-push a pushed branch. On another AI's branch: ordinary commits and pushes only.
 - Only the captain merges. Green PR: comment "green, waiting" and stop. Captain silent for two intervals with a green PR waiting: nudge once, then tell the owner.
 - Commit identity: repo noreply email only. No secrets, emails, full names or private data in the repo.
-- Shared machine: one worktree per AI per job, named `<ai>-<job>`. Never switch, edit or delete another AI's worktree. Subagents each get their own branch and worktree.
+- Shared machine: one worktree per AI per job, named `<ai>-<job>`. Branch names also start with your AI name; the queue script reads them. Never switch, edit or delete another AI's worktree. Subagents each get their own branch and worktree.
 - Shared test resource: lock comment (who, start, expected end) before a reset. A lock older than 2h has expired.
 - Queue full and nothing assigned: review, fix flaky tests, speed up the gate, refresh CODEMAP, groom issues. Do not pile up PRs.
 

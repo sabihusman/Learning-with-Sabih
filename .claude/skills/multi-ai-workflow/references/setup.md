@@ -1,5 +1,5 @@
 # Setup, index files, structure, test tiers
-Skill version: 2026-12-16c. For whoever sets a project up, keeps its index, changes its checks, or splits a file.
+Skill version: 2026-12-16d. For whoever sets a project up, keeps its index, changes its checks, or splits a file.
 
 ## Starting
 - New project: create INDEX with Settings first, then CODEMAP and AREAS. Nothing works until Settings is filled in.
@@ -10,14 +10,22 @@ Skill version: 2026-12-16c. For whoever sets a project up, keeps its index, chan
 ## Index files (one home per fact; point, never copy)
 - `docs/INDEX.md`, max 150 lines: Settings, State (what is shipped, what is in flight), Rules (owner picks: date, rule, link), Open work (links only), pointer to the queue issue. No history.
 - INDEX over its limit: the keeper moves the update log and past state to `docs/log/archive/` in the next docs-only PR, leaving one pointer line. Rules and Settings stay. Nobody else adds to an over-limit INDEX.
-- `docs/CODEMAP.md`: one line per folder or key file: path, what it does, entry points. Built by a script; a check fails the PR if it is out of date.
-- `docs/AREAS.md`: table of area, folder or path globs, entry point, test ids, hot files. This one table drives labels, test selection and conflict prediction.
+- `docs/CODEMAP.md`: one line per folder or key file: path, what it does, entry points. Built by `scripts/codemap.py`; its `--check` in CI fails a PR that leaves it out of date.
+- `docs/AREAS.md`: table of area, folder or path globs, entry point, test ids, hot files. This one table drives labels, test selection and conflict prediction. The scripts read its first table: it needs Area and Paths columns; Entry point, Tests and Hot files are used when present.
 - `docs/log/<branch>.md`: one fragment per PR. The keeper folds fragments into INDEX State in one docs-only PR per batch or per day, then moves them to `docs/log/archive/`.
 - Agent instructions file (`AGENTS.md` or equal): under 200 lines, says "read docs/INDEX.md first", paths in backticks, no imports.
 - Big documents (spec, PRD, architecture): one file per area, 200 lines or fewer each, with a one-line-per-file index at the top of the folder.
 - Hot files are the ones many changes touch (lockfile, schema, shared config, a central registry or styles file). Listed in AREAS.
 - Order text for prompt caching: stable first (instructions, rules), changing last (state, queue).
 - Desktop-only extras worth setting up: symbol lookup (LSP), the gate script, the codemap script.
+
+## Scripts (Python 3.8+, standard library only; the queue script also needs the GitHub CLI, signed in)
+- In the skill's `scripts/` folder. Run them; do not read them. Each prints one short result and has `--help`.
+- Settings for all three live in `docs/workflow.json`; copy `scripts/workflow.example.json` and keep only what differs. INDEX Settings points to the file and does not repeat it.
+- `gate.py`: runs the gate steps for what changed against the base branch (committed, uncommitted, and new files under `source_roots`). Prints PASS, or FAIL with the last 60 lines. A step's `{tests}` becomes the AREAS test ids for the changed areas; `when` limits a step to matching changes; docs-only changes skip code steps; `--list` shows the plan without running. Tier 0 before push: no flags. CI on PRs: `--tier 1 --base origin/main` (checkout with full history). Nightly: `--tier 2 --all`.
+- `codemap.py`: `--write` after adding or removing a folder or entry point; `--check` in CI. It owns the list of paths and keeps every description; new entries say TODO.
+- `queue_state.py`: read-only, for the captain at each check-in. Needs `queue.issue` and `queue.ais`. Reads names from branch prefixes and from comments that start with an AI name; capacity from "cap N%, resets ..." in those comments. `--save` keeps the data it read; `--from` replays it without network.
+- A script that fails to start (no Python, no `gh`, bad settings) prints ERROR and exits 2. Say so in your report and fall back to the manual steps; do not fix the script inside a feature PR.
 
 ## Areas as modules (INDEX setting; a small project may say "none")
 - An area is the unit of code: one folder, one entry point other areas call, its own tests.
@@ -41,7 +49,7 @@ Skill version: 2026-12-16c. For whoever sets a project up, keeps its index, chan
 
 ## INDEX Settings (write "none" for anything the project lacks; template in `references/templates.md`)
 - Team: AIs and roles, captain name or order-only, checker.
-- Paths: INDEX, CODEMAP, AREAS, log folder, gate script command.
+- Paths: INDEX, CODEMAP, AREAS, log folder, script settings file (`docs/workflow.json`), gate command.
 - Structure: areas as modules on or none; the file size or conflict count that puts a file on the split list.
 - Queue: engine (captain or GitHub merge queue), cap, batch size, cross-check on or off.
 - Tests: what runs in each tier, PR gate time budget, fixed targets, shared test resources.

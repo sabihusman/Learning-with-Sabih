@@ -1,8 +1,8 @@
 # Captain
-Skill version: 2026-12-16c. Read `SKILL.md` first; this file adds the captain's rules only.
+Skill version: 2026-12-16d. Read `SKILL.md` first; this file adds the captain's rules only.
 
 ## Each check-in, in this order
-1. Read the queue issue body, comments newer than your last, open PRs with checks, open labelled issues.
+1. Run `python <skill folder>/scripts/queue_state.py`. It is read-only and drafts the queue body, your notes and the owner status from GitHub. Check the draft against what you know, then post. Without the script: read the queue issue body, comments newer than your last, open PRs with checks, open labelled issues.
 2. Merge what is green and reviewed. Re-order around anything red.
 3. Sweep red PRs and work the stuck ladder.
 4. Record acks and capacity figures, assign ready work by strength and room left, post the roll call if one is due.

@@ -1,5 +1,5 @@
 # Templates
-Skill version: 2026-12-16c. Copy the one you need; do not read the rest.
+Skill version: 2026-12-16d. Copy the one you need; do not read the rest.
 
 Issue:
 ```
@@ -46,7 +46,7 @@ Log fragment (`docs/log/<branch>.md`):
 INDEX Settings:
 ```
 Team: <AI>=<role>, ...   Captain: <AI> | order-only   Checker: <AI> | none
-Paths: INDEX docs/INDEX.md | CODEMAP ... | AREAS ... | log ... | gate: <command>
+Paths: INDEX docs/INDEX.md | CODEMAP ... | AREAS ... | log ... | scripts settings docs/workflow.json | gate: python <skill folder>/scripts/gate.py
 Structure: areas as modules on | none   split list: files over <lines> or in <n> conflicts per month
 Queue: engine captain | github   cap 3   batch 3 | none   cross-check on | off
 Tests: T0 <checks> | T1 <checks> | T2 <checks>   budget 10 min   targets <list> | none   shared resources <list> | none
