@@ -1,5 +1,5 @@
 # Templates
-Skill version: 2026-12-16b. Copy the one you need; do not read the rest.
+Skill version: 2026-12-16c. Copy the one you need; do not read the rest.
 
 Issue:
 ```
@@ -25,6 +25,7 @@ Review: <PR> -> <AI> (before | after merge)
 Parked: <PR> (<reason>, owner asked <time>)
 Ready, not opened: <branch> (<AI>)
 Locks: <resource> <AI> <start>-<end>
+Capacity: <AI> <used %>, resets <date time> (reported <time>) | unknown | at cut-off, no new work
 ```
 
 Owner status:
@@ -51,5 +52,6 @@ Queue: engine captain | github   cap 3   batch 3 | none   cross-check on | off
 Tests: T0 <checks> | T1 <checks> | T2 <checks>   budget 10 min   targets <list> | none   shared resources <list> | none
 Shipping: <what shipped means> | check: <how> | revert: <how>
 Rhythm: check-in <interval>   stale <window>   stuck <window>   owner status: <home>, <cadence>   time zone <tz>
+Capacity: sharing on | off per AI   cut-off 90%   taper 75%
 Owner: relayed picks off | on   reached by <how>   skill home <where>, version <line>
 ```

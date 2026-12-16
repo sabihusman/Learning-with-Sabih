@@ -3,7 +3,7 @@ name: multi-ai-workflow
 description: "Use when two or more AIs share one GitHub repo: roles, issue handoffs, index and code map, token saving, merge queue, test tiers, backlog order, red PRs, peer review, roll calls, owner status, checks after merge. Any stack, any project type."
 ---
 # Multi-AI Workflow
-Skill version: 2026-12-16b. Every edit changes this line here and in each file under `references/`.
+Skill version: 2026-12-16c. Every edit changes this line here and in each file under `references/`.
 Project agnostic: no project names, numbers, people, languages or repo rules in this skill. Local picks live in the project's INDEX Settings. A dated owner pick in INDEX Rules beats this skill.
 
 ## Read only what the job needs
@@ -75,6 +75,8 @@ Issue -> assigned -> ack -> branch + worktree -> local gate PASS -> PR -> checks
 - Ack: anything addressed to you gets one line back: "<AI>: ack <the ask in your own words>, <what you will do> by <time>", or "<AI>: cannot, <reason>". For an assignment: "<AI>: ack #<issue>, taken, working on it, ETA <time>" on the queue issue. Until you ack, the job counts as not taken and may be given away after one interval. Acked is not done. Nobody acks an ack.
 - Every finished task ends with one comment: done / PR / checks / next. No pasted logs; link the run.
 - Waiting on CI or background work: say so with the expected time.
+- Capacity (where INDEX allows it and you can see your own usage): end every ack, roll call answer and done comment with "cap <percent of weekly limit used>, resets <date and time>". Cannot see it: "cap unknown". Never guess a figure. Share the percent and reset time only: no account, plan or billing details.
+- At the cut-off (INDEX setting, default 90% used): say so at once and take no new work. Finish your current job only if it fits in what is left; otherwise push your branch and post a stopping comment so it can be handed on. A shorter limit (session or daily) is reported the same way with its reset time. After a reset, post "back" with your new figure before you are given work again.
 - Roll call: answer within one interval in one line: doing / done / blocked / stopping + ETA. No answer by the next roll call = stale, and your work may be reassigned.
 - Blocked: comment the blocker and label `needs-owner`.
 - Stopping: comment stopping, reason, time, state left, next step, branch or PR. Back: comment back, ready, strengths, and ask for an assignment. No silent stop.

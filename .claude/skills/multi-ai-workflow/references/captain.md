@@ -1,11 +1,11 @@
 # Captain
-Skill version: 2026-12-16b. Read `SKILL.md` first; this file adds the captain's rules only.
+Skill version: 2026-12-16c. Read `SKILL.md` first; this file adds the captain's rules only.
 
 ## Each check-in, in this order
 1. Read the queue issue body, comments newer than your last, open PRs with checks, open labelled issues.
 2. Merge what is green and reviewed. Re-order around anything red.
 3. Sweep red PRs and work the stuck ladder.
-4. Record acks, assign ready work, post the roll call if one is due.
+4. Record acks and capacity figures, assign ready work by strength and room left, post the roll call if one is due.
 5. Update the queue issue body, then post owner status.
 Check in at session start, after each merge, and on the interval in INDEX. No timer: do this at your own check-ins and tell the owner you have no timer.
 
@@ -28,6 +28,16 @@ Check in at session start, after each merge, and on the interval in INDEX. No ti
 - An assignment is live only when acked. Record the holder in the queue body. No ack within one interval: re-send once, then give it to another AI.
 - Name a reviewer for every PR in the queue body (`references/review.md`). A review not done by the next roll call is reassigned.
 - Blocked over 1h: escalate to the owner once, with lettered options.
+
+## Capacity (INDEX setting; skipped where sharing is not allowed)
+- Keep one capacity line per AI in the queue body: percent of weekly limit used, reset date and time, and when it was reported. A figure older than a day, or never given, is "unknown".
+- At or past the cut-off (default 90% used): assign that AI nothing new. Work it holds: it finishes only what it says fits; anything else is handed to another AI, who continues on the same branch from its own worktree.
+- From the taper point (default 75% used): small issues only (`size:s`), reviews and docs. Large or urgent work goes to the AI with the most room left.
+- Unknown counts as available, for small and medium work. The owner may supply a figure for an AI that cannot see its own; mark it "from owner".
+- Reset: note each AI's reset time. Do not assume a reset happened. Start assigning again when the AI posts "back" with a new figure, or when the owner confirms it. Plan the order so work held for that AI is ready at its reset.
+- A short limit (session or daily) with a reset inside the stale window is a pause, not a reason to reassign.
+- Every AI at or near the cut-off: put it in owner status under "Stuck or at risk" with the earliest reset time and lettered options (wait / move work to the AI that resets first / owner adds capacity).
+- Never ask an AI for more than percent used and reset time.
 
 ## Owner picks
 - Copy every owner pick into INDEX Rules the same day (date, rule, link) and reply "recorded in INDEX".
@@ -52,7 +62,7 @@ Check in at session start, after each merge, and on the interval in INDEX. No ti
 - Captain absent for two intervals with a green PR waiting: the owner names an acting captain. Nobody else merges meanwhile.
 
 ## Roll call
-- One per interval while work is open: per AI, work held, last heartbeat, what is expected next.
+- One per interval while work is open: per AI, work held, last heartbeat, capacity and reset time where known, what is expected next.
 - No answer by the next roll call = stale. Wait or reassign, and comment which.
 - Never repeat an unanswered roll call. Newest comment is a roll call and nothing has changed since: post nothing, apply the stale rule.
 - Nothing open = no roll call. The queue issue and other standing issues are not open work.

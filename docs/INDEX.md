@@ -91,7 +91,12 @@ Learn's actual picks. "none" means Learn does not have it.
   shared resources none (each local run uses its own port and config
   file).
 - Skill: home `.claude/skills/multi-ai-workflow/` in this repo; version
-  line "Skill version: 2026-12-16b" (SKILL.md).
+  line "Skill version: 2026-12-16c" (SKILL.md).
+- Capacity (Sabih, 2026-12-16): cut-off 90% of the weekly limit used,
+  taper 75%. Sharing per AI, proposed and pending Sabih's pick: on for
+  Claude Code, Claude Duet, Muse and Codex. An AI that cannot see its
+  own usage reports "cap unknown"; Sabih may supply a figure, marked
+  "from owner".
 - Shipping: a merge to main runs the "Deploy to Hetzner" workflow and
   updates learnwithsabih.com | check: the merger curls the page and
   its links back; Muse checks the live page in a browser | revert: a

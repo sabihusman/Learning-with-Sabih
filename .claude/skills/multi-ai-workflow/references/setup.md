@@ -1,5 +1,5 @@
 # Setup, index files, structure, test tiers
-Skill version: 2026-12-16b. For whoever sets a project up, keeps its index, changes its checks, or splits a file.
+Skill version: 2026-12-16c. For whoever sets a project up, keeps its index, changes its checks, or splits a file.
 
 ## Starting
 - New project: create INDEX with Settings first, then CODEMAP and AREAS. Nothing works until Settings is filled in.
@@ -47,4 +47,5 @@ Skill version: 2026-12-16b. For whoever sets a project up, keeps its index, chan
 - Tests: what runs in each tier, PR gate time budget, fixed targets, shared test resources.
 - Shipping: what "shipped" means, how it is checked, how to revert.
 - Rhythm: check-in and roll call interval, stale window, stuck window, owner status home and cadence, time zone.
+- Capacity: which AIs may share usage, the cut-off (default 90% of the weekly limit used), the taper point (default 75%).
 - Owner: relayed picks on or off, how the owner is reached, where the skill's one copy lives and its version line.
