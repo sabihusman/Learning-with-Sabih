@@ -15,6 +15,9 @@ const eslintConfig = defineConfig([
     'playwright.config.ts',
     'playwright-report/**',
     'test-results/**',
+    // local Claude worktrees and the gate's scratch folder are not part of the app
+    '.claude/**',
+    '.gate/**',
   ]),
   {
     // These two react rules are noise for a React Three Fiber + plain-JS project,
