@@ -7,8 +7,10 @@ Code map: [CODEMAP.md](CODEMAP.md)
 
 ## State (2026-12-16)
 
-- Live site: learnwithsabih.com. 78 topics. Linear Regression (#258)
-  and Trees and Ensembles (#261) merged and live on 2026-12-15.
+- Live site: learnwithsabih.com. 79 topics. Linear Regression (#258)
+  and Trees and Ensembles (#261) merged and live on 2026-12-15;
+  Union-Find (#270) merged and live on 2026-12-16 (Muse's claim review
+  of #270 still to do, on the live page).
 - Tier 2 is merged and live: Probability for Builders, How Computers Run
   Code, Vectors and Dot Products, Matrix Multiplication (#250 to #253),
   plus claim-review fixes (#254, #255).
@@ -30,10 +32,12 @@ Code map: [CODEMAP.md](CODEMAP.md)
   PR) and issue #263 Algorithms completion, Topological Sort then
   Union-Find (two PRs). Label: `for-duet`. Duet stopped on 2026-12-15
   and Sabih reassigned its work: Muse carries #264 Message Queues and
-  #265 Topological Sort, and Claude Code built Union-Find (#270). Issue
+  #265 Topological Sort, and Claude Code built Union-Find (#270,
+  merged). When #265 rebases, Topological Sort goes between Graph
+  Traversal and Union-Find. Issue
   #266 tracks Muse's live check of these pages.
 - Merge queue, captain and heartbeats: pinned issue #272. Order:
-  Clustering, #264, #265, #270.
+  Clustering, #264, #265.
 - Team docs (this file, CODEMAP, AGENTS.md) merged in #259 on
   2026-12-16. Sabih settled the two rule conflicts on 2026-12-15: the
   merger updates this file after the live check, and later mergers
@@ -120,6 +124,10 @@ is made.
   merge still needs Sabih's explicit go-ahead for that PR; the
   captain never merges on green alone. Issue #260 is closed as
   superseded.
+- 2026-12-16, chat with Claude Code (option A): the captain, queue
+  issue and daily summary above stand. They replace the "order only,
+  no queue issue, no summary" entries proposed in #274 as from a chat
+  with Muse on 2026-12-15.
 - 2026-12-16, chat with Claude Code (option A): targeted tests. Before
   pushing, each AI runs only the specs the PR could break (see CODEMAP,
   step 7), not the full suite. CI's full run on every PR stays the
@@ -158,3 +166,7 @@ is made.
   Files: docs/INDEX.md, docs/CODEMAP.md. Docs only.
 - 2026-12-16: Merge captain (Claude Code) and queue issue #272 recorded
   in Decisions; #260 closed. Files: docs/INDEX.md. Docs only.
+- 2026-12-16: #270 Union-Find merged on Sabih's "merge everything that
+  is green" (the only green PR); live with 79 topics, linked from Graph
+  Traversal and Dijkstra. Option A on the #274 clash recorded.
+  Files: docs/INDEX.md. Docs only.
