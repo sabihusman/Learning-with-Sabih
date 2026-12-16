@@ -10,7 +10,7 @@ Two programs often need to pass work along without running in lockstep. One prog
 
 ## A buffer between two programs
 
-Without a queue, the producer calls the consumer directly and waits for an answer. If the consumer is slow, the producer is slow; if the consumer is down, the call fails. A message broker, the server that holds the queue, removes that tie. The producer hands the message to the broker and carries on. The broker keeps the message until a consumer takes it, so it acts as a buffer when the consumer is unavailable or overloaded, and the producer does not need to know where the consumer runs (Kleppmann, 2017, Ch. 4).
+Without a queue, the producer calls the consumer directly and waits for an answer. If the consumer is slow, the producer is slow; if the consumer is down, the call fails. A message broker, the server that holds the queue, removes that tie. The producer hands the message to the broker and carries on. The broker keeps the message until a consumer takes it, so it acts as a buffer when the consumer is unavailable or overloaded, and the producer does not need to know where the consumer runs (Kleppmann, 2017, Ch. 11).
 
 In the simplest arrangement, a point-to-point queue, each message is consumed by exactly one receiver (Hohpe and Woolf, 2003). Several consumers can read from the same queue, and each message still goes to only one of them, so adding consumers splits the work between them.
 
@@ -45,7 +45,7 @@ If 200 messages a second arrive at a queue and each waits half a second on avera
 
 The figure shows the rule when the queue is full. In drop mode with the producer at 5 and the consumer at 4, the queue stays at 20 and accepts 4 new messages a tick, as many as the consumer removes. Every message that gets in waits 5 ticks, and 20 = 4 × 5. In general, a deep queue means a long wait.
 
-Before you run it: set the producer to 5 messages a tick and leave the consumer at 4 and the capacity at 20. On which tick does the queue first fill, and in each mode, what happens to the 5th message the producer makes on every tick after that?
+Before you run it: set the producer to 5 messages a tick and leave the consumer at 4 and the capacity at 20. On which tick does the queue first fill, and in each mode, what happens to the excess the producer tries to add on every tick after that?
 
 <MessageQueueViz />
 
@@ -53,7 +53,7 @@ Before you run it: set the producer to 5 messages a tick and leave the consumer 
 
 A broker needs to know when a message has been handled, so the consumer sends an acknowledgement once it has finished, and only then does the broker delete the message (Kleppmann, 2017, Ch. 11). If a consumer takes a message and crashes before acknowledging it, the broker delivers the message again. That protects against loss, but it means a message can be handled twice: the consumer may have finished the work and crashed just before the acknowledgement went out.
 
-This promise is called at-least-once delivery, and it is the guarantee Kafka, a widely used log-based broker, was designed to give. Its designers chose it over a costlier exactly-once scheme and left removing duplicates to the application, for example by using a unique key in each message (Kreps, Narkhede and Rao, 2011). The usual answer is an idempotent receiver: a consumer built so that handling the same message twice has the same effect as handling it once (Hohpe and Woolf, 2003). Recording each processed order number and ignoring repeats is one way to do it.
+This promise is called at-least-once delivery, and it is the guarantee Kafka, a widely used log-based broker, was designed to give in its original 2011 design. Its designers chose it over a costlier exactly-once scheme and left removing duplicates to the application, for example by using a unique key in each message (Kreps, Narkhede and Rao, 2011). One answer is an idempotent receiver: a consumer built so that handling the same message twice has the same effect as handling it once (Hohpe and Woolf, 2003). Recording each processed order number and ignoring repeats is one way to do it.
 
 ## A queue versus a log
 
@@ -63,4 +63,4 @@ Each consumer keeps track of its own offset, so several groups of consumers can 
 
 ## Summary
 
-A message queue lets a producer hand work to a consumer without waiting for it, and absorbs bursts that the consumer can catch up on later. When messages arrive faster than they are handled, the queue grows by the difference on every tick until it is full; then the system must drop messages or apply backpressure, which moves the slowdown to the producer. Little's law links the two numbers that matter, L = λW, so a deeper queue means a longer wait. Brokers delete a message only after the consumer acknowledges it, which gives at-least-once delivery and makes idempotent consumers necessary. A log-based broker such as Kafka keeps messages after they are read, so consumers can replay them.
+A message queue lets a producer hand work to a consumer without waiting for it, and absorbs bursts that the consumer can catch up on later. When messages arrive faster than they are handled, the queue grows by the difference on every tick until it is full; then the system must drop messages or apply backpressure, which moves the slowdown to the producer. Little's law links the two numbers that matter, L = λW, so a deeper queue means a longer wait. Brokers delete a message only after the consumer acknowledges it, which gives at-least-once delivery and makes idempotent consumers the safe design where a repeat would matter. A log-based broker such as Kafka keeps messages after they are read, so consumers can replay them.
