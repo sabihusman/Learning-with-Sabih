@@ -1,5 +1,7 @@
 # Learn with Sabih: agent instructions
 
+Read `.claude/skills/multi-ai-workflow/SKILL.md` first, then the reference file it names for your job.
+
 Read [docs/INDEX.md](docs/INDEX.md) first, every session. It holds current
 state, team rules, open work, and the update log. Code layout and how to
 add a topic: [docs/CODEMAP.md](docs/CODEMAP.md).

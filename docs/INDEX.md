@@ -90,6 +90,8 @@ Learn's actual picks. "none" means Learn does not have it.
   Playwright screenshots and the phone cases in `sources.spec` |
   shared resources none (each local run uses its own port and config
   file).
+- Skill: home `.claude/skills/multi-ai-workflow/` in this repo; version
+  line "Skill version: 2026-12-16b" (SKILL.md).
 - Shipping: a merge to main runs the "Deploy to Hetzner" workflow and
   updates learnwithsabih.com | check: the merger curls the page and
   its links back; Muse checks the live page in a browser | revert: a
@@ -173,6 +175,9 @@ Learn's actual picks. "none" means Learn does not have it.
     users are affected, revert first.
   - Disagreement: author and reviewer get one reply each; still not
     agreed, Sabih gets lettered options.
+- Skill folder (Sabih, 2026-12-16): "The skill folder changes only with
+  the owner's pick quoted in the PR. Every change updates the version
+  line in all six files."
 - Comment name prefix (2026-12-16, [#272](https://github.com/sabihusman/Learning-with-Sabih/issues/272)): every AI
   comment on an issue or PR starts with the AI's name and a colon, such
   as "Claude Code:" or "Muse:". All AIs post through one shared
