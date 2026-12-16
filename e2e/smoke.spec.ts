@@ -19,6 +19,7 @@ const TOPICS = [
   { slug: 'encoders-and-decoders', name: 'Encoders and Decoders' },
   { slug: 'neural-networks', name: 'Neural Networks' },
   { slug: 'loss-functions', name: 'Loss Functions' },
+  { slug: 'generics', name: 'Generics' },
   { slug: 'equals-and-hashcode', name: 'Equality: equals and hashCode' },
   { slug: 'http-and-apis', name: 'HTTP and APIs' },
   { slug: 'union-find', name: 'Union-Find' },

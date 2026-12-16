@@ -1,0 +1,64 @@
+import GenericsViz from '@/app/components/GenericsViz'
+
+export const metadata = {
+  title: 'Generics - Learn with Sabih',
+}
+
+# Generics
+
+A list of names should hold names. Before Java 5, a `List` held any object, so the compiler could not stop a number from going into a list of names, and the mistake showed up only when the program ran and tried to use the number as a name. Generics let a class or method take a type as a parameter, as in `List<String>`, so the compiler knows what the list holds and rejects the wrong kind of value before the program ever runs. [Polymorphism](/topics/polymorphism/) names this parametric polymorphism; this topic shows what it catches, when, and what it leaves behind at run time.
+
+## A type as a parameter
+
+A generic class names one or more type parameters in angle brackets and uses them like ordinary types:
+
+```java
+class Box<T> {
+    private T item;
+    void put(T item) { this.item = item; }
+    T get() { return item; }
+}
+```
+
+`Box<String>` is a box of strings and `Box<Integer>` a box of integers, written once. Calling `get()` on a `Box<String>` gives back a `String`, so no cast is needed.
+
+Methods can take type parameters too, and a parameter can be bounded. In `<T extends Comparable<T>> T max(List<T> items)`, `T` can be any type that can compare itself with another `T`, so `max` can call `compareTo` on its items. [Abstract Classes and Interfaces](/topics/abstract-classes-and-interfaces/) covers interfaces such as `Comparable`.
+
+## Compile time, not run time
+
+Without generics, a list's `get` returns `Object`, and the caller casts it to what it expects. The cast is checked only when that line runs. With `List<String>`, the compiler checks every `add` against `String` and knows that `get` returns a `String`. The same mistake moves from a crash in a running program to an error in the editor, before any user sees it.
+
+A raw `List`, the old form without a type argument, still compiles for compatibility, but with unchecked warnings: the compiler is telling you it cannot check those lines.
+
+Before you step through it: the raw list and the `List<String>` hold the same four lines, including `names.add(42)`. Which one fails at compile time, which at run time, and on which line?
+
+<GenericsViz />
+
+## Reading the four cases
+
+- **Raw List.** It compiles with two unchecked warnings and runs. Line 3 puts 42 into the list without complaint. Line 4 casts it to `String` and throws a `ClassCastException`: the error surfaces one line after the mistake, and in real code it can be far away.
+- **`List<String>`.** The compiler rejects `names.add(42)` on line 3, so the program never runs. Line 4 needs no cast.
+- **`List<String>`, fixed.** It compiles cleanly and runs to the end with no casts.
+- **Erasure.** Both lists report the same class at run time.
+
+## Erasure
+
+Generics are checked by the compiler and then erased. At run time a `List<String>` and a `List<Integer>` are both just `ArrayList`, which is why `names.getClass() == ints.getClass()` is true. Java chose erasure so that generic code could run alongside the millions of lines written before generics existed.
+
+Erasure has visible limits. Code cannot ask at run time whether a list is a `List<String>`, and a generic class cannot write `new T()`, because `T` no longer exists when the code runs.
+
+## Why a list of integers is not a list of numbers
+
+`Integer` is a subtype of `Number`, but `List<Integer>` is not a subtype of `List<Number>`. If it were, this could happen:
+
+```java
+List<Integer> ints = new ArrayList<>();
+List<Number> nums = ints;   // rejected by the compiler
+nums.add(3.14);             // would put a Double into ints
+```
+
+The compiler rejects the second line, as the fourth case in the figure shows. When a method only needs to read numbers from a list, it can accept `List<? extends Number>`, a wildcard meaning a list of some subtype of `Number`. It can read numbers from such a list, but it cannot add to it.
+
+## Summary
+
+Generics let a class or method take a type as a parameter, so `List<String>` holds only strings and returns strings without a cast. The compiler checks every use, so a wrong value is rejected before the program runs instead of failing at a cast while it runs. Raw types still compile, with unchecked warnings. The type arguments are erased after checking, so at run time every list is the same class. `List<Integer>` is not a `List<Number>`, because that would let a `Double` into a list of integers; a wildcard such as `List<? extends Number>` covers the read-only case.

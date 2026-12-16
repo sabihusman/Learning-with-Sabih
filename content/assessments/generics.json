@@ -1,0 +1,81 @@
+{
+  "topic": "generics",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ge-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "names is a List<String>. What happens to the line names.add(42)?",
+      "options": [
+        "The compiler rejects it, so the program never runs",
+        "It compiles, and throws an exception when it runs",
+        "It compiles and quietly stores 42",
+        "It compiles with a warning and stores \"42\" as text"
+      ],
+      "answer": 0,
+      "explanation": "With List<String>, the compiler checks every add against String. An int is not a String, so it is a compile error, caught before any user runs the code.",
+      "section": "Compile time, not run time"
+    },
+    {
+      "id": "ge-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Box<T> has a method T get(). What does get() return on a Box<String>?",
+      "options": [
+        "A String, with no cast needed",
+        "An Object that must be cast to String",
+        "Whatever type was last put in, checked at run time",
+        "A T, which the caller must convert"
+      ],
+      "answer": 0,
+      "explanation": "The type parameter T is replaced by String for Box<String>, so the compiler knows get() returns a String.",
+      "section": "A type as a parameter"
+    },
+    {
+      "id": "ge-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "A raw List gets names.add(\"Ada\"), then names.add(42), then String s = (String) names.get(1). What happens?",
+      "options": [
+        "It compiles with warnings, then throws ClassCastException on the last line",
+        "The compiler rejects names.add(42)",
+        "It runs to the end and s holds \"42\"",
+        "It throws an exception at names.add(42)"
+      ],
+      "answer": 0,
+      "explanation": "A raw List accepts any object, so the compiler can only warn. The cast is checked when it runs, and an Integer is not a String.",
+      "section": "Reading the four cases"
+    },
+    {
+      "id": "ge-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: Integer is a Number, so a List<Integer> can be passed wherever a List<Number> is expected. What is wrong?",
+      "options": [
+        "A List<Number> may be given a Double, which would then sit inside the List<Integer>, so the compiler forbids it",
+        "Nothing: generic types follow their element types",
+        "Integer is not a subtype of Number",
+        "It is allowed, but only for raw types"
+      ],
+      "answer": 0,
+      "explanation": "If List<Integer> were a List<Number>, code could add 3.14 through the Number view and break the Integer list. For reading only, List<? extends Number> works.",
+      "section": "Why a list of integers is not a list of numbers"
+    },
+    {
+      "id": "ge-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "You want a method that checks at run time whether an Object is a List<String>, using obj instanceof List<String>. Why does Java reject this?",
+      "options": [
+        "Type arguments are erased after compiling, so at run time a List<String> is just a List",
+        "instanceof only works on classes, not interfaces",
+        "List<String> is not a type",
+        "Strings cannot be stored in lists at run time"
+      ],
+      "answer": 0,
+      "explanation": "Erasure removes String from List<String> once the compiler has checked the code, so the run time has nothing to test. Checking obj instanceof List<?> is allowed.",
+      "section": "Erasure"
+    }
+  ]
+}

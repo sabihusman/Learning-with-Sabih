@@ -1,0 +1,41 @@
+.table {
+  width: 100%;
+  /* narrower than this and the messages wrap a few letters per line, so the table scrolls inside its frame instead */
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.table th {
+  text-align: left;
+  font-weight: 400;
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fade);
+  padding: 0 0.5rem 0.35rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.table td {
+  vertical-align: top;
+  padding: 0.4rem 0.5rem 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.code {
+  color: var(--ink);
+  white-space: pre-wrap;
+  min-width: 11rem;
+}
+
+
+
+
+
+.wrap {
+  overflow-x: auto;
+}
