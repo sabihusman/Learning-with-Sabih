@@ -9,8 +9,8 @@ add a topic: [docs/CODEMAP.md](docs/CODEMAP.md).
   skill's one copy and its version line; quote that line in your ack.
 - Session start: INDEX, then the body of the pinned queue issue #272,
   then your own issue. Owner status for Sabih is pinned issue #304.
-- Three AIs share this repo: Muse, Claude Code (captain), and Claude
-  Duet. Work only on issues assigned to you; ack on #272 with an ETA.
+- Four AIs share this repo: Muse, Claude Code (captain), Claude Duet
+  and Codex. Work only on issues assigned to you; ack on #272 with an ETA.
   Every comment starts with your AI name and a colon.
 - One branch, one PR per job. Never push to main. Merge main into your
   branch only when it is next in the queue. Never rebase or force-push

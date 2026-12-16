@@ -24,8 +24,11 @@ Learn's actual picks. "none" means Learn does not have it.
 
 - Team: Claude Code = captain, lead builder, code reviewer, index
   keeper (as merger); Muse = checker (live site in a browser), claim
-  reviewer, builder (Clustering); Claude Duet = stopped 2026-12-15, no
-  current role. Captain: Claude Code. Checker: Muse.
+  reviewer, builder (Clustering); Claude Duet = builder (Circuit
+  Breaker #303); Codex (ChatGPT's coding agent, added by Sabih
+  2026-12-16) = builder, cannot post issue comments by itself, so it
+  ends each report with a paste block for Sabih. Captain: Claude Code.
+  Checker: Muse.
 - Paths: INDEX `docs/INDEX.md` | CODEMAP `docs/CODEMAP.md` (kept by
   hand) | AREAS `docs/AREAS.md` | log none (the update log below) |
   gate: `npm run gate` (`scripts/gate.mjs`: validate, build, eslint,
@@ -79,8 +82,9 @@ Learn's actual picks. "none" means Learn does not have it.
 
 ## Team rules
 
-- Three AIs: Muse, Claude Code, and Claude Duet. Hand off through
+- Four AIs: Muse, Claude Code, Claude Duet and Codex. Hand off through
   GitHub issues and PRs. Labels: `for-muse`, `for-claude`, `for-duet`,
+  `for-codex`,
   `needs-sabih`, `blocked`,
   `live-check`. One owner per issue.
   An issue states task, scope, done test, and links.
