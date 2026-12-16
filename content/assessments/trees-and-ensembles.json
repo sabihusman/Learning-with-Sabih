@@ -1,0 +1,81 @@
+{
+  "topic": "trees-and-ensembles",
+  "version": 1,
+  "questions": [
+    {
+      "id": "te-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does a single split in a decision tree do?",
+      "options": [
+        "Compares one measurement with one threshold and sends points one way or the other",
+        "Draws a straight line at any angle across the page",
+        "Averages the classes of all the training points",
+        "Removes the training points that are hardest to classify"
+      ],
+      "answer": 0,
+      "explanation": "Each question in a tree is one measurement against one threshold, such as y at most 4.35. That is why a tree's boundaries are horizontal and vertical.",
+      "section": "A tree is a series of questions"
+    },
+    {
+      "id": "te-2",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "A group of points is half one class and half the other. What is its Gini impurity, and what would it be if every point were the same class?",
+      "options": [
+        "0.5 for the even mix, 0 for a single class",
+        "0 for the even mix, 0.5 for a single class",
+        "1 for the even mix, 0 for a single class",
+        "0.25 for the even mix, 1 for a single class"
+      ],
+      "answer": 0,
+      "explanation": "For two classes the Gini impurity is 2p(1 - p). With p = 0.5 that is 0.5, the most mixed a group can be; with p = 1 or p = 0 it is 0.",
+      "section": "Choosing a split"
+    },
+    {
+      "id": "te-3",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "A tree is grown deeper until it gets every training point right. What usually happens to its accuracy on new points?",
+      "options": [
+        "It rises at first, then falls as the tree starts fitting noise",
+        "It keeps rising along with the training accuracy",
+        "It stays exactly the same at every depth",
+        "It falls from the very first split"
+      ],
+      "answer": 0,
+      "explanation": "In the figure, new-point accuracy goes from 77.5% at depth 1 to 81.0% at depth 3, then down to 71.0% for the fully grown tree, which gets all 60 training points right.",
+      "section": "Deeper is not better"
+    },
+    {
+      "id": "te-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says: each tree in a random forest overfits, so a vote of 50 overfitting trees must overfit too. What is wrong?",
+      "options": [
+        "The trees are trained on different bootstrap samples with random splits, so their mistakes differ and partly cancel in the vote",
+        "Nothing: a forest always does worse on new points than its best single tree",
+        "The forest prunes every tree back to depth 1 before voting",
+        "The forest ignores the training points and votes at random"
+      ],
+      "answer": 0,
+      "explanation": "One fully grown tree here gets 71.3% of new points right. Fifty such trees, each on its own bootstrap sample, get 84.5% by majority vote, because their errors are not all the same.",
+      "section": "Many trees vote"
+    },
+    {
+      "id": "te-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "You predict whether a loan is repaid from income in dollars and age in years. Before training a decision tree, should you rescale income so it sits on the same scale as age?",
+      "options": [
+        "No: each split compares one measurement with its own threshold, so units and scale do not change which splits are best",
+        "Yes: otherwise every split will use income, because its numbers are larger",
+        "Yes: trees need inputs centred on zero to train at all",
+        "No, but only because trees ignore income entirely"
+      ],
+      "answer": 0,
+      "explanation": "A split on income at 40,000 dollars separates the same points as a split on income in thousands at 40. Rescaling a measurement moves its thresholds but not which points fall on each side.",
+      "section": "What trees are good at"
+    }
+  ]
+}

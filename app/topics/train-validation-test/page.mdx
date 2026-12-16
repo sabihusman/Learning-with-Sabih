@@ -13,7 +13,7 @@ A model is only useful if it works on data it has not seen. The usual way to fin
 The data is split into three parts before any model is built.
 
 - **Training set.** The model's own numbers, such as the coefficients of a curve, are fitted to this data.
-- **Validation set.** Used to choose between models: which degree, how strong a penalty, which features. Every comparison is made on validation error.
+- **Validation set.** Used to choose between models: which degree, how strong a penalty, which features, or how deep a tree grows, as in [Trees and Ensembles](/topics/trees-and-ensembles/). Every comparison is made on validation error.
 - **Test set.** Used once, after every choice has been made, to estimate how the chosen model will do on new data.
 
 The Overfitting topic showed why training error alone is no guide: a flexible enough model can fit its training points almost perfectly and still predict badly. Held-out data fixes that, but only while it stays held out.

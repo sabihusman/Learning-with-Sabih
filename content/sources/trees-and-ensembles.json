@@ -1,0 +1,40 @@
+{
+  "topic": "trees-and-ensembles",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "James, G., Witten, D., Hastie, T., & Tibshirani, R.",
+      "year": 2021,
+      "title": "An Introduction to Statistical Learning",
+      "edition": "2nd ed.",
+      "venue": "Springer",
+      "part": "Ch. 8"
+    },
+    {
+      "authors": "Breiman, L., Friedman, J. H., Olshen, R. A., & Stone, C. J.",
+      "year": 1984,
+      "title": "Classification and Regression Trees",
+      "venue": "Wadsworth"
+    },
+    {
+      "authors": "Breiman, L.",
+      "year": 1996,
+      "title": "Bagging predictors",
+      "venue": "Machine Learning",
+      "id": {
+        "kind": "doi",
+        "value": "10.1007/BF00058655"
+      }
+    },
+    {
+      "authors": "Breiman, L.",
+      "year": 2001,
+      "title": "Random Forests",
+      "venue": "Machine Learning",
+      "id": {
+        "kind": "doi",
+        "value": "10.1023/A:1010933404324"
+      }
+    }
+  ]
+}

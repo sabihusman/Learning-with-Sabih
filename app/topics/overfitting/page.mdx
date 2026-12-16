@@ -32,7 +32,7 @@ Before you drag the slider: at which degree do you expect the held-out error to 
 
 Two held-out sets do different jobs. A validation set is used while you choose the model, for example to pick the degree. A test set is touched once at the end, after every choice is made, to estimate how the chosen model performs on new data. The figure's held-out points are a validation set: the flagged best degree is the one with the lowest validation error. Because those points were used to make the choice, their error at the chosen degree is optimistic. An honest final score would need a separate test set that played no part in choosing.
 
-More complexity or longer training is therefore not always better. Regularization techniques exist to hold a model back from memorizing. Two common ones are a penalty on large coefficients, added to the training error, and early stopping, which ends training when validation error starts to rise.
+More complexity or longer training is therefore not always better. [Trees and Ensembles](/topics/trees-and-ensembles/) shows the same pattern with the depth of a decision tree. Regularization techniques exist to hold a model back from memorizing. Two common ones are a penalty on large coefficients, added to the training error, and early stopping, which ends training when validation error starts to rise.
 
 ## Beyond the U-curve
 
