@@ -11,6 +11,12 @@ on:
 permissions:
   contents: read
 
+# A new push to a PR cancels the older run of this workflow on that PR, so
+# Actions minutes go only to the newest commit (Sabih, 2026-12-16, #290).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   test:
     # Pinned: ubuntu-latest moved to 26.04, where Playwright 1.60 cannot install
@@ -18,27 +24,45 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # A docs-only PR (every changed file under docs/, or a .md file outside
+      # app/) runs no code tests. The job still runs and passes, so the required
+      # "test" check reports and the main ruleset does not block the merge.
+      - name: Detect a docs-only change
+        id: changes
+        run: |
+          files=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}")
+          echo "Changed files:"; echo "$files"
+          code=$(echo "$files" | grep -v '^$' | grep -Ev '^docs/' | grep -Ev '^[^/]+\.md$' || true)
+          if [ -z "$code" ]; then echo "docs_only=true" >> "$GITHUB_OUTPUT"; echo "Docs only: skipping the end-to-end tests."; else echo "docs_only=false" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/setup-node@v5
+        if: steps.changes.outputs.docs_only != 'true'
         with:
           node-version: '20'
           cache: npm
 
       - name: Install dependencies
+        if: steps.changes.outputs.docs_only != 'true'
         run: npm ci
 
       - name: Build static export
+        if: steps.changes.outputs.docs_only != 'true'
         run: npm run build
         # emits ./out, which the tests serve locally
 
       - name: Install Playwright Chromium
+        if: steps.changes.outputs.docs_only != 'true'
         run: npx playwright install --with-deps chromium
 
       - name: Run end-to-end tests
+        if: steps.changes.outputs.docs_only != 'true'
         run: npx playwright test
 
       - name: Upload Playwright report
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.changes.outputs.docs_only != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report

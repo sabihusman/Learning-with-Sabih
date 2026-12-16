@@ -15,6 +15,12 @@ on:
 permissions:
   contents: read
 
+# A new push to a PR cancels the older run of this workflow on that PR, so
+# Actions minutes go only to the newest commit (Sabih, 2026-12-16, #290).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   # ── 1. Build ────────────────────────────────────────────────────────────────
   build:
