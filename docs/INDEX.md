@@ -75,13 +75,18 @@ Learn's actual picks. "none" means Learn does not have it.
   single script; `npm run validate:content`, `npm run build`, eslint,
   then the targeted Playwright specs (CODEMAP step 7).
 - Queue: engine captain (issue #272) | cap 3 open PRs (Sabih,
-  2026-12-16)
-  ([#272](https://github.com/sabihusman/Learning-with-Sabih/issues/272#issuecomment-7760954330), question 2) | batch none | cross-check on, timing
-  pending Sabih's pick (question 1).
+  2026-12-16; new PRs only, none opens while the count is at the cap) |
+  batch none | cross-check: one peer review per PR, after merge by
+  default, before merge for hot files, more than one area, or over the
+  size rule (Sabih, 2026-12-16) | open PRs per AI: 2, more only with
+  Sabih's OK (Sabih, 2026-12-16).
 - Tests: T0 local before push: validate, build, eslint, targeted specs
   | T1 PR gate: CI full suite on every PR (build, lint, link-check,
-  test) plus SonarCloud | T2 none (no nightly) | budget none set (CI
-  test job about 5 to 6 min) | targets: 375 px and 800 px, checked by
+  test) plus SonarCloud | T2 nightly full suite at 08:00 UTC and by hand
+  before a release (`e2e-nightly.yml`, #294) |
+  budget 10 min (Sabih, 2026-12-16; the CI test job takes about 5 to
+  6 min) | after a merge no tests run on main (deploy
+  only) | targets: 375 px and 800 px, checked by
   Playwright screenshots and the phone cases in `sources.spec` |
   shared resources none (each local run uses its own port and config
   file).
@@ -89,10 +94,14 @@ Learn's actual picks. "none" means Learn does not have it.
   updates learnwithsabih.com | check: the merger curls the page and
   its links back; Muse checks the live page in a browser | revert: a
   revert PR, which redeploys on merge.
-- Rhythm: Claude Code checks in at session start and after each merge
-  (no timer); Muse watches every 30 minutes while Tier 3 item 6 runs;
-  roll call and stale window pending Sabih's pick (question 3);
-  summary one a day on #272; time zone America/Chicago.
+- Structure: none (Sabih, 2026-12-16). No areas-as-modules rules, no
+  split list, no file splits; the earlier split request is dropped.
+- Rhythm (Sabih, 2026-12-16, option B): check-in at Claude Code's
+  session start and after each merge (no timer), Muse every 30 minutes
+  while Tier 3 runs; ack window one check-in interval; roll call at each
+  captain check-in, never repeated unanswered; stale after 8 hours with
+  no comment on #272; stuck after one captain check-in; summary one a
+  day on #272; time zone America/Chicago.
 
 ## Team rules
 
@@ -109,12 +118,12 @@ Learn's actual picks. "none" means Learn does not have it.
   report back, privacy line.
 - One branch, one PR per job. Never push to main. Own branch only; never
   switch another AI's folder or branch.
-- Cross-review before merge. Muse claim-reviews Claude Code's and Claude Duet's PRs:
-  recompute every worked number, check Sources and the 5-question
-  assessment on the rendered page, not extracted text. Claude Code
-  code-reviews Muse's and Duet's PRs, especially figure logic and tests.
-- No self-merge. Merge only when checks are green, cross-review passed,
-  and Sabih gave explicit go-ahead for that PR. CI green alone is not
+- Review roles: for topic PRs, the review includes Muse's claim check
+  (recompute every worked number, check Sources and the assessment on
+  the rendered page) or Claude Code's code check (figure logic and
+  tests). When it happens is set by the peer review rule below.
+- No self-merge. Merge only when checks are green, any before-merge
+  review has passed, and Sabih gave explicit go-ahead for that PR. CI green alone is not
   merge permission. The non-author merges, except that Claude Code
   may merge its own PR when Sabih names it (Decisions, 2026-12-16).
 - The merger updates this file after the live check: state plus one
@@ -142,6 +151,28 @@ Learn's actual picks. "none" means Learn does not have it.
     jumps the queue.
   - Read INDEX and CODEMAP first. Search, then read line ranges; never
     read a big file whole.
+- Peer review (Sabih, 2026-12-16, [#272](https://github.com/sabihusman/Learning-with-Sabih/issues/272); every PR merged from
+  then on; earlier merges are not reviewed again). This replaces the
+  earlier "cross-review before merge" rule and settles the open
+  claim-review timing question.
+  - Every PR gets exactly one review by another AI: never two, never
+    by the author.
+  - After merge by default, so the queue does not wait. Before merge
+    only if the PR touches a hot file, spans more than one area, or
+    runs over the size rule.
+  - The captain names the reviewer in the queue issue body; the
+    captain's own PRs go to any other AI. A review not done by the next
+    roll call is reassigned.
+  - What: one line per acceptance criterion (met / not met / not
+    verifiable), then anything outside the issue's limits, then missing
+    tests. Read the diff and the issue only.
+  - Evidence: every verdict cites a file and line, or it does not
+    count. "Green, looks good" is not a review.
+  - Result: one comment on the PR. A problem found after merge becomes
+    one hotfix issue for the author, which jumps ahead of new work. If
+    users are affected, revert first.
+  - Disagreement: author and reviewer get one reply each; still not
+    agreed, Sabih gets lettered options.
 - Comment name prefix (2026-12-16, [#272](https://github.com/sabihusman/Learning-with-Sabih/issues/272)): every AI
   comment on an issue or PR starts with the AI's name and a colon, such
   as "Claude Code:" or "Muse:". All AIs post through one shared
@@ -212,9 +243,8 @@ is made.
     INDEX after the live check.
   - Size cap: replaced the same day; one issue = one PR = one area,
     about 400 changed lines or fewer, with a cap of 3 open PRs.
-  - Still open, waiting on Sabih's pick on (the queue cap is now
-    settled at 3) [#272](https://github.com/sabihusman/Learning-with-Sabih/issues/272#issuecomment-7760954330): when claim
-    review happens, the queue cap, roll call and stale window.
+  - The questions once open here are settled (2026-12-16): the cap is 3,
+    claim review follows the peer review rule, and rhythm is option B.
 - 2026-12-16, chat with Claude Code (option A): targeted tests. Before
   pushing, each AI runs only the specs the PR could break (see CODEMAP,
   step 7), not the full suite. CI's full run on every PR stays the
@@ -281,3 +311,12 @@ is made.
   (cap 3, merge main in when next, one issue one PR one area about 400
   lines, one rerun, broken-main fix jumps the queue, read INDEX and
   CODEMAP first). Five queue issues opened. Files: docs/INDEX.md.
+- 2026-12-16: Settings updated for the renamed multi-ai-workflow skill:
+  stuck window, ack window, roll call, stale window, PR gate budget and
+  one-PR-per-AI added as proposals; Sabih then picked: Structure none,
+  rhythm option B (stale after 8 hours), 2 open PRs per AI (more with
+  his OK), PR gate budget 10 min, and the split request dropped.
+  Files: docs/INDEX.md. Docs only.
+- 2026-12-16: Peer review rules recorded in Team rules (one review per
+  PR, after merge by default). #294 CI quick wins merged on Sabih's
+  quoted go-ahead; its review happens after merge. Files: docs/INDEX.md.
