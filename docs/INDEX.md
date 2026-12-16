@@ -91,6 +91,35 @@ Code map: [CODEMAP.md](CODEMAP.md)
   Secrets in secure env only, never in chat, code, or issues.
 - Read only the files the task needs. Search before reading whole files.
 
+## Decisions
+
+Sabih's decisions, dated, with where each was made. A newer decision
+replaces an older rule or brief. Add each new decision here the day it
+is made.
+
+- 2026-12-14, chat with Claude Code: no merge without Sabih's explicit
+  go-ahead for that PR, hotfixes included. No nginx or server changes
+  without his word.
+- 2026-12-15, chat with Claude Code: Tier 3 item 6 split. Clustering
+  to Muse; Regression and Trees and Ensembles to Claude Code. The other
+  Tier 3 items stay parked unless assigned below.
+- 2026-12-15, chat with Claude Code: Claude Duet takes Message Queues
+  (#262) and Algorithms completion, Topological Sort then Union-Find
+  (#263).
+- 2026-12-15, chat with Claude Code (#255): Probability keeps the
+  "weak evidence" screening line; Pokharel et al. (2022) is not added.
+- 2026-12-15, chat with Claude Code: #258 and #261 merged with Muse's
+  claim-review fixes pushed but before Muse re-reviewed them (Sabih's
+  option A on each). This suspended pre-merge re-review for those two
+  PRs only; Muse re-reviews them on the live page.
+- 2026-12-15, PR #259: the merger updates this file after the live
+  check; later mergers rebase their own branch onto main. These
+  replace the skill file's "every PR updates INDEX" and "never rebase".
+- 2026-12-15 to 2026-12-16, chat with Claude Code: Sabih told Claude
+  Code to merge #258, #261, #259 and #267, two of them Claude Code's
+  own. Whether this ends "the non-author merges" for good is open
+  (see the needs-sabih note in the update log).
+
 ## Where detail lives
 
 - [CODEMAP.md](CODEMAP.md): where code and content live, how to add a topic.
@@ -112,3 +141,7 @@ Code map: [CODEMAP.md](CODEMAP.md)
   checked live). State updated: #261 merged and live, Duet PRs #264
   and #265 open and waiting on review fixes, Clustering not opened.
   Files: docs/INDEX.md. Tests: none needed (docs only).
+- 2026-12-16: Decisions section added, following the updated team
+  skill: every owner decision goes in INDEX with its date and where it
+  was made. Open question for Sabih: "the non-author merges" against
+  his instructions to Claude Code to merge its own #258, #261 and #267.
