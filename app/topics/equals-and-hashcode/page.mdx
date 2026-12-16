@@ -1,0 +1,63 @@
+import EqualityViz from '@/app/components/EqualityViz'
+
+export const metadata = {
+  title: 'Equality: equals and hashCode - Learn with Sabih',
+}
+
+# Equality: equals and hashCode
+
+Two Point objects can hold the same x and y and still be two objects. Whether a program treats them as the same depends on which question it asks: are these the same object, or do they mean the same thing? Java answers the first with `==` and the second with `equals`. Hash-based collections such as HashSet and HashMap need a third method, `hashCode`, to agree with `equals`, and when the two disagree, sets keep duplicates and lose elements. This topic builds on [Polymorphism](/topics/polymorphism/), because `equals` and `hashCode` are methods every class inherits and can override, and on [Hash Tables](/topics/hash-tables/), which covers buckets.
+
+## Same object, or equal value?
+
+For two references, `==` asks whether they point at the same object, the question [References, the Heap, and Aliasing](/topics/constructors-and-the-heap/) is about. Two separate `new Point(1, 2)` calls make two objects, so `==` says false.
+
+`equals` is meant to ask whether two objects are equal in value. Every class inherits it from `Object`, but the inherited version only checks `==`. A class whose objects should compare by value has to override it:
+
+```java
+@Override
+public boolean equals(Object o) {
+    if (this == o) return true;
+    if (!(o instanceof Point p)) return false;
+    return x == p.x && y == p.y;
+}
+```
+
+An `equals` method must keep a contract: every object equals itself; if a equals b, then b equals a; if a equals b and b equals c, then a equals c; the answer stays the same while the objects do not change; and nothing equals null.
+
+## Where hashCode comes in
+
+A HashSet does not compare a new element with every element it holds. It calls `hashCode` to pick a bucket, then compares with `equals` only against the elements already in that bucket. So the two methods carry one rule between them: **equal objects must have equal hash codes.** Unequal objects may share a hash code; that is only a collision, which the bucket's `equals` checks sort out.
+
+A class that overrides `equals` must therefore override `hashCode` too, usually by hashing the same fields:
+
+```java
+@Override
+public int hashCode() {
+    return Objects.hash(x, y);
+}
+```
+
+For `Point(1, 2)` this gives 31 × (31 + 1) + 2 = 994, which falls in bucket 2 of a HashSet's 16.
+
+Before you step through it: Point overrides `equals` but not `hashCode`. You add `a` and then an equal `b`. How many elements does the set hold?
+
+<EqualityViz />
+
+## What goes wrong
+
+The figure runs the same seven lines against three versions of Point.
+
+- **No overrides.** Equality is identity, so `a` and `b` are different elements and the set holds 2. A new `Point(1, 2)` is not found. This is consistent, just not value equality.
+- **equals only.** Now `a.equals(b)` is true, yet the set still holds 2. Each object keeps its identity hash, so here `b` goes to a different bucket from `a` and is never compared with it. Two identity hashes can land in the same bucket by chance, so the set may or may not catch the duplicate: the behaviour depends on luck. The new `Point(1, 2)` lands in a third bucket and is not found either. The set breaks its own promise to hold no duplicates.
+- **equals and hashCode.** `b` hashes to bucket 2, finds the equal `a` there, and is not added: size 1. The new `Point(1, 2)` is found.
+
+The third version has one more trap. After `a.x = 5`, `a` hashes to 1,118, bucket 14, but it is still stored in bucket 2. `set.contains(a)` looks in bucket 14 and returns false: the set has lost its own element. Fields that `hashCode` reads should not change while the object is in a hash-based collection, which is why keys are best made immutable.
+
+## Records do it for you
+
+A Java record, such as `record Point(int x, int y) {}`, gets `equals` and `hashCode` generated from its fields, together with fields that cannot be reassigned. That covers both problems above for classes that are just data.
+
+## Summary
+
+`==` asks whether two references point at the same object; `equals` asks whether two objects are equal in value, and the version inherited from `Object` only checks identity. HashSet and HashMap pick a bucket with `hashCode` and compare with `equals` only inside it, so equal objects must have equal hash codes. Overriding `equals` without `hashCode` lets a set hold two equal elements and miss lookups, and changing a field that `hashCode` reads loses an element inside its own set. Override both from the same fields, keep those fields unchanged, or use a record.

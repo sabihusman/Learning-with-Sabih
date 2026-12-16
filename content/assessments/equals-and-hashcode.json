@@ -1,0 +1,81 @@
+{
+  "topic": "equals-and-hashcode",
+  "version": 1,
+  "questions": [
+    {
+      "id": "eh-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Point a = new Point(1, 2); Point b = new Point(1, 2); Point overrides equals to compare x and y. What are a == b and a.equals(b)?",
+      "options": [
+        "a == b is false and a.equals(b) is true",
+        "Both are true",
+        "Both are false",
+        "a == b is true and a.equals(b) is false"
+      ],
+      "answer": 0,
+      "explanation": "== asks whether two references point at the same object, and these are two objects. The overridden equals compares the fields, which match.",
+      "section": "Same object, or equal value?"
+    },
+    {
+      "id": "eh-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Which rule must equals and hashCode keep together?",
+      "options": [
+        "Equal objects must have equal hash codes",
+        "Objects with equal hash codes must be equal",
+        "Every object must have a different hash code",
+        "hashCode must return the same value for every object of a class"
+      ],
+      "answer": 0,
+      "explanation": "A HashSet only compares with equals inside the bucket hashCode picks, so equal objects must land in the same bucket. Unequal objects may share a hash code; that is a collision, not an error.",
+      "section": "Where hashCode comes in"
+    },
+    {
+      "id": "eh-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "Point overrides equals and hashCode from x and y. You add a = new Point(1, 2) to a HashSet, then run a.x = 5. What does set.contains(a) return?",
+      "options": [
+        "false, because a now hashes to a different bucket from the one it is stored in",
+        "true, because a is the very object that was added",
+        "true, because equals still compares a with itself",
+        "It throws an exception because a changed"
+      ],
+      "answer": 0,
+      "explanation": "contains computes a's hash from its current fields: 1,118, bucket 14. The set stored a in bucket 2 when its hash was 994, so the search never looks there.",
+      "section": "What goes wrong"
+    },
+    {
+      "id": "eh-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate overrides equals in Point and says hashCode can be left alone, because HashSet uses equals to find duplicates. What is wrong?",
+      "options": [
+        "HashSet calls equals only inside the bucket hashCode picks, so equal points with different identity hashes are never compared",
+        "Nothing: HashSet compares every new element with every stored one using equals",
+        "HashSet never calls equals, only hashCode",
+        "Overriding equals automatically overrides hashCode"
+      ],
+      "answer": 0,
+      "explanation": "With only equals overridden, a and b keep their identity hashes, usually land in different buckets, and the set holds both even though a.equals(b) is true.",
+      "section": "What goes wrong"
+    },
+    {
+      "id": "eh-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "You use Customer objects as keys in a HashMap. Customer's equals and hashCode use the email field, which customers can change. What is the safest fix?",
+      "options": [
+        "Key the map on something that never changes, such as an immutable customer id",
+        "Recompute hashCode more often",
+        "Override hashCode to return the same number for every customer",
+        "Stop overriding equals"
+      ],
+      "answer": 0,
+      "explanation": "If a key's hash-relevant field changes while it is in the map, lookups go to the wrong bucket. A key whose equality fields never change avoids that. A constant hashCode would work but put every key in one bucket.",
+      "section": "What goes wrong"
+    }
+  ]
+}

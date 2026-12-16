@@ -12,7 +12,7 @@ A hash table solves a common problem: you want to store items and find them agai
 
 The trick is a hash function. A hash function takes a key and turns it into a number. That number is used to choose a slot in the table, usually called a bucket. When you store an item, the key decides which bucket it goes in. When you want to find it later, you run the same hash function on the same key, get the same bucket, and look there. The table does not need to search from the beginning.
 
-The figure uses a simple hash. It adds up the character codes of the key's letters and takes that sum mod the number of buckets, meaning the remainder after dividing by it. The result is always a valid bucket number, from 0 up to one less than the bucket count.
+In Java, the key's own `hashCode` method supplies that number, which is why it must agree with `equals`, as [Equality: equals and hashCode](/topics/equals-and-hashcode/) shows. The figure uses a simple hash. It adds up the character codes of the key's letters and takes that sum mod the number of buckets, meaning the remainder after dividing by it. The result is always a valid bucket number, from 0 up to one less than the bucket count.
 
 On average, lookup takes constant time, O(1), as long as the table is kept reasonably empty. The hash leads more or less straight to the right bucket, no matter how many items are stored. This is the O(1) lane from the Big-O figure. The worst case is different. If every key lands in the same bucket, a lookup has to walk through all of them, which takes time proportional to the number of keys, O(n).
 

@@ -1,0 +1,27 @@
+{
+  "topic": "equals-and-hashcode",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Bloch, J.",
+      "year": 2018,
+      "title": "Effective Java",
+      "edition": "3rd ed.",
+      "venue": "Addison-Wesley",
+      "part": "Items 10 and 11"
+    },
+    {
+      "authors": "Oracle",
+      "year": 2023,
+      "title": "Java SE 21 API Specification: java.lang.Object, java.util.HashSet and java.util.Objects",
+      "venue": "Oracle"
+    },
+    {
+      "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., & Bierman, G.",
+      "year": 2023,
+      "title": "The Java Language Specification, Java SE 21 Edition",
+      "venue": "Oracle",
+      "part": "§8.10.3 and §15.21.3"
+    }
+  ]
+}
