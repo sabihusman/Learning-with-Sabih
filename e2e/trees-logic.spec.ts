@@ -82,12 +82,12 @@ test.describe('the figure', () => {
     await expect(step).toBeDisabled()
   })
 
-  test('links both ways with Decision Boundary and Overfitting', async ({ page }) => {
+  test('links both ways with its neighbours', async ({ page }) => {
     await page.goto('/topics/trees-and-ensembles/')
     for (const href of ['/topics/decision-boundary/', '/topics/overfitting/', '/topics/train-validation-test/', '/topics/linear-regression/']) {
       await expect(page.locator(`article a[href="${href}"]`).first()).toBeAttached()
     }
-    for (const path of ['/topics/decision-boundary/', '/topics/overfitting/']) {
+    for (const path of ['/topics/decision-boundary/', '/topics/overfitting/', '/topics/train-validation-test/', '/topics/linear-regression/']) {
       await page.goto(path)
       await expect(page.locator('article a[href="/topics/trees-and-ensembles/"]')).toHaveCount(1)
     }

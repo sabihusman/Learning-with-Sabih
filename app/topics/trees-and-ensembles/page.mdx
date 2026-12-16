@@ -6,7 +6,7 @@ export const metadata = {
 
 # Trees and ensembles
 
-A decision tree classifies by asking a short series of yes-or-no questions, each about one measurement: is y above 4.35? Is x below 6? Where a straight-line model such as the one in [Decision Boundary](/topics/decision-boundary/) draws one line across the page, a tree cuts the page into boxes. One tree overfits easily. Many trees that vote, an ensemble, fix much of that. The best-known tree ensemble is the random forest.
+A decision tree classifies by asking a short series of yes-or-no questions, each about one measurement: is y above 4.35? Is x below 6? Where a straight-line model such as the one in [Decision Boundary](/topics/decision-boundary/) draws one line across the page, a tree cuts the page into boxes. One tree overfits easily. Many trees that vote, an ensemble, fix much of that. One such ensemble is the random forest.
 
 ## A tree is a series of questions
 
@@ -41,13 +41,13 @@ Every extra level fits the training points better, until a fully grown tree, 9 l
 - **Depth 3:** 86.7% of the training points, 81.0% of new points, the best of any single tree here.
 - **Fully grown:** 100% of the training points, 71.0% of new points.
 
-The deep tree has given some leaves to single points that sit on the wrong side of the pattern, noise that new points do not share. This is the pattern [Overfitting and Generalization](/topics/overfitting/) describes, with depth in place of polynomial degree. The usual remedy for a single tree is to stop it early or cut it back, choosing the depth by its score on a validation set, as [Train, Validation and Test Sets](/topics/train-validation-test/) explains.
+The deep tree has given some leaves to single points that sit on the wrong side of the pattern, noise that new points do not share. This is the pattern [Overfitting and Generalization](/topics/overfitting/) describes, with depth in place of polynomial degree. One remedy for a single tree is to stop it early or cut it back, choosing the depth by its score on a validation set, as [Train, Validation and Test Sets](/topics/train-validation-test/) explains.
 
-A deep tree is also unstable: change a few training points and the early splits can change, and every split below them changes with them.
+A deep tree is also unstable: change a few training points and the early splits can change, and the splits below them can change too.
 
 ## Many trees vote
 
-An ensemble trains many models and combines their answers. For trees, the classic method is bagging, short for bootstrap aggregating. Each tree is grown on a bootstrap sample: as many points as the training set, drawn from it at random with replacement, so some points appear more than once and others not at all. The first sample in the figure leaves out 25 of the 60 points. The trees then vote, and the majority wins.
+An ensemble trains many models and combines their answers. For trees, one such method is bagging, short for bootstrap aggregating. Each tree is grown on a bootstrap sample: as many points as the training set, drawn from it at random with replacement, so some points appear more than once and others not at all. The first sample in the figure leaves out 25 of the 60 points. The trees then vote, and the majority wins.
 
 A random forest adds one more source of difference. At each split, a tree may only choose among a random subset of the measurements. With two measurements, as here, each split considers one of them, picked at random. This keeps the trees from all making the same first split, so their mistakes are less alike.
 
@@ -63,7 +63,7 @@ Boosting is the other main way to combine trees. It grows small trees one after 
 
 ## What trees are good at
 
-A tree compares one measurement with a threshold at a time, so it does not care about units or scale, and it needs none of the input centring that [Linear Regression](/topics/linear-regression/) needs for gradient descent. A small tree can be read as a list of rules, which makes it easy to explain. A forest gives up that readability for accuracy: fifty trees voting cannot be read the same way.
+A tree compares one measurement with a threshold at a time, so it does not care about units or scale. Rescaling an input moves its thresholds but not which points fall on each side, so trees gain nothing from the standardising that helps gradient descent in [Linear Regression](/topics/linear-regression/). A small tree can be read as a list of rules, which makes it easy to explain. A forest gives up that readability for accuracy: fifty trees voting cannot be read the same way.
 
 ## Summary
 
