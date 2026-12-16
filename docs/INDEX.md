@@ -7,12 +7,14 @@ Code map: [CODEMAP.md](CODEMAP.md)
 
 ## State (2026-12-16)
 
-- Live site: learnwithsabih.com. 81 topics. Linear Regression (#258)
+- Live site: learnwithsabih.com. 82 topics. Linear Regression (#258)
   and Trees and Ensembles (#261) merged and live on 2026-12-15;
   Union-Find (#270) merged and live on 2026-12-16 (Muse's claim review
   of #270 still to do, on the live page). Message Queues (#276) and
   Topological Sort (#277) merged and live on 2026-12-16; they replace
   #264 and #265 (Sabih's option A), with Claude Code's code-review fixes.
+  HTTP and APIs (#279) merged and live on 2026-12-16, after DNS in
+  Systems; Muse's claim review is still to do, on the live page.
 - Tier 2 is merged and live: Probability for Builders, How Computers Run
   Code, Vectors and Dot Products, Matrix Multiplication (#250 to #253),
   plus claim-review fixes (#254, #255).
@@ -45,9 +47,9 @@ Code map: [CODEMAP.md](CODEMAP.md)
   rebase their own branch.
 - Labels exist: `for-muse`, `for-claude`, `for-duet`, `needs-sabih`,
   `blocked`, `live-check`. Issue #260 is closed (superseded).
-- The other six Tier 3 items are unassigned until Sabih picks:
-  Data and Compression, HTTP and APIs, TLS in Action, Consensus in One
-  Page, OOP completion, Software practice.
+- The other five Tier 3 items are unassigned until Sabih picks:
+  Data and Compression, TLS in Action, Consensus in One Page, OOP
+  completion, Software practice.
 - Known flags: Data and Compression needs a new chapter home (Entropy
   moved into Algorithms on Dec 13). TLS in Action depends on an Encryption
   rebuild that has not been checked yet.
@@ -129,6 +131,10 @@ is made.
   issue and daily summary above stand. They replace the "order only,
   no queue issue, no summary" entries proposed in #274 as from a chat
   with Muse on 2026-12-15.
+- 2026-12-16, chat with Claude Code: Claude Code builds Tier 3 item
+  HTTP and APIs (merged as #279). The other Tier 3 items stay parked:
+  Data and Compression, TLS in Action, Consensus in One Page, OOP
+  completion, Software practice.
 - 2026-12-16, chat with Claude Code (option A): targeted tests. Before
   pushing, each AI runs only the specs the PR could break (see CODEMAP,
   step 7), not the full suite. CI's full run on every PR stays the
@@ -175,3 +181,6 @@ is made.
   Sabih's go-ahead, ahead of Clustering; live with 81 topics. Muse's
   claim re-review and #266 live checks still to do. Files:
   docs/INDEX.md. Docs only.
+- 2026-12-16: #279 HTTP and APIs merged on Sabih's go-ahead; live with
+  82 topics, linked from DNS and TCP and UDP. Files: docs/INDEX.md.
+  Docs only.
