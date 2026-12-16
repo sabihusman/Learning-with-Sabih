@@ -85,8 +85,9 @@ Object-Oriented Programming|77|References, the Heap, and Aliasing|Trace new step
 Object-Oriented Programming|78|Encapsulation|Give a bank account one rule, break it through a public field, then make the field private so the object can refuse the writes that would violate it|encapsulation
 Object-Oriented Programming|79|Inheritance|Build a robot family tree and watch method lookup climb the chain until an override wins|inheritance
 Object-Oriented Programming|80|Polymorphism|Send one activate() call to robots all typed as Robot and watch each run its own behavior|polymorphism
-Object-Oriented Programming|81|Abstract Classes and Interfaces|Build GuardBot against a Robot contract, switch the contract between an abstract class and an interface, and see live whether each choice compiles|abstract-classes-and-interfaces
-Object-Oriented Programming|82|Composition vs Inheritance|Grow an inheritance tree until it tangles, then build the same robot by snapping modules in|composition-vs-inheritance
+Object-Oriented Programming|81|Equality: equals and hashCode|Put two equal points in a HashSet and watch it keep both, refuse one, or lose one, depending on which of equals and hashCode the class overrides|equals-and-hashcode
+Object-Oriented Programming|82|Abstract Classes and Interfaces|Build GuardBot against a Robot contract, switch the contract between an abstract class and an interface, and see live whether each choice compiles|abstract-classes-and-interfaces
+Object-Oriented Programming|83|Composition vs Inheritance|Grow an inheritance tree until it tangles, then build the same robot by snapping modules in|composition-vs-inheritance
 `
 
 export const SECTION_ORDER = ['AI and ML', 'Algorithms and Data Structures', 'Databases and SQL', 'Systems and Networking', 'Object-Oriented Programming']
