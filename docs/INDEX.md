@@ -243,9 +243,8 @@ is made.
     INDEX after the live check.
   - Size cap: replaced the same day; one issue = one PR = one area,
     about 400 changed lines or fewer, with a cap of 3 open PRs.
-  - Still open, waiting on Sabih's pick on (the queue cap is now
-    settled at 3) [#272](https://github.com/sabihusman/Learning-with-Sabih/issues/272#issuecomment-7760954330): when claim
-    review happens, the queue cap, roll call and stale window.
+  - The questions once open here are settled (2026-12-16): the cap is 3,
+    claim review follows the peer review rule, and rhythm is option B.
 - 2026-12-16, chat with Claude Code (option A): targeted tests. Before
   pushing, each AI runs only the specs the PR could break (see CODEMAP,
   step 7), not the full suite. CI's full run on every PR stays the
