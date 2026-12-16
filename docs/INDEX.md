@@ -78,14 +78,14 @@ Learn's actual picks. "none" means Learn does not have it.
   2026-12-16; new PRs only, none opens while the count is at the cap) |
   batch none | cross-check: one peer review per PR, after merge by
   default, before merge for hot files, more than one area, or over the
-  size rule (Sabih, 2026-12-16) | one open PR per AI: pending Sabih's pick (the skill's
-  default; INDEX has no recorded pick).
+  size rule (Sabih, 2026-12-16) | open PRs per AI: 2, more only with
+  Sabih's OK (Sabih, 2026-12-16).
 - Tests: T0 local before push: validate, build, eslint, targeted specs
   | T1 PR gate: CI full suite on every PR (build, lint, link-check,
   test) plus SonarCloud | T2 nightly full suite at 08:00 UTC and by hand
   before a release (`e2e-nightly.yml`, #294) |
-  budget proposed 10 min (the CI test job takes about 5 to 6 min),
-  pending Sabih's pick | after a merge no tests run on main (deploy
+  budget 10 min (Sabih, 2026-12-16; the CI test job takes about 5 to
+  6 min) | after a merge no tests run on main (deploy
   only) | targets: 375 px and 800 px, checked by
   Playwright screenshots and the phone cases in `sources.spec` |
   shared resources none (each local run uses its own port and config
@@ -94,21 +94,14 @@ Learn's actual picks. "none" means Learn does not have it.
   updates learnwithsabih.com | check: the merger curls the page and
   its links back; Muse checks the live page in a browser | revert: a
   revert PR, which redeploys on merge.
-- Structure, proposed on #272 and pending Sabih's pick: areas as
-  modules **on**, in the light form. The areas are the AREAS rows (one
-  per chapter, plus shell, content, assessment, sources, tooling and
-  docs); no folders move except picked splits; and a file goes on the
-  split list at 3 or more conflicts a month, with size over 300 lines
-  as the tiebreaker. The alternative is **none**, treating Learn as
-  too small for module rules.
-- Rhythm, values proposed on #272 and pending Sabih's pick:
-  - check-in interval: Claude Code at session start and after each
-    merge (no timer); Muse every 30 minutes while Tier 3 runs;
-  - ack window: one check-in interval;
-  - roll call: at each captain check-in, never repeated unanswered;
-  - stale window: 24 hours with no comment on #272;
-  - stuck window: one captain check-in;
-  - summary: one a day on #272 (recorded); time zone America/Chicago.
+- Structure: none (Sabih, 2026-12-16). No areas-as-modules rules, no
+  split list, no file splits; the earlier split request is dropped.
+- Rhythm (Sabih, 2026-12-16, option B): check-in at Claude Code's
+  session start and after each merge (no timer), Muse every 30 minutes
+  while Tier 3 runs; ack window one check-in interval; roll call at each
+  captain check-in, never repeated unanswered; stale after 8 hours with
+  no comment on #272; stuck after one captain check-in; summary one a
+  day on #272; time zone America/Chicago.
 
 ## Team rules
 
@@ -321,7 +314,9 @@ is made.
   CODEMAP first). Five queue issues opened. Files: docs/INDEX.md.
 - 2026-12-16: Settings updated for the renamed multi-ai-workflow skill:
   stuck window, ack window, roll call, stale window, PR gate budget and
-  one-PR-per-AI added as proposals pending Sabih's pick on #272.
+  one-PR-per-AI added as proposals; Sabih then picked: Structure none,
+  rhythm option B (stale after 8 hours), 2 open PRs per AI (more with
+  his OK), PR gate budget 10 min, and the split request dropped.
   Files: docs/INDEX.md. Docs only.
 - 2026-12-16: Peer review rules recorded in Team rules (one review per
   PR, after merge by default). #294 CI quick wins merged on Sabih's
