@@ -332,7 +332,8 @@ async function main(argv) {
   await new Promise((ok) => log.end(ok))
   if (configPath) {
     rmSync(configPath, { force: true })
-    rmSync(join(dir, `results-${process.pid}`), { recursive: true, force: true })
+    // Keep test results after a failure, since the log points into them.
+    if (!failed) rmSync(join(dir, `results-${process.pid}`), { recursive: true, force: true })
   }
 
   if (failed) {
@@ -340,7 +341,7 @@ async function main(argv) {
     console.log(tail(logPath, TAIL_LINES))
     return 1
   }
-  console.log(`PASS (validate, build, eslint, ${fullSuite ? 'full suite' : `${specs.length} specs`})`)
+  console.log(`PASS (validate, build, eslint, ${fullSuite ? 'full suite' : `${specs.length} spec${specs.length === 1 ? '' : 's'}`})`)
   return 0
 }
 
