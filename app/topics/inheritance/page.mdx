@@ -72,7 +72,7 @@ Inheritance in Java does two jobs at once. It reuses the parent's code, and it d
 
 That second job carries an obligation. Code written against `Robot` relies on how a `Robot` behaves. If a subclass overrides a method so that those expectations no longer hold, say a `move()` that silently does nothing, every piece of code that receives it as a `Robot` can break. The compiler will not object, because the types match.
 
-The rule is called the Liskov substitution principle: an object of a subclass should be usable wherever the parent is expected, without the code that uses it having to know. A class that only wants another class's code, and cannot keep that promise, should not extend it. The Composition vs Inheritance topic covers the alternative.
+The rule is called the Liskov substitution principle, the L in SOLID: an object of a subclass should be usable wherever the parent is expected, without the code that uses it having to know. A class that only wants another class's code, and cannot keep that promise, should not extend it. The Composition vs Inheritance topic covers the alternative.
 
 ## Summary
 

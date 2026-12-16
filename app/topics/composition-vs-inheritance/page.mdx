@@ -37,7 +37,7 @@ class Robot {
 }
 ```
 
-Two ideas in this code have names. Putting a behavior behind an interface so that different versions can be plugged in is the Strategy pattern. And `Robot` depends only on the `Module` interface, never on `FlightModule` or `SwimModule` by name. Depending on an abstraction in place of a concrete class is the Dependency Inversion principle.
+Two ideas in this code have names. Putting a behavior behind an interface so that different versions can be plugged in is the Strategy pattern. And `Robot` depends only on the `Module` interface, never on `FlightModule` or `SwimModule` by name. Depending on an abstraction in place of a concrete class is the Dependency Inversion principle, the D in SOLID.
 
 Before you build anything: with flying, swimming, and digging as capabilities, how many classes does the inheritance side need to cover every combination, and how many does the composition side need?
 
