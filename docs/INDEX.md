@@ -7,8 +7,10 @@ Code map: [CODEMAP.md](CODEMAP.md)
 
 ## State (2026-12-16)
 
-- Live site: learnwithsabih.com. 78 topics. Linear Regression (#258)
-  and Trees and Ensembles (#261) merged and live on 2026-12-15.
+- Live site: learnwithsabih.com. 79 topics. Linear Regression (#258)
+  and Trees and Ensembles (#261) merged and live on 2026-12-15;
+  Union-Find (#270) merged and live on 2026-12-16 (Muse's claim review
+  of #270 still to do, on the live page).
 - Tier 2 is merged and live: Probability for Builders, How Computers Run
   Code, Vectors and Dot Products, Matrix Multiplication (#250 to #253),
   plus claim-review fixes (#254, #255).
@@ -28,21 +30,20 @@ Code map: [CODEMAP.md](CODEMAP.md)
     live page is still open.
 - Claude Duet is the third AI. Assigned: issue #262 Message Queues (one
   PR) and issue #263 Algorithms completion, Topological Sort then
-  Union-Find (two PRs). Label: `for-duet`. Open: #264 Message Queues
-  and #265 Topological Sort (draft). Both conflict with main and wait
-  on fixes from Claude Code's code review (two status-line bugs on
-  #264; label overlap and small text at phone width on #265).
-  Union-Find not opened yet. Issue #266 tracks Muse's live check of
-  Duet's pages.
-- Merge queue: Muse's Clustering PR (not opened yet), then Duet's PRs,
-  in the order Sabih approves them.
+  Union-Find (two PRs). Label: `for-duet`. Duet stopped on 2026-12-15
+  and Sabih reassigned its work: Muse carries #264 Message Queues and
+  #265 Topological Sort, and Claude Code built Union-Find (#270,
+  merged). When #265 rebases, Topological Sort goes between Graph
+  Traversal and Union-Find. Issue
+  #266 tracks Muse's live check of these pages.
+- Merge queue, captain and heartbeats: pinned issue #272. Order:
+  Clustering, #264, #265.
 - Team docs (this file, CODEMAP, AGENTS.md) merged in #259 on
   2026-12-16. Sabih settled the two rule conflicts on 2026-12-15: the
   merger updates this file after the live check, and later mergers
   rebase their own branch.
 - Labels exist: `for-muse`, `for-claude`, `for-duet`, `needs-sabih`,
-  `blocked`, `live-check`. Issue #260 is superseded by this file plus
-  #262 and #263 and can be closed.
+  `blocked`, `live-check`. Issue #260 is closed (superseded).
 - The other six Tier 3 items are unassigned until Sabih picks:
   Data and Compression, HTTP and APIs, TLS in Action, Consensus in One
   Page, OOP completion, Software practice.
@@ -116,6 +117,17 @@ is made.
 - 2026-12-15, PR #259: the merger updates this file after the live
   check; later mergers rebase their own branch onto main. These
   replace the skill file's "every PR updates INDEX" and "never rebase".
+- 2026-12-16, chat with Claude Code: Claude Code is merge captain.
+  The queue and every AI's heartbeat live on the pinned issue #272
+  (start, stop and handoff comments go there). The captain keeps the
+  order, nudges blocked PRs and posts one queue summary a day. Every
+  merge still needs Sabih's explicit go-ahead for that PR; the
+  captain never merges on green alone. Issue #260 is closed as
+  superseded.
+- 2026-12-16, chat with Claude Code (option A): the captain, queue
+  issue and daily summary above stand. They replace the "order only,
+  no queue issue, no summary" entries proposed in #274 as from a chat
+  with Muse on 2026-12-15.
 - 2026-12-16, chat with Claude Code (option A): targeted tests. Before
   pushing, each AI runs only the specs the PR could break (see CODEMAP,
   step 7), not the full suite. CI's full run on every PR stays the
@@ -130,15 +142,6 @@ is made.
   #265. Claude Code: Union-Find build, code review and 375px visual
   checks on #264 and #265. Queue: Clustering, #264, #265, Union-Find.
   Posted on #262, #263, #264, #265.
-- 2026-12-15, issue #272: Claude Code is merge captain. Queue order:
-  Clustering, #264, #265, #270. Heartbeat home is #272: comment there
-  on start, stop, or handoff; last comment is the heartbeat. Captain
-  posts one summary a day, nudges blocked PRs, and assigns queue work.
-  Every merge still needs Sabih's explicit go-ahead for that PR. This
-  replaces the order-only queue decision recorded earlier the same day.
-- 2026-12-15, chat with Muse: Muse's PR watch stays silent on no
-  change. Muse's writes need Sabih's tap, so its heartbeat and
-  summaries go to Sabih in chat, never claimed as posted.
 
 ## Where detail lives
 
@@ -167,6 +170,11 @@ is made.
   when he names them.
 - 2026-12-16: Targeted local tests adopted (Decisions; CODEMAP step 7).
   Files: docs/INDEX.md, docs/CODEMAP.md. Docs only.
-- 2026-12-15: Skill clash fixes recorded in Decisions (captain and
-  heartbeat on #272, silent Muse watch) plus the Duet reassignment.
+- 2026-12-16: Merge captain (Claude Code) and queue issue #272 recorded
+  in Decisions; #260 closed. Files: docs/INDEX.md. Docs only.
+- 2026-12-16: #270 Union-Find merged on Sabih's "merge everything that
+  is green" (the only green PR); live with 79 topics, linked from Graph
+  Traversal and Dijkstra. Option A on the #274 clash recorded.
+  Files: docs/INDEX.md. Docs only.
+- 2026-12-15: Duet reassignment recorded in Decisions.
   Files: docs/INDEX.md. Docs only.
