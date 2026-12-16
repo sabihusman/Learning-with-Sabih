@@ -68,13 +68,13 @@
       "difficulty": "hard",
       "prompt": "You fit price against floor area by gradient descent. Floor areas run from 900 to 1,500 square feet, and the fit crawls: any larger step size blows up. What is the standard fix?",
       "options": [
-        "Shift the floor areas so their mean is zero, then use a larger step",
+        "Shift the floor areas to mean zero and divide by their spread, then use a larger step",
         "Use a smaller step size and wait longer",
         "Square the floor areas before fitting",
         "Start from a different line"
       ],
       "answer": 0,
-      "explanation": "Inputs far from zero tangle the slope and intercept, so the largest safe step is small. Centring the inputs untangles them: on the page's eight points, the fit drops from 529 steps to 19.",
+      "explanation": "Inputs far from zero tangle the slope and intercept, and inputs in the thousands make the slope's gradient huge, so the largest safe step is tiny. Centring removes the tangle and dividing by the spread removes the scale; on the page's eight points, centring alone cuts the fit from 529 steps to 19.",
       "section": "Fitting it by gradient descent"
     }
   ]

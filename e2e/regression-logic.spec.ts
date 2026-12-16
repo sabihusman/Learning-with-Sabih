@@ -76,12 +76,12 @@ test.describe('the figure', () => {
     await expect(readoutValue(page, 'line')).toHaveText('y = 0.01x + 0.00')
   })
 
-  test('links both ways with Gradient Descent and Loss Functions', async ({ page }) => {
+  test('links both ways with its neighbours', async ({ page }) => {
     await page.goto('/topics/linear-regression/')
     for (const href of ['/topics/gradient-descent/', '/topics/loss-functions/', '/topics/overfitting/', '/topics/decision-boundary/']) {
       await expect(page.locator(`article a[href="${href}"]`).first()).toBeAttached()
     }
-    for (const path of ['/topics/gradient-descent/', '/topics/loss-functions/']) {
+    for (const path of ['/topics/gradient-descent/', '/topics/loss-functions/', '/topics/decision-boundary/', '/topics/overfitting/', '/topics/neural-networks/']) {
       await page.goto(path)
       await expect(page.locator('article a[href="/topics/linear-regression/"]')).toHaveCount(1)
     }

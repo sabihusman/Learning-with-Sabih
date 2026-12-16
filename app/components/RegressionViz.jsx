@@ -30,6 +30,7 @@ export default function RegressionViz() {
   const bestErr = mse(points, best.w, best.b)
   const err = mse(points, line.w, line.b)
   const atBest = err - bestErr < 1e-4
+  const exactBest = line.w === best.w && line.b === best.b
 
   const reset = () => {
     setLine(START)
@@ -53,14 +54,15 @@ export default function RegressionViz() {
   }
 
   let status
-  if (atBest) status = `This is the best line, ${lineText(best.w, best.b)}: no other line has a lower mean squared error than ${f3(bestErr)}.`
+  if (exactBest) status = `This is the best line, ${lineText(best.w, best.b)}: no other line has a lower mean squared error than ${f3(bestErr)}.`
+  else if (atBest) status = `Within 0.0001 of the best mean squared error, ${f3(bestErr)}. The line is ${lineText(line.w, line.b)}; the best line is ${lineText(best.w, best.b)}.`
   else if (steps > 0) status = `${steps} gradient descent steps from where the line started. The mean squared error is ${f3(err)}; the best possible is ${f3(bestErr)}.`
   else status = `The line is ${lineText(line.w, line.b)}. Its mean squared error is ${f3(err)}; the best possible is ${f3(bestErr)}. Step to fit it by gradient descent.`
 
   const controls = [
     { label: 'Step', onClick: () => stepBy(1), variant: 'primary' },
     { label: '100 steps', onClick: () => stepBy(100) },
-    { label: 'Best line', onClick: () => { setLine({ w: best.w, b: best.b }); setSteps(0) }, disabled: atBest },
+    { label: 'Best line', onClick: () => { setLine({ w: best.w, b: best.b }); setSteps(0) }, disabled: exactBest },
     { label: 'Reset', onClick: reset, disabled: line.w === START.w && line.b === START.b && steps === 0 },
   ]
 

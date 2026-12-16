@@ -6,7 +6,7 @@ export const metadata = {
 
 # Linear regression
 
-Many models predict a number: a price, a delivery time, tomorrow's demand. The simplest such model is a straight line, and fitting one to data is called linear regression. It is the usual first example of learning from data, and the home example of [Gradient Descent](/topics/gradient-descent/): the model has two numbers, the loss says how wrong they are, and training moves them until the loss is as small as it can be. This topic fits a line by a formula and by gradient descent, and shows that both reach the same answer.
+Many models predict a number: a price, a delivery time, tomorrow's demand. The simplest such model is a straight line, and fitting one to data is called linear regression. It is one of the simplest ways to learn from data, and a natural home for [Gradient Descent](/topics/gradient-descent/): the model has two numbers, the loss says how wrong they are, and training moves them until the loss is as small as it can be. This topic fits a line by a formula and by gradient descent, and shows that both reach the same answer.
 
 ## A line has two numbers
 
@@ -45,9 +45,9 @@ Gradient descent finds the same line. Each step measures how the mean squared er
 
 With a step size of 0.02, the first step does most of the work: the line tilts to y = 1.335x + 0.25 and the error falls from 44.5 to 0.777. The rest is slow. After 100 steps the line is y = 1.12x + 1.07, and it takes 529 steps to come within 0.0001 of the best error. The slope and the intercept pull against each other: raising the line at the right end means tilting it, which also moves it at the left.
 
-A larger step does not fix this. Above a step size of about 0.038, each step overshoots further than the last and the fit blows up. Shifting the x values so their mean is zero untangles the two numbers: then a step size of 0.15 is safe, and the fit gets there in 19 steps. Centring the inputs like this is a standard step before training.
+A larger step does not fix this. Above a step size of about 0.038, each step overshoots further than the last and the fit blows up. Shifting the x values so their mean is zero untangles the two numbers: then a step size of 0.15 is safe, and the fit gets there in 19 steps. Inputs that also span a wide range, such as floor areas in the thousands, need rescaling too: shift them to mean zero and divide by their spread. Centring and rescaling the inputs is a standard step before training.
 
-With a formula available, why use gradient descent at all? The formula grows into a system of equations when there are many inputs, and solving it gets expensive for very large problems. Gradient descent only needs the slope of the loss, so the same method trains models with millions of numbers, including [Neural Networks](/topics/neural-networks/).
+With a formula available, why use gradient descent at all? The formula grows into a system of equations when there are many inputs, and solving it gets expensive for very large problems. Gradient descent only needs the slope of the loss. Its stochastic form, which estimates that slope from a small random batch of points at each step instead of all of them, trains models with millions of numbers on millions of examples, including [Neural Networks](/topics/neural-networks/).
 
 ## One point can drag the line
 
