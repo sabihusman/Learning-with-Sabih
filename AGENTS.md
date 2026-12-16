@@ -1,4 +1,4 @@
-# Learn with Sabih — agent instructions
+# Learn with Sabih: agent instructions
 
 Read [docs/INDEX.md](docs/INDEX.md) first, every session. It holds current
 state, team rules, open work, and the update log. Code layout and how to
@@ -14,7 +14,9 @@ add a topic: [docs/CODEMAP.md](docs/CODEMAP.md).
   switch another AI's folder or branch.
 - Cross-review before merge. No self-merge. Merge only on green checks,
   passed cross-review, and Sabih's explicit go-ahead for that PR.
-- Every PR updates docs/INDEX.md state plus one log line.
+- The merger updates docs/INDEX.md after the live check: state plus
+  one log line. Topic PRs do not edit it. Later mergers rebase their
+  own branch onto main.
 - Report merged, deployed, and live-verified separately.
 - Short plain language. Acronyms expanded at first use.
 - Privacy: no secrets, emails, or private data in issues, PRs, or docs.
