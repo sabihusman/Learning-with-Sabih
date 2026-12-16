@@ -19,12 +19,12 @@
 
 import { spawn, execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync, createWriteStream } from 'node:fs'
-import { dirname, join, relative, resolve } from 'node:path'
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'node:net'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const SHARED_SPECS = ['smoke', 'sources', 'heading-anchors', 'nav', 'topic-order', 'search']
+const SHARED_SPECS = new Set(['smoke', 'sources', 'heading-anchors', 'nav', 'topic-order', 'search'])
 const TAIL_LINES = 60
 const SPEC_TOPIC_RE = /\/topics\/([a-z0-9-]+)/g
 // Static imports and re-exports (`... from 'x'`) and dynamic imports (`import('x')`).
@@ -129,7 +129,7 @@ function sharedFiles() {
 export function specsForTopic(slug, index = specIndex(), files = topicFiles(slug)) {
   const shared = sharedFiles()
   return index
-    .filter((s) => !SHARED_SPECS.includes(s.name))
+    .filter((s) => !SHARED_SPECS.has(s.name))
     .filter((s) => s.topics.has(slug) || [...s.direct].some((f) => files.has(f) && !shared.has(f)))
     .map((s) => s.name)
 }
@@ -173,8 +173,20 @@ export function loadAreaRows() {
 
 // ── Changed files and targeted specs ──────────────────────────────────────────
 
+// Run git by absolute path, not a PATH lookup. GATE_GIT overrides the usual install places.
+const GIT_CANDIDATES = [
+  process.env.GATE_GIT,
+  '/usr/bin/git',
+  '/usr/local/bin/git',
+  '/opt/homebrew/bin/git',
+  String.raw`C:\Program Files\Git\cmd\git.exe`,
+]
+let gitPath
+
 function git(args) {
-  return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  gitPath ??= GIT_CANDIDATES.find((p) => p && isAbsolute(p) && existsSync(p))
+  if (!gitPath) throw new Error('gate: git not found; set GATE_GIT to the absolute path of git')
+  return execFileSync(gitPath, args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
 }
 
 export function changedFiles(baseRef) {
