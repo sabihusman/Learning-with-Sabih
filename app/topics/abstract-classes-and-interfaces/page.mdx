@@ -16,7 +16,7 @@ An abstract class can have constructors, and they run when a subclass object is 
 
 ## An interface
 
-An interface is a thinner contract. It lists methods an implementing class must provide. It carries no per-object state: there is no `battery` that each robot has for itself. A field written in an interface is a constant, one value shared by every implementer. An interface has no constructors.
+An interface is a thinner contract. It lists methods an implementing class must provide. It carries no per-object state: there is no `battery` that each robot has for itself. A field written in an interface is a constant, one value shared by every implementer. An interface has no constructors. Generic code leans on interfaces: a bound such as `T extends Comparable<T>` in [Generics](/topics/generics/) accepts any type that implements one.
 
 ## One parent class, many interfaces
 

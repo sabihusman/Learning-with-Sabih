@@ -1,0 +1,38 @@
+{
+  "topic": "generics",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., & Bierman, G.",
+      "year": 2023,
+      "title": "The Java Language Specification, Java SE 21 Edition",
+      "venue": "Oracle",
+      "part": "§4.5, §4.6, §4.8, §4.10.2 and §5.1.9"
+    },
+    {
+      "authors": "Bloch, J.",
+      "year": 2018,
+      "title": "Effective Java",
+      "edition": "3rd ed.",
+      "venue": "Addison-Wesley",
+      "part": "Items 26, 28 and 31"
+    },
+    {
+      "authors": "Bracha, G., Odersky, M., Stoutamire, D., & Wadler, P.",
+      "year": 1998,
+      "title": "Making the future safe for the past: Adding genericity to the Java programming language",
+      "venue": "Proceedings of OOPSLA 1998",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/286936.286957"
+      }
+    },
+    {
+      "authors": "Naftalin, M., & Wadler, P.",
+      "year": 2006,
+      "title": "Java Generics and Collections",
+      "venue": "O'Reilly",
+      "part": "Ch. 1 to 5"
+    }
+  ]
+}
