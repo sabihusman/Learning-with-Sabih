@@ -140,12 +140,15 @@ test.describe('the figure', () => {
 
   test('the status line: equal rates hold a backlog, a blocked burst waits, capacity stays above depth', async ({ page }) => {
     const { fig, step: stepBtn } = await openFigure(page, '/topics/message-queues/')
+    // Wait until the page is interactive before touching a slider: a Step that
+    // moves the clock proves React has hydrated, and Reset puts it back.
+    await stepBtn.click()
+    await expect(readoutValue(page, 'tick')).toHaveText('1')
+    await fig.getByRole('button', { name: 'Reset' }).click()
+    await expect(readoutValue(page, 'tick')).toHaveText('0')
     // equal rates after a burst: the backlog neither grows nor drains
-    // (retry the first fill until the page has hydrated and the label shows it)
-    await expect(async () => {
-      await fig.getByRole('slider', { name: /^Producer/ }).fill('4')
-      await expect(fig.locator('label[for="mq-producer"]')).toContainText('4 per tick', { timeout: 500 })
-    }).toPass()
+    await fig.getByRole('slider', { name: /^Producer/ }).fill('4')
+    await expect(fig.locator('label[for="mq-producer"]')).toContainText('4 per tick')
     await clickTimes(stepBtn, 3)
     await fig.getByRole('button', { name: 'Burst +12' }).click()
     await clickTimes(stepBtn, 6)
