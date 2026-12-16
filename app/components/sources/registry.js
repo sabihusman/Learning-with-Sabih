@@ -46,6 +46,7 @@ import S_linked_list_vs_array from '../../../content/sources/linked-list-vs-arra
 import S_load_balancing from '../../../content/sources/load-balancing.json'
 import S_message_queues from '../../../content/sources/message-queues.json'
 import S_loss_functions from '../../../content/sources/loss-functions.json'
+import S_http_and_apis from '../../../content/sources/http-and-apis.json'
 import S_union_find from '../../../content/sources/union-find.json'
 import S_trees_and_ensembles from '../../../content/sources/trees-and-ensembles.json'
 import S_linear_regression from '../../../content/sources/linear-regression.json'
@@ -129,6 +130,7 @@ export const SOURCES = {
   'load-balancing': S_load_balancing,
   'message-queues': S_message_queues,
   'loss-functions': S_loss_functions,
+  'http-and-apis': S_http_and_apis,
   'union-find': S_union_find,
   'trees-and-ensembles': S_trees_and_ensembles,
   'linear-regression': S_linear_regression,

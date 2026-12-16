@@ -57,7 +57,7 @@ UDP is not faster on the wire: its packets travel exactly as TCP's do. What it s
 
 TCP's promise is narrower than "nothing is ever lost". It delivers the bytes in order with no gaps, or it reports an error. If the network stays broken, the connection times out or is reset, and the application is left with whatever arrived before that. The figure's resends always arrive; a real connection can fail.
 
-Reliability also costs time and bandwidth: 11 sends and 11 ticks here, where UDP used 8. A file transfer, a web page, or a database connection pays that price because a missing byte would ruin the result.
+Reliability also costs time and bandwidth: 11 sends and 11 ticks here, where UDP used 8. A file transfer, a web page, or a database connection pays that price because a missing byte would ruin the result. [HTTP and APIs](/topics/http-and-apis/) counts what opening a connection costs a web request.
 
 ## Summary
 
