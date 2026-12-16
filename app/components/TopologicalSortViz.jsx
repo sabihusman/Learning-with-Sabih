@@ -95,6 +95,7 @@ export default function TopologicalSortViz() {
           Capstone before Data Structures
         </button>
       </div>
+      <div className={shared.scroll}>
       <svg
         role="img"
         viewBox={`0 0 ${VIEWBOX.width} ${VIEWBOX.height}`}
@@ -157,15 +158,15 @@ export default function TopologicalSortViz() {
                 stroke={STROKE[st]}
                 strokeWidth={st === 'waiting' ? 1.2 : 2}
               />
-              <text x={r2(c.x)} y={r2(c.y + 4)} textAnchor="middle" className={styles.courseLabel} fill={st === 'taken' ? CARD : INK}>
+              <text x={r2(c.x)} y={r2(c.y - 2)} textAnchor="middle" className={styles.courseLabel} fill={st === 'taken' ? CARD : INK}>
                 {c.label}
               </text>
               {pos >= 0 ? (
-                <text x={r2(c.x - BOX.w / 2 + 2)} y={r2(c.y - BOX.h / 2 - 3)} className={styles.tag} fill={OK} fontFamily={MONO}>
+                <text x={r2(c.x)} y={r2(c.y + 12)} textAnchor="middle" className={styles.tag} fill={st === 'taken' ? CARD : OK} fontFamily={MONO}>
                   {`#${pos + 1}`}
                 </text>
               ) : (
-                <text x={r2(c.x + BOX.w / 2 - 2)} y={r2(c.y - BOX.h / 2 - 3)} textAnchor="end" className={styles.tag} fill={FADE} fontFamily={MONO}>
+                <text x={r2(c.x)} y={r2(c.y + 12)} textAnchor="middle" className={styles.tag} fill={FADE} fontFamily={MONO}>
                   {`waits on ${f.indeg[c.id]}`}
                 </text>
               )}
@@ -173,6 +174,7 @@ export default function TopologicalSortViz() {
           )
         })}
       </svg>
+      </div>
       <p className={shared.caption}>
         An arrow from one course to another means take the first before the second. Each course not yet taken shows how
         many of its prerequisites are still untaken (its in-degree), and each course taken shows its place in the order.

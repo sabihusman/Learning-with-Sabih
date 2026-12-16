@@ -8,7 +8,7 @@
 // typed in per state: every frame is computed from COURSES and the edge list.
 
 export const VIEWBOX = { width: 360, height: 290 }
-export const BOX = { w: 104, h: 28 }
+export const BOX = { w: 104, h: 38 }
 
 // Fixed layout, row by row. Positions are box centres in the viewBox above.
 export const COURSES = [
