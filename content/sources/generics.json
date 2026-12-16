@@ -7,7 +7,7 @@
       "year": 2023,
       "title": "The Java Language Specification, Java SE 21 Edition",
       "venue": "Oracle",
-      "part": "§4.5, §4.6, §4.8, §4.10.2 and §5.1.9"
+      "part": "§4.4 to §4.6, §4.8, §4.10.2, §5.1.9 and §15.20.2"
     },
     {
       "authors": "Bloch, J.",
@@ -32,7 +32,7 @@
       "year": 2006,
       "title": "Java Generics and Collections",
       "venue": "O'Reilly",
-      "part": "Ch. 1 to 5"
+      "part": "Ch. 1 to 6"
     }
   ]
 }
