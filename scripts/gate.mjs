@@ -27,10 +27,13 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SHARED_SPECS = ['smoke', 'sources', 'heading-anchors', 'nav', 'topic-order', 'search']
 const TAIL_LINES = 60
 const SPEC_TOPIC_RE = /\/topics\/([a-z0-9-]+)/g
-const IMPORT_RE = /(?:import|export)[^'"]*?from\s*['"]([^'"]+)['"]|import\s*\(\s*['"]([^'"]+)['"]\s*\)/g
+// Static imports and re-exports (`... from 'x'`) and dynamic imports (`import('x')`).
+const FROM_RE = /\bfrom\s*['"]([^'"]+)['"]/g
+const DYNAMIC_IMPORT_RE = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g
+const byName = (a, b) => a.localeCompare(b)
 
 const read = (p) => readFileSync(join(ROOT, p), 'utf8')
-const toPosix = (p) => p.split('\\').join('/')
+const toPosix = (p) => p.replaceAll('\\', '/')
 
 // ── Topics and their files ────────────────────────────────────────────────────
 
@@ -60,8 +63,9 @@ function resolveImport(fromFile, spec) {
 function importsOf(file) {
   if (!/\.(jsx?|mjs|tsx?|mdx)$/.test(file) || !existsSync(join(ROOT, file))) return []
   const out = []
-  for (const m of read(file).matchAll(IMPORT_RE)) {
-    const hit = resolveImport(file, m[1] ?? m[2])
+  const text = read(file)
+  for (const m of [...text.matchAll(FROM_RE), ...text.matchAll(DYNAMIC_IMPORT_RE)]) {
+    const hit = resolveImport(file, m[1])
     if (hit) out.push(hit)
   }
   return out
@@ -91,7 +95,7 @@ export function topicFiles(slug) {
 // ── Specs ─────────────────────────────────────────────────────────────────────
 
 function specFiles() {
-  return readdirSync(join(ROOT, 'e2e')).filter((f) => f.endsWith('.spec.ts')).sort()
+  return readdirSync(join(ROOT, 'e2e')).filter((f) => f.endsWith('.spec.ts')).sort(byName)
 }
 
 const specName = (f) => f.replace(/\.spec\.ts$/, '')
@@ -182,33 +186,46 @@ export function changedFiles(baseRef) {
   }
   const tracked = git(['diff', '--name-only', base]).split('\n')
   const untracked = git(['ls-files', '--others', '--exclude-standard']).split('\n')
-  return [...new Set([...tracked, ...untracked].filter(Boolean))].sort()
+  return [...new Set([...tracked, ...untracked].filter(Boolean))].sort(byName)
+}
+
+function changedSpecFiles(changed) {
+  return changed
+    .map((f) => /^e2e\/(.+)\.spec\.ts$/.exec(f))
+    .filter((m) => m && existsSync(join(ROOT, m[0])))
+    .map((m) => m[1])
+}
+
+function specsForChangedTopics(changed, index) {
+  const out = []
+  for (const { slug } of loadTopics()) {
+    const files = topicFiles(slug)
+    const touched = changed.some((f) => files.has(f) || f.startsWith(`app/topics/${slug}/`))
+    if (touched) out.push(...specsForTopic(slug, index, files))
+  }
+  return out
+}
+
+function specsForAreaRows(changed) {
+  const rows = loadAreaRows().filter((row) => changed.some((f) => row.globs.some((g) => g.test(f))))
+  return { specs: rows.flatMap((row) => row.specs), runAll: rows.some((row) => row.all) }
 }
 
 export function targetedSpecs(changed, extra = []) {
   const all = new Set(specFiles().map(specName))
-  const picked = new Set(SHARED_SPECS)
-  let runAll = false
-  for (const f of changed) {
-    const m = f.match(/^e2e\/(.+)\.spec\.ts$/)
-    if (m && existsSync(join(ROOT, f))) picked.add(m[1])
-  }
   const index = specIndex()
-  for (const s of index) if (changed.some((f) => s.reach.has(f))) picked.add(s.name)
-  for (const { slug } of loadTopics()) {
-    const files = topicFiles(slug)
-    if (changed.some((f) => files.has(f) || f.startsWith(`app/topics/${slug}/`))) {
-      for (const s of specsForTopic(slug, index, files)) picked.add(s)
-    }
-  }
-  for (const row of loadAreaRows()) {
-    if (!changed.some((f) => row.globs.some((g) => g.test(f)))) continue
-    if (row.all) runAll = true
-    for (const s of row.specs) picked.add(s)
-  }
-  for (const s of extra) picked.add(specName(s.replace(/^e2e\//, '')))
+  const areas = specsForAreaRows(changed)
+  const picked = new Set([
+    ...SHARED_SPECS,
+    ...changedSpecFiles(changed),
+    ...index.filter((s) => changed.some((f) => s.reach.has(f))).map((s) => s.name),
+    ...specsForChangedTopics(changed, index),
+    ...areas.specs,
+    ...extra.map((s) => specName(s.replace(/^e2e\//, ''))),
+  ])
   const missing = [...picked].filter((s) => !all.has(s))
-  return { specs: [...picked].filter((s) => all.has(s)).sort(), missing, runAll }
+  const specs = [...picked].filter((s) => all.has(s)).sort(byName)
+  return { specs, missing, runAll: areas.runAll }
 }
 
 // ── Running ───────────────────────────────────────────────────────────────────
@@ -225,10 +242,20 @@ function freePort() {
   })
 }
 
-function run(cmd, args, log, env = {}) {
+// Every step runs a JavaScript file with this same Node binary, so no command
+// is looked up through PATH. The files are the ones the package.json scripts run.
+const TOOLS = {
+  validate: ['scripts/validate-content.mjs'],
+  build: ['node_modules/next/dist/bin/next', 'build'],
+  eslint: ['node_modules/eslint/bin/eslint.js', '.'],
+  playwright: ['node_modules/@playwright/test/cli.js', 'test'],
+}
+
+function run(name, extraArgs, log) {
+  const args = [...TOOLS[name], ...extraArgs]
   return new Promise((ok) => {
-    log.write(`\n$ ${cmd} ${args.join(' ')}\n`)
-    const child = spawn(cmd, args, { cwd: ROOT, env: { ...process.env, ...env }, shell: process.platform === 'win32' })
+    log.write(`\n$ node ${args.join(' ')}\n`)
+    const child = spawn(process.execPath, args, { cwd: ROOT, env: process.env })
     child.stdout.pipe(log, { end: false })
     child.stderr.pipe(log, { end: false })
     child.on('close', (code) => ok(code ?? 1))
@@ -244,30 +271,87 @@ function tail(file, n) {
   return lines.slice(-n).join('\n')
 }
 
-async function main(argv) {
-  const opts = { base: 'origin/main', extra: [], all: false, list: false, areas: false }
+function parseArgs(argv) {
+  const opts = { base: 'origin/main', extra: [], all: false, list: false, areas: false, bad: null }
+  const flags = { '--all': 'all', '--list': 'list', '--areas': 'areas' }
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i]
     if (a === '--base') opts.base = argv[++i]
     else if (a === '--spec') opts.extra.push(argv[++i])
-    else if (a === '--all') opts.all = true
-    else if (a === '--list') opts.list = true
-    else if (a === '--areas') opts.areas = true
-    else {
-      console.log(`FAIL\nUnknown option ${a}. See the header of scripts/gate.mjs.`)
-      return 2
-    }
+    else if (flags[a]) opts[flags[a]] = true
+    else opts.bad = a
   }
+  return opts
+}
 
+function printAreas() {
+  const index = specIndex()
+  const bySection = new Map()
+  for (const { section, slug } of loadTopics()) {
+    const set = bySection.get(section) ?? new Set()
+    for (const s of specsForTopic(slug, index)) set.add(s)
+    bySection.set(section, set)
+  }
+  for (const [section, set] of bySection) console.log(`${section}: ${[...set].sort(byName).join(', ')}`)
+}
+
+function printList(changed, specs, missing, fullSuite) {
+  console.log(`Changed (${changed.length}): ${changed.join(', ') || 'none'}`)
+  console.log(`Specs: ${fullSuite ? 'all (full suite)' : specs.join(', ')}`)
+  if (missing.length) console.log(`Not found: ${missing.join(', ')}`)
+}
+
+// The fast checks, cheapest first. Returns the name of the first that fails, or null.
+async function runChecks(log) {
+  for (const name of ['validate', 'build', 'eslint']) {
+    if ((await run(name, [], log)) !== 0) return name
+  }
+  return null
+}
+
+// Playwright on its own free port with its own temporary config, so two gate
+// runs never share a server. Returns true when the specs pass.
+async function runPlaywright(dir, specs, fullSuite, log) {
+  const port = await freePort()
+  const configPath = join(dir, `playwright-${process.pid}.config.ts`)
+  const resultsDir = join(dir, `results-${process.pid}`)
+  writeFileSync(
+    configPath,
+    [
+      "import base from '../playwright.config'",
+      'export default {',
+      '  ...base,',
+      "  testDir: '../e2e',",
+      `  outputDir: './results-${process.pid}',`,
+      "  reporter: 'list',",
+      `  use: { ...base.use, baseURL: 'http://localhost:${port}' },`,
+      `  webServer: { ...base.webServer, cwd: '..', url: 'http://localhost:${port}/', reuseExistingServer: false, env: { PORT: '${port}' } },`,
+      '}',
+      '',
+    ].join('\n'),
+  )
+  const files = fullSuite ? [] : specs.map((s) => `e2e/${s}.spec.ts`)
+  const passed = (await run('playwright', ['--config', relative(ROOT, configPath), ...files], log)) === 0
+  rmSync(configPath, { force: true })
+  // Keep test results after a failure, since the log points into them.
+  if (passed) rmSync(resultsDir, { recursive: true, force: true })
+  return passed
+}
+
+function passLine(specs, fullSuite) {
+  if (fullSuite) return 'PASS (validate, build, eslint, full suite)'
+  const noun = specs.length === 1 ? 'spec' : 'specs'
+  return `PASS (validate, build, eslint, ${specs.length} ${noun})`
+}
+
+async function main(argv) {
+  const opts = parseArgs(argv)
+  if (opts.bad) {
+    console.log(`FAIL\nUnknown option ${opts.bad}. See the header of scripts/gate.mjs.`)
+    return 2
+  }
   if (opts.areas) {
-    const index = specIndex()
-    const bySection = new Map()
-    for (const { section, slug } of loadTopics()) {
-      const set = bySection.get(section) ?? new Set()
-      for (const s of specsForTopic(slug, index)) set.add(s)
-      bySection.set(section, set)
-    }
-    for (const [section, set] of bySection) console.log(`${section}: ${[...set].sort().join(', ')}`)
+    printAreas()
     return 0
   }
 
@@ -275,76 +359,31 @@ async function main(argv) {
   const { specs, missing, runAll } = targetedSpecs(changed, opts.extra)
   const fullSuite = opts.all || runAll
   if (opts.list) {
-    console.log(`Changed (${changed.length}): ${changed.join(', ') || 'none'}`)
-    console.log(`Specs: ${fullSuite ? 'all (full suite)' : specs.join(', ')}`)
-    if (missing.length) console.log(`Not found: ${missing.join(', ')}`)
+    printList(changed, specs, missing, fullSuite)
     return 0
   }
 
   const dir = join(ROOT, '.gate')
   mkdirSync(dir, { recursive: true })
-  const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+  const stamp = new Date().toISOString().replaceAll(/[:.]/g, '-')
   const logPath = join(dir, `gate-${stamp}.log`)
   const log = createWriteStream(logPath)
   log.write(`Changed files: ${changed.join(', ') || 'none'}\nSpecs: ${fullSuite ? 'all' : specs.join(', ')}\n`)
   if (missing.length) log.write(`Specs named but not found: ${missing.join(', ')}\n`)
 
-  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
-  const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx'
-  const steps = [
-    ['validate', npm, ['run', 'validate:content']],
-    ['build', npm, ['run', 'build']],
-    ['eslint', npm, ['run', 'lint']],
-  ]
-  let failed = null
-  for (const [name, cmd, args] of steps) {
-    if ((await run(cmd, args, log)) !== 0) {
-      failed = name
-      break
-    }
-  }
-
-  let configPath = null
-  if (!failed) {
-    // Own port and own config file, so two gate runs never share a server.
-    const port = await freePort()
-    configPath = join(dir, `playwright-${process.pid}.config.ts`)
-    writeFileSync(
-      configPath,
-      [
-        "import base from '../playwright.config'",
-        'export default {',
-        '  ...base,',
-        "  testDir: '../e2e',",
-        `  outputDir: './results-${process.pid}',`,
-        "  reporter: 'list',",
-        `  use: { ...base.use, baseURL: 'http://localhost:${port}' },`,
-        `  webServer: { ...base.webServer, cwd: '..', url: 'http://localhost:${port}/', reuseExistingServer: false, env: { PORT: '${port}' } },`,
-        '}',
-        '',
-      ].join('\n'),
-    )
-    const files = fullSuite ? [] : specs.map((s) => `e2e/${s}.spec.ts`)
-    const code = await run(npx, ['playwright', 'test', '--config', relative(ROOT, configPath), ...files], log)
-    if (code !== 0) failed = 'playwright'
-  }
-
+  let failed = await runChecks(log)
+  if (!failed && !(await runPlaywright(dir, specs, fullSuite, log))) failed = 'playwright'
   await new Promise((ok) => log.end(ok))
-  if (configPath) {
-    rmSync(configPath, { force: true })
-    // Keep test results after a failure, since the log points into them.
-    if (!failed) rmSync(join(dir, `results-${process.pid}`), { recursive: true, force: true })
-  }
 
   if (failed) {
     console.log(`FAIL (${failed}); full log ${toPosix(relative(ROOT, logPath))}`)
     console.log(tail(logPath, TAIL_LINES))
     return 1
   }
-  console.log(`PASS (validate, build, eslint, ${fullSuite ? 'full suite' : `${specs.length} spec${specs.length === 1 ? '' : 's'}`})`)
+  console.log(passLine(specs, fullSuite))
   return 0
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main(process.argv.slice(2)).then((code) => process.exit(code))
+  process.exitCode = await main(process.argv.slice(2))
 }
