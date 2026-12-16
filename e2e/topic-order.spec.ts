@@ -40,9 +40,11 @@ test('the two retitled topics keep their slugs', () => {
   expect(title('constructors-and-the-heap')).toBe('References, the Heap, and Aliasing')
 })
 
-test('Graph Traversal leads to Heaps, and Heaps to Dijkstra', async ({ page }) => {
+test('Graph Traversal leads to Topological Sort, Topological Sort to Heaps, and Heaps to Dijkstra', async ({ page }) => {
   const nav = page.getByRole('navigation', { name: 'Topic navigation' })
   await page.goto('/topics/graph-traversal/')
+  await expect(nav.getByRole('link').filter({ hasText: 'Next' })).toHaveAttribute('href', /\/topics\/topological-sort\/?$/)
+  await page.goto('/topics/topological-sort/')
   await expect(nav.getByRole('link').filter({ hasText: 'Next' })).toHaveAttribute('href', /\/topics\/heaps-and-priority-queues\/?$/)
   await page.goto('/topics/dijkstra/')
   await expect(nav.getByRole('link').filter({ hasText: 'Previous' })).toHaveAttribute('href', /\/topics\/heaps-and-priority-queues\/?$/)

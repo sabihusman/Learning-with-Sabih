@@ -1,0 +1,81 @@
+{
+  "topic": "topological-sort",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ts-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does a topological order of a directed graph guarantee?",
+      "options": [
+        "Every arrow points from a node earlier in the list to a node later in it",
+        "Nodes are listed by how many arrows leave them",
+        "Each node is next to the nodes it is joined to",
+        "The list follows the shortest path from the first node"
+      ],
+      "answer": 0,
+      "explanation": "A topological order is any list of all the nodes in which every edge points forward. For courses, no course appears before one of its prerequisites.",
+      "section": "Every arrow must point forward"
+    },
+    {
+      "id": "ts-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "In Kahn's algorithm, which nodes can be taken next?",
+      "options": [
+        "Nodes whose in-degree, counting only arrows from nodes not yet taken, is zero",
+        "The node with the most outgoing arrows",
+        "Any node that has not been taken yet",
+        "Nodes with no outgoing arrows"
+      ],
+      "answer": 0,
+      "explanation": "A node is ready when every arrow into it comes from a node already in the order. Taking a node crosses off its outgoing arrows, which can bring other nodes down to zero.",
+      "section": "Kahn's algorithm: take what is ready"
+    },
+    {
+      "id": "ts-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "Capstone is wrongly listed as a prerequisite of Data Structures. How many of the eight courses does Kahn's algorithm place before it stops?",
+      "options": [
+        "3: Programming, Discrete Math and Architecture",
+        "5: everything except the three courses on the cycle",
+        "7: only Capstone is left out",
+        "0: a cycle anywhere stops the whole run"
+      ],
+      "answer": 0,
+      "explanation": "Data Structures, Databases and Capstone wait on each other. Systems and Algorithms need Data Structures, so they are stuck too. Only Programming, Discrete Math and Architecture ever reach the ready queue.",
+      "section": "A cycle leaves courses behind"
+    },
+    {
+      "id": "ts-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "Two programs sort the same prerequisite graph and print different orders. Must one of them be wrong?",
+      "options": [
+        "No: a graph often has many valid orders, and the eight courses here have 42",
+        "Yes: a graph has exactly one topological order",
+        "Yes, unless the graph contains a cycle",
+        "No, because the order of courses never matters"
+      ],
+      "answer": 0,
+      "explanation": "Any list where every arrow points forward is correct. Whenever two nodes are both ready, either can go first, so different tie-breaking gives different valid orders.",
+      "section": "Every arrow must point forward"
+    },
+    {
+      "id": "ts-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A build tool orders 10 build steps with Kahn's algorithm. The ready queue empties after 7 steps are placed. What should you conclude?",
+      "options": [
+        "The 3 steps left contain a dependency cycle or depend on one, so a dependency must be fixed",
+        "The 3 steps left can run last in any order",
+        "The tool should restart with a different tie-breaking rule",
+        "The 7 placed steps must contain the cycle"
+      ],
+      "answer": 0,
+      "explanation": "Kahn's algorithm stops early only when every remaining step waits on another remaining step, which happens only if there is a cycle among them. Steps that were placed are not on any cycle, and no tie-breaking rule can place the rest.",
+      "section": "A cycle leaves courses behind"
+    }
+  ]
+}
