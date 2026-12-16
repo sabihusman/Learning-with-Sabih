@@ -65,6 +65,7 @@ const TOPICS = [
   { slug: 'caching-layers', name: 'Where Caches Live: Browser to Database' },
   { slug: 'percentiles-and-tail-latency', name: 'Percentiles and Tail Latency' },
   { slug: 'load-balancing', name: 'Load Balancing' },
+  { slug: 'message-queues', name: 'Message Queues' },
   { slug: 'cap-theorem', name: 'CAP Theorem' },
   { slug: 'sharding', name: 'Sharding' },
   { slug: 'consistent-hashing', name: 'Consistent Hashing' },

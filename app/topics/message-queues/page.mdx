@@ -1,0 +1,66 @@
+import MessageQueueViz from '@/app/components/MessageQueueViz'
+
+export const metadata = {
+  title: 'Message queues - Learn with Sabih',
+}
+
+# Message queues
+
+Two programs often need to pass work along without running in lockstep. One program, the producer, creates messages: orders to fulfil, emails to send, images to resize. Another, the consumer, does the work each message asks for. A message queue sits between them and holds messages that have been sent but not yet handled. This topic covers what the queue buys, what happens when the consumer falls behind, and the delivery promises a queue can and cannot make. [Load Balancing](/topics/load-balancing/) covers how a request is matched to a server; here the question is what happens to work that has to wait.
+
+## A buffer between two programs
+
+Without a queue, the producer calls the consumer directly and waits for an answer. If the consumer is slow, the producer is slow; if the consumer is down, the call fails. A message broker, the server that holds the queue, removes that tie. The producer hands the message to the broker and carries on. The broker keeps the message until a consumer takes it, so it acts as a buffer when the consumer is unavailable or overloaded, and the producer does not need to know where the consumer runs (Kleppmann, 2017, Ch. 4).
+
+In the simplest arrangement, a point-to-point queue, each message is consumed by exactly one receiver (Hohpe and Woolf, 2003). Several consumers can read from the same queue, and each message still goes to only one of them, so adding consumers splits the work between them.
+
+## Time in ticks
+
+The figure measures time in ticks, one step of the simulation clock. On each tick the consumer first takes up to its rate in messages, oldest first, from those already waiting. Then the producer makes its rate in new messages and puts them in the queue. A message that arrives on a tick is therefore handled on the next tick at the earliest. The queue has a capacity, a most it will hold. A message's wait counts the ticks it has spent in the queue, including the tick it arrived on.
+
+Rates are whole messages per tick and nothing is random, so the same settings always give the same run. With the starting settings the producer makes 3 messages a tick and the consumer handles 4, so the queue settles at 3 messages and every message waits 1 tick.
+
+## When the producer is faster
+
+If messages arrive faster than the consumer handles them, the queue grows by the difference on every tick. With the producer at 5 messages a tick and the consumer at 4, the queue gains 1 message a tick. It holds 5 after the first tick and reaches a capacity of 20 on tick 16. A queue cannot close a lasting gap between the two rates. It only postpones the moment the gap has to be dealt with.
+
+What a queue does handle well is a burst: a short spell of extra messages. With the starting settings, a burst of 12 extra messages lifts the queue from 3 to 15. The consumer has 1 message a tick of spare capacity, so the queue drains by 1 a tick and is back to 3 after 12 ticks. Nothing was lost, and the producer never waited. [Streaming and Buffering](/topics/streaming-and-buffering/) shows the same two-rates arithmetic from the consumer's side, where a playback buffer drains when the network is slow.
+
+## When the queue is full
+
+Once the queue is full, the system has to do something with the next message. There are three broad choices: drop messages, buffer them in a queue, or apply backpressure, also called flow control, which stops the producer from sending more until there is room (Kleppmann, 2017, Ch. 11).
+
+The figure's queue is the buffer, and once it is full it offers the other two:
+
+- **Drop when full:** a message that does not fit is thrown away. The producer never slows down, and the consumer keeps working at its full rate, but the dropped messages are gone. Whether that is acceptable depends on the application; a missed reading from a sensor that reports every second may not matter, while a missed order does.
+- **Block the producer:** a message that does not fit stays with the producer, which waits and makes nothing new until it has handed every message over. Nothing is lost. The cost moves upstream: the producer is held to the consumer's pace.
+
+With the producer at 5, the consumer at 4 and a capacity of 20, both modes fill the queue on tick 16, and the consumer delivers the same 116 messages in the first 30 ticks either way. The difference is what happens to the excess. Dropping throws away 14 messages by tick 30, 1 for each tick after the queue filled. Blocking loses none, but the producer has made only 135 messages by tick 30 instead of 150, because it was held back to an average of 4 a tick.
+
+## Little's law
+
+There is a simple rule that ties the length of a queue to how long its messages wait. Little's law says that, averaged over a long enough time, the number of items in a system equals the rate at which items arrive multiplied by the average time each one spends there (Little, 1961). Written with symbols, L = λW: L is the average number waiting, λ (lambda) is the arrival rate and W is the average wait.
+
+If 200 messages a second arrive at a queue and each waits half a second on average, then on average 200 × 0.5 = 100 messages are in the queue. The rule runs the other way too: a queue holding 100 messages that gains 200 a second implies a wait of half a second.
+
+The figure shows the rule when the queue is full. In drop mode with the producer at 5 and the consumer at 4, the queue stays at 20 and accepts 4 new messages a tick, as many as the consumer removes. Every message that gets in waits 5 ticks, and 20 = 4 × 5. In general, a deep queue means a long wait.
+
+Before you run it: set the producer to 5 messages a tick and leave the consumer at 4 and the capacity at 20. On which tick does the queue first fill, and in each mode, what happens to the 5th message the producer makes on every tick after that?
+
+<MessageQueueViz />
+
+## Delivery, acknowledgement and duplicates
+
+A broker needs to know when a message has been handled, so the consumer sends an acknowledgement once it has finished, and only then does the broker delete the message (Kleppmann, 2017, Ch. 11). If a consumer takes a message and crashes before acknowledging it, the broker delivers the message again. That protects against loss, but it means a message can be handled twice: the consumer may have finished the work and crashed just before the acknowledgement went out.
+
+This promise is called at-least-once delivery, and it is the guarantee Kafka, a widely used log-based broker, was designed to give. Its designers chose it over a costlier exactly-once scheme and left removing duplicates to the application, for example by using a unique key in each message (Kreps, Narkhede and Rao, 2011). The usual answer is an idempotent receiver: a consumer built so that handling the same message twice has the same effect as handling it once (Hohpe and Woolf, 2003). Recording each processed order number and ignoring repeats is one way to do it.
+
+## A queue versus a log
+
+A traditional queue deletes a message once it has been acknowledged. Kafka keeps messages in a log instead: an append-only file in which each message is identified by its position, its offset. A message is not deleted when it is read. It stays for a set retention period, 7 days in the original design, and a consumer can rewind to an earlier offset and read the messages again (Kreps, Narkhede and Rao, 2011).
+
+Each consumer keeps track of its own offset, so several groups of consumers can each read the whole stream independently, and within a group each partition of the log is read by one consumer. Kafka's consumers also pull messages at their own pace rather than having the broker push to them, so a slow consumer is not flooded (Kreps, Narkhede and Rao, 2011). A queue is a to-do list that empties as work is done; a log is a record that many readers can replay.
+
+## Summary
+
+A message queue lets a producer hand work to a consumer without waiting for it, and absorbs bursts that the consumer can catch up on later. When messages arrive faster than they are handled, the queue grows by the difference on every tick until it is full; then the system must drop messages or apply backpressure, which moves the slowdown to the producer. Little's law links the two numbers that matter, L = λW, so a deeper queue means a longer wait. Brokers delete a message only after the consumer acknowledges it, which gives at-least-once delivery and makes idempotent consumers necessary. A log-based broker such as Kafka keeps messages after they are read, so consumers can replay them.
