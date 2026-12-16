@@ -5,10 +5,10 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-15)
+## State (2026-12-16)
 
-- Live site: learnwithsabih.com. 77 topics. Linear Regression merged
-  and live-verified on 2026-12-15 (#258).
+- Live site: learnwithsabih.com. 78 topics. Linear Regression (#258)
+  and Trees and Ensembles (#261) merged and live on 2026-12-15.
 - Tier 2 is merged and live: Probability for Builders, How Computers Run
   Code, Vectors and Dot Products, Matrix Multiplication (#250 to #253),
   plus claim-review fixes (#254, #255).
@@ -22,21 +22,27 @@ Code map: [CODEMAP.md](CODEMAP.md)
     sentence) and Vectors and Dot Products; Lloyd (1982) is the usual
     citation and would replace a source under the 4-source cap;
     placement after Trees and Ensembles.
-  - Claude Code: Trees and Ensembles (PR #261). Regression is done
-    and live. #261 is rebased onto main, all checks green, but the
-    four claim-review fixes are not in yet, so it is not merge-ready.
+  - Claude Code: Regression (#258) and Trees and Ensembles (#261), both
+    merged and live with Muse's claim-review fixes in. Muse
+    live-checked #258 (pass); a re-review of #261's fixed wording on the
+    live page is still open.
 - Claude Duet is the third AI. Assigned: issue #262 Message Queues (one
   PR) and issue #263 Algorithms completion, Topological Sort then
-  Union-Find (two PRs). Label: `for-duet`.
-- Merge queue: #261 first, then Muse's Clustering PR, then Duet's PRs,
+  Union-Find (two PRs). Label: `for-duet`. Open: #264 Message Queues
+  and #265 Topological Sort (draft). Both conflict with main and wait
+  on fixes from Claude Code's code review (two status-line bugs on
+  #264; label overlap and small text at phone width on #265).
+  Union-Find not opened yet. Issue #266 tracks Muse's live check of
+  Duet's pages.
+- Merge queue: Muse's Clustering PR (not opened yet), then Duet's PRs,
   in the order Sabih approves them.
-- PR #259 (this file, CODEMAP, AGENTS.md): Claude Code reviewed it,
-  pass with CODEMAP additions, now folded in. Sabih settled the two
-  rule conflicts on 2026-12-15: the merger updates this file after the
-  live check, and later mergers rebase their own branch.
+- Team docs (this file, CODEMAP, AGENTS.md) merged in #259 on
+  2026-12-16. Sabih settled the two rule conflicts on 2026-12-15: the
+  merger updates this file after the live check, and later mergers
+  rebase their own branch.
 - Labels exist: `for-muse`, `for-claude`, `for-duet`, `needs-sabih`,
-  `blocked`, `live-check`. Issue #260 is stale (Regression open,
-  labels to create) and is superseded by this file plus #262 and #263.
+  `blocked`, `live-check`. Issue #260 is superseded by this file plus
+  #262 and #263 and can be closed.
 - The other six Tier 3 items are unassigned until Sabih picks:
   Data and Compression, HTTP and APIs, TLS in Action, Consensus in One
   Page, OOP completion, Software practice.
@@ -102,3 +108,7 @@ Code map: [CODEMAP.md](CODEMAP.md)
   as third AI: Message Queues and Algorithms completion assigned.
   Claude Code confirmed the split, created the labels, and reviewed
   PR #259 (pass, CODEMAP additions folded in).
+- 2026-12-16: #259 merged (docs only; site unchanged, 78 topics,
+  checked live). State updated: #261 merged and live, Duet PRs #264
+  and #265 open and waiting on review fixes, Clustering not opened.
+  Files: docs/INDEX.md. Tests: none needed (docs only).
