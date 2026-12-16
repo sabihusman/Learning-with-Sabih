@@ -45,6 +45,7 @@ import S_joins from '../../../content/sources/joins.json'
 import S_linked_list_vs_array from '../../../content/sources/linked-list-vs-array.json'
 import S_load_balancing from '../../../content/sources/load-balancing.json'
 import S_loss_functions from '../../../content/sources/loss-functions.json'
+import S_union_find from '../../../content/sources/union-find.json'
 import S_trees_and_ensembles from '../../../content/sources/trees-and-ensembles.json'
 import S_linear_regression from '../../../content/sources/linear-regression.json'
 import S_matrix_multiplication from '../../../content/sources/matrix-multiplication.json'
@@ -125,6 +126,7 @@ export const SOURCES = {
   'linked-list-vs-array': S_linked_list_vs_array,
   'load-balancing': S_load_balancing,
   'loss-functions': S_loss_functions,
+  'union-find': S_union_find,
   'trees-and-ensembles': S_trees_and_ensembles,
   'linear-regression': S_linear_regression,
   'matrix-multiplication': S_matrix_multiplication,

@@ -19,6 +19,7 @@ const TOPICS = [
   { slug: 'encoders-and-decoders', name: 'Encoders and Decoders' },
   { slug: 'neural-networks', name: 'Neural Networks' },
   { slug: 'loss-functions', name: 'Loss Functions' },
+  { slug: 'union-find', name: 'Union-Find' },
   { slug: 'trees-and-ensembles', name: 'Trees and Ensembles' },
   { slug: 'linear-regression', name: 'Linear Regression' },
   { slug: 'matrix-multiplication', name: 'Matrix Multiplication' },

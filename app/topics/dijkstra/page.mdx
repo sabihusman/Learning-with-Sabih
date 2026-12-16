@@ -6,7 +6,7 @@ export const metadata = {
 
 # Dijkstra's shortest path
 
-Two topics back, in Graph Traversal, a graph edge was just a connection. The shortest path meant the path with the fewest hops. That works for some problems, but real connections often have costs. Roads have distances. Networks have delays. Routes have prices. In those cases, the shortest path means the cheapest total cost, not the fewest steps. A path with fewer hops can still be more expensive than a path with more hops.
+Earlier, in Graph Traversal, a graph edge was just a connection. The shortest path meant the path with the fewest hops. That works for some problems, but real connections often have costs. Roads have distances. Networks have delays. Routes have prices. In those cases, the shortest path means the cheapest total cost, not the fewest steps. A path with fewer hops can still be more expensive than a path with more hops.
 
 Plain breadth-first search (BFS) counts the edges you cross. It does not add up the cost, or weight, on each edge. Once weights differ, BFS can pick a route with few steps that costs more than a longer one.
 
@@ -50,4 +50,4 @@ For negative weights, the standard choice is the Bellman-Ford algorithm, which r
 
 ## Summary
 
-Dijkstra's algorithm finalizes the nearest unfinalized node and relaxes its edges until every reachable node has its cheapest distance from the source. A binary min-heap finds the nearest node, and lazy deletion pushes each lowered distance as a new entry and skips stale ones. The run costs O((V + E) log V) and needs non-negative weights; Bellman-Ford handles negative ones.
+Dijkstra's algorithm finalizes the nearest unfinalized node and relaxes its edges until every reachable node has its cheapest distance from the source. A binary min-heap finds the nearest node, and lazy deletion pushes each lowered distance as a new entry and skips stale ones. The run costs O((V + E) log V) and needs non-negative weights; Bellman-Ford handles negative ones. A different question about the same kind of graph, the cheapest set of edges that connects every node, is answered by Kruskal's algorithm with [Union-Find](/topics/union-find/).

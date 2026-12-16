@@ -20,6 +20,7 @@ export const ASSESSMENTS = {
   'binary-search': () => import('../../../content/assessments/binary-search.json'),
   'binary-search-trees': () => import('../../../content/assessments/binary-search-trees.json'),
   'loss-functions': () => import('../../../content/assessments/loss-functions.json'),
+  'union-find': () => import('../../../content/assessments/union-find.json'),
   'trees-and-ensembles': () => import('../../../content/assessments/trees-and-ensembles.json'),
   'linear-regression': () => import('../../../content/assessments/linear-regression.json'),
   'matrix-multiplication': () => import('../../../content/assessments/matrix-multiplication.json'),

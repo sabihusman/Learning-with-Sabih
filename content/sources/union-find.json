@@ -1,0 +1,44 @@
+{
+  "topic": "union-find",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press",
+      "part": "Ch. 19 and 21.2"
+    },
+    {
+      "authors": "Galler, B. A., & Fischer, M. J.",
+      "year": 1964,
+      "title": "An improved equivalence algorithm",
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/364099.364331"
+      }
+    },
+    {
+      "authors": "Tarjan, R. E.",
+      "year": 1975,
+      "title": "Efficiency of a good but not linear set union algorithm",
+      "venue": "Journal of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/321879.321884"
+      }
+    },
+    {
+      "authors": "Kruskal, J. B.",
+      "year": 1956,
+      "title": "On the shortest spanning subtree of a graph and the traveling salesman problem",
+      "venue": "Proceedings of the American Mathematical Society",
+      "id": {
+        "kind": "doi",
+        "value": "10.1090/S0002-9939-1956-0078686-7"
+      }
+    }
+  ]
+}

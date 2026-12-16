@@ -32,9 +32,9 @@ Both listings mark a node visited when it leaves the frontier, not when it joins
 
 ## Which one to use
 
-BFS is useful when you want the path with the fewest steps from the start, such as a route with the fewest hops through an unweighted network. DFS is useful when you want to explore possibilities deeply, such as searching a maze, walking every branch, or checking whether something is reachable.
+BFS is useful when you want the path with the fewest steps from the start, such as a route with the fewest hops through an unweighted network. DFS is useful when you want to explore possibilities deeply, such as searching a maze, walking every branch, or checking whether something is reachable. If the only question is whether two nodes are connected, and edges keep arriving, [Union-Find](/topics/union-find/) answers it without a new search each time.
 
-When edges carry weights, like distances or costs, finding the cheapest path needs a different method. That method, Dijkstra's algorithm, comes two topics from now, and it relies on the priority queue in the next topic. A priority queue always gives back the waiting item with the smallest key, such as the shortest distance found so far.
+When edges carry weights, like distances or costs, finding the cheapest path needs a different method. That method, Dijkstra's algorithm, comes later in this chapter, and it relies on the priority queue from Heaps and Priority Queues. A priority queue always gives back the waiting item with the smallest key, such as the shortest distance found so far.
 
 ## Summary
 
