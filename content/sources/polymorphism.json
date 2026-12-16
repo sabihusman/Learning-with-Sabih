@@ -27,6 +27,12 @@
       "year": 1970,
       "title": "SIMULA 67 Common Base Language",
       "venue": "Norwegian Computing Center, Publication S-22"
+    },
+    {
+      "authors": "Meyer, B.",
+      "year": 1988,
+      "title": "Object-Oriented Software Construction",
+      "venue": "Prentice Hall"
     }
   ]
 }

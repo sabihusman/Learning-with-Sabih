@@ -25,6 +25,12 @@
         "kind": "doi",
         "value": "10.1007/BFb0054099"
       }
+    },
+    {
+      "authors": "Martin, R. C.",
+      "year": 2000,
+      "title": "Design Principles and Design Patterns",
+      "venue": "objectmentor.com"
     }
   ]
 }
