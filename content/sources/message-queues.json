@@ -1,0 +1,36 @@
+{
+  "topic": "message-queues",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Kleppmann, M.",
+      "year": 2017,
+      "title": "Designing Data-Intensive Applications",
+      "venue": "O'Reilly Media",
+      "part": "Ch. 11"
+    },
+    {
+      "authors": "Little, J. D. C.",
+      "year": 1961,
+      "title": "A Proof for the Queuing Formula: L = λW",
+      "venue": "Operations Research",
+      "id": {
+        "kind": "doi",
+        "value": "10.1287/opre.9.3.383"
+      }
+    },
+    {
+      "authors": "Kreps, J., Narkhede, N., & Rao, J.",
+      "year": 2011,
+      "title": "Kafka: a Distributed Messaging System for Log Processing",
+      "venue": "Proceedings of the NetDB Workshop"
+    },
+    {
+      "authors": "Hohpe, G., & Woolf, B.",
+      "year": 2003,
+      "title": "Enterprise Integration Patterns",
+      "venue": "Addison-Wesley",
+      "part": "Point-to-Point Channel; Idempotent Receiver"
+    }
+  ]
+}

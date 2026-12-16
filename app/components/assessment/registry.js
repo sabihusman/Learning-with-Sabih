@@ -56,6 +56,7 @@ export const ASSESSMENTS = {
   'percentiles-and-tail-latency': () => import('../../../content/assessments/percentiles-and-tail-latency.json'),
   'positional-encoding': () => import('../../../content/assessments/positional-encoding.json'),
   'load-balancing': () => import('../../../content/assessments/load-balancing.json'),
+  'message-queues': () => import('../../../content/assessments/message-queues.json'),
   sharding: () => import('../../../content/assessments/sharding.json'),
   'sql-injection': () => import('../../../content/assessments/sql-injection.json'),
   'streaming-and-buffering': () => import('../../../content/assessments/streaming-and-buffering.json'),

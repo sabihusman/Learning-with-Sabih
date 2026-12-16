@@ -1,0 +1,81 @@
+{
+  "topic": "message-queues",
+  "version": 1,
+  "questions": [
+    {
+      "id": "mq-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does putting a message queue between a producer and a consumer let the producer do?",
+      "options": [
+        "Hand the message over and carry on without waiting for the consumer",
+        "Skip the consumer and do the work itself",
+        "Make the consumer handle messages faster",
+        "Guarantee that every message is handled exactly once"
+      ],
+      "answer": 0,
+      "explanation": "The broker keeps the message until a consumer takes it, so the producer does not wait for the consumer and does not fail when the consumer is slow or down. The queue does not speed the consumer up.",
+      "section": "A buffer between two programs"
+    },
+    {
+      "id": "mq-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "A producer makes 6 messages a tick and the consumer handles 4. While the queue has room, how does its depth change?",
+      "options": [
+        "It grows by 2 every tick",
+        "It stays level once the consumer catches up",
+        "It grows by 6 every tick",
+        "It grows at first, then shrinks back"
+      ],
+      "answer": 0,
+      "explanation": "Each tick adds 6 and removes 4, so the queue gains the difference, 2, on every tick until it is full. A lasting gap between the rates never closes on its own.",
+      "section": "When the producer is faster"
+    },
+    {
+      "id": "mq-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "Producer 5 a tick, consumer 4 a tick, capacity 20, drop when full, starting empty. How many messages have been dropped by the end of tick 20?",
+      "options": [
+        "4",
+        "0",
+        "5",
+        "20"
+      ],
+      "answer": 0,
+      "explanation": "The queue gains 1 a tick and first fills on tick 16. From tick 17 the consumer frees 4 places a tick while 5 arrive, so 1 is dropped on each of ticks 17, 18, 19 and 20.",
+      "section": "When the queue is full"
+    },
+    {
+      "id": "mq-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A teammate says a consumer will only ever see the same message twice if the broker has a bug. What is wrong with that?",
+      "options": [
+        "A consumer that crashes before acknowledging gets the message redelivered, so repeats are expected",
+        "Nothing: a working broker delivers every message exactly once",
+        "Repeats only happen when the queue is full and the producer is blocked",
+        "Repeats only happen when messages are dropped"
+      ],
+      "answer": 0,
+      "explanation": "The broker deletes a message only after it is acknowledged. If the consumer did the work but crashed before acknowledging, the message comes again. That is at-least-once delivery, which is why consumers are built to be idempotent.",
+      "section": "Delivery, acknowledgement and duplicates"
+    },
+    {
+      "id": "mq-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A job queue receives 50 messages a second and holds 400 messages on average. About how long does a message wait in it?",
+      "options": [
+        "8 seconds",
+        "0.125 seconds",
+        "20,000 seconds",
+        "It cannot be known without the consumer's rate"
+      ],
+      "answer": 0,
+      "explanation": "Little's law says L = λW, so W = L ÷ λ = 400 ÷ 50 = 8 seconds. The average depth and the arrival rate are enough on their own.",
+      "section": "Little's law"
+    }
+  ]
+}

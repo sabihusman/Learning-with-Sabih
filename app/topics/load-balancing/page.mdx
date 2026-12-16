@@ -40,7 +40,7 @@ Killing a server shows the second cost of imbalance. Under round robin, server 1
 
 ## The limits of least connections
 
-Least connections is better informed, not perfect. Queue length is still only a guess about future work. When every server is busy, a new arrival can still push one to 2, and the balancer cannot tell a long request from a short one when it arrives. Every policy decides with partial information, the same lesson the cache eviction policies taught in the Caching topic.
+Least connections is better informed, not perfect. Queue length is still only a guess about future work. When every server is busy, a new arrival can still push one to 2, and the balancer cannot tell a long request from a short one when it arrives. Every policy decides with partial information, the same lesson the cache eviction policies taught in the Caching topic. When more work arrives than the servers can take, it waits in a queue, and [Message Queues](/topics/message-queues/) follows what happens to work while it waits.
 
 ## Summary
 

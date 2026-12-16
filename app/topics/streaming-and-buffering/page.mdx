@@ -11,7 +11,7 @@ When you stream a video, the network does not deliver it at the steady rate the 
 
 ## Two rates and a reserve
 
-The buffer is what sits between those two rates: video that has been downloaded but not yet played. While the network delivers faster than playback consumes, the buffer grows, up to a limit the player sets, and then the player stops downloading ahead. While the network is slower, playback keeps going by drawing the buffer down. A short slowdown is paid for out of the reserve, and the viewer never sees it.
+The buffer is what sits between those two rates: video that has been downloaded but not yet played. While the network delivers faster than playback consumes, the buffer grows, up to a limit the player sets, and then the player stops downloading ahead. While the network is slower, playback keeps going by drawing the buffer down. A short slowdown is paid for out of the reserve, and the viewer never sees it. A message queue between two programs runs on the same arithmetic of two rates and a reserve, with a choice to make when the reserve is full, as [Message Queues](/topics/message-queues/) shows.
 
 ## The stall
 
