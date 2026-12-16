@@ -1,0 +1,53 @@
+name: e2e nightly
+
+# The full end-to-end suite on main every night, and by hand before a release
+# (Sabih, 2026-12-16, #290). Kept in its own file because ci.yml and e2e.yml
+# must keep a single pull_request trigger, so their required check names stay
+# exactly "build", "lint", "link-check" and "test". This job is not a required
+# check.
+on:
+  schedule:
+    # 08:00 UTC is 02:00 in America/Chicago (03:00 in summer time)
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-nightly
+  cancel-in-progress: false
+
+jobs:
+  full-suite:
+    # Same pin as e2e.yml: Playwright 1.60 cannot install Chromium on ubuntu 26.04.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run the full end-to-end suite
+        run: npx playwright test
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-nightly
+          path: playwright-report/
+          retention-days: 14
