@@ -75,13 +75,16 @@ Learn's actual picks. "none" means Learn does not have it.
   single script; `npm run validate:content`, `npm run build`, eslint,
   then the targeted Playwright specs (CODEMAP step 7).
 - Queue: engine captain (issue #272) | cap 3 open PRs (Sabih,
-  2026-12-16)
-  ([#272](https://github.com/sabihusman/Learning-with-Sabih/issues/272#issuecomment-7760954330), question 2) | batch none | cross-check on, timing
-  pending Sabih's pick (question 1).
+  2026-12-16; new PRs only, none opens while the count is at the cap) |
+  batch none | cross-check on, timing pending Sabih's pick (#272
+  question 1) | one open PR per AI: pending Sabih's pick (the skill's
+  default; INDEX has no recorded pick).
 - Tests: T0 local before push: validate, build, eslint, targeted specs
   | T1 PR gate: CI full suite on every PR (build, lint, link-check,
-  test) plus SonarCloud | T2 none (no nightly) | budget none set (CI
-  test job about 5 to 6 min) | targets: 375 px and 800 px, checked by
+  test) plus SonarCloud | T2 nightly full suite once #290 merges |
+  budget proposed 10 min (the CI test job takes about 5 to 6 min),
+  pending Sabih's pick | after a merge no tests run on main (deploy
+  only) | targets: 375 px and 800 px, checked by
   Playwright screenshots and the phone cases in `sources.spec` |
   shared resources none (each local run uses its own port and config
   file).
@@ -89,10 +92,14 @@ Learn's actual picks. "none" means Learn does not have it.
   updates learnwithsabih.com | check: the merger curls the page and
   its links back; Muse checks the live page in a browser | revert: a
   revert PR, which redeploys on merge.
-- Rhythm: Claude Code checks in at session start and after each merge
-  (no timer); Muse watches every 30 minutes while Tier 3 item 6 runs;
-  roll call and stale window pending Sabih's pick (question 3);
-  summary one a day on #272; time zone America/Chicago.
+- Rhythm, values proposed on #272 and pending Sabih's pick:
+  - check-in interval: Claude Code at session start and after each
+    merge (no timer); Muse every 30 minutes while Tier 3 runs;
+  - ack window: one check-in interval;
+  - roll call: at each captain check-in, never repeated unanswered;
+  - stale window: 24 hours with no comment on #272;
+  - stuck window: one captain check-in;
+  - summary: one a day on #272 (recorded); time zone America/Chicago.
 
 ## Team rules
 
@@ -281,3 +288,7 @@ is made.
   (cap 3, merge main in when next, one issue one PR one area about 400
   lines, one rerun, broken-main fix jumps the queue, read INDEX and
   CODEMAP first). Five queue issues opened. Files: docs/INDEX.md.
+- 2026-12-16: Settings updated for the renamed multi-ai-workflow skill:
+  stuck window, ack window, roll call, stale window, PR gate budget and
+  one-PR-per-AI added as proposals pending Sabih's pick on #272.
+  Files: docs/INDEX.md. Docs only.
