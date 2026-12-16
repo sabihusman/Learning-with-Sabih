@@ -45,7 +45,7 @@ Not every method can be overridden. Methods marked `final`, `static`, or `privat
 
 ## How a method call is resolved
 
-When a method is called on an object, Java starts at the object's actual class. If the method is declared there, that version runs. If not, the search moves to the parent, then the grandparent, and so on up. The first match wins, which is why an override beats the version above it.
+When a method is called on an object, Java starts at the object's actual class. If the method is declared there, that version runs. If not, the search moves to the parent, then the grandparent, and so on up. The first match wins, which is why an override beats the version above it. Exception handling leans on the same hierarchy: a `catch` clause for a class also catches its subclasses, as [Exceptions](/topics/exceptions/) shows.
 
 Before you call anything: `reportStatus()` is declared in `Robot` and overridden in `GuardBot`. Called on an `AttackGuardBot`, which version runs?
 

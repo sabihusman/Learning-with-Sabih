@@ -1,0 +1,27 @@
+{
+  "topic": "exceptions",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., & Bierman, G.",
+      "year": 2023,
+      "title": "The Java Language Specification, Java SE 21 Edition",
+      "venue": "Oracle",
+      "part": "Ch. 11 and §14.20"
+    },
+    {
+      "authors": "Bloch, J.",
+      "year": 2018,
+      "title": "Effective Java",
+      "edition": "3rd ed.",
+      "venue": "Addison-Wesley",
+      "part": "Items 9, 70 and 77"
+    },
+    {
+      "authors": "Goodenough, J. B.",
+      "year": 1975,
+      "title": "Exception handling: issues and a proposed notation",
+      "venue": "Communications of the ACM, 18(12)"
+    }
+  ]
+}
