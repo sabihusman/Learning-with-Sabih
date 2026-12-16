@@ -7,10 +7,12 @@ Code map: [CODEMAP.md](CODEMAP.md)
 
 ## State (2026-12-16)
 
-- Live site: learnwithsabih.com. 79 topics. Linear Regression (#258)
+- Live site: learnwithsabih.com. 81 topics. Linear Regression (#258)
   and Trees and Ensembles (#261) merged and live on 2026-12-15;
   Union-Find (#270) merged and live on 2026-12-16 (Muse's claim review
-  of #270 still to do, on the live page).
+  of #270 still to do, on the live page). Message Queues (#276) and
+  Topological Sort (#277) merged and live on 2026-12-16; they replace
+  #264 and #265 (Sabih's option A), with Claude Code's code-review fixes.
 - Tier 2 is merged and live: Probability for Builders, How Computers Run
   Code, Vectors and Dot Products, Matrix Multiplication (#250 to #253),
   plus claim-review fixes (#254, #255).
@@ -31,13 +33,12 @@ Code map: [CODEMAP.md](CODEMAP.md)
 - Claude Duet is the third AI. Assigned: issue #262 Message Queues (one
   PR) and issue #263 Algorithms completion, Topological Sort then
   Union-Find (two PRs). Label: `for-duet`. Duet stopped on 2026-12-15
-  and Sabih reassigned its work: Muse carries #264 Message Queues and
-  #265 Topological Sort, and Claude Code built Union-Find (#270,
-  merged). When #265 rebases, Topological Sort goes between Graph
-  Traversal and Union-Find. Issue
-  #266 tracks Muse's live check of these pages.
+  and Sabih reassigned its work. All three topics are now live:
+  Message Queues (#276), Topological Sort (#277) and Union-Find
+  (#270). Issue #266 tracks Muse's live check of these pages, and
+  issues #262 and #263 can close once it passes.
 - Merge queue, captain and heartbeats: pinned issue #272. Order:
-  Clustering, #264, #265.
+  Clustering (no PR yet), then #274 (docs).
 - Team docs (this file, CODEMAP, AGENTS.md) merged in #259 on
   2026-12-16. Sabih settled the two rule conflicts on 2026-12-15: the
   merger updates this file after the live check, and later mergers
@@ -170,3 +171,7 @@ is made.
   is green" (the only green PR); live with 79 topics, linked from Graph
   Traversal and Dijkstra. Option A on the #274 clash recorded.
   Files: docs/INDEX.md. Docs only.
+- 2026-12-16: #276 Message Queues and #277 Topological Sort merged on
+  Sabih's go-ahead, ahead of Clustering; live with 81 topics. Muse's
+  claim re-review and #266 live checks still to do. Files:
+  docs/INDEX.md. Docs only.
