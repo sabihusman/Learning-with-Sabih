@@ -1,0 +1,81 @@
+{
+  "topic": "exceptions",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ex-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "A method throws an exception and has no try block around the line. What happens next?",
+      "options": [
+        "The method ends at once and Java looks for a matching catch in its caller",
+        "The method skips that line and carries on with the next one",
+        "The program always stops immediately",
+        "The method returns null to its caller"
+      ],
+      "answer": 0,
+      "explanation": "With no handler in the current method, the method's frame is popped and the search continues in the caller, at the line that made the call.",
+      "section": "Throw, then unwind"
+    },
+    {
+      "id": "ex-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "When does a finally block run?",
+      "options": [
+        "Whether the try block finishes normally or an exception leaves it",
+        "Only when an exception is thrown",
+        "Only when no exception is thrown",
+        "Only when a catch clause in the same try matches"
+      ],
+      "answer": 0,
+      "explanation": "finally runs on every way out of the try block, which is why it is the place for cleanup such as closing a file.",
+      "section": "try, catch and finally"
+    },
+    {
+      "id": "ex-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "parse throws NumberFormatException inside loadConfig's try, which has only a finally block. main catches only IOException. What happens?",
+      "options": [
+        "finally in loadConfig runs, then the exception leaves main and the program stops; \"done\" is not printed",
+        "main's catch (IOException e) handles it and prints \"using defaults\"",
+        "finally is skipped because nothing caught the exception",
+        "loadConfig handles it because it has a finally block"
+      ],
+      "answer": 0,
+      "explanation": "A finally block runs on the way out but does not handle the exception. NumberFormatException is not an IOException, so main's catch does not match either.",
+      "section": "Reading the three runs"
+    },
+    {
+      "id": "ex-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate wraps every call in try { ... } catch (Exception e) { } so the program never crashes. What is wrong?",
+      "options": [
+        "The program carries on with wrong data and the stack trace that pointed at the cause is lost",
+        "Nothing: catching everything is the safest choice",
+        "Java forbids catching Exception",
+        "An empty catch block rethrows the exception automatically"
+      ],
+      "answer": 0,
+      "explanation": "An empty catch hides the problem rather than fixing it. Catch an exception where something useful can be done about it, and let it travel up otherwise.",
+      "section": "Checked and unchecked"
+    },
+    {
+      "id": "ex-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A try has catch (IOException e) first and catch (FileNotFoundException e) second. FileNotFoundException is a subclass of IOException. What does the compiler say?",
+      "options": [
+        "The second clause can never run, so the compiler reports it as an error",
+        "Both clauses run, the general one first",
+        "The specific clause runs first, whatever the order",
+        "Nothing; the order of catch clauses never matters"
+      ],
+      "answer": 0,
+      "explanation": "Clauses are tried in order and a clause catches subclasses too, so catch (IOException e) takes every FileNotFoundException. Java rejects the unreachable second clause; put the specific one first.",
+      "section": "try, catch and finally"
+    }
+  ]
+}

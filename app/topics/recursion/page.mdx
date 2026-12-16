@@ -10,7 +10,7 @@ Recursion is when a function solves a problem by calling itself on a smaller ver
 
 ## The call stack
 
-Each recursive call has to remember its own place. The computer does this with the call stack, a last-in, first-out list of unfinished calls. When a function calls itself, the computer saves where that call was, what values it was using, and what still needs to happen after the smaller problem finishes. Those saved calls stack up on top of each other. When the smallest call finishes, the computer pops back to the previous call, then the one before that, until it returns to the original problem.
+Each recursive call has to remember its own place. The computer does this with the call stack, a last-in, first-out list of unfinished calls. When a function calls itself, the computer saves where that call was, what values it was using, and what still needs to happen after the smaller problem finishes. Those saved calls stack up on top of each other. When the smallest call finishes, the computer pops back to the previous call, then the one before that, until it returns to the original problem. A thrown exception pops frames off the same stack until a handler catches it, as [Exceptions](/topics/exceptions/) shows.
 
 ## Towers of Hanoi
 

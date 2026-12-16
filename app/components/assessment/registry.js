@@ -20,6 +20,7 @@ export const ASSESSMENTS = {
   'binary-search': () => import('../../../content/assessments/binary-search.json'),
   'binary-search-trees': () => import('../../../content/assessments/binary-search-trees.json'),
   'loss-functions': () => import('../../../content/assessments/loss-functions.json'),
+  exceptions: () => import('../../../content/assessments/exceptions.json'),
   generics: () => import('../../../content/assessments/generics.json'),
   'equals-and-hashcode': () => import('../../../content/assessments/equals-and-hashcode.json'),
   'http-and-apis': () => import('../../../content/assessments/http-and-apis.json'),
