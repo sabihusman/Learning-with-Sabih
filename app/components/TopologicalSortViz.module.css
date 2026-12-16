@@ -1,0 +1,22 @@
+/* Topological sort: the course graph, drawn row by row so every prerequisite arrow
+   points down, except the optional mistaken one, which curves back up. */
+
+.graph {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  /* below this the course names drop under about 9.5 px, so the graph scrolls inside its frame instead */
+  min-width: 320px;
+  height: auto;
+  margin: 0.75rem auto 0;
+}
+
+.courseLabel {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tag {
+  font-size: 10px;
+}
