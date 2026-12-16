@@ -7,7 +7,7 @@ Code map: [CODEMAP.md](CODEMAP.md)
 
 ## State (2026-12-16)
 
-- Live site: learnwithsabih.com. 83 topics. Linear Regression (#258)
+- Live site: learnwithsabih.com. 84 topics. Linear Regression (#258)
   and Trees and Ensembles (#261) merged and live on 2026-12-15;
   Union-Find (#270) merged and live on 2026-12-16 (Muse's claim review
   of #270 still to do, on the live page). Message Queues (#276) and
@@ -16,7 +16,9 @@ Code map: [CODEMAP.md](CODEMAP.md)
   HTTP and APIs (#279) merged and live on 2026-12-16, after DNS in
   Systems; Muse's claim review is still to do, on the live page.
   Equality: equals and hashCode (#281) merged and live on 2026-12-16,
-  after Polymorphism: OOP completion piece 1 of 4.
+  after Polymorphism: OOP completion piece 1 of 4. Generics (#283)
+  merged and live on 2026-12-16, after Abstract Classes and
+  Interfaces: piece 2 of 4.
 - Tier 2 is merged and live: Probability for Builders, How Computers Run
   Code, Vectors and Dot Products, Matrix Multiplication (#250 to #253),
   plus claim-review fixes (#254, #255).
@@ -49,8 +51,8 @@ Code map: [CODEMAP.md](CODEMAP.md)
   rebase their own branch.
 - Labels exist: `for-muse`, `for-claude`, `for-duet`, `needs-sabih`,
   `blocked`, `live-check`. Issue #260 is closed (superseded).
-- OOP completion is in progress (Claude Code): equals and hashCode is
-  done; Generics, Exceptions and SOLID callouts follow, one PR each.
+- OOP completion is in progress (Claude Code): equals and hashCode and
+  Generics are done; Exceptions and SOLID callouts follow.
 - The other four Tier 3 items are unassigned until Sabih picks:
   Data and Compression, TLS in Action, Consensus in One Page, Software
   practice.
@@ -195,3 +197,8 @@ is made.
 - 2026-12-16: #281 Equality: equals and hashCode merged on Sabih's
   go-ahead; live with 83 topics, linked from Polymorphism and Hash
   Tables. Files: docs/INDEX.md. Docs only.
+- 2026-12-16: #283 Generics merged on Sabih's go-ahead; live with 84
+  topics, linked from Polymorphism and Abstract Classes and Interfaces.
+  CI caught a heading whose code (`List<Integer>`) slugged differently
+  in the search index and on the page; search.spec is now in the
+  targeted list in CODEMAP. Files: docs/INDEX.md, docs/CODEMAP.md.
