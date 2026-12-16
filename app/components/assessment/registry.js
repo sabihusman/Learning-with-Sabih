@@ -23,6 +23,7 @@ export const ASSESSMENTS = {
   'union-find': () => import('../../../content/assessments/union-find.json'),
   'trees-and-ensembles': () => import('../../../content/assessments/trees-and-ensembles.json'),
   'linear-regression': () => import('../../../content/assessments/linear-regression.json'),
+  'topological-sort': () => import('../../../content/assessments/topological-sort.json'),
   'matrix-multiplication': () => import('../../../content/assessments/matrix-multiplication.json'),
   'vectors-and-dot-products': () => import('../../../content/assessments/vectors-and-dot-products.json'),
   'how-computers-run-code': () => import('../../../content/assessments/how-computers-run-code.json'),

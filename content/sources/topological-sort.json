@@ -1,0 +1,32 @@
+{
+  "topic": "topological-sort",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Kahn, A. B.",
+      "year": 1962,
+      "title": "Topological sorting of large networks",
+      "venue": "Communications of the ACM, 5(11), 558-562",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/368996.369025"
+      }
+    },
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press",
+      "part": "Sec. 20.4 and its exercises"
+    },
+    {
+      "authors": "Sedgewick, R., & Wayne, K.",
+      "year": 2011,
+      "title": "Algorithms",
+      "edition": "4th ed.",
+      "venue": "Addison-Wesley",
+      "part": "Sec. 4.2"
+    }
+  ]
+}

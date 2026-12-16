@@ -44,6 +44,7 @@ const TOPICS = [
   { slug: 'hash-tables', name: 'Hash Tables' },
   { slug: 'binary-search-trees', name: 'Binary Search Trees' },
   { slug: 'graph-traversal', name: 'Graph Traversal (BFS and DFS)' },
+  { slug: 'topological-sort', name: 'Topological Sort' },
   { slug: 'dijkstra', name: "Dijkstra's Shortest Path" },
   { slug: 'dynamic-programming', name: 'Dynamic Programming' },
   { slug: 'relational-model', name: 'Tables and the Relational Model' },

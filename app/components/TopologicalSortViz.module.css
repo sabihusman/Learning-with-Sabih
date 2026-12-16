@@ -1,0 +1,21 @@
+/* Topological sort: the course graph, drawn row by row so every prerequisite arrow
+   points down, except the optional mistaken one, which curves back up. */
+
+.graph {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  min-width: 260px;
+  height: auto;
+  margin: 0.75rem auto 0;
+}
+
+.courseLabel {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.tag {
+  font-size: 9px;
+}
