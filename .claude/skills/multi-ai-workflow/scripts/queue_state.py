@@ -189,7 +189,7 @@ def build(cfg, root, data, now):
     for p in queued:
         if p["red"]:
             out.append("Red: #%d -> fixer %s (author)" % (p["number"], p["ai"]))
-    for label in ("Review:", "Parked:", "Ready, not opened:", "Locks:", "Released:", "Paused:",
+    for label in ("Next slot:", "Review:", "Parked:", "Ready, not opened:", "Locks:", "Released:", "Paused:",
                   "Pending owner paste:", "Carried over:"):
         out += body_lines(data["body"], label)
     cap_parts = []
@@ -207,6 +207,20 @@ def build(cfg, root, data, now):
     notes = []
     counted = len(queued)
     notes.append("Open PRs counting to the cap: %d of %d%s" % (counted, q["cap"], " (OVER CAP: open no new PRs)" if counted > q["cap"] else ""))
+    open_branches = {norm(p["headRefName"]) for p in prs}
+    slot_entries = [s.strip() for l in body_lines(data["body"], "Next slot:")
+                    for s in l.split(":", 1)[1].split(";") if s.strip() and s.strip().lower() != "none"]
+    for s in slot_entries:
+        if norm(s.split("(")[0]) in open_branches:
+            notes.append("Next slot entry now has an open PR, clear it from the body: " + s)
+    waiting = [s for s in slot_entries if norm(s.split("(")[0]) not in open_branches]
+    ready = [s.strip() for l in body_lines(data["body"], "Ready, not opened:")
+             for s in l.split(":", 1)[1].split(",") if s.strip() and s.strip().lower() != "none"]
+    free = q["cap"] - counted - len(waiting)
+    if free > 0 and ready:
+        pick = [r for r in ready if r not in waiting][:free]
+        if pick:
+            notes.append("Free code slots: %d. Suggested body line first, then quote it in a comment: Next slot: %s" % (free, "; ".join(pick)))
     ready = [p for p in queued + outside if p["status"] == "green"]
     if ready:
         notes.append("Merge now if its review is done or due after merge: " + ", ".join("#%d" % p["number"] for p in ready))
