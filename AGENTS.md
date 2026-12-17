@@ -19,9 +19,8 @@ add a topic: [docs/CODEMAP.md](docs/CODEMAP.md).
   a pushed branch.
 - Every PR gets one review by another AI: after merge by default,
   before merge for hot files, more than one area, or over the size
-  rule (INDEX Team rules). Merges need green checks and Sabih's
-  go-ahead for that PR, in his own words; CI green alone is not
-  permission.
+  rule (INDEX Team rules). Merges follow the merge go-ahead in INDEX
+  Settings, in Sabih's own words; CI green alone is not permission.
 - Feature PRs do not edit `docs/INDEX.md`; the merger updates it.
 - Report merged, deployed, and live-verified separately.
 - Short plain language. Acronyms expanded at first use.

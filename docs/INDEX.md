@@ -86,29 +86,19 @@ Learn's actual picks. "none" means Learn does not have it.
 - Structure: none (Sabih in chat, 2026-12-16). Muse relayed "A, light
   form" the same day; Sabih chose to mix (2C), so this line is held
   until he says which part stands. No split starts meanwhile.
-- Rhythm (Sabih, 2026-12-16, option B): check-in at Claude Code's
-  session start and after each merge (no timer), Muse every 30 minutes
-  while Tier 3 runs; ack window one check-in interval; roll call at each
+- Rhythm (Sabih, 2026-12-16, option B; the check-in interval is now
+  the hourly one in Skill above): check-in at Claude Code's session
+  start and after each merge; ack window one check-in interval; roll call at each
   captain check-in, never repeated unanswered; stale after 8 hours with
   no comment on #272 (Muse relayed 24 hours; held for Sabih's 2C
   answer); stuck after one captain check-in; summary one a day on
   #272; time zone America/Chicago.
-- Owner, proposed and pending Sabih's pick:
-  - skill home: `~/.claude/skills/multi-ai-workflow/` on Sabih's
-    machine (SKILL.md plus `references/`), version line 2026-12-16b.
-    The older multi-agent-workflow skill is deleted (Sabih).
-  - owner status: pinned issue #304, posted by the captain at every
-    check-in while work is open, a daily digest, and at once on an
-    event.
-  - how Sabih is reached: posts through his own account send him no
-    notification, so the captain also gives the status in its chat
-    report and sends a push notification only for events that need
-    him.
-  - relayed picks: Sabih said on 2026-12-16 that relayed picks count,
-    newest wins (5B). The skill's "on" mode differs: a relayed pick
-    must quote his words and the time, and a conflict with a relayed
-    pick goes back to him rather than newest-wins. Pending: which
-    applies.
+- Owner: owner status on pinned issue #304 (`owner_status_issue` in
+  `docs/workflow.json`, skill 2026-12-16i). Skill home and relayed
+  picks are settled above. Proposed and pending Sabih's pick: how he is
+  reached. Posts through his own account send him no notification, so
+  the captain also gives the status in its chat report and sends a
+  push notification only for events that need him.
 
 ## Team rules
 
