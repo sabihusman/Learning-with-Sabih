@@ -7,8 +7,8 @@ Code map: [CODEMAP.md](CODEMAP.md)
 
 ## State (2026-12-16 12:40 America/Chicago)
 
-- Live: learnwithsabih.com, 85 topics. Tier 2 done; Tier 3 done so far:
-  ML trio (Regression, Trees; Clustering with Muse), Algorithms
+- Live: learnwithsabih.com, 86 topics. Tier 2 done; Tier 3 done so far:
+  ML trio (Regression, Trees, Clustering), Algorithms
   completion, Message Queues, HTTP and APIs, OOP completion.
 - In flight and the order: pinned queue issue #272. Owner status:
   pinned issue #304.
@@ -274,3 +274,6 @@ is made.
 
 - Earlier entries: `docs/log/archive/index-2026-12-16.md`.
 - 2026-12-16: INDEX archived (over 150 lines); Settings gained the Owner line (proposals pending Sabih's pick); Sabih's picks 1A, 3C and 4A recorded; AGENTS.md brought in line. Files: docs/INDEX.md, docs/log/archive/index-2026-12-16.md, AGENTS.md.
+- 2026-12-16 CT: #306 and #309 merged: the team skill lives in the repo at `.claude/skills/multi-ai-workflow/`, now version 2026-12-16i, with `docs/workflow.json`; Settings record Sabih's merge go-ahead "all", relayed picks off, and times in CT. Files: the skill folder, docs/workflow.json, docs/INDEX.md, AGENTS.md. Tests: CI green.
+- 2026-12-16 CT: #310 Clustering (k-means) merged on Sabih's go-ahead (Muse built it, Claude Code reviewed it before merge); live with 86 topics, linked from Finding Similar Rows and Trees and Ensembles; curl 200 on all three pages. Tests: CI full suite green.
+- 2026-12-16 CT: #308 gate selection test (Codex, for #307) merged on Sabih's go-ahead. Files: e2e/gate-selection-logic.spec.ts. Tests: CI green; Claude Code reviews after merge.
