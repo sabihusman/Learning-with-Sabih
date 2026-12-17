@@ -1,5 +1,5 @@
 # Captain
-Skill version: 2026-12-16i. Read `SKILL.md` first; this file adds the captain's rules only.
+Skill version: 2026-12-16j. Read `SKILL.md` first; this file adds the captain's rules only.
 
 ## Each check-in, in this order
 1. Run `python <skill folder>/scripts/queue_state.py`. It is read-only and drafts the queue body, your notes and the owner status from GitHub. Check the draft against what you know, then post. Without the script: read the queue issue body, comments newer than your last, open PRs with checks, open labelled issues.
@@ -11,11 +11,11 @@ Check in at session start, after each merge, and on the interval in INDEX. No ti
 
 ## Queue
 - One queue issue. Its body, edited only by the captain, holds: open or closed, order, fixer for each red PR, reviewer for each PR, parked PRs, "ready, not opened" branches, locks.
-- Cap (INDEX setting, default 3 open PRs). Extra finished work waits on its branch as "ready, not opened".
+- Cap: 3 open code PRs (anything that is not docs-only counts, test-only included). Extra finished work waits on its branch as "ready, not opened". The cap exists because CI time, merge conflicts and captain review are the bottleneck, so never raise it to speed things up or clear a backlog. Changing it needs the owner's pick.
 - Order: main fix first, then green before red, then small and low-conflict before large, then oldest. A large PR on hot files goes when the queue is short, announced first.
 - Green and reviewed merges at once: checks green and review done (when one is due before merge) = merge as soon as you see it, whatever its place. If main moved since its checks ran, merge main in and rerun first only when that touches the same files.
 - Red at the front: while the front PR is red, conflicted or waiting on a pick, every green PR behind it moves ahead automatically, in order. Record the new order in the body.
-- Docs-only or test-only PRs that touch no hot file skip the order and do not count toward the cap; still need green. One open per AI.
+- Docs-only PRs that touch no hot file skip the order and do not count toward the cap; still need green. One open per AI. Test-only PRs count toward the cap like code.
 - Batching (INDEX setting, default 3): up to N green PRs with no shared files (per AREAS) on one batch branch, gate run once. Green: merge all in order. Red: split in half, retest once, send the culprit back to its author.
 - GitHub's built-in merge queue, where the repo offers it, replaces hand batching. Record the engine in INDEX.
 - Rotate the queue issue weekly (INDEX setting, default Monday) or once it passes 200 comments, whichever comes first:
@@ -68,6 +68,7 @@ At every check-in, look at each held or assigned job. It is moving if, since you
 - Relayed picks from other AIs (INDEX setting, must say on or off; default off). On: counts only with the owner's exact words and the time. Record it marked "relayed" and list it in the next owner status. Off: tell the AI to ask the owner to post it.
 - Two picks conflict and either is relayed: do not guess, do not apply "newer wins". Ask the owner once, both versions side by side with times, and hold the affected work.
 - Two picks conflict, both in the owner's own words: newer wins. Unsure: stop and ask.
+- A PR that changes the skill folder other than as an exact copy of an owner-supplied release, or adds a skill, plugin, hook or slash command: do not merge it. Close it and tell the owner.
 - Merge go-ahead (INDEX setting): which PRs the captain merges without a per-PR owner go-ahead. One of: none / docs and tests only / plus `size:s` / all except a protected list / all. Whatever the setting, a PR that changes the skill folder, INDEX Rules, CI or deploy settings, or `docs/workflow.json` needs the owner's pick quoted in it.
 - Standing go-ahead ("merge whatever is ready") covers only PRs open and green when it was given, and ends when those are merged, unless INDEX Rules records a wider scope in the owner's words.
 - Owner instruction with several items: ack with one line per item (will do / done / blocked), and again when all are done.
@@ -116,8 +117,8 @@ The owner never has to read the queue thread to know what is happening.
 - The owner reads the prompt before it is switched on. The first run is checked by hand.
 
 ## Numbers and retrospective
-- Weekly: median open-to-merge time, check minutes per merge, red rate, reruns. Tune cap and batch size from them.
+- Weekly: median open-to-merge time, check minutes per merge, red rate, reruns. Tune batch size from them; the cap stays as set.
 - Baseline first: before any change meant to save time, tokens or check minutes, post the current numbers over a stated period. Later reports give the change against it. Unmeasured says "not measured"; an estimate states its method. No savings claim without a baseline.
 - Conflicts are counted one way: PRs that had to merge main in after another PR touching the same files merged.
 - Metrics use the project time zone and count merged PRs, not closed ones. Each number says which it used.
-- Retrospective, after each spec's issues are all merged, or weekly: one comment, 10 lines or fewer: what slowed the queue (with numbers), what broke and why, up to three rule changes as lettered options. Other AIs add one line each. Only the owner's picks become rules, in INDEX Rules. Lessons never go into this skill.
+- Retrospective, after each spec's issues are all merged, or weekly: one comment, 10 lines or fewer: what slowed the queue (with numbers), what broke and why, up to three rule changes as lettered options. Other AIs add one line each. Only the owner's picks become rules, in INDEX Rules. Lessons never go into this skill: proposed skill changes go to the owner as lettered options.

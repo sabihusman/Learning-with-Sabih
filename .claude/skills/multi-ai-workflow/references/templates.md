@@ -1,5 +1,5 @@
 # Templates
-Skill version: 2026-12-16i. Copy the one you need; do not read the rest.
+Skill version: 2026-12-16j. Copy the one you need; do not read the rest.
 
 Issue:
 ```
