@@ -25,6 +25,7 @@ const TOPICS = [
   { slug: 'http-and-apis', name: 'HTTP and APIs' },
   { slug: 'union-find', name: 'Union-Find' },
   { slug: 'trees-and-ensembles', name: 'Trees and Ensembles' },
+  { slug: 'clustering', name: 'Clustering' },
   { slug: 'linear-regression', name: 'Linear Regression' },
   { slug: 'matrix-multiplication', name: 'Matrix Multiplication' },
   { slug: 'vectors-and-dot-products', name: 'Vectors and Dot Products' },
