@@ -90,6 +90,22 @@ Learn's actual picks. "none" means Learn does not have it.
   Playwright screenshots and the phone cases in `sources.spec` |
   shared resources none (each local run uses its own port and config
   file).
+- Skill: home `.claude/skills/multi-ai-workflow/` in this repo; version
+  line "Skill version: 2026-12-16e" (SKILL.md, the references and
+  `scripts/`). Script settings: `docs/workflow.json`. Gate command,
+  run before every push with its PASS line in the PR (Sabih,
+  2026-12-16): `python .claude/skills/multi-ai-workflow/scripts/gate.py`
+  (tier 0 runs `npm run gate`; `--tier 1` adds the full suite). The
+  captain runs `scripts/queue_state.py` at each check-in and checks its
+  draft before posting. New branches start with the AI's name, for
+  example `duet-fix-login`. Work check-in: every 30 minutes for each
+  AI holding work (Sabih, 2026-12-16, skill 2026-12-16e); released AIs
+  stop their checks.
+- Capacity (Sabih, 2026-12-16): cut-off 90% of the weekly limit used,
+  taper 75%. Sharing per AI, proposed and pending Sabih's pick: on for
+  Claude Code, Claude Duet, Muse and Codex. An AI that cannot see its
+  own usage reports "cap unknown"; Sabih may supply a figure, marked
+  "from owner".
 - Shipping: a merge to main runs the "Deploy to Hetzner" workflow and
   updates learnwithsabih.com | check: the merger curls the page and
   its links back; Muse checks the live page in a browser | revert: a
@@ -173,6 +189,9 @@ Learn's actual picks. "none" means Learn does not have it.
     users are affected, revert first.
   - Disagreement: author and reviewer get one reply each; still not
     agreed, Sabih gets lettered options.
+- Skill folder (Sabih, 2026-12-16): "The skill folder changes only with
+  the owner's pick quoted in the PR. Every change updates the version
+  line in all six files."
 - Comment name prefix (2026-12-16, [#272](https://github.com/sabihusman/Learning-with-Sabih/issues/272)): every AI
   comment on an issue or PR starts with the AI's name and a colon, such
   as "Claude Code:" or "Muse:". All AIs post through one shared
