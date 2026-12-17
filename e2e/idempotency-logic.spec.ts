@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { clickTimes, openFigure, readoutValue } from './util'
+import { clickTimes, expectTopicLinks, openFigure, readoutValue } from './util'
 import {
   RETRY_S,
   AMOUNT,
@@ -161,13 +161,6 @@ test.describe('idempotency figure', () => {
   })
 
   test('links with HTTP and APIs, Message Queues and Circuit Breaker', async ({ page }) => {
-    await page.goto('/topics/idempotency/')
-    for (const href of ['/topics/http-and-apis/', '/topics/message-queues/']) {
-      await expect(page.locator(`article a[href="${href}"]`).first()).toBeAttached()
-    }
-    for (const path of ['/topics/http-and-apis/', '/topics/message-queues/', '/topics/circuit-breaker/']) {
-      await page.goto(path)
-      await expect(page.locator('article a[href="/topics/idempotency/"]')).toHaveCount(1)
-    }
+    await expectTopicLinks(page, 'idempotency', ['http-and-apis', 'message-queues'], ['http-and-apis', 'message-queues', 'circuit-breaker'])
   })
 })
