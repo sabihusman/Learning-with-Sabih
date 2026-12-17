@@ -1,0 +1,13 @@
+/* "A payment request, a lost reply and a retry": client, server, card and key
+   store share one SVG; buttons, caption and scroll come from vizShared.module.css
+   and the sliders from StepSlider. Only the drawing's sizing lives here. */
+
+.svg {
+  width: 100%;
+  /* the response list's 11-unit text needs this much width to stay readable */
+  min-width: 420px;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}

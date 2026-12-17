@@ -25,6 +25,7 @@ export const ASSESSMENTS = {
   'equals-and-hashcode': () => import('../../../content/assessments/equals-and-hashcode.json'),
   'http-and-apis': () => import('../../../content/assessments/http-and-apis.json'),
   'circuit-breaker': () => import('../../../content/assessments/circuit-breaker.json'),
+  idempotency: () => import('../../../content/assessments/idempotency.json'),
   'union-find': () => import('../../../content/assessments/union-find.json'),
   'trees-and-ensembles': () => import('../../../content/assessments/trees-and-ensembles.json'),
   clustering: () => import('../../../content/assessments/clustering.json'),
