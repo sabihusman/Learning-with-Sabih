@@ -24,6 +24,7 @@ Order: 1. <PR> (<AI>)  2. ...
 Red: <PR> -> fixer <AI>
 Review: <PR> -> <AI> (before | after merge)
 Parked: <PR> (<reason>, owner asked <time>)
+Next slot: <branch> (<AI>) | none
 Ready, not opened: <branch> (<AI>)
 Locks: <resource> <AI> <start>-<end>
 Released: <AI>, <AI> (nothing left needs them)

@@ -52,7 +52,7 @@ Issue -> assigned -> ack -> branch + worktree -> local gate PASS -> PR -> checks
 - One issue = one PR = one area, about 400 changed lines or fewer. One open PR per AI.
 - Run the gate before every push: `python <skill folder>/scripts/gate.py` (exact command in INDEX Settings). Put its PASS line in the PR. CI is never the first place a cheap error shows up.
 - The scripts in `scripts/` are run, never read. `--help` says how to use one.
-- Before opening a PR: read the queue issue body and INDEX Rules again. Queue closed or cap reached (3 open code PRs; docs-only PRs do not count): post the branch name as "ready, not opened" and open nothing. Never ask for the cap to be raised to get yours in.
+- Before opening a PR: read the queue issue body and INDEX Rules again. Open a code PR only when the body's "Next slot" line names your branch. A comment alone never gives a slot; if a comment and the body differ, the body wins and you ask the captain. Docs-only PRs need no slot. Finished with no slot, queue closed, or cap reached (3 open code PRs; docs-only PRs do not count): add your branch under "Ready, not opened" in a comment and wait to be named. Never ask for the cap to be raised to get yours in.
 - Every PR adds one log fragment (`docs/log/<branch>.md`). Never edit INDEX in a feature PR.
 - Version numbers are given at merge; a branch says "(next)". Never predict an issue or PR number: read it from what the create command returns.
 - Push your branch at each checkpoint and before any stop or pause, PR or not. Work that is only on your machine cannot be handed on.

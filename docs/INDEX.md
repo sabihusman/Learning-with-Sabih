@@ -148,6 +148,16 @@ Learn's actual picks. "none" means Learn does not have it.
 - Cap (Sabih, 2026-12-16 21:52 CT, quoted): "Cap stays at 3 code PRs.
   Never raise it to speed things up. Reason: CI, conflicts and captain
   review are the bottleneck."
+- Next slot (Sabih, 2026-12-17 00:41 CT, skill 2026-12-16j): the queue
+  body has a "Next slot:" line above "Ready, not opened". A free slot
+  goes to one named branch that is ready now (pushed, gate PASS),
+  normally the first under "Ready, not opened". The captain writes
+  "Next slot: <branch> (<AI>)" in the body first, then posts a comment
+  quoting that line word for word. Never reserve a slot for work that
+  has not started, and never on a condition. To change a slot, edit
+  the body first, then comment "Changed: <new line>". Clear the entry
+  once that PR is open. The captain runs queue_state.py at each
+  check-in; it flags stale slot entries and suggests the next one.
   - Docs version given at merge; PRs say "(next)". Learn has no docs
     version numbers yet, so this applies once one exists.
   - One issue = one PR = one area, about 400 changed lines or fewer.
