@@ -1,5 +1,5 @@
 {
-  "_comment": "Settings for the multi-ai-workflow scripts (skill 2026-12-16e). Only values that differ from the defaults in .claude/skills/multi-ai-workflow/scripts/wf_common.py. Tier 0 = before every push, 1 = PR gate, 2 = nightly.",
+  "_comment": "Settings for the multi-ai-workflow scripts (skill 2026-12-16h). Only values that differ from the defaults in .claude/skills/multi-ai-workflow/scripts/wf_common.py. Tier 0 = before every push, 1 = PR gate, 2 = nightly.",
   "source_roots": ["app/**", "content/**", "e2e/**", "scripts/**", "mdx-components.jsx", "next.config.mjs", "package.json", "playwright.config.ts"],
   "codemap": {
     "exclude": [".git/**", "node_modules/**", "out/**", ".next/**", "coverage/**", "playwright-report/**", "test-results/**", ".gate/**", ".claude/worktrees/**", "planning/**", "**/__pycache__/**"]

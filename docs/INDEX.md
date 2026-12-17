@@ -91,16 +91,20 @@ Learn's actual picks. "none" means Learn does not have it.
   shared resources none (each local run uses its own port and config
   file).
 - Skill: home `.claude/skills/multi-ai-workflow/` in this repo; version
-  line "Skill version: 2026-12-16e" (SKILL.md, the references and
+  line "Skill version: 2026-12-16h" (SKILL.md, the references and
   `scripts/`). Script settings: `docs/workflow.json`. Gate command,
   run before every push with its PASS line in the PR (Sabih,
   2026-12-16): `python .claude/skills/multi-ai-workflow/scripts/gate.py`
   (tier 0 runs `npm run gate`; `--tier 1` adds the full suite). The
   captain runs `scripts/queue_state.py` at each check-in and checks its
   draft before posting. New branches start with the AI's name, for
-  example `duet-fix-login`. Work check-in: every 30 minutes for each
-  AI holding work (Sabih, 2026-12-16, skill 2026-12-16e); released AIs
-  stop their checks.
+  example `duet-fix-login`. Work check-in: hourly for each AI holding
+  work while the queue is open, posting only when something changed;
+  quiet hours midnight to 9am America/Chicago, check-ins every 2 hours
+  (Sabih, 2026-12-16, skill 2026-12-16h). Released AIs stop their
+  checks. Queue issue rotation: weekly on Monday, or at 200 comments,
+  whichever comes first. The captain works the stuck AI ladder in
+  `references/captain.md` at every check-in.
 - Capacity (Sabih, 2026-12-16): cut-off 90% of the weekly limit used,
   taper 75%. Sharing per AI, proposed and pending Sabih's pick: on for
   Claude Code, Claude Duet, Muse and Codex. An AI that cannot see its

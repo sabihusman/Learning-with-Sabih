@@ -1,5 +1,5 @@
 # Templates
-Skill version: 2026-12-16e. Copy the one you need; do not read the rest.
+Skill version: 2026-12-16h. Copy the one you need; do not read the rest.
 
 Issue:
 ```
@@ -18,7 +18,8 @@ Privacy: no secrets, emails, full names or private data
 
 Queue issue body:
 ```
-Queue: open | closed    Checked: <time>
+Queue: open | closed    Checked: <time>    Previous: #<old queue issue>
+Carried over: <open owner questions, unanswered acks, handoffs> | nothing
 Order: 1. <PR> (<AI>)  2. ...
 Red: <PR> -> fixer <AI>
 Review: <PR> -> <AI> (before | after merge)
@@ -52,7 +53,7 @@ Structure: areas as modules on | none   split list: files over <lines> or in <n>
 Queue: engine captain | github   cap 3   batch 3 | none   cross-check on | off
 Tests: T0 <checks> | T1 <checks> | T2 <checks>   budget 10 min   targets <list> | none   shared resources <list> | none
 Shipping: <what shipped means> | check: <how> | revert: <how>
-Rhythm: work check-in 30 min   roll call <interval>   stale <window>   stuck <window>   owner status: <home>, <cadence>   time zone <tz>
+Rhythm: work check-in 60 min, quiet hours 00:00-09:00 every 2 h   queue issue rotation weekly <day> or 200 comments   roll call <interval>   stale <window>   stuck <window>   owner status: <home>, <cadence>   time zone <tz>
 Capacity: sharing on | off per AI   cut-off 90%   taper 75%
 Owner: relayed picks off | on   reached by <how>   skill home <where>, version <line>
 ```

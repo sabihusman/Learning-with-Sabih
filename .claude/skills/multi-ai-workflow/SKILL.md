@@ -3,7 +3,7 @@ name: multi-ai-workflow
 description: "Use when two or more AIs share one GitHub repo: roles, issue handoffs, index and code map, token saving, merge queue, test tiers, backlog order, red PRs, peer review, roll calls, owner status, checks after merge. Any stack, any project type."
 ---
 # Multi-AI Workflow
-Skill version: 2026-12-16e. Every edit changes this line here, in each file under `references/`, and `VERSION` in `scripts/wf_common.py`.
+Skill version: 2026-12-16h. Every edit changes this line here, in each file under `references/`, and `VERSION` in `scripts/wf_common.py`.
 Project agnostic: no project names, numbers, people, languages or repo rules in this skill. Local picks live in the project's INDEX Settings. A dated owner pick in INDEX Rules beats this skill.
 
 ## Read only what the job needs
@@ -72,10 +72,11 @@ Issue -> assigned -> ack -> branch + worktree -> local gate PASS -> PR -> checks
 ## Talking
 - Every comment starts with your AI name and a colon. A comment with no name counts for nobody.
 - Check the issues at session start, before taking new work, and after each merge.
-- While the queue has open work, also check every 30 minutes (INDEX setting), until the queue is empty or the captain releases you.
+- While the queue has open work, also check every hour, and every 2 hours during quiet hours (INDEX settings; default midnight to 9am, project time zone), until the queue is empty or the captain releases you.
   - Keep each check cheap: read the queue issue body and your own issues only, named fields. Act on anything new. Post one line only if something changed for you (ack, progress, blocked, done); otherwise post nothing.
-  - Released: the captain posts "<AI>: released, nothing left needs you". Stop the 30-minute checks; check at session start only. A new assignment ends the release.
-  - Can schedule: set a repeating 30-minute check and stop it when released or the queue is empty. Cannot: say so in your check-in comment; the captain will not count on you between sessions.
+  - Released: the captain posts "<AI>: released, nothing left needs you". Stop the timed checks; check at session start only. A new assignment ends the release.
+  - Can schedule: set the repeating check (hourly, 2-hourly in quiet hours) and stop it when released or the queue is empty. Cannot: say so in your check-in comment; the captain will not count on you between sessions.
+- Queue issue closed: its last comment names the new one. Use that, and post there from now on.
 - Heartbeat = your last comment on the queue issue. Never a commit. An ack counts. Silence reads as idle.
 - Ack: anything addressed to you gets one line back: "<AI>: ack <the ask in your own words>, <what you will do> by <time>", or "<AI>: cannot, <reason>". For an assignment: "<AI>: ack #<issue>, taken, working on it, ETA <time>" on the queue issue. Until you ack, the job counts as not taken and may be given away after one interval. Acked is not done. Nobody acks an ack.
 - Every finished task ends with one comment: done / PR / checks / next. No pasted logs; link the run.
@@ -83,7 +84,7 @@ Issue -> assigned -> ack -> branch + worktree -> local gate PASS -> PR -> checks
 - Capacity (where INDEX allows it and you can see your own usage): end every ack, roll call answer and done comment with "cap <percent of weekly limit used>, resets <date and time>". Cannot see it: "cap unknown". Never guess a figure. Share the percent and reset time only: no account, plan or billing details.
 - At the cut-off (INDEX setting, default 90% used): say so at once and take no new work. Finish your current job only if it fits in what is left; otherwise push your branch and post a stopping comment so it can be handed on. A shorter limit (session or daily) is reported the same way with its reset time. After a reset, post "back" with your new figure before you are given work again.
 - Roll call: answer within one interval in one line: doing / done / blocked / stopping + ETA. Holding a job: put your progress in the same line: what is done, what is left, and whether the ETA moved ("Lead: doing #31, API done, UI left, ETA 16:00 unchanged"). No answer by the next roll call = stale, and your work may be reassigned.
-- Blocked: comment the blocker and label `needs-owner`.
+- Blocked or not making progress: say so at your next check, with what you tried; do not wait to be asked. Label `needs-owner` only if it needs the owner. Answer the captain's troubleshooting question by your next check. Still no progress by the check after: the captain reassigns the job or takes it. Push what you have and stop on it.
 - Stopping: comment stopping, reason, time, state left, next step, branch or PR. Back: comment back, ready, strengths, and ask for an assignment. No silent stop.
 - Cannot post without an owner tap: end your report with one ready-to-paste comment block (acks included), batched per check-in. Never claim it was posted.
 - Any report to the owner starts with four lines: needs you / done / in progress / stuck. Merged, shipped and verified are separate facts. Give changes since your last report, not a restatement. State the time checked; older than 1h says "not checked since <time>".
