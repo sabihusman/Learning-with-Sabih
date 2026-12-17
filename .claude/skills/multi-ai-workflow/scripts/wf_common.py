@@ -5,7 +5,7 @@ import re
 import subprocess
 import sys
 
-VERSION = "2026-12-16j"  # keep in step with the "Skill version" line in SKILL.md
+VERSION = "2026-12-17b"  # keep in step with the "Skill version" line in SKILL.md
 
 DEFAULTS = {
     "base": "main",
