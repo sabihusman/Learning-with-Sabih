@@ -6,19 +6,22 @@ Read [docs/INDEX.md](docs/INDEX.md) first, every session. It holds current
 state, team rules, open work, and the update log. Code layout and how to
 add a topic: [docs/CODEMAP.md](docs/CODEMAP.md).
 
-- Three AIs share this repo: Muse, Claude Code, and Claude Duet.
-  Hand off through GitHub issues and PRs. Claim only issues with your
-  label (`for-muse`, `for-claude`, or `for-duet`). Comment your claim and ETA. If blocked, comment the
-  blocker and relabel `needs-sabih`. Never sit on assigned work silently.
-- Check Issues at session start, before claiming new work, and after each
-  merge. Muse also checks on a 30-minute watch while Tier 3 item 6 runs.
-- One branch, one PR per job. Never push to main. Own branch only; never
-  switch another AI's folder or branch.
-- Cross-review before merge. No self-merge. Merge only on green checks,
-  passed cross-review, and Sabih's explicit go-ahead for that PR.
-- The merger updates docs/INDEX.md after the live check: state plus
-  one log line. Topic PRs do not edit it. Later mergers rebase their
-  own branch onto main.
+- Team skill: `multi-ai-workflow` (its `SKILL.md` every session; a
+  reference file only when your job needs it). INDEX Settings names the
+  skill's one copy and its version line; quote that line in your ack.
+- Session start: INDEX, then the body of the pinned queue issue #272,
+  then your own issue. Owner status for Sabih is pinned issue #304.
+- Four AIs share this repo: Muse, Claude Code (captain), Claude Duet
+  and Codex. Work only on issues assigned to you; ack on #272 with an ETA.
+  Every comment starts with your AI name and a colon.
+- One branch, one PR per job. Never push to main. Merge main into your
+  branch only when it is next in the queue. Never rebase or force-push
+  a pushed branch.
+- Every PR gets one review by another AI: after merge by default,
+  before merge for hot files, more than one area, or over the size
+  rule (INDEX Team rules). Merges follow the merge go-ahead in INDEX
+  Settings, in Sabih's own words; CI green alone is not permission.
+- Feature PRs do not edit `docs/INDEX.md`; the merger updates it.
 - Report merged, deployed, and live-verified separately.
 - Short plain language. Acronyms expanded at first use.
 - Privacy: no secrets, emails, or private data in issues, PRs, or docs.

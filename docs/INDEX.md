@@ -5,61 +5,17 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-16)
+## State (2026-12-16 12:40 America/Chicago)
 
-- Live site: learnwithsabih.com. 85 topics. Linear Regression (#258)
-  and Trees and Ensembles (#261) merged and live on 2026-12-15;
-  Union-Find (#270) merged and live on 2026-12-16 (Muse's claim review
-  of #270 still to do, on the live page). Message Queues (#276) and
-  Topological Sort (#277) merged and live on 2026-12-16; they replace
-  #264 and #265 (Sabih's option A), with Claude Code's code-review fixes.
-  HTTP and APIs (#279) merged and live on 2026-12-16, after DNS in
-  Systems; Muse's claim review is still to do, on the live page.
-  Equality: equals and hashCode (#281) merged and live on 2026-12-16,
-  after Polymorphism: OOP completion piece 1 of 4. Generics (#283)
-  merged and live on 2026-12-16, after Abstract Classes and
-  Interfaces: piece 2 of 4. Exceptions (#285) merged and live on
-  2026-12-16, after Generics: piece 3 of 4.
-- Tier 2 is merged and live: Probability for Builders, How Computers Run
-  Code, Vectors and Dot Products, Matrix Multiplication (#250 to #253),
-  plus claim-review fixes (#254, #255).
-- Tier 3 has started with item 6 of 9, the Classical ML trio. Split by
-  whole feature:
-  - Muse: Clustering (k-means), end to end on
-    `feature/clustering-kmeans`. Research done Dec 15. Claude Code
-    confirmed the split on PR #258 and handed over nothing: no
-    Clustering work started, no branch, no files. Pointers from
-    Claude: link back from Finding Similar Rows (IVFFlat k-means
-    sentence) and Vectors and Dot Products; Lloyd (1982) is the usual
-    citation and would replace a source under the 4-source cap;
-    placement after Trees and Ensembles.
-  - Claude Code: Regression (#258) and Trees and Ensembles (#261), both
-    merged and live with Muse's claim-review fixes in. Muse
-    live-checked #258 (pass); a re-review of #261's fixed wording on the
-    live page is still open.
-- Claude Duet is the third AI. Assigned: issue #262 Message Queues (one
-  PR) and issue #263 Algorithms completion, Topological Sort then
-  Union-Find (two PRs). Label: `for-duet`. Duet stopped on 2026-12-15
-  and Sabih reassigned its work. All three topics are now live:
-  Message Queues (#276), Topological Sort (#277) and Union-Find
-  (#270). Issue #266 tracks Muse's live check of these pages, and
-  issues #262 and #263 can close once it passes.
-- Merge queue, captain and heartbeats: pinned issue #272. Order:
-  Clustering (no PR yet), then #274 (docs).
-- Team docs (this file, CODEMAP, AGENTS.md) merged in #259 on
-  2026-12-16. Sabih settled the two rule conflicts on 2026-12-15: the
-  merger updates this file after the live check, and later mergers
-  rebase their own branch.
-- Labels exist: `for-muse`, `for-claude`, `for-duet`, `needs-sabih`,
-  `blocked`, `live-check`. Issue #260 is closed (superseded).
-- OOP completion is in progress (Claude Code): equals and hashCode,
-  Generics and Exceptions are done; SOLID callouts follow.
-- The other four Tier 3 items are unassigned until Sabih picks:
-  Data and Compression, TLS in Action, Consensus in One Page, Software
-  practice.
-- Known flags: Data and Compression needs a new chapter home (Entropy
-  moved into Algorithms on Dec 13). TLS in Action depends on an Encryption
-  rebuild that has not been checked yet.
+- Live: learnwithsabih.com, 86 topics. Tier 2 done; Tier 3 done so far:
+  ML trio (Regression, Trees, Clustering), Algorithms
+  completion, Message Queues, HTTP and APIs, OOP completion.
+- In flight and the order: pinned queue issue #272. Owner status:
+  pinned issue #304.
+- Parked Tier 3 items (Sabih to pick): Data and Compression (needs a
+  chapter home), TLS in Action (depends on an Encryption rebuild),
+  Consensus in One Page, Software practice.
+- History before this date: `docs/log/archive/index-2026-12-16.md`.
 
 ## Settings
 
@@ -68,8 +24,11 @@ Learn's actual picks. "none" means Learn does not have it.
 
 - Team: Claude Code = captain, lead builder, code reviewer, index
   keeper (as merger); Muse = checker (live site in a browser), claim
-  reviewer, builder (Clustering); Claude Duet = stopped 2026-12-15, no
-  current role. Captain: Claude Code. Checker: Muse.
+  reviewer, builder (Clustering); Claude Duet = builder (Circuit
+  Breaker #303); Codex (ChatGPT's coding agent, added by Sabih
+  2026-12-16) = builder, cannot post issue comments by itself, so it
+  ends each report with a paste block for Sabih. Captain: Claude Code.
+  Checker: Muse.
 - Paths: INDEX `docs/INDEX.md` | CODEMAP `docs/CODEMAP.md` (kept by
   hand) | AREAS `docs/AREAS.md` | log none (the update log below) |
   gate: `npm run gate` (`scripts/gate.mjs`: validate, build, eslint,
@@ -124,19 +83,28 @@ Learn's actual picks. "none" means Learn does not have it.
   updates learnwithsabih.com | check: the merger curls the page and
   its links back; Muse checks the live page in a browser | revert: a
   revert PR, which redeploys on merge.
-- Structure: none (Sabih, 2026-12-16). No areas-as-modules rules, no
-  split list, no file splits; the earlier split request is dropped.
-- Rhythm (Sabih, 2026-12-16, option B): check-in at Claude Code's
-  session start and after each merge (no timer), Muse every 30 minutes
-  while Tier 3 runs; ack window one check-in interval; roll call at each
+- Structure: none (Sabih in chat, 2026-12-16). Muse relayed "A, light
+  form" the same day; Sabih chose to mix (2C), so this line is held
+  until he says which part stands. No split starts meanwhile.
+- Rhythm (Sabih, 2026-12-16, option B; the check-in interval is now
+  the hourly one in Skill above): check-in at Claude Code's session
+  start and after each merge; ack window one check-in interval; roll call at each
   captain check-in, never repeated unanswered; stale after 8 hours with
-  no comment on #272; stuck after one captain check-in; summary one a
-  day on #272; time zone America/Chicago.
+  no comment on #272 (Muse relayed 24 hours; held for Sabih's 2C
+  answer); stuck after one captain check-in; summary one a day on
+  #272; time zone America/Chicago.
+- Owner: owner status on pinned issue #304 (`owner_status_issue` in
+  `docs/workflow.json`, skill 2026-12-16i). Skill home and relayed
+  picks are settled above. Proposed and pending Sabih's pick: how he is
+  reached. Posts through his own account send him no notification, so
+  the captain also gives the status in its chat report and sends a
+  push notification only for events that need him.
 
 ## Team rules
 
-- Three AIs: Muse, Claude Code, and Claude Duet. Hand off through
+- Four AIs: Muse, Claude Code, Claude Duet and Codex. Hand off through
   GitHub issues and PRs. Labels: `for-muse`, `for-claude`, `for-duet`,
+  `for-codex`,
   `needs-sabih`, `blocked`,
   `live-check`. One owner per issue.
   An issue states task, scope, done test, and links.
@@ -280,6 +248,10 @@ is made.
     about 400 changed lines or fewer, with a cap of 3 open PRs.
   - The questions once open here are settled (2026-12-16): the cap is 3,
     claim review follows the peer review rule, and rhythm is option B.
+- 2026-12-16, chat with Claude Code: merge #295 and #300 (1A, done);
+  AGENTS.md is brought in line with these rules (4A); Idempotency and
+  Rate Limiting wait for Muse's Clustering until a deadline (3C, the
+  deadline pending Sabih's pick).
 - 2026-12-16, chat with Claude Code (option A): targeted tests. Before
   pushing, each AI runs only the specs the PR could break (see CODEMAP,
   step 7), not the full suite. CI's full run on every PR stays the
@@ -300,58 +272,8 @@ is made.
 
 ## Update log
 
-- 2026-12-15: Team system adopted. INDEX, CODEMAP, and AGENTS.md created. Issue check-in rule added.
-  Tier 3 item 6 split: Clustering to Muse, Regression and Trees to
-  Claude Code. Regression merged and live-verified. Claude Duet added
-  as third AI: Message Queues and Algorithms completion assigned.
-  Claude Code confirmed the split, created the labels, and reviewed
-  PR #259 (pass, CODEMAP additions folded in).
-- 2026-12-16: #259 merged (docs only; site unchanged, 78 topics,
-  checked live). State updated: #261 merged and live, Duet PRs #264
-  and #265 open and waiting on review fixes, Clustering not opened.
-  Files: docs/INDEX.md. Tests: none needed (docs only).
-- 2026-12-16: Decisions section added, following the updated team
-  skill: every owner decision goes in INDEX with its date and where it
-  was made. Sabih chose option A: Claude Code may merge its own PRs
-  when he names them.
-- 2026-12-16: Targeted local tests adopted (Decisions; CODEMAP step 7).
-  Files: docs/INDEX.md, docs/CODEMAP.md. Docs only.
-- 2026-12-16: Merge captain (Claude Code) and queue issue #272 recorded
-  in Decisions; #260 closed. Files: docs/INDEX.md. Docs only.
-- 2026-12-16: #270 Union-Find merged on Sabih's "merge everything that
-  is green" (the only green PR); live with 79 topics, linked from Graph
-  Traversal and Dijkstra. Option A on the #274 clash recorded.
-  Files: docs/INDEX.md. Docs only.
-- 2026-12-16: #276 Message Queues and #277 Topological Sort merged on
-  Sabih's go-ahead, ahead of Clustering; live with 81 topics. Muse's
-  claim re-review and #266 live checks still to do. Files:
-  docs/INDEX.md. Docs only.
-- 2026-12-16: #279 HTTP and APIs merged on Sabih's go-ahead; live with
-  82 topics, linked from DNS and TCP and UDP. Files: docs/INDEX.md.
-  Docs only.
-- 2026-12-16: #281 Equality: equals and hashCode merged on Sabih's
-  go-ahead; live with 83 topics, linked from Polymorphism and Hash
-  Tables. Files: docs/INDEX.md. Docs only.
-- 2026-12-16: #283 Generics merged on Sabih's go-ahead; live with 84
-  topics, linked from Polymorphism and Abstract Classes and Interfaces.
-  CI caught a heading whose code (`List<Integer>`) slugged differently
-  in the search index and on the page; search.spec is now in the
-  targeted list in CODEMAP. Files: docs/INDEX.md, docs/CODEMAP.md.
-- 2026-12-16: #285 Exceptions merged on Sabih's go-ahead; live with 85
-  topics, linked from Recursion and Inheritance. Settings section
-  added from the multi-ai-workflow skill, the comment name prefix
-  adopted, and the skill rules not adopted recorded in Decisions.
-  Files: docs/INDEX.md. Docs only.
-- 2026-12-16: Sabih's queue and work-size picks recorded in Team rules
-  (cap 3, merge main in when next, one issue one PR one area about 400
-  lines, one rerun, broken-main fix jumps the queue, read INDEX and
-  CODEMAP first). Five queue issues opened. Files: docs/INDEX.md.
-- 2026-12-16: Settings updated for the renamed multi-ai-workflow skill:
-  stuck window, ack window, roll call, stale window, PR gate budget and
-  one-PR-per-AI added as proposals; Sabih then picked: Structure none,
-  rhythm option B (stale after 8 hours), 2 open PRs per AI (more with
-  his OK), PR gate budget 10 min, and the split request dropped.
-  Files: docs/INDEX.md. Docs only.
-- 2026-12-16: Peer review rules recorded in Team rules (one review per
-  PR, after merge by default). #294 CI quick wins merged on Sabih's
-  quoted go-ahead; its review happens after merge. Files: docs/INDEX.md.
+- Earlier entries: `docs/log/archive/index-2026-12-16.md`.
+- 2026-12-16: INDEX archived (over 150 lines); Settings gained the Owner line (proposals pending Sabih's pick); Sabih's picks 1A, 3C and 4A recorded; AGENTS.md brought in line. Files: docs/INDEX.md, docs/log/archive/index-2026-12-16.md, AGENTS.md.
+- 2026-12-16 CT: #306 and #309 merged: the team skill lives in the repo at `.claude/skills/multi-ai-workflow/`, now version 2026-12-16i, with `docs/workflow.json`; Settings record Sabih's merge go-ahead "all", relayed picks off, and times in CT. Files: the skill folder, docs/workflow.json, docs/INDEX.md, AGENTS.md. Tests: CI green.
+- 2026-12-16 CT: #310 Clustering (k-means) merged on Sabih's go-ahead (Muse built it, Claude Code reviewed it before merge); live with 86 topics, linked from Finding Similar Rows and Trees and Ensembles; curl 200 on all three pages. Tests: CI full suite green.
+- 2026-12-16 CT: #308 gate selection test (Codex, for #307) merged on Sabih's go-ahead. Files: e2e/gate-selection-logic.spec.ts. Tests: CI green; Claude Code reviews after merge.
