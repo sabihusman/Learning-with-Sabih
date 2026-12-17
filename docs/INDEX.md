@@ -51,7 +51,7 @@ Learn's actual picks. "none" means Learn does not have it.
   shared resources none (each local run uses its own port and config
   file).
 - Skill: home `.claude/skills/multi-ai-workflow/` in this repo; version
-  line "Skill version: 2026-12-16j" (SKILL.md, the references and
+  line "Skill version: 2026-12-17b" (SKILL.md, the references and
   `scripts/`). Script settings: `docs/workflow.json`. Gate command,
   run before every push with its PASS line in the PR (Sabih,
   2026-12-16): `python .claude/skills/multi-ai-workflow/scripts/gate.py`
@@ -145,7 +145,8 @@ Learn's actual picks. "none" means Learn does not have it.
   these replace the matching "not adopted" lines in Decisions). Why: the
   queue is slow, tokens are high, and Actions minutes go on reruns.
   - Cap of 3 open PRs. Merge main into a PR only when it is next.
-- Cap (Sabih, 2026-12-16 21:52 CT, quoted): "Cap stays at 3 code PRs.
+- Cap (Sabih, 2026-12-16 21:52 CT, restated 2026-12-17 12:19 CT with
+  skill 2026-12-17b, quoted): "Cap stays at 3 code PRs.
   Never raise it to speed things up. Reason: CI, conflicts and captain
   review are the bottleneck."
 - Next slot (Sabih, 2026-12-17 00:41 CT, skill 2026-12-16j): the queue

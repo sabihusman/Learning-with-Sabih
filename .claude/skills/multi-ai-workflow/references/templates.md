@@ -1,10 +1,12 @@
 # Templates
-Skill version: 2026-12-16j. Copy the one you need; do not read the rest.
+Skill version: 2026-12-17b. Copy only the one you need; don't read the rest.
 
 Issue:
 ```
+Origin (owner brief / pick link, or the bug it fixes):
 Goal:
 Limits (do not touch):
+Owned files (paths or globs this issue may change):
 Acceptance criteria (size m; numbered, each one checkable):
   1.
 Read these (file + heading or line range, decision links):
