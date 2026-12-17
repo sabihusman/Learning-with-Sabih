@@ -39,8 +39,8 @@ def gather(cfg, root, now):
         pr["files"] = [f["path"] for f in pr.get("files") or []]
     data["issues"] = gh(["issue", "list", "--state", "open", "--limit", "100",
                          "--json", "number,title,labels,createdAt,updatedAt"], root)
-    since = (now - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    data["merged"] = gh(["pr", "list", "--state", "merged", "--limit", "20",
+    since = (now - timedelta(days=3)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    data["merged"] = gh(["pr", "list", "--state", "merged", "--limit", "50",
                          "--search", "merged:>=" + since[:10], "--json", "number,title,mergedAt"], root)
     data["body"], data["comments"] = "", []
     if q["issue"]:
@@ -50,6 +50,14 @@ def gather(cfg, root, now):
                     "repos/{owner}/{repo}/issues/%s/comments?per_page=100&since=%s" % (q["issue"], since)], root)
         data["comments"] = [{"at": c["created_at"], "body": (c.get("body") or "")[:600]}
                             for page in pages for c in page]
+    data["owner_comments"] = []
+    osi = q.get("owner_status_issue")
+    if osi and osi != q["issue"]:
+        since = (now - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        pages = gh(["api", "--paginate", "--slurp",
+                    "repos/{owner}/{repo}/issues/%s/comments?per_page=100&since=%s" % (osi, since)], root)
+        data["owner_comments"] = [{"at": c["created_at"], "body": (c.get("body") or "")[:200]}
+                                  for page in pages for c in page]
     return data
 
 
@@ -170,7 +178,8 @@ def build(cfg, root, data, now):
 
     out = ["Queue state, checked %s. Read-only: nothing was posted or changed." % local(now), "",
            "Draft queue body:", "```",
-           "Queue: open    Checked: %s" % local(now),
+           "Queue: open    Checked: %s%s" % (local(now), "    Previous: #" + re.search(r"Previous:\s*#(\d+)", data["body"] or "").group(1)
+                                              if re.search(r"Previous:\s*#(\d+)", data["body"] or "") else ""),
            "Order: " + ("  ".join("%d. #%d (%s) %s" % (i + 1, p["number"], p["ai"], p["status"])
                                   for i, p in enumerate(queued)) or "empty")]
     if outside:
@@ -180,7 +189,8 @@ def build(cfg, root, data, now):
     for p in queued:
         if p["red"]:
             out.append("Red: #%d -> fixer %s (author)" % (p["number"], p["ai"]))
-    for label in ("Review:", "Parked:", "Ready, not opened:", "Locks:"):
+    for label in ("Review:", "Parked:", "Ready, not opened:", "Locks:", "Released:", "Paused:",
+                  "Pending owner paste:", "Carried over:"):
         out += body_lines(data["body"], label)
     cap_parts = []
     for name, _ in ais:
@@ -218,9 +228,11 @@ def build(cfg, root, data, now):
         if p["hung"]:
             notes.append("Hung checks on #%d: %s. Cancel and rerun once." % (p["number"], "; ".join(p["hung"])))
     released = {norm(n) for l in body_lines(data["body"], "Released:") for n in l.split(":", 1)[1].split("(")[0].split(",")}
+    paused = {norm(seg.split(" until")[0]) for l in body_lines(data["body"], "Paused:")
+              for seg in l.split(":", 1)[1].split(";") if seg.strip()}
     for name, _ in ais:
         at = beats.get(name)
-        if norm(name) in released:
+        if norm(name) in released or norm(name) in paused:
             continue
         if not at or now - at > timedelta(hours=q["stale_hours"]):
             notes.append("Stale: %s (last named comment %s)" % (name, age(at, now) + " ago" if at else "none in 7 days"))
@@ -229,7 +241,16 @@ def build(cfg, root, data, now):
         notes.append("Branch names that match no AI: " + ", ".join("#%d" % n for n in unattributed))
     skip = {q["issue"]} | set(q["standing_issues"])
     work = [i for i in data["issues"] if i["number"] not in skip and i.get("labels")]
-    owner = [i for i in data["issues"] if q["needs_owner_label"].lower() in labels(i)]
+    owner_labels = q["needs_owner_label"] if isinstance(q["needs_owner_label"], list) else [q["needs_owner_label"]]
+    owner = [i for i in data["issues"] if labels(i) & {l.lower() for l in owner_labels}]
+    last_status = None
+    for c in data["comments"] + data.get("owner_comments", []):
+        first = c["body"].strip().splitlines()[0] if c["body"].strip() else ""
+        text = first.split(":", 1)[1] if ":" in first and not first.lower().startswith("owner status") else first
+        if text.strip().lower().startswith("owner status") and (last_status is None or ts(c["at"]) > last_status):
+            last_status = ts(c["at"])
+    done_since = last_status or now - timedelta(hours=24)
+    merged = [m for m in data.get("merged") or [] if ts(m.get("mergedAt")) and ts(m["mergedAt"]) > done_since]
     if not prs and not work and not body_lines(data["body"], "Ready, not opened:"):
         notes.append("Roll call: none, nothing open")
     elif last_rollcall and newest and newest[1] and not any(
@@ -241,10 +262,11 @@ def build(cfg, root, data, now):
 
     risk = ["#%d %s" % (p["number"], p["status"]) for p in queued if p["red"] or "conflicted" in p["status"]]
     risk += ["%s at cap cut-off" % n for n, c in caps.items() if c[0] is not None and c[0] >= q["cutoff"]]
-    out += ["", "Draft owner status (check, then edit Next):", "```",
+    out += ["", "Draft owner status (check it; add open questions asked in comments without a label, then edit Next):", "```",
             "Owner status, checked %s" % local(now),
             "Needs you: " + ("; ".join("#%d %s (%s)" % (i["number"], i["title"][:60], age(ts(i["createdAt"]), now)) for i in owner) or "nothing"),
-            "Done: merged " + (", ".join("#%d %s" % (m["number"], m["title"][:50]) for m in data.get("merged") or []) or "nothing in 24h"),
+            "Done: merged " + (", ".join("#%d %s" % (m["number"], m["title"][:50]) for m in merged)
+                               or "nothing since %s" % local(done_since)),
             "In progress: " + ("; ".join("%s #%d %s" % (p["ai"], p["number"], p["status"]) for p in queued) or "nothing"),
             "Stuck or at risk: " + ("; ".join(risk) or "nothing"),
             "Next: " + ("#%d" % queued[0]["number"] if queued else "<fill in>"),

@@ -1,5 +1,5 @@
 # Captain
-Skill version: 2026-12-16h. Read `SKILL.md` first; this file adds the captain's rules only.
+Skill version: 2026-12-16i. Read `SKILL.md` first; this file adds the captain's rules only.
 
 ## Each check-in, in this order
 1. Run `python <skill folder>/scripts/queue_state.py`. It is read-only and drafts the queue body, your notes and the owner status from GitHub. Check the draft against what you know, then post. Without the script: read the queue issue body, comments newer than your last, open PRs with checks, open labelled issues.
@@ -36,6 +36,9 @@ Check in at session start, after each merge, and on the interval in INDEX. No ti
 - Release: when no open or ready work needs an AI (nothing it holds, reviews or is the only one able to do), post "<AI>: released, nothing left needs you" on the queue issue and add it to the Released line of the queue body. Released AIs stop their timed checks and are not counted stale. Assigning it new work, with an ack, ends the release; remove it from the line.
 - AIs check hourly while work is open (2-hourly in quiet hours), but post only when something changed. Judge them on acks, roll call answers and done comments, not on a comment at every check.
 
+- Pause notes: copy each onto the "Paused:" line of the queue body; remove it when the AI posts "back". Paused AIs are not stale and are not on the stuck ladder until their pause time passes. A pause noticed without a note: treat as a stop, and remind the AI of the pause note.
+- AIs that post through the owner: gather everything they need to post, and everything addressed to them, into one paste block per check-in, under "Pending owner paste" in the queue body. Their deadlines start when the owner pastes.
+
 ## Stuck AI ladder (check-ins are the failsafe)
 At every check-in, look at each held or assigned job. It is moving if, since your last check-in, its holder acked it, pushed a commit, updated its PR, or gave a progress line with something new. Anything else counts as not moving: no ack, no commits, the same progress line twice, or an ETA that passed.
 1. First check-in not moving: troubleshoot. Comment to the holder with one specific question and what you checked: "<AI>: #<issue> shows no change since <time>. I checked <branch / PR / gate result / capacity>. What is blocking you?" Fix what you can at once: clarify the issue, point to the file or decision it needs, split it, or unblock access. If the cause needs the owner, label `needs-owner` and put it in "Needs you".
@@ -61,14 +64,17 @@ At every check-in, look at each held or assigned job. It is moving if, since you
 ## Owner picks
 - Copy every owner pick into INDEX Rules the same day (date, rule, link) and reply "recorded in INDEX".
 - An exception to any queue rule needs the owner's pick quoted in the PR body.
-- Relayed picks (INDEX setting, default off). On: a pick passed on by another AI or session counts only if it quotes the owner's exact words and the time they were said. Record it in INDEX Rules marked "relayed" and list it in the next owner status.
+- Captain relay: you may post an owner pick on the queue issue as "Owner pick, <time, where said>: '<exact words>'". It counts for every AI. Record it in INDEX Rules the same day and list it in the next owner status so the owner can correct it.
+- Relayed picks from other AIs (INDEX setting, must say on or off; default off). On: counts only with the owner's exact words and the time. Record it marked "relayed" and list it in the next owner status. Off: tell the AI to ask the owner to post it.
 - Two picks conflict and either is relayed: do not guess, do not apply "newer wins". Ask the owner once, both versions side by side with times, and hold the affected work.
 - Two picks conflict, both in the owner's own words: newer wins. Unsure: stop and ask.
+- Merge go-ahead (INDEX setting): which PRs the captain merges without a per-PR owner go-ahead. One of: none / docs and tests only / plus `size:s` / all except a protected list / all. Whatever the setting, a PR that changes the skill folder, INDEX Rules, CI or deploy settings, or `docs/workflow.json` needs the owner's pick quoted in it.
 - Standing go-ahead ("merge whatever is ready") covers only PRs open and green when it was given, and ends when those are merged, unless INDEX Rules records a wider scope in the owner's words.
 - Owner instruction with several items: ack with one line per item (will do / done / blocked), and again when all are done.
 
 ## Red PRs, broken main, stuck PRs
 - Every check-in: name the fixer for each red PR. Red with no fixer after 1h goes to the author's label.
+- Infrastructure down (jobs not starting, setup steps failing outside the repo on 2+ PRs): stop all reruns, mark the queue "infrastructure down" in its body, tell the owner once (billing and accounts are the owner's), and resume when one job runs green. None of this counts as reruns or fix attempts.
 - Same test failing on 2+ unrelated PRs = main is broken. Stop the line, name one fixer, a small PR jumps the queue. If the last merge caused it, revert it first.
 - Stuck = first in the order and still not mergeable after the stuck window (INDEX setting, default one check-in interval), or checks running longer than twice the gate budget. Work down the ladder, one comment per step taken:
   1. Diagnose in one line: red / conflicted / checks hung / waiting on a pick / waiting on review / author silent.

@@ -1,5 +1,5 @@
 # Setup, index files, structure, test tiers
-Skill version: 2026-12-16h. For whoever sets a project up, keeps its index, changes its checks, or splits a file.
+Skill version: 2026-12-16i. For whoever sets a project up, keeps its index, changes its checks, or splits a file.
 
 ## Starting
 - New project: create INDEX with Settings first, then CODEMAP and AREAS. Nothing works until Settings is filled in.
@@ -51,9 +51,10 @@ Skill version: 2026-12-16h. For whoever sets a project up, keeps its index, chan
 - Team: AIs and roles, captain name or order-only, checker.
 - Paths: INDEX, CODEMAP, AREAS, log folder, script settings file (`docs/workflow.json`), gate command.
 - Structure: areas as modules on or none; the file size or conflict count that puts a file on the split list.
-- Queue: engine (captain or GitHub merge queue), cap, batch size, cross-check on or off.
+- Queue: engine (captain or GitHub merge queue), cap, batch size, cross-check on or off, merge go-ahead (none / docs and tests / plus small / all except protected list / all), hot files review-exempt until split.
 - Tests: what runs in each tier, PR gate time budget, fixed targets, shared test resources.
 - Shipping: what "shipped" means, how it is checked, how to revert.
 - Rhythm: work check-in interval while the queue is open (default hourly), quiet hours and their interval (default midnight to 9am, every 2 hours), queue issue rotation (default weekly or 200 comments), roll call interval, stale window, stuck window, owner status home and cadence, time zone.
 - Capacity: which AIs may share usage, the cut-off (default 90% of the weekly limit used), the taper point (default 75%).
-- Owner: relayed picks on or off, how the owner is reached, where the skill's one copy lives and its version line.
+- Skill releases: the skill folder counts as docs, so its PRs skip code tests (path filter in CI).
+- Owner: relayed picks on or off (say which), how the owner is reached, where the skill's one copy lives and its version line.
