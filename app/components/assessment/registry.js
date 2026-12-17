@@ -26,6 +26,7 @@ export const ASSESSMENTS = {
   'http-and-apis': () => import('../../../content/assessments/http-and-apis.json'),
   'union-find': () => import('../../../content/assessments/union-find.json'),
   'trees-and-ensembles': () => import('../../../content/assessments/trees-and-ensembles.json'),
+  clustering: () => import('../../../content/assessments/clustering.json'),
   'linear-regression': () => import('../../../content/assessments/linear-regression.json'),
   'topological-sort': () => import('../../../content/assessments/topological-sort.json'),
   'matrix-multiplication': () => import('../../../content/assessments/matrix-multiplication.json'),

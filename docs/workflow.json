@@ -1,0 +1,95 @@
+{
+  "_comment": "Settings for the multi-ai-workflow scripts (skill 2026-12-16i). Only values that differ from the defaults in .claude/skills/multi-ai-workflow/scripts/wf_common.py. Tier 0 = before every push, 1 = PR gate, 2 = nightly.",
+  "source_roots": [
+    "app/**",
+    "content/**",
+    "e2e/**",
+    "scripts/**",
+    "mdx-components.jsx",
+    "next.config.mjs",
+    "package.json",
+    "playwright.config.ts"
+  ],
+  "codemap": {
+    "exclude": [
+      ".git/**",
+      "node_modules/**",
+      "out/**",
+      ".next/**",
+      "coverage/**",
+      "playwright-report/**",
+      "test-results/**",
+      ".gate/**",
+      ".claude/worktrees/**",
+      "planning/**",
+      "**/__pycache__/**"
+    ]
+  },
+  "gate": {
+    "steps": [
+      {
+        "name": "local-gate",
+        "run": "npm run gate",
+        "tier": 0,
+        "timeout": 1500
+      },
+      {
+        "name": "e2e-full",
+        "run": "npx playwright test",
+        "tier": 1,
+        "timeout": 1500
+      },
+      {
+        "name": "e2e-nightly",
+        "run": "npx playwright test",
+        "tier": 2,
+        "timeout": 1500
+      }
+    ]
+  },
+  "queue": {
+    "issue": 272,
+    "standing_issues": [
+      272,
+      304
+    ],
+    "ais": [
+      {
+        "name": "Claude Code",
+        "branch_prefixes": [
+          "claude-",
+          "topic-",
+          "docs/",
+          "fix/",
+          "ci-"
+        ]
+      },
+      {
+        "name": "Muse",
+        "branch_prefixes": [
+          "muse-",
+          "feature/"
+        ]
+      },
+      {
+        "name": "Claude Duet",
+        "branch_prefixes": [
+          "duet-",
+          "duet/"
+        ]
+      },
+      {
+        "name": "Codex",
+        "branch_prefixes": [
+          "codex-",
+          "codex/"
+        ]
+      }
+    ],
+    "stale_hours": 8,
+    "needs_owner_label": [
+      "needs-sabih"
+    ],
+    "owner_status_issue": 304
+  }
+}
