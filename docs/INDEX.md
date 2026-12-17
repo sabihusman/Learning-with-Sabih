@@ -7,9 +7,10 @@ Code map: [CODEMAP.md](CODEMAP.md)
 
 ## State (2026-12-16 12:40 America/Chicago)
 
-- Live: learnwithsabih.com, 86 topics. Tier 2 done; Tier 3 done so far:
+- Live: learnwithsabih.com, 87 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
-  completion, Message Queues, HTTP and APIs, OOP completion.
+  completion, Message Queues, HTTP and APIs, Circuit Breaker, OOP
+  completion.
 - In flight and the order: pinned queue issue #272. Owner status:
   pinned issue #304.
 - Parked Tier 3 items (Sabih to pick): Data and Compression (needs a
@@ -291,3 +292,5 @@ is made.
 - 2026-12-16 CT: #306 and #309 merged: the team skill lives in the repo at `.claude/skills/multi-ai-workflow/`, now version 2026-12-16i, with `docs/workflow.json`; Settings record Sabih's merge go-ahead "all", relayed picks off, and times in CT. Files: the skill folder, docs/workflow.json, docs/INDEX.md, AGENTS.md. Tests: CI green.
 - 2026-12-16 CT: #310 Clustering (k-means) merged on Sabih's go-ahead (Muse built it, Claude Code reviewed it before merge); live with 86 topics, linked from Finding Similar Rows and Trees and Ensembles; curl 200 on all three pages. Tests: CI full suite green.
 - 2026-12-16 CT: #308 gate selection test (Codex, for #307) merged on Sabih's go-ahead. Files: e2e/gate-selection-logic.spec.ts. Tests: CI green; Claude Code reviews after merge.
+- 2026-12-17 CT: #311 and #312 merged: skill 2026-12-16j (cap of 3 code PRs; Next slot rule). Files: the skill folder, docs/INDEX.md, docs/workflow.json.
+- 2026-12-17 CT: #313 Circuit Breaker merged on Sabih's go-ahead (Claude Duet built it, Claude Code reviewed it before merge, twice); live with 87 topics, linked from Load Balancing and Percentiles and Tail Latency; StepSlider and useTickSim are now shared with Message Queues. Curl 200 on all four pages. Tests: CI full suite green.
