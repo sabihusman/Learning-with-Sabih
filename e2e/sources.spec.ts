@@ -11,7 +11,7 @@ const read = (slug: string) => JSON.parse(readFileSync(join(DIR, `${slug}.json`)
 
 test('every topic has a sources file, and the registry holds exactly those files', () => {
   const files = readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')).sort()
-  expect(files).toHaveLength(85)
+  expect(files).toHaveLength(86)
   expect(Object.keys(SOURCES).sort()).toEqual(files)
 })
 

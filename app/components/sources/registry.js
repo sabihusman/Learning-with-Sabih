@@ -16,6 +16,7 @@ import S_caching from '../../../content/sources/caching.json'
 import S_caching_layers from '../../../content/sources/caching-layers.json'
 import S_cap_theorem from '../../../content/sources/cap-theorem.json'
 import S_classes_and_objects from '../../../content/sources/classes-and-objects.json'
+import S_clustering from '../../../content/sources/clustering.json'
 import S_composition_vs_inheritance from '../../../content/sources/composition-vs-inheritance.json'
 import S_concurrency from '../../../content/sources/concurrency.json'
 import S_confusion_matrix from '../../../content/sources/confusion-matrix.json'
@@ -103,6 +104,7 @@ export const SOURCES = {
   'caching-layers': S_caching_layers,
   'cap-theorem': S_cap_theorem,
   'classes-and-objects': S_classes_and_objects,
+  clustering: S_clustering,
   'composition-vs-inheritance': S_composition_vs_inheritance,
   'concurrency': S_concurrency,
   'confusion-matrix': S_confusion_matrix,
