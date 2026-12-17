@@ -23,6 +23,7 @@ const TOPICS = [
   { slug: 'generics', name: 'Generics' },
   { slug: 'equals-and-hashcode', name: 'Equality: equals and hashCode' },
   { slug: 'http-and-apis', name: 'HTTP and APIs' },
+  { slug: 'circuit-breaker', name: 'Circuit Breaker' },
   { slug: 'union-find', name: 'Union-Find' },
   { slug: 'trees-and-ensembles', name: 'Trees and Ensembles' },
   { slug: 'clustering', name: 'Clustering' },

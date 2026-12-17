@@ -1,0 +1,81 @@
+{
+  "topic": "circuit-breaker",
+  "version": 1,
+  "questions": [
+    {
+      "id": "cb-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does a circuit breaker do with a call while it is open?",
+      "options": [
+        "Refuses it at once with an error, without calling the dependency",
+        "Holds it until the dependency recovers, then sends it",
+        "Sends it to the dependency with a shorter timeout",
+        "Sends it to the dependency and retries it if it fails"
+      ],
+      "answer": 0,
+      "explanation": "An open breaker fails every call fast. It does not call the dependency at all, so the caller gets an error straight away instead of waiting for a timeout.",
+      "section": "The three states"
+    },
+    {
+      "id": "cb-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "When the cooldown ends and the breaker goes half-open, what decides whether it closes?",
+      "options": [
+        "Whether one trial call to the dependency succeeds",
+        "Whether the threshold has been raised since it opened",
+        "Whether the caller has stopped sending calls",
+        "Nothing: it always closes when the cooldown ends"
+      ],
+      "answer": 0,
+      "explanation": "Half-open lets a trial call through. A success closes the breaker and resets its count; a failure opens it again and restarts the cooldown.",
+      "section": "The three states"
+    },
+    {
+      "id": "cb-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "Threshold 2 failures, cooldown 3 ticks, one call per tick, and the dependency fails before the first call. How many of the first 10 calls wait the full timeout?",
+      "options": [
+        "4",
+        "2",
+        "10",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Calls 1 and 2 wait and the second failure opens the breaker. Calls 3 to 5 fail fast during the cooldown, call 6 is a trial that waits and reopens it, calls 7 to 9 fail fast, and call 10 is the next trial, which waits. That is calls 1, 2, 6 and 10.",
+      "section": "What the run shows"
+    },
+    {
+      "id": "cb-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "The dependency recovers while the breaker is open. A student says the next call will go through. What actually happens?",
+      "options": [
+        "Calls keep failing fast until the cooldown ends and a trial call succeeds",
+        "The breaker notices the recovery and closes on the next call",
+        "The breaker closes, but only after the threshold count of successes",
+        "The breaker stays open until someone resets it by hand"
+      ],
+      "answer": 0,
+      "explanation": "An open breaker does not call the dependency, so it cannot see the recovery. It waits out the cooldown, goes half-open, and closes only when the trial call succeeds.",
+      "section": "What the run shows"
+    },
+    {
+      "id": "cb-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A checkout service retries failed payment calls three times. Its payment dependency goes down for ten minutes. What should the retries do, and why?",
+      "options": [
+        "Stop once the breaker opens, and retry only if the payment call is idempotent",
+        "Keep retrying every call, since one attempt will eventually reach the service",
+        "Retry more times while the breaker is open, to make up for the refused calls",
+        "Retry freely, since a call that timed out never reached the dependency"
+      ],
+      "answer": 0,
+      "explanation": "Retries suit brief faults; an open breaker signals a lasting one, so retry logic should stop. A timed out payment may still have gone through, so retrying is safe only if repeating it has the same effect as doing it once.",
+      "section": "Breakers, retries and idempotency"
+    }
+  ]
+}
