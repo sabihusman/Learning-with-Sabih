@@ -1,0 +1,12 @@
+/* "A caller, a breaker and a dependency that can fail": the call path and the
+   strip of recent calls share one SVG; buttons, caption and scroll come from
+   vizShared.module.css and the sliders from StepSlider. Only the drawing's sizing lives here. */
+.svg {
+  width: 100%;
+  /* below this the 11-unit labels drop under about 9.5 px, so the drawing scrolls inside its frame instead */
+  min-width: 400px;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}

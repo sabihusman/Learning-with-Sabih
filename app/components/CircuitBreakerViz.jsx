@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
 import Figure from './Figure'
-import { usePacedInterval } from './usePacedInterval'
+import { useTickSim } from './useTickSim'
+import StepSlider, { StepSliders } from './StepSlider'
 import { r2 } from './vizRound'
 import { INK, FADE, ACCENT, ERR_BG, OK as OK_INK, OK_BG, BLUE, BLUE_BG, AMBER, AMBER_BG, AMBER_STROKE, RULE, PANEL, MONO } from './vizPalette'
 import shared from './vizShared.module.css'
@@ -21,9 +21,7 @@ import {
   step,
   downTicks,
 } from './circuitBreakerData'
-// The drawing's sizing and the slider grid are the same as the message-queue figure's,
-// so this figure uses that module instead of a copy of it.
-import styles from './MessageQueueViz.module.css'
+import styles from './CircuitBreakerViz.module.css'
 
 const PLAY_MS = 500
 
@@ -66,26 +64,6 @@ function cellStyle(h) {
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
 const seconds = (ms) => `${r2(ms / 1000)} s`
 
-function Slider({ id, label, unit, value, range, onChange }) {
-  return (
-    <div className={styles.sliderRow}>
-      <label htmlFor={id} className={styles.sliderLabel}>
-        <span>{label}</span>
-        <span className={styles.sliderValue}>{`${value} ${unit}`}</span>
-      </label>
-      <input
-        id={id}
-        className={shared.slider}
-        type="range"
-        min={range[0]}
-        max={range[1]}
-        step={1}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-      />
-    </div>
-  )
-}
 
 function describe(sim, settings) {
   if (sim.tick === 0) return 'The dependency is up and the breaker is closed. Press Step to make one call per tick.'
@@ -109,23 +87,17 @@ function describe(sim, settings) {
 }
 
 export default function CircuitBreakerViz() {
-  const [settings, setSettings] = useState(DEFAULTS)
-  const [sim, setSim] = useState(initialState)
-  const [playing, setPlaying] = useState(false)
-
-  const done = sim.tick >= MAX_TICK
-  const advance = () => setSim((s) => (s.tick >= MAX_TICK ? s : step(s, settings)))
-  usePacedInterval(playing && !done, PLAY_MS, advance)
-
-  const set = (key) => (value) => setSettings((p) => ({ ...p, [key]: value }))
-  const reset = () => {
-    setPlaying(false)
-    setSim(initialState())
-  }
+  const { settings, set, sim, setSim, playing, done, advance, togglePlay, reset } = useTickSim({
+    defaults: DEFAULTS,
+    initialState,
+    step,
+    maxTick: MAX_TICK,
+    playMs: PLAY_MS,
+  })
 
   const controls = [
     { label: 'Step', onClick: advance, variant: 'primary', disabled: done },
-    { label: playing && !done ? 'Pause' : 'Run', onClick: () => setPlaying((p) => !p), disabled: done },
+    { label: playing ? 'Pause' : 'Run', onClick: togglePlay, disabled: done },
     { label: 'Reset', onClick: reset, disabled: sim.tick === 0 && sim.depUp },
   ]
 
@@ -170,10 +142,10 @@ export default function CircuitBreakerViz() {
         </button>
       </div>
 
-      <div className={styles.sliders}>
-        <Slider id="cb-threshold" label="Threshold" unit="failures" value={settings.threshold} range={THRESHOLD_RANGE} onChange={set('threshold')} />
-        <Slider id="cb-cooldown" label="Cooldown" unit="ticks" value={settings.cooldown} range={COOLDOWN_RANGE} onChange={set('cooldown')} />
-      </div>
+      <StepSliders>
+        <StepSlider id="cb-threshold" label="Threshold" unit="failures" value={settings.threshold} range={THRESHOLD_RANGE} onChange={set('threshold')} />
+        <StepSlider id="cb-cooldown" label="Cooldown" unit="ticks" value={settings.cooldown} range={COOLDOWN_RANGE} onChange={set('cooldown')} />
+      </StepSliders>
 
       <div className={shared.scroll}>
         <svg
@@ -253,7 +225,7 @@ export default function CircuitBreakerViz() {
               width={r2(CELL_W - 1.5)}
               height={STRIP_H}
               rx={2}
-              fill="#ffffff"
+              fill={PANEL}
               stroke={RULE}
             />
           ))}

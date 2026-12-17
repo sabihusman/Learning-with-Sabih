@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
 import Figure from './Figure'
-import { usePacedInterval } from './usePacedInterval'
+import { useTickSim } from './useTickSim'
+import StepSlider, { StepSliders } from './StepSlider'
 import { r2 } from './vizRound'
 import { INK, FADE, ACCENT, ERR_BG, BLUE, BLUE_BG, AMBER, AMBER_BG, AMBER_STROKE, OK, RULE, PANEL, MONO } from './vizPalette'
 import shared from './vizShared.module.css'
@@ -50,41 +50,15 @@ const Y_MAX = CAPACITY_RANGE[1]
 const gx = (tick, start) => G_X + ((tick - start) / WINDOW) * G_W
 const gy = (d) => G_Y + G_H - (Math.min(d, Y_MAX) / Y_MAX) * G_H
 
-function Slider({ id, label, unit, value, range, step: stepSize = 1, onChange }) {
-  return (
-    <div className={styles.sliderRow}>
-      <label htmlFor={id} className={styles.sliderLabel}>
-        <span>{label}</span>
-        <span className={styles.sliderValue}>{`${value} ${unit}`}</span>
-      </label>
-      <input
-        id={id}
-        className={shared.slider}
-        type="range"
-        min={range[0]}
-        max={range[1]}
-        step={stepSize}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-      />
-    </div>
-  )
-}
 
 export default function MessageQueueViz() {
-  const [settings, setSettings] = useState(DEFAULTS)
-  const [sim, setSim] = useState(initialState)
-  const [playing, setPlaying] = useState(false)
-
-  const done = sim.tick >= MAX_TICK
-  const advance = () => setSim((s) => (s.tick >= MAX_TICK ? s : step(s, settings)))
-  usePacedInterval(playing && !done, PLAY_MS, advance)
-
-  const set = (key) => (value) => setSettings((p) => ({ ...p, [key]: value }))
-  const reset = () => {
-    setPlaying(false)
-    setSim(initialState())
-  }
+  const { settings, set, sim, setSim, playing, done, advance, togglePlay, reset } = useTickSim({
+    defaults: DEFAULTS,
+    initialState,
+    step,
+    maxTick: MAX_TICK,
+    playMs: PLAY_MS,
+  })
 
   const d = depth(sim)
   // capacity cannot be set below the messages already waiting
@@ -94,7 +68,7 @@ export default function MessageQueueViz() {
 
   const controls = [
     { label: 'Step', onClick: advance, variant: 'primary', disabled: done },
-    { label: playing && !done ? 'Pause' : 'Run', onClick: () => setPlaying((p) => !p), disabled: done },
+    { label: playing ? 'Pause' : 'Run', onClick: togglePlay, disabled: done },
     { label: 'Reset', onClick: reset, disabled: sim.tick === 0 && !sim.burstPending },
   ]
 
@@ -166,11 +140,11 @@ export default function MessageQueueViz() {
         </button>
       </div>
 
-      <div className={styles.sliders}>
-        <Slider id="mq-producer" label="Producer" unit="per tick" value={settings.producer} range={PRODUCER_RANGE} onChange={set('producer')} />
-        <Slider id="mq-consumer" label="Consumer" unit="per tick" value={settings.consumer} range={CONSUMER_RANGE} onChange={set('consumer')} />
-        <Slider id="mq-capacity" label="Capacity" unit="messages" value={settings.capacity} range={[capMin, CAPACITY_RANGE[1]]} step={5} onChange={set('capacity')} />
-      </div>
+      <StepSliders>
+        <StepSlider id="mq-producer" label="Producer" unit="per tick" value={settings.producer} range={PRODUCER_RANGE} onChange={set('producer')} />
+        <StepSlider id="mq-consumer" label="Consumer" unit="per tick" value={settings.consumer} range={CONSUMER_RANGE} onChange={set('consumer')} />
+        <StepSlider id="mq-capacity" label="Capacity" unit="messages" value={settings.capacity} range={[capMin, CAPACITY_RANGE[1]]} step={5} onChange={set('capacity')} />
+      </StepSliders>
 
       <div className={shared.scroll}>
       <svg
