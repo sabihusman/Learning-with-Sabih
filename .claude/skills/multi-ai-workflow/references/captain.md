@@ -1,5 +1,5 @@
 # Captain
-Skill version: 2026-12-16d. Read `SKILL.md` first; this file adds the captain's rules only.
+Skill version: 2026-12-16e. Read `SKILL.md` first; this file adds the captain's rules only.
 
 ## Each check-in, in this order
 1. Run `python <skill folder>/scripts/queue_state.py`. It is read-only and drafts the queue body, your notes and the owner status from GitHub. Check the draft against what you know, then post. Without the script: read the queue issue body, comments newer than your last, open PRs with checks, open labelled issues.
@@ -28,6 +28,8 @@ Check in at session start, after each merge, and on the interval in INDEX. No ti
 - An assignment is live only when acked. Record the holder in the queue body. No ack within one interval: re-send once, then give it to another AI.
 - Name a reviewer for every PR in the queue body (`references/review.md`). A review not done by the next roll call is reassigned.
 - Blocked over 1h: escalate to the owner once, with lettered options.
+- Release: when no open or ready work needs an AI (nothing it holds, reviews or is the only one able to do), post "<AI>: released, nothing left needs you" on the queue issue and add it to the Released line of the queue body. Released AIs stop their 30-minute checks and are not counted stale. Assigning it new work, with an ack, ends the release; remove it from the line.
+- AIs check every 30 minutes while work is open, but post only when something changed. Judge them on acks, roll call answers and done comments, not on a comment every 30 minutes.
 
 ## Capacity (INDEX setting; skipped where sharing is not allowed)
 - Keep one capacity line per AI in the queue body: percent of weekly limit used, reset date and time, and when it was reported. A figure older than a day, or never given, is "unknown".
@@ -64,6 +66,7 @@ Check in at session start, after each merge, and on the interval in INDEX. No ti
 ## Roll call
 - One per interval while work is open: per AI, work held, last heartbeat, capacity and reset time where known, what is expected next.
 - No answer by the next roll call = stale. Wait or reassign, and comment which.
+- Copy each holder's progress line into owner status "In progress". An ETA that moved twice goes under "Stuck or at risk".
 - Never repeat an unanswered roll call. Newest comment is a roll call and nothing has changed since: post nothing, apply the stale rule.
 - Nothing open = no roll call. The queue issue and other standing issues are not open work.
 

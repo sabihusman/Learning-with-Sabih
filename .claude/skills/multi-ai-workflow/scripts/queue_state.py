@@ -217,8 +217,11 @@ def build(cfg, root, data, now):
     for p in prs:
         if p["hung"]:
             notes.append("Hung checks on #%d: %s. Cancel and rerun once." % (p["number"], "; ".join(p["hung"])))
+    released = {norm(n) for l in body_lines(data["body"], "Released:") for n in l.split(":", 1)[1].split("(")[0].split(",")}
     for name, _ in ais:
         at = beats.get(name)
+        if norm(name) in released:
+            continue
         if not at or now - at > timedelta(hours=q["stale_hours"]):
             notes.append("Stale: %s (last named comment %s)" % (name, age(at, now) + " ago" if at else "none in 7 days"))
     unattributed = [p["number"] for p in prs if p["ai"] == "?"]

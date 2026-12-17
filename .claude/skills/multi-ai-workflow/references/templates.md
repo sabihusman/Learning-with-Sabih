@@ -1,5 +1,5 @@
 # Templates
-Skill version: 2026-12-16d. Copy the one you need; do not read the rest.
+Skill version: 2026-12-16e. Copy the one you need; do not read the rest.
 
 Issue:
 ```
@@ -25,6 +25,7 @@ Review: <PR> -> <AI> (before | after merge)
 Parked: <PR> (<reason>, owner asked <time>)
 Ready, not opened: <branch> (<AI>)
 Locks: <resource> <AI> <start>-<end>
+Released: <AI>, <AI> (nothing left needs them)
 Capacity: <AI> <used %>, resets <date time> (reported <time>) | unknown | at cut-off, no new work
 ```
 
@@ -33,7 +34,7 @@ Owner status:
 Owner status, checked <time>
 Needs you: <decision> (<age>) A ... / B ... <link>   | nothing
 Done: merged <titles> | shipped <what> | verified <what>
-In progress: <AI> <what> ETA <time>
+In progress: <AI> #<issue>: <done so far>, <left>, ETA <time> (moved | unchanged)
 Stuck or at risk: <what, why, what happens next>   | nothing
 Next: <what merges or starts next>
 ```
@@ -51,7 +52,7 @@ Structure: areas as modules on | none   split list: files over <lines> or in <n>
 Queue: engine captain | github   cap 3   batch 3 | none   cross-check on | off
 Tests: T0 <checks> | T1 <checks> | T2 <checks>   budget 10 min   targets <list> | none   shared resources <list> | none
 Shipping: <what shipped means> | check: <how> | revert: <how>
-Rhythm: check-in <interval>   stale <window>   stuck <window>   owner status: <home>, <cadence>   time zone <tz>
+Rhythm: work check-in 30 min   roll call <interval>   stale <window>   stuck <window>   owner status: <home>, <cadence>   time zone <tz>
 Capacity: sharing on | off per AI   cut-off 90%   taper 75%
 Owner: relayed picks off | on   reached by <how>   skill home <where>, version <line>
 ```
