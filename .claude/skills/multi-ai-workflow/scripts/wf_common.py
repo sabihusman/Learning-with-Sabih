@@ -5,7 +5,7 @@ import re
 import subprocess
 import sys
 
-VERSION = "2026-12-16e"  # keep in step with the "Skill version" line in SKILL.md
+VERSION = "2026-12-16i"  # keep in step with the "Skill version" line in SKILL.md
 
 DEFAULTS = {
     "base": "main",
@@ -33,6 +33,7 @@ DEFAULTS = {
         "taper": 75,
         "main_fix_labels": ["broken-main", "p0"],
         "needs_owner_label": "needs-owner",
+        "owner_status_issue": None,
     },
 }
 

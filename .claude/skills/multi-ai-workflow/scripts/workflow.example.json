@@ -31,6 +31,7 @@
     "cutoff": 90,
     "taper": 75,
     "main_fix_labels": ["broken-main", "p0"],
-    "needs_owner_label": "needs-owner"
+    "needs_owner_label": ["needs-owner"],
+    "owner_status_issue": null
   }
 }

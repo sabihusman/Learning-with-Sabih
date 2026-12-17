@@ -1,9 +1,9 @@
 # Peer review and shipped checks
-Skill version: 2026-12-16e. For the AI named as reviewer, and for the checker.
+Skill version: 2026-12-16i. For the AI named as reviewer, and for the checker.
 
 ## Peer review
 Every PR gets exactly one review by another AI, never two.
-- When: after merge by default, so the queue does not wait. Before merge for a PR that touches a hot file, spans more than one area, or runs over the size rule. Cross-check (INDEX setting) on = before merge for every PR.
+- When: after merge by default, so the queue does not wait. Before merge for a PR that touches a hot file, spans more than one area, or runs over the size rule. Exception: a hot file INDEX lists as "review-exempt until split" does not trigger this on its own, while the issue to split it is open and p1. Cross-check (INDEX setting) on = before merge for every PR.
 - Who: named by the captain in the queue issue body. Never the author. The captain's own PRs go to any other AI. A cheaper model is fine.
 - Read the diff and the issue only.
 - Write one line per acceptance criterion (met / not met / not verifiable), then anything outside the issue's limits, then missing tests. An issue with no criteria: check the goal and done test, mark the rest "not verifiable".
