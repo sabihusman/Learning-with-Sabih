@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { clickTimes, openFigure, readoutValue } from './util'
+import { clickTimes, expectRunThenPause, expectTopicLinks, openFigure, readoutValue } from './util'
 import {
   BURST,
   DEFAULTS,
@@ -170,23 +170,10 @@ test.describe('the figure', () => {
   })
 
   test('Run advances the clock and Pause stops it', async ({ page }) => {
-    const { fig } = await openFigure(page, '/topics/message-queues/')
-    await fig.getByRole('button', { name: 'Run' }).click()
-    await expect(readoutValue(page, 'tick')).not.toHaveText('0')
-    await fig.getByRole('button', { name: 'Pause' }).click()
-    const t = await readoutValue(page, 'tick').textContent()
-    await page.waitForTimeout(1000)
-    await expect(readoutValue(page, 'tick')).toHaveText(t ?? '')
+    await expectRunThenPause(page, '/topics/message-queues/')
   })
 
   test('links both ways with Load Balancing and Streaming and Buffering', async ({ page }) => {
-    await page.goto('/topics/message-queues/')
-    for (const href of ['/topics/load-balancing/', '/topics/streaming-and-buffering/']) {
-      await expect(page.locator(`article a[href="${href}"]`).first()).toBeAttached()
-    }
-    for (const path of ['/topics/load-balancing/', '/topics/streaming-and-buffering/']) {
-      await page.goto(path)
-      await expect(page.locator('article a[href="/topics/message-queues/"]')).toHaveCount(1)
-    }
+    await expectTopicLinks(page, 'message-queues', ['load-balancing', 'streaming-and-buffering'], ['load-balancing', 'streaming-and-buffering'])
   })
 })

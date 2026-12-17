@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { clickTimes, openFigure, readoutValue } from './util'
+import { clickTimes, expectRunThenPause, expectTopicLinks, openFigure, readoutValue } from './util'
 import {
   TIMEOUT_MS,
   DEFAULTS,
@@ -171,23 +171,10 @@ test.describe('circuit breaker figure', () => {
   })
 
   test('Run advances the clock and Pause stops it', async ({ page }) => {
-    const { fig } = await openFigure(page, '/topics/circuit-breaker/')
-    await fig.getByRole('button', { name: 'Run' }).click()
-    await expect(readoutValue(page, 'tick')).not.toHaveText('0')
-    await fig.getByRole('button', { name: 'Pause' }).click()
-    const t = await readoutValue(page, 'tick').textContent()
-    await page.waitForTimeout(1000)
-    await expect(readoutValue(page, 'tick')).toHaveText(t ?? '')
+    await expectRunThenPause(page, '/topics/circuit-breaker/')
   })
 
   test('links both ways with Percentiles and Tail Latency and Load Balancing', async ({ page }) => {
-    await page.goto('/topics/circuit-breaker/')
-    for (const href of ['/topics/percentiles-and-tail-latency/', '/topics/http-and-apis/']) {
-      await expect(page.locator(`article a[href="${href}"]`).first()).toBeAttached()
-    }
-    for (const path of ['/topics/percentiles-and-tail-latency/', '/topics/load-balancing/']) {
-      await page.goto(path)
-      await expect(page.locator('article a[href="/topics/circuit-breaker/"]')).toHaveCount(1)
-    }
+    await expectTopicLinks(page, 'circuit-breaker', ['percentiles-and-tail-latency', 'http-and-apis'], ['percentiles-and-tail-latency', 'load-balancing'])
   })
 })
