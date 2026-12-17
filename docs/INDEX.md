@@ -33,8 +33,9 @@ Learn's actual picks. "none" means Learn does not have it.
   hand) | AREAS `docs/AREAS.md` | log none (the update log below) |
   gate: `npm run gate` (`scripts/gate.mjs`: validate, build, eslint,
   then the targeted Playwright specs; CODEMAP step 7).
-- Queue: engine captain (issue #272) | cap 3 open PRs (Sabih,
-  2026-12-16; new PRs only, none opens while the count is at the cap) |
+- Queue: engine captain (issue #272) | cap "3 open code PRs; test-only PRs count; docs-only PRs do not"
+  (Sabih, 2026-12-16 CT; new PRs only, none opens while the count is
+  at the cap) |
   batch none | cross-check: one peer review per PR, after merge by
   default, before merge for hot files, more than one area, or over the
   size rule (Sabih, 2026-12-16) | open PRs per AI: 2, more only with
@@ -50,7 +51,7 @@ Learn's actual picks. "none" means Learn does not have it.
   shared resources none (each local run uses its own port and config
   file).
 - Skill: home `.claude/skills/multi-ai-workflow/` in this repo; version
-  line "Skill version: 2026-12-16i" (SKILL.md, the references and
+  line "Skill version: 2026-12-16j" (SKILL.md, the references and
   `scripts/`). Script settings: `docs/workflow.json`. Gate command,
   run before every push with its PASS line in the PR (Sabih,
   2026-12-16): `python .claude/skills/multi-ai-workflow/scripts/gate.py`
@@ -144,6 +145,9 @@ Learn's actual picks. "none" means Learn does not have it.
   these replace the matching "not adopted" lines in Decisions). Why: the
   queue is slow, tokens are high, and Actions minutes go on reruns.
   - Cap of 3 open PRs. Merge main into a PR only when it is next.
+- Cap (Sabih, 2026-12-16 21:52 CT, quoted): "Cap stays at 3 code PRs.
+  Never raise it to speed things up. Reason: CI, conflicts and captain
+  review are the bottleneck."
   - Docs version given at merge; PRs say "(next)". Learn has no docs
     version numbers yet, so this applies once one exists.
   - One issue = one PR = one area, about 400 changed lines or fewer.

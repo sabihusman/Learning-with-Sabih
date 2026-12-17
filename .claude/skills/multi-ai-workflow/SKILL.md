@@ -3,7 +3,7 @@ name: multi-ai-workflow
 description: "Use when two or more AIs share one GitHub repo: roles, issue handoffs, index and code map, token saving, merge queue, test tiers, backlog order, red PRs, peer review, roll calls, owner status, checks after merge. Any stack, any project type."
 ---
 # Multi-AI Workflow
-Skill version: 2026-12-16i. Every edit changes this line here, in each file under `references/`, and `VERSION` in `scripts/wf_common.py`.
+Skill version: 2026-12-16j. Every edit changes this line here, in each file under `references/`, and `VERSION` in `scripts/wf_common.py`.
 Project agnostic: no project names, numbers, people, languages or repo rules in this skill. Local picks live in the project's INDEX Settings. A dated owner pick in INDEX Rules beats this skill.
 
 ## Read only what the job needs
@@ -33,7 +33,8 @@ Never read a reference file "in case". Read one again only when its version line
 - Index keeper: INDEX, CODEMAP, AREAS, decisions. May be the captain.
 - Scout: research, options, issue grooming. Opens no code PRs.
 - An AI that cannot post by itself holds no captain, heartbeat or summary role.
-- Owner only: picks, secrets, live data changes, money, anything destructive.
+- Owner only: picks, secrets, live data changes, money, anything destructive, and this skill.
+- The skill belongs to the owner. No AI edits, rewrites, extends or forks it, in the repo or anywhere else, and no AI creates its own skills, plugins, hooks or slash commands for the team. The only change allowed to the skill folder is committing an exact copy of a release the owner supplied. Want a change? Propose it to the owner as lettered options in a comment or owner status; never as a file, and never by acting on it first.
 
 ## Reading (token rules)
 - Session start reads three things: INDEX, the queue issue body, own issue. The queue body is the live state; read only comments newer than your last one.
@@ -51,7 +52,7 @@ Issue -> assigned -> ack -> branch + worktree -> local gate PASS -> PR -> checks
 - One issue = one PR = one area, about 400 changed lines or fewer. One open PR per AI.
 - Run the gate before every push: `python <skill folder>/scripts/gate.py` (exact command in INDEX Settings). Put its PASS line in the PR. CI is never the first place a cheap error shows up.
 - The scripts in `scripts/` are run, never read. `--help` says how to use one.
-- Before opening a PR: read the queue issue body and INDEX Rules again. Queue closed or cap reached: post the branch name as "ready, not opened" and open nothing.
+- Before opening a PR: read the queue issue body and INDEX Rules again. Queue closed or cap reached (3 open code PRs; docs-only PRs do not count): post the branch name as "ready, not opened" and open nothing. Never ask for the cap to be raised to get yours in.
 - Every PR adds one log fragment (`docs/log/<branch>.md`). Never edit INDEX in a feature PR.
 - Version numbers are given at merge; a branch says "(next)". Never predict an issue or PR number: read it from what the create command returns.
 - Push your branch at each checkpoint and before any stop or pause, PR or not. Work that is only on your machine cannot be handed on.

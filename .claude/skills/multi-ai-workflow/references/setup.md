@@ -1,10 +1,11 @@
 # Setup, index files, structure, test tiers
-Skill version: 2026-12-16i. For whoever sets a project up, keeps its index, changes its checks, or splits a file.
+Skill version: 2026-12-16j. For whoever sets a project up, keeps its index, changes its checks, or splits a file.
 
 ## Starting
 - New project: create INDEX with Settings first, then CODEMAP and AREAS. Nothing works until Settings is filled in.
 - Project already in flight: fill in Settings first. Open PRs carry on as they are; each is brought into line (log fragment, "(next)" version, size) when it is next in the queue and merging main in anyway. Nobody pushes a change just to comply. The cap applies to new PRs only. The captain posts one comment listing what changes and from when.
 - Default paths below can be moved. The agent instructions file says where INDEX is; INDEX says where the rest are.
+- No AI adds rules to the agent instructions file or INDEX that restate, override or extend the skill; those files point to it. Only owner picks go into INDEX Rules, and only an owner pick may override the skill.
 - Setup prompt, same text to every AI: "Read the agent instructions file, then the skill, then INDEX, then the queue issue body. Post a check-in comment: back, ready, strengths, skill version read. Work only on issues assigned to you."
 
 ## Index files (one home per fact; point, never copy)

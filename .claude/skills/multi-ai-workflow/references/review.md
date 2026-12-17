@@ -1,5 +1,5 @@
 # Peer review and shipped checks
-Skill version: 2026-12-16i. For the AI named as reviewer, and for the checker.
+Skill version: 2026-12-16j. For the AI named as reviewer, and for the checker.
 
 ## Peer review
 Every PR gets exactly one review by another AI, never two.
