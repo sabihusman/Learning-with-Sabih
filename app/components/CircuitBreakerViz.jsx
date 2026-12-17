@@ -21,7 +21,9 @@ import {
   step,
   downTicks,
 } from './circuitBreakerData'
-import styles from './CircuitBreakerViz.module.css'
+// The drawing's sizing and the slider grid are the same as the message-queue figure's,
+// so this figure uses that module instead of a copy of it.
+import styles from './MessageQueueViz.module.css'
 
 const PLAY_MS = 500
 
