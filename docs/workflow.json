@@ -1,5 +1,5 @@
 {
-  "_comment": "Settings for the multi-ai-workflow scripts (skill 2026-12-16i). Only values that differ from the defaults in .claude/skills/multi-ai-workflow/scripts/wf_common.py. Tier 0 = before every push, 1 = PR gate, 2 = nightly.",
+  "_comment": "Settings for the multi-ai-workflow scripts (skill 2026-12-17c). Only values that differ from the defaults in .claude/skills/multi-ai-workflow/scripts/wf_common.py. Tier 0 = before every push, 1 = PR gate, 2 = nightly.",
   "source_roots": [
     "app/**",
     "content/**",
@@ -90,6 +90,8 @@
     "needs_owner_label": [
       "needs-sabih"
     ],
-    "owner_status_issue": 304
+    "owner_status_issue": 304,
+    "captain": "Claude Code",
+    "slot_hours": 2
   }
 }

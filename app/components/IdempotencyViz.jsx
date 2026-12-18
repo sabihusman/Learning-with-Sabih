@@ -95,12 +95,18 @@ function describe(sim, settings) {
   return `The reply arrives: ${responseText(last.response)}. ${tally}`
 }
 
+// The shared hook stops a run when sim.tick reaches maxTick. This run ends on
+// its own instead, so a finished state carries tick = Infinity.
+const withTick = (s) => ({ ...s, tick: isFinished(s) ? Infinity : s.events })
+const initialSim = () => withTick(initialState())
+const stepSim = (s, settings) => withTick(step(s, settings))
+
 export default function IdempotencyViz() {
   const { settings, set, sim, playing, done, advance, togglePlay, reset } = useTickSim({
     defaults: DEFAULTS,
-    initialState,
-    step,
-    isDone: isFinished,
+    initialState: initialSim,
+    step: stepSim,
+    maxTick: Infinity,
     playMs: PLAY_MS,
   })
 

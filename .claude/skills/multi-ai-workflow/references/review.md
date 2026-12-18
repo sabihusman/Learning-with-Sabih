@@ -1,24 +1,22 @@
 # Peer review and shipped checks
-Skill version: 2026-12-16i. For the AI named as reviewer, and for the checker.
+Skill version: 2026-12-17c. For the named reviewer and the checker. Key in SKILL.md.
 
 ## Peer review
-Every PR gets exactly one review by another AI, never two.
-- When: after merge by default, so the queue does not wait. Before merge for a PR that touches a hot file, spans more than one area, or runs over the size rule. Exception: a hot file INDEX lists as "review-exempt until split" does not trigger this on its own, while the issue to split it is open and p1. Cross-check (INDEX setting) on = before merge for every PR.
-- Who: named by the captain in the queue issue body. Never the author. The captain's own PRs go to any other AI. A cheaper model is fine.
-- Read the diff and the issue only.
-- Write one line per acceptance criterion (met / not met / not verifiable), then anything outside the issue's limits, then missing tests. An issue with no criteria: check the goal and done test, mark the rest "not verifiable".
-- Every verdict cites a file and line; one without does not count. The job is to find problems: "green, looks good" is not a review.
-- Result: one comment on the PR.
-  - Problem found before merge: the author fixes before it merges.
-  - Problem found after merge: one hotfix issue for the author, ahead of new work. Users affected: revert first.
-- Disagreement: author and reviewer get one reply each. Still not agreed: the owner gets lettered options. Nobody argues past that.
-- One AI only: no peer review. The done test and shipped check stand in, and the owner is told the work was not reviewed.
+Exactly one review per PR, by another AI.
+- When: after merge by default. Before merge if: hot file, >1 area, or over size rule (a hot file INDEX lists "review-exempt until split" doesn't trigger this alone while its p1 split issue is open). Cross-check on (INDEX) → every PR before merge. Merge go-ahead lets code merge without per-PR O go-ahead (plus size:s / all except list / all) → every non-docs PR before merge.
+- Who: named by C in QB. Never the author; C's PRs go to any other AI. Cheaper model fine.
+- Read diff + issue only.
+- Verdict names head commit (first 7 chars). A push after review voids it; before merge, review new commits only and name the new head.
+- One line per acceptance criterion (met / not met / not verifiable), then anything outside issue limits, then missing tests. No criteria → check goal + done test, rest "not verifiable". Changed file outside owned files = "not met".
+- Every verdict cites file:line; without = doesn't count. Find problems; "green, looks good" is not a review.
+- One PR comment. Problem before merge → author fixes first. After merge → one hotfix issue for author, ahead of new work; users affected → revert first.
+- Disagreement: one reply each; still split → O gets options. No further argument.
+- 1 AI only: no review; done test + shipped check stand in; tell O it's unreviewed.
 
-## Shipped checks (live site, installed app, published package, generated output)
-- What "shipped" means and how to check it is an INDEX setting. Nothing ships (pure library, notes repo): run the done test on main.
-- Read-only: never press or run anything that saves, sends or changes real data.
-- Quote only words or output actually seen, in short exact lines, never a whole page.
-- Mark anything not checked "not verified". A target covered only by automated tests (screen sizes, platforms, versions) is "not checked, see test <id>". Only a change with no such test goes on the owner's manual list.
-- After a merge that changes slow work: run it once, discard the result, report the seconds.
-- Result is one comment on the issue: pass, or fail with the exact words seen.
-- Small fail: hotfix. Broken for users: revert first, then fix.
+## Shipped checks
+- What "shipped" means and how to check: INDEX. Nothing ships → run done test on main.
+- Read-only: never press/run anything that saves, sends or changes real data.
+- Quote only what you saw, short exact lines, never a whole page.
+- Unchecked = "not verified". Covered only by tests (screen sizes, platforms, versions) = "not checked, see test <id>"; no such test → O's manual list.
+- Merge changed slow work → run once, discard, report seconds.
+- One issue comment: pass, or fail + exact words. Small fail → hotfix; broken for users → revert first.

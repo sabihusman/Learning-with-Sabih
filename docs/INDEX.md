@@ -7,9 +7,10 @@ Code map: [CODEMAP.md](CODEMAP.md)
 
 ## State (2026-12-16 12:40 America/Chicago)
 
-- Live: learnwithsabih.com, 86 topics. Tier 2 done; Tier 3 done so far:
+- Live: learnwithsabih.com, 87 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
-  completion, Message Queues, HTTP and APIs, OOP completion.
+  completion, Message Queues, HTTP and APIs, Circuit Breaker, OOP
+  completion.
 - In flight and the order: pinned queue issue #272. Owner status:
   pinned issue #304.
 - Parked Tier 3 items (Sabih to pick): Data and Compression (needs a
@@ -33,8 +34,10 @@ Learn's actual picks. "none" means Learn does not have it.
   hand) | AREAS `docs/AREAS.md` | log none (the update log below) |
   gate: `npm run gate` (`scripts/gate.mjs`: validate, build, eslint,
   then the targeted Playwright specs; CODEMAP step 7).
-- Queue: engine captain (issue #272) | cap 3 open PRs (Sabih,
-  2026-12-16; new PRs only, none opens while the count is at the cap) |
+- Queue: engine captain (issue #272) | cap "3 open code PRs; test-only count; docs-only do not"; slot
+  timeout 2h (Sabih, 2026-12-17 CT)
+  (Sabih, 2026-12-16 CT; new PRs only, none opens while the count is
+  at the cap) |
   batch none | cross-check: one peer review per PR, after merge by
   default, before merge for hot files, more than one area, or over the
   size rule (Sabih, 2026-12-16) | open PRs per AI: 2, more only with
@@ -50,7 +53,7 @@ Learn's actual picks. "none" means Learn does not have it.
   shared resources none (each local run uses its own port and config
   file).
 - Skill: home `.claude/skills/multi-ai-workflow/` in this repo; version
-  line "Skill version: 2026-12-16i" (SKILL.md, the references and
+  line "Skill version: 2026-12-17c" (SKILL.md, the references and
   `scripts/`). Script settings: `docs/workflow.json`. Gate command,
   run before every push with its PASS line in the PR (Sabih,
   2026-12-16): `python .claude/skills/multi-ai-workflow/scripts/gate.py`
@@ -144,6 +147,24 @@ Learn's actual picks. "none" means Learn does not have it.
   these replace the matching "not adopted" lines in Decisions). Why: the
   queue is slow, tokens are high, and Actions minutes go on reruns.
   - Cap of 3 open PRs. Merge main into a PR only when it is next.
+- Cap (Sabih, 2026-12-16 21:52 CT, restated 2026-12-17 12:19 CT with
+  skill 2026-12-17b, quoted): "Cap stays at 3 code PRs.
+  Never raise it to speed things up. Reason: CI, conflicts and captain
+  review are the bottleneck."
+- Cap (Sabih, 2026-12-17 20:28 CT, quoted): "Cap stays at 3 code PRs;
+  never raise it for speed."
+- Issues (Sabih, 2026-12-17 20:28 CT, quoted): "Issue bodies must stand
+  alone; thin issues are returned, not assigned."
+- Next slot (Sabih, 2026-12-17 00:41 CT, skill 2026-12-16j): the queue
+  body has a "Next slot:" line above "Ready, not opened". A free slot
+  goes to one named branch that is ready now (pushed, gate PASS),
+  normally the first under "Ready, not opened". The captain writes
+  "Next slot: <branch> (<AI>)" in the body first, then posts a comment
+  quoting that line word for word. Never reserve a slot for work that
+  has not started, and never on a condition. To change a slot, edit
+  the body first, then comment "Changed: <new line>". Clear the entry
+  once that PR is open. The captain runs queue_state.py at each
+  check-in; it flags stale slot entries and suggests the next one.
   - Docs version given at merge; PRs say "(next)". Learn has no docs
     version numbers yet, so this applies once one exists.
   - One issue = one PR = one area, about 400 changed lines or fewer.
@@ -277,3 +298,5 @@ is made.
 - 2026-12-16 CT: #306 and #309 merged: the team skill lives in the repo at `.claude/skills/multi-ai-workflow/`, now version 2026-12-16i, with `docs/workflow.json`; Settings record Sabih's merge go-ahead "all", relayed picks off, and times in CT. Files: the skill folder, docs/workflow.json, docs/INDEX.md, AGENTS.md. Tests: CI green.
 - 2026-12-16 CT: #310 Clustering (k-means) merged on Sabih's go-ahead (Muse built it, Claude Code reviewed it before merge); live with 86 topics, linked from Finding Similar Rows and Trees and Ensembles; curl 200 on all three pages. Tests: CI full suite green.
 - 2026-12-16 CT: #308 gate selection test (Codex, for #307) merged on Sabih's go-ahead. Files: e2e/gate-selection-logic.spec.ts. Tests: CI green; Claude Code reviews after merge.
+- 2026-12-17 CT: #311 and #312 merged: skill 2026-12-16j (cap of 3 code PRs; Next slot rule). Files: the skill folder, docs/INDEX.md, docs/workflow.json.
+- 2026-12-17 CT: #313 Circuit Breaker merged on Sabih's go-ahead (Claude Duet built it, Claude Code reviewed it before merge, twice); live with 87 topics, linked from Load Balancing and Percentiles and Tail Latency; StepSlider and useTickSim are now shared with Message Queues. Curl 200 on all four pages. Tests: CI full suite green.

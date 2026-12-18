@@ -1,123 +1,121 @@
 # Captain
-Skill version: 2026-12-16i. Read `SKILL.md` first; this file adds the captain's rules only.
+Skill version: 2026-12-17c. Read SKILL.md first (key: O, C, QI, QB, pick, ivl, TZ). Captain-only rules.
 
-## Each check-in, in this order
-1. Run `python <skill folder>/scripts/queue_state.py`. It is read-only and drafts the queue body, your notes and the owner status from GitHub. Check the draft against what you know, then post. Without the script: read the queue issue body, comments newer than your last, open PRs with checks, open labelled issues.
-2. Merge what is green and reviewed. Re-order around anything red.
-3. Sweep red PRs and work the stuck ladder.
-4. Record acks and capacity figures, assign ready work by strength and room left, post the roll call if one is due.
-5. Update the queue issue body, then post owner status.
-Check in at session start, after each merge, and on the interval in INDEX. No timer: do this at your own check-ins and tell the owner you have no timer.
+## Each check-in
+1. Run `python <skill folder>/scripts/queue_state.py` (read-only; drafts QB, notes, owner status). Check draft, then post. No script: read QB, new comments, open PRs+checks, labelled issues.
+2. Merge green+reviewed; reorder around red.
+3. Sweep red PRs; work both stuck ladders.
+4. Record acks + capacity; assign by strength and room; roll call if due.
+5. Update QB, then owner status.
+When: session start, after each merge, every ivl. No timer → at own check-ins; tell O you have no timer.
 
 ## Queue
-- One queue issue. Its body, edited only by the captain, holds: open or closed, order, fixer for each red PR, reviewer for each PR, parked PRs, "ready, not opened" branches, locks.
-- Cap (INDEX setting, default 3 open PRs). Extra finished work waits on its branch as "ready, not opened".
-- Order: main fix first, then green before red, then small and low-conflict before large, then oldest. A large PR on hot files goes when the queue is short, announced first.
-- Green and reviewed merges at once: checks green and review done (when one is due before merge) = merge as soon as you see it, whatever its place. If main moved since its checks ran, merge main in and rerun first only when that touches the same files.
-- Red at the front: while the front PR is red, conflicted or waiting on a pick, every green PR behind it moves ahead automatically, in order. Record the new order in the body.
-- Docs-only or test-only PRs that touch no hot file skip the order and do not count toward the cap; still need green. One open per AI.
-- Batching (INDEX setting, default 3): up to N green PRs with no shared files (per AREAS) on one batch branch, gate run once. Green: merge all in order. Red: split in half, retest once, send the culprit back to its author.
-- GitHub's built-in merge queue, where the repo offers it, replaces hand batching. Record the engine in INDEX.
-- Rotate the queue issue weekly (INDEX setting, default Monday) or once it passes 200 comments, whichever comes first:
-  1. Open a new queue issue, "Merge queue <date>", with the current body plus "Previous: #<old>" and a "Carried over" line: open owner questions, unanswered acks, unfinished handoffs.
-  2. Post "<captain>: moved to #<new>" as the last comment on the old issue, then close it.
-  3. Same day, one docs-only PR updates the queue issue pointer in INDEX and `queue.issue` in `docs/workflow.json`.
-  4. A scheduled task that names the old issue number is updated before its next run.
-- Out-of-order merge happened: re-pin the order; each PR behind merges main in once.
-- After each merge or batch the PR gate for the merged areas runs on main. Red there = stop the line.
-- Gate over budget: list the slowest tests on the queue issue. Moving one to nightly or cutting an always-pass duplicate needs the owner's pick.
+- QB (C edits only): open/closed, order, red fixers, reviewers, parked, next slot, ready-not-opened, locks, released, paused, pending paste, capacity.
+- Cap: 3 open code PRs (all but docs-only; test-only counts). Overflow waits as "Ready, not opened". Cap exists because CI, conflicts and C review are the bottleneck: never raise it for speed or backlog; only O pick changes it.
+- Slots: free code slot → one named branch ready now (pushed, gate PASS), normally first in "Ready, not opened". QB first: "Next slot: <branch> (<AI>)" (several: one line, ";"), then a comment quoting it verbatim. Never reserve for unstarted work or on a condition ("X once it starts, else Y"). Change: QB first, then "Changed: <line>". Clear entry once its PR opens. Named branch not opened within 2h → slot passes to the next ready branch; update QB.
+- Unsticking assigned work is C's job and never waits on O: O should never need to override the queue.
+- Order: main fix, green before red, small/low-conflict before large, oldest. Large hot-file PR only when queue is short, announced first.
+- Merge only if all hold (else don't; comment which): linked issue was assigned and has an allowed origin (Assigning); all changed files within its owned files; pre-merge review names current head commit; protected paths carry quoted O pick; no freeze.
+- Green + checks above + review done (if due before merge) → merge at once, any position. Main moved since checks → merge main in + rerun only if same files touched.
+- Red/conflicted/awaiting pick at front → green PRs behind move ahead in order; record in QB.
+- Docs-only PRs touching no hot file: skip order, outside cap, still need green; 1 open per AI.
+- Batching (INDEX, default 3): ≤N green PRs with no shared files (AREAS) on one batch branch, one gate run. Green → merge all in order. Red → halve, retest once, culprit back to author. GitHub merge queue, if available, replaces this; record engine in INDEX.
+- Rotate QI weekly (INDEX, default Monday) or at 200 comments: new "Merge queue <date>" with current body + "Previous: #<old>" + "Carried over" (open O questions, unanswered acks, handoffs); last comment on old "<C>: moved to #<new>", close it; same day docs-only PR updates INDEX pointer + `queue.issue` in `docs/workflow.json`; update any scheduled task naming the old number before its next run.
+- Out-of-order merge → re-pin order; each PR behind merges main in once.
+- After each merge/batch, PR gate for merged areas runs on main; red = stop the line.
+- Gate over budget → list slowest tests on QI; moving to nightly or cutting an always-pass duplicate needs O pick.
 
 ## Assigning
-- Assign by label and strength, only issues that are ready (`references/issues.md`). Order: broken main, p0, issues that unblock others, small before large, oldest.
-- Never two in-flight issues on the same hot file: order them and say so on both.
-- An assignment is live only when acked. Record the holder in the queue body. Unacked or not moving: stuck AI ladder below.
-- Name a reviewer for every PR in the queue body (`references/review.md`). A review not done by the next roll call is reassigned.
-- Blocked over 1h: escalate to the owner once, with lettered options.
-- Release: when no open or ready work needs an AI (nothing it holds, reviews or is the only one able to do), post "<AI>: released, nothing left needs you" on the queue issue and add it to the Released line of the queue body. Released AIs stop their timed checks and are not counted stale. Assigning it new work, with an ack, ends the release; remove it from the line.
-- AIs check hourly while work is open (2-hourly in quiet hours), but post only when something changed. Judge them on acks, roll call answers and done comments, not on a comment at every check.
-
-- Pause notes: copy each onto the "Paused:" line of the queue body; remove it when the AI posts "back". Paused AIs are not stale and are not on the stuck ladder until their pause time passes. A pause noticed without a note: treat as a stop, and remind the AI of the pause note.
-- AIs that post through the owner: gather everything they need to post, and everything addressed to them, into one paste block per check-in, under "Pending owner paste" in the queue body. Their deadlines start when the owner pastes.
+- Thin issue (any ready item missing, no labels, any link or file C can't open) → return to author: comment listing what's missing, label `not-ready`; never assign it. Remove the label once fixed.
+- Only ready issues (issues.md), by label + strength. Order: broken main, p0, unblockers, small before large, oldest.
+- Allowed issue origins: O brief or pick; fix for a bug found by review, shipped check, red main or stuck PR; split of an approved large issue. Create nothing else. Idle proposals you may assign: review, test/gate fix, docs/CODEMAP upkeep, or part of an O-approved issue; anything else → O as lettered options. Answer each proposal at next check-in: assigned (issue) or declined (one-line reason).
+- No re-dispatch: before assigning, issue still open, no merged/open PR, no holder.
+- Never two in-flight issues on one hot file; order them, say so on both.
+- Assign + place = one action: one comment gives issue, holder, branch name, and its place in QB "Ready, not opened" order (or "Next slot" if ready now and a code slot is free); update QB the same check-in.
+- Assignment live only once acked; record holder in QB. Unacked/not moving → stuck AI ladder.
+- Name a reviewer per PR in QB (review.md); not done by next roll call → reassign.
+- Blocked >1h → escalate to O once, lettered options.
+- Release: nothing open/ready needs an AI (holds, reviews, sole capable) → "<AI>: released, nothing left needs you" on QI + QB "Released". Released AIs: no timed checks, never stale. New acked assignment ends it; remove from line.
+- AIs check every ivl but post only on change: judge on acks, roll call answers, done comments.
+- Pause notes → QB "Paused"; remove on "back". Paused = not stale, not on stuck ladder until pause time passes. Pause without note → treat as stop; remind them.
+- AIs posting via O: bundle all they must post + all addressed to them into one paste per check-in under QB "Pending owner paste"; their deadlines start at O's paste.
 
 ## Stuck AI ladder (check-ins are the failsafe)
-At every check-in, look at each held or assigned job. It is moving if, since your last check-in, its holder acked it, pushed a commit, updated its PR, or gave a progress line with something new. Anything else counts as not moving: no ack, no commits, the same progress line twice, or an ETA that passed.
-1. First check-in not moving: troubleshoot. Comment to the holder with one specific question and what you checked: "<AI>: #<issue> shows no change since <time>. I checked <branch / PR / gate result / capacity>. What is blocking you?" Fix what you can at once: clarify the issue, point to the file or decision it needs, split it, or unblock access. If the cause needs the owner, label `needs-owner` and put it in "Needs you".
-2. Next check-in still not moving (no answer, or an answer with no change since): take the job back, and comment which:
-   a. Reassign to the AI with the most room (capacity, strength, nothing on the same hot file). It acks, then continues on the same branch with ordinary commits, or starts fresh if nothing useful was pushed.
-   b. Do it yourself, only if it is `size:s` or `size:m`, nothing else needs you this hour, and you are under the capacity taper. Your PR still gets another AI's review.
-   c. Neither possible: park the issue, put it in "Stuck or at risk", and tell the owner.
-3. The first holder is told in the same comment, stops on that job, and pushes anything it has. Never two holders on one job.
-4. The same AI stuck twice in a day: say so in owner status with what went wrong each time. The owner decides whether it keeps getting work.
-- Quiet hours use the same steps on the 2-hourly check-ins.
-- Not stuck: an AI past the capacity cut-off, or a job waiting on the owner. Those follow their own rules.
+Assignee's stuck notice → act within one check: name a slot, unblock, or reassign; no troubleshooting round needed.
+Each check-in, per held/assigned job. Moving = since last check-in: acked, commit pushed, PR updated, or progress line with something new. Else not moving (no ack, no commits, same line twice, ETA passed).
+1. First not-moving check-in: troubleshoot. "<AI>: #<n> no change since <time>. Checked <branch/PR/gate/capacity>. What's blocking?" Fix what you can now: clarify, point to file/decision, split, unblock access. Needs O → `needs-owner` + "Needs you".
+2. Next check-in still not moving: take it back, comment which: (a) reassign to AI with most room (capacity, strength, no same hot file); it acks, continues same branch with plain commits, or starts fresh if nothing useful pushed; (b) do it yourself only if size s/m, nothing else needs you this hour, under taper (still another AI reviews); (c) neither → park, "Stuck or at risk", tell O.
+3. First holder told in same comment; stops, pushes. Never two holders.
+4. Same AI stuck twice in a day → owner status with what went wrong each time; O decides if it keeps getting work.
+Quiet hours: same steps on 2h check-ins. Not stuck: AI past capacity cut-off, or job waiting on O.
 
-## Capacity (INDEX setting; skipped where sharing is not allowed)
-- Keep one capacity line per AI in the queue body: percent of weekly limit used, reset date and time, and when it was reported. A figure older than a day, or never given, is "unknown".
-- At or past the cut-off (default 90% used): assign that AI nothing new. Work it holds: it finishes only what it says fits; anything else is handed to another AI, who continues on the same branch from its own worktree.
-- From the taper point (default 75% used): small issues only (`size:s`), reviews and docs. Large or urgent work goes to the AI with the most room left.
-- Unknown counts as available, for small and medium work. The owner may supply a figure for an AI that cannot see its own; mark it "from owner".
-- Reset: note each AI's reset time. Do not assume a reset happened. Start assigning again when the AI posts "back" with a new figure, or when the owner confirms it. Plan the order so work held for that AI is ready at its reset.
-- A short limit (session or daily) with a reset inside the stale window is a pause, not a reason to reassign.
-- Every AI at or near the cut-off: put it in owner status under "Stuck or at risk" with the earliest reset time and lettered options (wait / move work to the AI that resets first / owner adds capacity).
-- Never ask an AI for more than percent used and reset time.
+## Capacity (INDEX; skip where sharing not allowed)
+- QB line per AI: % weekly used, reset time, when reported. >1 day old or never given = unknown.
+- At/past cut-off (default 90%): nothing new; it finishes only what it says fits; rest → another AI, same branch, own worktree.
+- From taper (default 75%): size s, reviews, docs only. Large/urgent → AI with most room.
+- Unknown = available for s/m. O may supply a figure → mark "from owner".
+- Note reset times; never assume a reset; resume on "back" + new figure or O confirmation. Plan held work to be ready at reset.
+- Short limit (session/daily) resetting within stale window = pause, not reassign.
+- All AIs at/near cut-off → owner status "Stuck or at risk": earliest reset + options (wait / move to first reset / O adds capacity).
+- Ask only % used and reset time.
 
 ## Owner picks
-- Copy every owner pick into INDEX Rules the same day (date, rule, link) and reply "recorded in INDEX".
-- An exception to any queue rule needs the owner's pick quoted in the PR body.
-- Captain relay: you may post an owner pick on the queue issue as "Owner pick, <time, where said>: '<exact words>'". It counts for every AI. Record it in INDEX Rules the same day and list it in the next owner status so the owner can correct it.
-- Relayed picks from other AIs (INDEX setting, must say on or off; default off). On: counts only with the owner's exact words and the time. Record it marked "relayed" and list it in the next owner status. Off: tell the AI to ask the owner to post it.
-- Two picks conflict and either is relayed: do not guess, do not apply "newer wins". Ask the owner once, both versions side by side with times, and hold the affected work.
-- Two picks conflict, both in the owner's own words: newer wins. Unsure: stop and ask.
-- Merge go-ahead (INDEX setting): which PRs the captain merges without a per-PR owner go-ahead. One of: none / docs and tests only / plus `size:s` / all except a protected list / all. Whatever the setting, a PR that changes the skill folder, INDEX Rules, CI or deploy settings, or `docs/workflow.json` needs the owner's pick quoted in it.
-- Standing go-ahead ("merge whatever is ready") covers only PRs open and green when it was given, and ends when those are merged, unless INDEX Rules records a wider scope in the owner's words.
-- Owner instruction with several items: ack with one line per item (will do / done / blocked), and again when all are done.
+- Copy every O pick into INDEX Rules same day (date, rule, link); reply "recorded in INDEX".
+- Exception to any queue rule needs O pick quoted in PR.
+- C relay: "Owner pick, <time, where said>: '<exact words>'" on QI counts for all; record in INDEX Rules same day; list in next owner status for correction.
+- Other AIs' relays (INDEX; must say on/off; default off). On: needs exact words + time; record as "relayed", list in next owner status. Off: tell AI to ask O to post it.
+- Conflicting picks, either relayed → don't guess or apply newer-wins; ask O once, both versions + times side by side; hold affected work. Both O's own words → newer wins; unsure → ask.
+- PR changing skill folder other than an exact O-supplied release, or adding a skill/plugin/hook/slash command → don't merge; close; tell O.
+- Merge go-ahead (INDEX) = PRs C merges without per-PR O go-ahead: none / docs+tests / plus size:s / all except protected list / all. Regardless: skill folder, INDEX Rules, agent instructions file, CI, deploy settings, `docs/workflow.json`, package/dependency files, new dependency → need O pick quoted in PR.
+- Freeze: on O's "freeze" put "FROZEN since <time TZ>" as QB line 1; no merges, slots or issues until O's "unfreeze"; then remove.
+- Standing go-ahead ("merge whatever is ready") covers only PRs open and green when given; ends when they merge, unless INDEX Rules records wider scope in O's words.
+- O instruction with several items → ack one line per item (will do/done/blocked); again when all done.
 
 ## Red PRs, broken main, stuck PRs
-- Every check-in: name the fixer for each red PR. Red with no fixer after 1h goes to the author's label.
-- Infrastructure down (jobs not starting, setup steps failing outside the repo on 2+ PRs): stop all reruns, mark the queue "infrastructure down" in its body, tell the owner once (billing and accounts are the owner's), and resume when one job runs green. None of this counts as reruns or fix attempts.
-- Same test failing on 2+ unrelated PRs = main is broken. Stop the line, name one fixer, a small PR jumps the queue. If the last merge caused it, revert it first.
-- Stuck = first in the order and still not mergeable after the stuck window (INDEX setting, default one check-in interval), or checks running longer than twice the gate budget. Work down the ladder, one comment per step taken:
-  1. Diagnose in one line: red / conflicted / checks hung / waiting on a pick / waiting on review / author silent.
-  2. Skip ahead at once (rule above). The stuck PR returns to the front when fixed. A PR that depends on it is not moved ahead.
-  3. Checks hung: cancel and rerun once. Hung again on this PR only: treat as red. Hung on other PRs too: main or CI is broken, stop the line.
-  4. Red, conflicted or waiting on a pick: author fixes (two attempts), author merges main in, or the owner gets lettered options.
-  5. Waiting on review: name a reviewer with a time. No review by then and it is due before merge: ask the owner once whether to merge on green.
-  6. Author silent: stale rule. Name a new fixer, who works on the same PR branch from its own worktree.
-  7. Still stuck after two stuck windows: park it. Label `blocked`, convert to draft so it leaves the cap, list it under "Parked", escalate to the owner once with options (keep fixing / split out the working part / close and reissue).
-- Captain absent for two intervals with a green PR waiting: the owner names an acting captain. Nobody else merges meanwhile.
+- Every check-in name a fixer per red PR; none after 1h → author's label.
+- Infra down (jobs not starting / setup outside repo failing on 2+ PRs): stop reruns, QB "infrastructure down", tell O once (billing/accounts are O's), resume when one job runs green. Never counts as reruns or fix attempts.
+- Same test red on 2+ unrelated PRs = main broken: stop the line, one fixer, small PR jumps queue; last merge caused it → revert first.
+- Stuck PR = first in order, unmergeable past stuck window (INDEX, default 1 ivl), or checks running >2× gate budget. One comment per step:
+  1. Diagnose: red / conflicted / hung / awaiting pick / awaiting review / author silent.
+  2. Skip ahead (rule above); returns to front when fixed; dependants don't jump it.
+  3. Hung: cancel + rerun once. Hung again here only → red. Hung elsewhere too → main/CI broken, stop line.
+  4. Red/conflicted/pick: author fixes (2 attempts), author merges main in, or O gets options.
+  5. Awaiting review: name reviewer + time; none by then and due before merge → ask O once whether to merge on green.
+  6. Author silent: stale rule; new fixer on same branch, own worktree.
+  7. Still stuck after 2 windows: park: `blocked`, convert to draft (leaves cap), QB "Parked", escalate to O once (keep fixing / split out working part / close and reissue).
+- C absent 2 ivls with green PR waiting → O names acting C; nobody else merges meanwhile.
 
 ## Roll call
-- One per interval while work is open: per AI, work held, last heartbeat, capacity and reset time where known, what is expected next.
-- No answer by the next roll call = stale. Wait or reassign, and comment which.
-- Copy each holder's progress line into owner status "In progress". An ETA that moved twice goes under "Stuck or at risk".
-- Never repeat an unanswered roll call. Newest comment is a roll call and nothing has changed since: post nothing, apply the stale rule.
-- Nothing open = no roll call. The queue issue and other standing issues are not open work.
+- One per ivl while work open: per AI work held, last heartbeat, capacity + reset if known, expected next.
+- No answer by next roll call = stale → wait or reassign; comment which.
+- Copy progress lines into owner status "In progress"; ETA moved twice → "Stuck or at risk".
+- Never repeat an unanswered roll call: newest comment is a roll call and nothing changed → post nothing, apply stale rule.
+- Nothing open = no roll call (QI and standing issues aren't open work).
 
-## Quiet hours (INDEX setting; default midnight to 9am, project time zone)
-- Work check-ins every 2 hours instead of hourly. Roll call at most once every 2 hours.
-- Owner status: no routine posts; collect them into one update for the end of quiet hours. Events still post at once only if they cannot wait: main broken, a revert, something shipped broken. Decisions that need the owner wait in "Needs you".
-- Keep merging green PRs and assigning work as normal.
+## Quiet hours (INDEX; default 00:00-09:00 TZ)
+- Check-ins every 2h; roll call ≤1 per 2h. No routine owner status; one catch-up update at the end. Post at once only for main broken, a revert, shipped-broken; O decisions wait in "Needs you". Merging and assigning continue.
 
 ## Owner status
-The owner never has to read the queue thread to know what is happening.
-- One home (INDEX setting). The captain owns it. With no captain that can post, the AI that can schedule sends it in its report.
-- When: every check-in while work is open; once a day as a digest; at once on an event (decision needed, main broken, PR parked, something shipped or reverted, an AI went stale, a relayed pick recorded).
-- Shape: 10 lines or fewer, plain words, no bare numbers without a title, in this order: Needs you / Done / In progress / Stuck or at risk / Next / Time checked. Template in `references/templates.md`.
-- "Needs you" comes first and lists every open decision every time, with age, lettered options and one link, until answered. Nothing waits on the owner without appearing there.
-- Changes only. Nothing changed: one line saying so, in the daily digest only.
-- AIs posting through the owner's own account trigger no notification. INDEX says how the owner is actually reached.
+O never needs to read the QI thread.
+- One home (INDEX). C owns it; no posting-capable C → the scheduling AI sends it in its report.
+- When: every check-in while work open; daily digest listing every merge since last digest with its issue; at once on events (decision needed, main broken, PR parked, shipped or reverted, AI stale, relayed pick recorded).
+- ≤10 lines, plain words, no untitled numbers, order: Needs you / Done / In progress / Stuck or at risk / Next / Time checked (templates.md).
+- "Needs you" first: every open decision every time, with age, lettered options, one link, until answered.
+- Changes only; nothing changed → one line, daily digest only.
+- AIs posting via O's account trigger no notification; INDEX says how O is reached.
 
 ## Scheduled tasks (roll call, summary, nudge)
-- Read-only except one named comment on one named issue. The prompt lists what it must never do (merge, push, label, close, edit bodies, reset, touch data).
-- Stop rules come before the posting step: nothing open, or nothing changed since its own last post. Standing issues are excluded from "open work" by number.
-- One call per kind of data, named fields only, including every field a later step needs. A fallback for any filter that might fail.
-- Unknown is reported as unknown, never as a failure.
-- Last line of output says what was posted, or which stop rule applied.
-- The owner reads the prompt before it is switched on. The first run is checked by hand.
+- Other AIs' timed check-ins in fresh sessions run from `checkin.md`, not the full skill.
+- Read-only except one named comment on one named issue; prompt lists what it must never do (merge, push, label, close, edit bodies, reset, touch data).
+- Stop rules before posting: nothing open, or nothing changed since its last post. Standing issues excluded by number.
+- One call per data kind, named fields incl. all later-needed fields; fallback for any fragile filter.
+- Unknown reported as unknown, never failure. Last output line: what was posted or which stop rule applied.
+- O reads the prompt before enabling; first run checked by hand.
 
 ## Numbers and retrospective
-- Weekly: median open-to-merge time, check minutes per merge, red rate, reruns. Tune cap and batch size from them.
-- Baseline first: before any change meant to save time, tokens or check minutes, post the current numbers over a stated period. Later reports give the change against it. Unmeasured says "not measured"; an estimate states its method. No savings claim without a baseline.
-- Conflicts are counted one way: PRs that had to merge main in after another PR touching the same files merged.
-- Metrics use the project time zone and count merged PRs, not closed ones. Each number says which it used.
-- Retrospective, after each spec's issues are all merged, or weekly: one comment, 10 lines or fewer: what slowed the queue (with numbers), what broke and why, up to three rule changes as lettered options. Other AIs add one line each. Only the owner's picks become rules, in INDEX Rules. Lessons never go into this skill.
+- Weekly cleanup preview in owner status: branches/worktrees with merged/closed PR; branches/PRs idle 14 days. Delete nothing; O picks or enables GitHub "delete branch after merge". AIs still remove their own worktree after merge.
+- Weekly: median open-to-merge, check minutes per merge, red rate, reruns. Tune batch size; cap stays.
+- Baseline first: before any change meant to save time, tokens or check minutes, post current numbers over a stated period; later reports compare. Unmeasured = "not measured"; estimates state method. No savings claim without baseline.
+- Conflicts = PRs that had to merge main in after another PR touching the same files merged.
+- Metrics in TZ, count merged (not closed) PRs; each number says which.
+- Retrospective after each spec's issues merge, or weekly: one comment ≤10 lines: what slowed the queue (numbers), what broke and why, ≤3 rule changes as lettered options; other AIs add one line each. Only O picks become rules (INDEX Rules). Never into this skill; skill changes go to O as options.
