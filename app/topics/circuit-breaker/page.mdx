@@ -54,7 +54,7 @@ Restoring the dependency does not close the breaker by itself. Calls go on faili
 
 A circuit breaker sits beside two other tools for unreliable calls. A retry sends a failed call again, which helps when the fault is brief, such as a dropped connection. A breaker handles the opposite case, a fault that lasts. The two work together: retry logic should check the breaker and stop retrying once the breaker is open, because the breaker has already judged the fault not to be brief (Microsoft, Azure Architecture Center).
 
-Retries bring their own risk. A call that timed out may still have reached the dependency and done its work, so sending it again can do the work twice. A retry is safe only when the operation is idempotent, meaning that repeating it leaves the same effect as doing it once, as with the HTTP methods GET, PUT and DELETE in [HTTP and APIs](/topics/http-and-apis/).
+Retries bring their own risk. A call that timed out may still have reached the dependency and done its work, so sending it again can do the work twice. A retry is safe only when the operation is idempotent, meaning that repeating it leaves the same effect as doing it once, as with the HTTP methods GET, PUT and DELETE in [HTTP and APIs](/topics/http-and-apis/). [Idempotency](/topics/idempotency/) shows how a server can make a retry safe even for an operation that is not idempotent by nature.
 
 ## Summary
 

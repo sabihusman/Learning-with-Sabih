@@ -1,0 +1,34 @@
+{
+  "topic": "idempotency",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Jena, J., Dalal, S., & Tishkin, D.",
+      "year": 2026,
+      "title": "The Idempotency-Key HTTP Header Field",
+      "venue": "IETF Internet-Draft draft-ietf-httpapi-idempotency-key-header-09, work in progress"
+    },
+    {
+      "authors": "Stripe",
+      "title": "Idempotent requests",
+      "venue": "Stripe API Reference"
+    },
+    {
+      "authors": "Kleppmann, M.",
+      "year": 2017,
+      "title": "Designing Data-Intensive Applications",
+      "venue": "O'Reilly Media",
+      "part": "Ch. 11 and 12"
+    },
+    {
+      "authors": "Fielding, R., Nottingham, M., & Reschke, J. (Eds.)",
+      "year": 2022,
+      "title": "HTTP Semantics",
+      "part": "Sec. 9.2.2",
+      "id": {
+        "kind": "rfc",
+        "value": "9110"
+      }
+    }
+  ]
+}

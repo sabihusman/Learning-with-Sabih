@@ -52,6 +52,7 @@ import S_generics from '../../../content/sources/generics.json'
 import S_equals_and_hashcode from '../../../content/sources/equals-and-hashcode.json'
 import S_http_and_apis from '../../../content/sources/http-and-apis.json'
 import S_circuit_breaker from '../../../content/sources/circuit-breaker.json'
+import S_idempotency from '../../../content/sources/idempotency.json'
 import S_union_find from '../../../content/sources/union-find.json'
 import S_trees_and_ensembles from '../../../content/sources/trees-and-ensembles.json'
 import S_linear_regression from '../../../content/sources/linear-regression.json'
@@ -141,6 +142,7 @@ export const SOURCES = {
   'equals-and-hashcode': S_equals_and_hashcode,
   'http-and-apis': S_http_and_apis,
   'circuit-breaker': S_circuit_breaker,
+  idempotency: S_idempotency,
   'union-find': S_union_find,
   'trees-and-ensembles': S_trees_and_ensembles,
   'linear-regression': S_linear_regression,
