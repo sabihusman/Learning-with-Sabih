@@ -274,6 +274,7 @@ export function targetedSpecs(changed, extra = []) {
   const hot = changed.filter((f) => HOT_FILES.some((re) => re.test(f)))
   // A changed file nothing maps to could break anything, so it runs everything.
   // Untracked local files (scratch pages, notes) are left out of this rule.
+  // Deleted files stay in: removing a file nothing maps to also runs everything.
   const reached = new Set(index.flatMap((s) => [...s.reach]))
   const untracked = new Set(untrackedFiles())
   const unmapped = changed.filter(
@@ -282,8 +283,7 @@ export function targetedSpecs(changed, extra = []) {
       !areas.covered.has(f) &&
       !topics.covered.has(f) &&
       !reached.has(f) &&
-      !changedSpecs.some((n) => f === `e2e/${n}.spec.ts`) &&
-      existsSync(join(ROOT, f)),
+      !changedSpecs.some((n) => f === `e2e/${n}.spec.ts`),
   )
   return { specs, missing, runAll: areas.runAll || hot.length > 0 || unmapped.length > 0, hot, unmapped }
 }
@@ -366,7 +366,8 @@ function fullSuiteReason({ hot, unmapped }, opts) {
 function printList(changed, picked, fullSuite, opts) {
   const { specs, missing } = picked
   console.log(`Changed (${changed.length}): ${changed.join(', ') || 'none'}`)
-  console.log(`Specs: ${fullSuite ? `all (full suite; ${fullSuiteReason(picked, opts)})` : specs.join(', ')}`)
+  const chosen = fullSuite ? 'all (full suite; ' + fullSuiteReason(picked, opts) + ')' : specs.join(', ')
+  console.log(`Specs: ${chosen}`)
   if (missing.length) console.log(`Not found: ${missing.join(', ')}`)
 }
 

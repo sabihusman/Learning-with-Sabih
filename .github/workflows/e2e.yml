@@ -73,10 +73,10 @@ jobs:
         run: |
           if [ -z "$SPECS" ] || [ "$SPECS" = "all" ]; then
             echo "Running the full suite."
-            npx playwright test
+            ./node_modules/.bin/playwright test
           else
             echo "Running these spec files:"; printf '  %s\n' $SPECS
-            npx playwright test $SPECS
+            ./node_modules/.bin/playwright test $SPECS
           fi
 
       - name: Upload Playwright report

@@ -54,11 +54,22 @@ test('a tracked file that no area covers selects the full suite', async () => {
   expect(picked.unmapped).toEqual(['.gitignore'])
 })
 
-test('a one-topic change does not select the full suite', async () => {
+test('a one-topic change selects exactly that topic, its content spec and the shared specs', async () => {
   const { targetedSpecs } = await import('../scripts/gate.mjs')
 
-  const files = [['app/topics', 'rate-limiting', 'RateLimitingViz.jsx'].join('/'), 'content/assessments/rate-limiting.json']
+  // Real files of the Rate Limiting topic (its figure and its assessment).
+  const files = ['app/components/RateLimitingViz.jsx', 'content/assessments/rate-limiting.json']
   const picked = targetedSpecs(files)
   expect(picked.runAll).toBe(false)
-  expect(picked.specs).toEqual(expect.arrayContaining([...sharedSpecs, 'rate-limiting-logic']))
+  expect(picked.specs).toEqual([...sharedSpecs, 'assessment-logic', 'rate-limiting-logic'].sort())
+})
+
+test('deleting a tracked file that no area covers selects the full suite', async () => {
+  const { targetedSpecs } = await import('../scripts/gate.mjs')
+
+  // A topic change plus a deleted file outside every area.
+  const files = ['app/components/RateLimitingViz.jsx', 'tools/removed-helper.mjs']
+  const picked = targetedSpecs(files)
+  expect(picked.runAll).toBe(true)
+  expect(picked.unmapped).toEqual(['tools/removed-helper.mjs'])
 })
