@@ -10,12 +10,18 @@
 //   npm run gate -- --all        full Playwright suite instead of targeted specs
 //   npm run gate -- --list       print changed files and targeted specs, run nothing
 //   npm run gate -- --areas      print each chapter's specs, for the docs/AREAS.md table
+//   node scripts/gate.mjs --ci --base SHA
+//                                for the PR workflow: print the changed files and the
+//                                specs, and write specs=<paths or "all"> to $GITHUB_OUTPUT
 //
 // Targeted specs = the shared specs (always) + changed spec files + specs that
 // import a changed file + the logic specs of every topic the change touches +
 // the specs named by matching rows in docs/AREAS.md. A topic is touched when
 // its page folder, its assessment or sources JSON, or any app/ file its page
 // reaches through imports changes.
+//
+// Full suite instead: a hot file changed (HOT_FILES), an AREAS row says "All
+// specs", or a changed file outside docs is covered by no area, topic or spec.
 
 import { spawn, execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync, createWriteStream } from 'node:fs'
@@ -26,6 +32,17 @@ import { createServer } from 'node:net'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SHARED_SPECS = new Set(['smoke', 'sources', 'heading-anchors', 'nav', 'topic-order', 'search'])
 const TAIL_LINES = 60
+// A change to one of these runs the full suite (docs/AREAS.md, Hot files).
+const HOT_FILES = [
+  /^app\/topicList\.js$/,
+  /^app\/components\/(assessment|sources)\/registry\.js$/,
+  /^e2e\/(smoke|sources|heading-anchors|nav|topic-order|search)\.spec\.ts$/,
+  /^e2e\/util\.ts$/,
+  /^package(-lock)?\.json$/,
+  /^playwright\.config\.ts$/,
+  /^\.github\/workflows\//,
+  /^scripts\/gate\.mjs$/,
+]
 const SPEC_TOPIC_RE = /\/topics\/([a-z0-9-]+)/g
 // Static imports and re-exports (`... from 'x'`) and dynamic imports (`import('x')`).
 const FROM_RE = /\bfrom\s*['"]([^'"]+)['"]/g
@@ -192,6 +209,14 @@ function git(args) {
   return execFileSync(gitPath, args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
 }
 
+function untrackedFiles() {
+  try {
+    return lines(git(['ls-files', '--others', '--exclude-standard'])).filter(Boolean)
+  } catch {
+    return []
+  }
+}
+
 export function changedFiles(baseRef) {
   let base
   try {
@@ -213,34 +238,54 @@ function changedSpecFiles(changed) {
 
 function specsForChangedTopics(changed, index) {
   const out = []
+  const covered = new Set()
   for (const { slug } of loadTopics()) {
     const files = topicFiles(slug)
-    const touched = changed.some((f) => files.has(f) || f.startsWith(`app/topics/${slug}/`))
-    if (touched) out.push(...specsForTopic(slug, index, files))
+    const hits = changed.filter((f) => files.has(f) || f.startsWith(`app/topics/${slug}/`))
+    hits.forEach((f) => covered.add(f))
+    if (hits.length) out.push(...specsForTopic(slug, index, files))
   }
-  return out
+  return { specs: out, covered }
 }
 
 function specsForAreaRows(changed) {
-  const rows = loadAreaRows().filter((row) => changed.some((f) => row.globs.some((g) => g.test(f))))
-  return { specs: rows.flatMap((row) => row.specs), runAll: rows.some((row) => row.all) }
+  const rows = loadAreaRows()
+  const hit = rows.filter((row) => changed.some((f) => row.globs.some((g) => g.test(f))))
+  const covered = new Set(changed.filter((f) => rows.some((row) => row.globs.some((g) => g.test(f)))))
+  return { specs: hit.flatMap((row) => row.specs), runAll: hit.some((row) => row.all), covered }
 }
 
 export function targetedSpecs(changed, extra = []) {
   const all = new Set(specFiles().map(specName))
   const index = specIndex()
   const areas = specsForAreaRows(changed)
+  const topics = specsForChangedTopics(changed, index)
+  const changedSpecs = changedSpecFiles(changed)
   const picked = new Set([
     ...SHARED_SPECS,
-    ...changedSpecFiles(changed),
+    ...changedSpecs,
     ...index.filter((s) => changed.some((f) => s.reach.has(f))).map((s) => s.name),
-    ...specsForChangedTopics(changed, index),
+    ...topics.specs,
     ...areas.specs,
     ...extra.map((s) => specName(s.replace(/^e2e\//, ''))),
   ])
   const missing = [...picked].filter((s) => !all.has(s))
   const specs = [...picked].filter((s) => all.has(s)).sort(byName)
-  return { specs, missing, runAll: areas.runAll }
+  const hot = changed.filter((f) => HOT_FILES.some((re) => re.test(f)))
+  // A changed file nothing maps to could break anything, so it runs everything.
+  // Untracked local files (scratch pages, notes) are left out of this rule.
+  // Deleted files stay in: removing a file nothing maps to also runs everything.
+  const reached = new Set(index.flatMap((s) => [...s.reach]))
+  const untracked = new Set(untrackedFiles())
+  const unmapped = changed.filter(
+    (f) =>
+      !untracked.has(f) &&
+      !areas.covered.has(f) &&
+      !topics.covered.has(f) &&
+      !reached.has(f) &&
+      !changedSpecs.some((n) => f === `e2e/${n}.spec.ts`),
+  )
+  return { specs, missing, runAll: areas.runAll || hot.length > 0 || unmapped.length > 0, hot, unmapped }
 }
 
 // ── Running ───────────────────────────────────────────────────────────────────
@@ -288,8 +333,8 @@ function tail(file, n) {
 }
 
 function parseArgs(argv) {
-  const opts = { base: 'origin/main', extra: [], all: false, list: false, areas: false, bad: null }
-  const flags = { '--all': 'all', '--list': 'list', '--areas': 'areas' }
+  const opts = { base: 'origin/main', extra: [], all: false, list: false, areas: false, ci: false, bad: null }
+  const flags = { '--all': 'all', '--list': 'list', '--areas': 'areas', '--ci': 'ci' }
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i]
     if (a === '--base') opts.base = argv[++i]
@@ -311,10 +356,26 @@ function printAreas() {
   for (const [section, set] of bySection) console.log(`${section}: ${[...set].sort(byName).join(', ')}`)
 }
 
-function printList(changed, specs, missing, fullSuite) {
+function fullSuiteReason({ hot, unmapped }, opts) {
+  if (opts.all) return '--all'
+  if (hot.length) return `hot file: ${hot.join(', ')}`
+  if (unmapped.length) return `no area covers: ${unmapped.join(', ')}`
+  return 'an AREAS row says All specs'
+}
+
+function printList(changed, picked, fullSuite, opts) {
+  const { specs, missing } = picked
   console.log(`Changed (${changed.length}): ${changed.join(', ') || 'none'}`)
-  console.log(`Specs: ${fullSuite ? 'all (full suite)' : specs.join(', ')}`)
+  const chosen = fullSuite ? 'all (full suite; ' + fullSuiteReason(picked, opts) + ')' : specs.join(', ')
+  console.log(`Specs: ${chosen}`)
   if (missing.length) console.log(`Not found: ${missing.join(', ')}`)
+}
+
+// For the PR workflow: the same choice as the local gate, written as a step output.
+function writeCiOutput(specs, fullSuite) {
+  const value = fullSuite ? 'all' : specs.map((s) => `e2e/${s}.spec.ts`).join(' ')
+  if (process.env.GITHUB_OUTPUT) writeFileSync(process.env.GITHUB_OUTPUT, `specs=${value}\n`, { flag: 'a' })
+  else console.log(`specs=${value}`)
 }
 
 // The fast checks, cheapest first. Returns the name of the first that fails, or null.
@@ -372,10 +433,12 @@ async function main(argv) {
   }
 
   const changed = changedFiles(opts.base)
-  const { specs, missing, runAll } = targetedSpecs(changed, opts.extra)
-  const fullSuite = opts.all || runAll
-  if (opts.list) {
-    printList(changed, specs, missing, fullSuite)
+  const picked = targetedSpecs(changed, opts.extra)
+  const { specs, missing } = picked
+  const fullSuite = opts.all || picked.runAll
+  if (opts.list || opts.ci) {
+    printList(changed, picked, fullSuite, opts)
+    if (opts.ci) writeCiOutput(specs, fullSuite)
     return 0
   }
 

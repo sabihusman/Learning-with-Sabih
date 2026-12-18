@@ -44,6 +44,15 @@ jobs:
           node-version: '20'
           cache: npm
 
+      # Tier B (Sabih, 2026-12-18, #292): run only the specs for the changed
+      # areas, chosen by scripts/gate.mjs from docs/AREAS.md, plus the shared
+      # specs. A hot file, or a file no area covers, runs the full suite. The
+      # nightly workflow (e2e-nightly.yml) still runs every spec.
+      - name: Pick specs for the changed areas
+        id: specs
+        if: steps.changes.outputs.docs_only != 'true'
+        run: node scripts/gate.mjs --ci --base "${{ github.event.pull_request.base.sha }}"
+
       - name: Install dependencies
         if: steps.changes.outputs.docs_only != 'true'
         run: npm ci
@@ -59,7 +68,16 @@ jobs:
 
       - name: Run end-to-end tests
         if: steps.changes.outputs.docs_only != 'true'
-        run: npx playwright test
+        env:
+          SPECS: ${{ steps.specs.outputs.specs }}
+        run: |
+          if [ -z "$SPECS" ] || [ "$SPECS" = "all" ]; then
+            echo "Running the full suite."
+            ./node_modules/.bin/playwright test
+          else
+            echo "Running these spec files:"; printf '  %s\n' $SPECS
+            ./node_modules/.bin/playwright test $SPECS
+          fi
 
       - name: Upload Playwright report
         if: ${{ !cancelled() && steps.changes.outputs.docs_only != 'true' }}
