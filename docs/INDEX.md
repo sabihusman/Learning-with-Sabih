@@ -7,9 +7,9 @@ Code map: [CODEMAP.md](CODEMAP.md)
 
 ## State (2026-12-16 12:40 America/Chicago)
 
-- Live: learnwithsabih.com, 87 topics. Tier 2 done; Tier 3 done so far:
+- Live: learnwithsabih.com, 88 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
-  completion, Message Queues, HTTP and APIs, Circuit Breaker, OOP
+  completion, Message Queues, HTTP and APIs, Circuit Breaker, Idempotency, OOP
   completion.
 - In flight and the order: pinned queue issue #272. Owner status:
   pinned issue #304.
@@ -300,3 +300,5 @@ is made.
 - 2026-12-16 CT: #308 gate selection test (Codex, for #307) merged on Sabih's go-ahead. Files: e2e/gate-selection-logic.spec.ts. Tests: CI green; Claude Code reviews after merge.
 - 2026-12-17 CT: #311 and #312 merged: skill 2026-12-16j (cap of 3 code PRs; Next slot rule). Files: the skill folder, docs/INDEX.md, docs/workflow.json.
 - 2026-12-17 CT: #313 Circuit Breaker merged on Sabih's go-ahead (Claude Duet built it, Claude Code reviewed it before merge, twice); live with 87 topics, linked from Load Balancing and Percentiles and Tail Latency; StepSlider and useTickSim are now shared with Message Queues. Curl 200 on all four pages. Tests: CI full suite green.
+- 2026-12-17 CT: #316 merged: skill 2026-12-17c (slot timeout 2h; thin issues returned). Playwright browser installed on this computer on Sabih's word. #314 merged.
+- 2026-12-17 CT: #317 Idempotency merged on Sabih's go-ahead (Claude Duet built it, Claude Code reviewed it before merge at 843753e); live with 88 topics, linked from Circuit Breaker, HTTP and APIs and Message Queues; curl 200 on all four pages. Tests: CI full suite green. #274 closed as superseded by #305 (Sabih).
