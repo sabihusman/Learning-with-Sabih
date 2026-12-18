@@ -1,5 +1,5 @@
 # Check-in card
-Skill version: 2026-12-17c. For timed check-ins run as a fresh session. Read this instead of SKILL.md; load SKILL.md only at step 3. Captain: not for you; your check-ins follow captain.md.
+Skill version: 2026-12-18a. For timed check-ins run as a fresh session. Read this instead of SKILL.md; load SKILL.md only at step 3. Captain: not for you; your check-ins follow captain.md.
 
 1. Read the queue issue body (QB) and your own open issues, named fields only, plus queue issue comments newer than your last.
 2. Nothing new for you → post nothing, end.

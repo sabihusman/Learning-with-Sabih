@@ -1,8 +1,8 @@
 # Setup, index, structure, test tiers
-Skill version: 2026-12-17c. For whoever sets up, keeps the index, changes checks, or splits files. Key in SKILL.md.
+Skill version: 2026-12-18a. For whoever sets up, keeps the index, changes checks, or splits files. Key in SKILL.md.
 
 ## Starting
-- New project: INDEX Settings first, then CODEMAP, AREAS. Nothing works until Settings is filled.
+- New project: INDEX Settings first, then CODEMAP, AREAS, then the CI runner (runner.md) if the repo is private. Nothing works until Settings is filled.
 - In flight: Settings first. Open PRs carry on; each brought into line (log fragment, "(next)", size) when next and merging main anyway; nobody pushes just to comply; cap applies to new PRs. Issues/PRs predating origin + owned-files rules: C adds both when next (owned = files the PR already changes, if within its area), notes it in a comment; outside its area → O. C posts one comment: what changes, from when.
 - Paths below are defaults: agent instructions file points to INDEX; INDEX points to the rest.
 - No AI adds rules to the agent instructions file or INDEX that restate, override or extend the skill; they point to it. Only O picks go in INDEX Rules; only an O pick overrides the skill.
@@ -49,6 +49,7 @@ Skill version: 2026-12-17c. For whoever sets up, keeps the index, changes checks
 - T2 nightly + pre-release: full suite, all targets (screens, platforms, versions), quarantined tests.
 - Path filters: docs-only runs no code tests; test-only runs only those tests. Cheapest first; new push cancels older run. Draft PRs: T0 only; ready → T1.
 - Cache dependencies/build output; split slowest tests across runners.
+- Where jobs run: private repo → T1 browser/e2e and T2 on O's self-hosted runner, quick checks optionally on a second runner (runner.md); each job's `runs-on` reads a repo variable and falls back to GitHub's machines when it's unset. Public repo → GitHub's machines only.
 - Quarantine a flaky test only with O pick, an issue and an end date; still runs nightly.
 - Keep every test that caught a real issue. Moving to nightly or cutting a duplicate needs O pick.
 - Targets the checker can't see: automated tests at fixed targets (Settings).
@@ -59,6 +60,7 @@ Skill version: 2026-12-17c. For whoever sets up, keeps the index, changes checks
 - Structure: areas as modules on/none; split-list threshold (size or conflicts).
 - Queue: engine (C or GitHub queue), cap, batch, cross-check, merge go-ahead (none / docs+tests / plus small / all except list / all), review-exempt hot files.
 - Tests: checks per tier, PR gate budget, fixed targets, shared test resources.
+- CI runners: name, label and jobs per runner; the repo variables that switch them; how to switch back (delete the variable); or none.
 - Shipping: what shipped means, how checked, how reverted.
 - Rhythm: ivl (default 1h), quiet hours + their ivl (default 00:00-09:00, 2h), QI rotation (weekly or 200 comments), roll call ivl, stale window, stuck window, owner status home + cadence, time zone.
 - Capacity: who may share, cut-off (default 90% weekly), taper (default 75%).

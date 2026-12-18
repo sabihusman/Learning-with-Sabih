@@ -52,8 +52,11 @@ Learn's actual picks. "none" means Learn does not have it.
   Playwright screenshots and the phone cases in `sources.spec` |
   shared resources none (each local run uses its own port and config
   file).
+- CI runners: none. Every job runs on GitHub's machines. The repo is
+  public, and under the skill's runner rule (references/runner.md) a
+  public repo never uses a self-hosted runner. No repo variables set.
 - Skill: home `.claude/skills/multi-ai-workflow/` in this repo; version
-  line "Skill version: 2026-12-17c" (SKILL.md, the references and
+  line "Skill version: 2026-12-18a" (SKILL.md, the references and
   `scripts/`). Script settings: `docs/workflow.json`. Gate command,
   run before every push with its PASS line in the PR (Sabih,
   2026-12-16): `python .claude/skills/multi-ai-workflow/scripts/gate.py`
