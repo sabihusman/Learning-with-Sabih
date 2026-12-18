@@ -112,15 +112,18 @@ test('why-models-struggle-with-math: user-supplied operands stay exact and degra
 })
 
 test('embeddings: clicking a word updates the nearest readout', async ({ page }) => {
+  // three.js loads after the page; allow for a busy machine on the full suite.
+  test.setTimeout(60_000)
   await page.goto('/topics/embeddings/')
-  const canvas = page.locator('figure canvas')
+  // The scene is code-split and loads after the page, which is slow when the
+  // machine is busy. Wait for the scene to say it has drawn its first frame
+  // (data-scene-ready, set in EmbeddingsScene) rather than for a fixed time, so
+  // every point has world matrices for the clicks to hit.
+  const scene = page.locator('figure [data-scene-ready]')
+  await scene.scrollIntoViewIfNeeded({ timeout: 30_000 })
+  await expect(scene).toHaveAttribute('data-scene-ready', 'true', { timeout: 30_000 })
+  const canvas = scene.locator('canvas')
   await expect(canvas).toBeVisible()
-  await canvas.scrollIntoViewIfNeeded()
-
-  // Give R3F a moment to mount, size the canvas, and run a frame so the scene
-  // graph has world matrices for raycasting. We do not wait for any ongoing
-  // animation to advance, only for the canvas to exist and be laid out.
-  await page.waitForTimeout(1200)
   const box = await canvas.boundingBox()
   expect(box).not.toBeNull()
   if (!box) return
