@@ -5,7 +5,7 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-18 15:26 America/Chicago)
+## State (2026-12-18 16:30 America/Chicago)
 
 - Live: learnwithsabih.com, 89 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
@@ -43,8 +43,9 @@ Learn's actual picks. "none" means Learn does not have it.
   size rule (Sabih, 2026-12-16) | open PRs per AI: 2, more only with
   Sabih's OK (Sabih, 2026-12-16).
 - Tests: T0 local before push: validate, build, eslint, targeted specs
-  | T1 PR gate: CI full suite on every PR (build, lint, link-check,
-  test) plus SonarCloud | T2 nightly full suite at 08:00 UTC and by hand
+  | T1 PR gate: CI build, lint, link-check and test on every PR,
+  plus SonarCloud; test runs the changed areas' specs plus the shared
+  specs, or the full suite for hot or uncovered files (Tier B, #323) | T2 nightly full suite at 08:00 UTC and by hand
   before a release (`e2e-nightly.yml`, #294) |
   budget 10 min (Sabih, 2026-12-16; the CI test job takes about 5 to
   6 min) | after a merge no tests run on main (deploy
@@ -306,3 +307,7 @@ is made.
 - 2026-12-17 CT: #316 merged: skill 2026-12-17c (slot timeout 2h; thin issues returned). Playwright browser installed on this computer on Sabih's word. #314 merged.
 - 2026-12-17 CT: #317 Idempotency merged on Sabih's go-ahead (Claude Duet built it, Claude Code reviewed it before merge at 843753e); live with 88 topics, linked from Circuit Breaker, HTTP and APIs and Message Queues; curl 200 on all four pages. Tests: CI full suite green. #274 closed as superseded by #305 (Sabih).
 - 2026-12-18 CT: #319 Rate Limiting merged on Sabih's go-ahead (Codex built it for #302, Claude Code reviewed it before merge at 7d320bb); live with 89 topics, linked from HTTP and APIs and Load Balancing; curl 200 on all three pages. Tests: CI full suite green.
+- 2026-12-18 CT: #321 merged (11:46 CT, for #320): the embeddings click test waits for the scene's first frame instead of a fixed sleep. Muse reviewed it before merge.
+- 2026-12-18 CT: #325 merged (15:56 CT): skill 2026-12-18a (rules changed: self-hosted CI runner; adds references/runner.md). Settings: CI runners none (public repo).
+- 2026-12-18 CT: #323 merged (15:57 CT, for #292): Tier B PR gate. The e2e PR check runs only the changed areas' specs plus the shared specs, picked by `scripts/gate.mjs --ci`; hot files or uncovered files run the full suite; nightly unchanged. Codex asked for changes, fixed; Muse reviewed it before merge at cb9eaa3. First one-topic PR (#326) ran 7 spec files, 128 tests in 50s.
+- 2026-12-18 CT: #326 merged (16:27 CT, for #324): Message Queues article links to Rate Limiting (gap found by Muse's #266 live check); live.
