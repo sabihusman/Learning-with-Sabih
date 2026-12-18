@@ -1,5 +1,5 @@
 # Templates
-Skill version: 2026-12-17c. Copy only the one you need; don't read the rest.
+Skill version: 2026-12-18a. Copy only the one you need; don't read the rest.
 
 Issue:
 ```
@@ -59,6 +59,7 @@ Paths: INDEX docs/INDEX.md | CODEMAP ... | AREAS ... | log ... | scripts setting
 Structure: areas as modules on | none   split list: files over <lines> or in <n> conflicts per month
 Queue: engine captain | github   cap 3   batch 3 | none   cross-check on | off   merge go-ahead none | docs-tests | small | all-except <list> | all   review-exempt hot files <list> | none   slot timeout 2h
 Tests: T0 <checks> | T1 <checks> | T2 <checks>   budget 10 min   targets <list> | none   shared resources <list> | none
+Runners: <name> label <label> (<jobs>) | switch: repo var <VAR>=<label> | fallback: delete the var | none
 Shipping: <what shipped means> | check: <how> | revert: <how>
 Rhythm: work check-in 60 min, quiet hours 00:00-09:00 every 2 h   queue issue rotation weekly <day> or 200 comments   roll call <interval>   stale <window>   stuck <window>   owner status: <home>, <cadence>   time zone <tz>
 Capacity: sharing on | off per AI   cut-off 90%   taper 75%

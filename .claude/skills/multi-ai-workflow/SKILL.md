@@ -3,7 +3,7 @@ name: multi-ai-workflow
 description: "Use when 2+ AIs share one GitHub repo: roles, issue handoffs, index/code map, token saving, merge queue, test tiers, backlog, red PRs, review, roll calls, owner status, post-merge checks. Any stack."
 ---
 # Multi-AI Workflow
-Skill version: 2026-12-17c. Edits change this line here, in every `references/` file, and `VERSION` in `scripts/wf_common.py`.
+Skill version: 2026-12-18a. Edits change this line here, in every `references/` file, and `VERSION` in `scripts/wf_common.py`.
 Terse by design: AI-only text. Key: O=owner (the greeting's "O" is literal). C=captain. QI=queue issue; QB=its body (live state; comments=history). pick=O decision (own words, or C relaying them). ivl=check-in interval. TZ=project time zone (INDEX); label times with its abbreviation. Project-agnostic; local settings in INDEX Settings; a dated O pick in INDEX Rules beats this skill.
 
 ## Read only what the job needs
@@ -12,6 +12,7 @@ This file: every AI, every working session. Timed check-in run as a fresh sessio
 - `references/issues.md`: write/size/groom issues, split O brief, changed requirements.
 - `references/review.md`: review a PR, check shipped result.
 - `references/setup.md`: set up/adopt, scripts, INDEX/CODEMAP/AREAS, test tiers, file splits.
+- `references/runner.md`: run CI's long jobs on O's machine (self-hosted runner) to save Actions minutes; private repos only.
 - `references/checkin.md`: timed check-in in a fresh session.
 - `references/red.md`: your PR is red, CI failed, or it conflicts with main.
 - `references/templates.md`: issue, QB, owner status, log fragment, INDEX Settings.
@@ -44,6 +45,7 @@ issue → assigned → ack → branch+worktree → gate PASS → PR → green �
 - Protected (needs your issue to say so + quote O pick): package/dependency files, new dependency, CI, deploy settings, agent instructions file, INDEX Rules, `docs/workflow.json`, skill folder.
 - 1 issue = 1 PR = 1 area, ≤400 changed lines (approx.). 1 open PR per AI.
 - Before every push run `python <skill folder>/scripts/gate.py` (exact cmd in INDEX); PASS line in PR. Scripts: run, never read; `--help` for usage.
+- CI minutes: private repo → long jobs (browser/e2e suites, nightly) run on O's self-hosted runner behind a repo variable that falls back to GitHub's machines; quick checks may move too, on a second runner. Setup: runner.md. Public repo → GitHub's machines only, never a self-hosted runner.
 - Before opening a PR re-read QB + INDEX Rules. Code PR only when QB "Next slot" names your branch. A comment never grants a slot; comment ≠ QB → QB wins, ask C. Docs-only PRs need no slot. No slot / queue closed / cap full (3 open code PRs; docs-only don't count) → list branch under "Ready, not opened" in a comment, wait. Never ask to raise the cap. Named in "Next slot": open within 2h or the slot passes. 2h rule: code slot free, C silent >2h (no QI comment), your branch first in "Ready, not opened" → open it, posting "<AI>: O Captain, my Captain, opening <branch> by 2h rule (C silent since <time>)". Only the first branch.
 - Never weaken/delete a test without O pick quoted on PR.
 - PR red, CI failed or conflicted → follow red.md.

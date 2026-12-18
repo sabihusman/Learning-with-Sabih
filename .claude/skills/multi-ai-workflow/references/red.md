@@ -1,5 +1,5 @@
 # Red PR
-Skill version: 2026-12-17c. Read when your PR is red, CI failed, or it conflicts with main. Key in SKILL.md.
+Skill version: 2026-12-18a. Read when your PR is red, CI failed, or it conflicts with main. Key in SKILL.md.
 
 - Fix unasked: read failed step; say on PR whether it's this PR or main; fix, push; comment failed tests + change.
 - Flaky: 1 rerun max; 2nd fail is real.

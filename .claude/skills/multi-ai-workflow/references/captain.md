@@ -1,5 +1,5 @@
 # Captain
-Skill version: 2026-12-17c. Read SKILL.md first (key: O, C, QI, QB, pick, ivl, TZ). Captain-only rules.
+Skill version: 2026-12-18a. Read SKILL.md first (key: O, C, QI, QB, pick, ivl, TZ). Captain-only rules.
 
 ## Each check-in
 1. Run `python <skill folder>/scripts/queue_state.py` (read-only; drafts QB, notes, owner status). Check draft, then post. No script: read QB, new comments, open PRs+checks, labelled issues.
