@@ -35,3 +35,30 @@ test('an INDEX change selects exactly the shared specs', async () => {
 
   expect(targetedSpecs(['docs/INDEX.md']).specs.sort()).toEqual(sharedSpecs)
 })
+
+test('a hot file change selects the full suite and names the file', async () => {
+  const { targetedSpecs } = await import('../scripts/gate.mjs')
+
+  for (const file of ['app/topicList.js', 'app/components/sources/registry.js', '.github/workflows/e2e.yml']) {
+    const picked = targetedSpecs([file])
+    expect(picked.runAll).toBe(true)
+    expect(picked.hot).toEqual([file])
+  }
+})
+
+test('a tracked file that no area covers selects the full suite', async () => {
+  const { targetedSpecs } = await import('../scripts/gate.mjs')
+
+  const picked = targetedSpecs(['.gitignore'])
+  expect(picked.runAll).toBe(true)
+  expect(picked.unmapped).toEqual(['.gitignore'])
+})
+
+test('a one-topic change does not select the full suite', async () => {
+  const { targetedSpecs } = await import('../scripts/gate.mjs')
+
+  const files = [['app/topics', 'rate-limiting', 'RateLimitingViz.jsx'].join('/'), 'content/assessments/rate-limiting.json']
+  const picked = targetedSpecs(files)
+  expect(picked.runAll).toBe(false)
+  expect(picked.specs).toEqual(expect.arrayContaining([...sharedSpecs, 'rate-limiting-logic']))
+})

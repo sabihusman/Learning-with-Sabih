@@ -3,7 +3,9 @@
 One table: each area of the repo, the paths it covers, the Playwright specs
 (test ids) that guard it, and the hot files a change there touches. The gate
 script reads this table to pick specs: `npm run gate` (see
-[CODEMAP.md](CODEMAP.md), step 7). State and rules live in
+[CODEMAP.md](CODEMAP.md), step 7). The PR check (`e2e / test`) makes the same
+choice through `node scripts/gate.mjs --ci` (Tier B, #292) and prints the spec
+files it ran; the nightly run still runs every spec. State and rules live in
 [INDEX.md](INDEX.md).
 
 How the gate uses it:
@@ -18,6 +20,12 @@ How the gate uses it:
 - The shared specs (`smoke`, `sources`, `heading-anchors`, `nav`,
   `topic-order`, `search`) run on every gate, as do changed spec files and
   any spec that imports a changed file.
+- The full suite runs instead when a hot file below changes, when a matching
+  row says "All specs", or when a changed tracked file outside docs matches no
+  row, no topic and no spec. Hot files for this rule (`HOT_FILES` in
+  `scripts/gate.mjs`): `app/topicList.js`, both registries, the six shared
+  specs, `e2e/util.ts`, `package.json`, `package-lock.json`,
+  `playwright.config.ts`, `.github/workflows/**` and `scripts/gate.mjs`.
 - A chapter's test ids include shell specs, such as `site-header` or
   `interactions`, when they open one of that chapter's pages.
 
@@ -42,5 +50,5 @@ conflict. An issue that touches one says so.
 | Content | `content/**`, `scripts/validate-content.mjs` | `assessment-logic` (plus npm run validate:content; a topic's own JSON also runs that topic's specs) | none |
 | Assessment | `app/components/assessment/**` | `assessment-logic`, `assessment-ui` | `app/components/assessment/registry.js` |
 | Sources | `app/components/sources/**` | `sources` | `app/components/sources/registry.js` |
-| Tests and tooling | `e2e/util.ts`, `e2e/serve-out.mjs`, `playwright.config.ts`, `package.json`, `package-lock.json`, `eslint.config.mjs`, `jsconfig.json` | All specs | `package.json`, `package-lock.json` |
-| Docs | `docs/**`, `*.md`, `scripts/gate.mjs` | none beyond the shared specs | `docs/INDEX.md` (the merger updates it) |
+| Tests and tooling | `e2e/util.ts`, `e2e/serve-out.mjs`, `playwright.config.ts`, `package.json`, `package-lock.json`, `eslint.config.mjs`, `jsconfig.json`, `.github/workflows/**`, `scripts/gate.mjs` | All specs | `package.json`, `package-lock.json` |
+| Docs | `docs/**`, `*.md` | none beyond the shared specs | `docs/INDEX.md` (the merger updates it) |
