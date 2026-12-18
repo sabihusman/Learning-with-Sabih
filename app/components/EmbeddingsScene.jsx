@@ -76,6 +76,9 @@ export default function EmbeddingsScene({ selected, neighborIds, onSelect }) {
   // Which word the pointer is over, lifted to the scene so the pointer cursor
   // is a style on this container rather than a write to document.body.
   const [hoveredId, setHoveredId] = useState(null)
+  // Set after the first frame is drawn, when every point has world matrices for
+  // clicks to hit. Tests wait for data-scene-ready instead of a fixed sleep.
+  const [ready, setReady] = useState(false)
   const neighborSet = new Set(neighborIds)
   const sel = selected ? byId(selected) : null
 
@@ -95,6 +98,7 @@ export default function EmbeddingsScene({ selected, neighborIds, onSelect }) {
     <div
       role="img"
       aria-label={sceneLabel}
+      data-scene-ready={ready ? 'true' : 'false'}
       style={{ height: 440, width: '100%', cursor: hoveredId ? 'pointer' : 'auto' }}
     >
       <Canvas
@@ -105,6 +109,7 @@ export default function EmbeddingsScene({ selected, neighborIds, onSelect }) {
         resize={{ offsetSize: true }}
         events={zoomSafeEvents}
         onPointerMissed={() => onSelect(null)}
+        onCreated={() => requestAnimationFrame(() => requestAnimationFrame(() => setReady(true)))}
       >
         <color attach="background" args={[PAPER]} />
         <ambientLight intensity={0.9} />
