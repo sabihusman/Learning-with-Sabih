@@ -42,6 +42,8 @@ Killing a server shows the second cost of imbalance. Under round robin, server 1
 
 Least connections is better informed, not perfect. Queue length is still only a guess about future work. When every server is busy, a new arrival can still push one to 2, and the balancer cannot tell a long request from a short one when it arrives. Every policy decides with partial information, the same lesson the cache eviction policies taught in the Caching topic. When more work arrives than the servers can take, it waits in a queue, and [Message Queues](/topics/message-queues/) follows what happens to work while it waits.
 
+A balancer can also enforce [Rate Limiting](/topics/rate-limiting/) before it forwards requests to its servers.
+
 ## Summary
 
 A load balancer picks a server for each request. Round robin rotates by count and ignores how much work each server holds; least connections sends each request to the shortest queue. The figure's servers work one request at a time and its failures drop work outright, which production balancers avoid with health checks and retries.

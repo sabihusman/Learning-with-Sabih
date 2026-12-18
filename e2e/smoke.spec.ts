@@ -25,6 +25,7 @@ const TOPICS = [
   { slug: 'http-and-apis', name: 'HTTP and APIs' },
   { slug: 'circuit-breaker', name: 'Circuit Breaker' },
   { slug: 'idempotency', name: 'Idempotency' },
+  { slug: 'rate-limiting', name: 'Rate Limiting' },
   { slug: 'union-find', name: 'Union-Find' },
   { slug: 'trees-and-ensembles', name: 'Trees and Ensembles' },
   { slug: 'clustering', name: 'Clustering' },

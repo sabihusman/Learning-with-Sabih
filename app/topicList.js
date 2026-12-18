@@ -81,18 +81,19 @@ Systems and Networking|73|DNS|Resolve a name through root, TLD, and authoritativ
 Systems and Networking|74|HTTP and APIs|Step one request through DNS, TCP and TLS to its response, watch the next request need one round trip, and call a small notes API to see what each method and status code means|http-and-apis
 Systems and Networking|75|Circuit Breaker|Fail a dependency and watch calls wait out the timeout until the breaker trips open, fail fast through the cooldown, then send one trial call that closes it or opens it again|circuit-breaker
 Systems and Networking|76|Idempotency|Send a $20 charge, lose the reply, and retry: count the charges with and without an idempotency key and a key store, then let a stored key expire mid-retry|idempotency
-Systems and Networking|77|Encryption and Public Keys|Lock a message with someone's public key and see that only their private key opens it, then flip the keys to sign|encryption-and-public-keys
-Systems and Networking|78|Streaming and Buffering|Watch a playback buffer fill from a variable network and drain at a steady rate, then drop the network speed and see the stall coming before it happens|streaming-and-buffering
-Object-Oriented Programming|79|Classes and Objects|Stamp objects off a class blueprint, give each its own state, then lock a field down with encapsulation|classes-and-objects
-Object-Oriented Programming|80|References, the Heap, and Aliasing|Trace new step by step as it allocates a Dog on the heap, then copy the reference and watch two names change one object|constructors-and-the-heap
-Object-Oriented Programming|81|Encapsulation|Give a bank account one rule, break it through a public field, then make the field private so the object can refuse the writes that would violate it|encapsulation
-Object-Oriented Programming|82|Inheritance|Build a robot family tree and watch method lookup climb the chain until an override wins|inheritance
-Object-Oriented Programming|83|Polymorphism|Send one activate() call to robots all typed as Robot and watch each run its own behavior|polymorphism
-Object-Oriented Programming|84|Equality: equals and hashCode|Put two equal points in a HashSet and watch it keep both, refuse one, or lose one, depending on which of equals and hashCode the class overrides|equals-and-hashcode
-Object-Oriented Programming|85|Abstract Classes and Interfaces|Build GuardBot against a Robot contract, switch the contract between an abstract class and an interface, and see live whether each choice compiles|abstract-classes-and-interfaces
-Object-Oriented Programming|86|Generics|Run the same four lines with a raw List and a List<String> and see one fail while running and the other refuse to compile, then try erasure and why a List<Integer> is not a List<Number>|generics
-Object-Oriented Programming|87|Exceptions|Step an exception from the line that throws it, through a finally block, to the catch that handles it, or out of main when nothing does|exceptions
-Object-Oriented Programming|88|Composition vs Inheritance|Grow an inheritance tree until it tangles, then build the same robot by snapping modules in|composition-vs-inheritance
+Systems and Networking|77|Rate Limiting|Step a token bucket and see which requests pass when a client sends a burst|rate-limiting
+Systems and Networking|78|Encryption and Public Keys|Lock a message with someone's public key and see that only their private key opens it, then flip the keys to sign|encryption-and-public-keys
+Systems and Networking|79|Streaming and Buffering|Watch a playback buffer fill from a variable network and drain at a steady rate, then drop the network speed and see the stall coming before it happens|streaming-and-buffering
+Object-Oriented Programming|80|Classes and Objects|Stamp objects off a class blueprint, give each its own state, then lock a field down with encapsulation|classes-and-objects
+Object-Oriented Programming|81|References, the Heap, and Aliasing|Trace new step by step as it allocates a Dog on the heap, then copy the reference and watch two names change one object|constructors-and-the-heap
+Object-Oriented Programming|82|Encapsulation|Give a bank account one rule, break it through a public field, then make the field private so the object can refuse the writes that would violate it|encapsulation
+Object-Oriented Programming|83|Inheritance|Build a robot family tree and watch method lookup climb the chain until an override wins|inheritance
+Object-Oriented Programming|84|Polymorphism|Send one activate() call to robots all typed as Robot and watch each run its own behavior|polymorphism
+Object-Oriented Programming|85|Equality: equals and hashCode|Put two equal points in a HashSet and watch it keep both, refuse one, or lose one, depending on which of equals and hashCode the class overrides|equals-and-hashcode
+Object-Oriented Programming|86|Abstract Classes and Interfaces|Build GuardBot against a Robot contract, switch the contract between an abstract class and an interface, and see live whether each choice compiles|abstract-classes-and-interfaces
+Object-Oriented Programming|87|Generics|Run the same four lines with a raw List and a List<String> and see one fail while running and the other refuse to compile, then try erasure and why a List<Integer> is not a List<Number>|generics
+Object-Oriented Programming|88|Exceptions|Step an exception from the line that throws it, through a finally block, to the catch that handles it, or out of main when nothing does|exceptions
+Object-Oriented Programming|89|Composition vs Inheritance|Grow an inheritance tree until it tangles, then build the same robot by snapping modules in|composition-vs-inheritance
 `
 
 export const SECTION_ORDER = ['AI and ML', 'Algorithms and Data Structures', 'Databases and SQL', 'Systems and Networking', 'Object-Oriented Programming']

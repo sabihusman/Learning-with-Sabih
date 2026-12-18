@@ -1,0 +1,43 @@
+import RateLimitingViz from '@/app/components/RateLimitingViz'
+
+export const metadata = {
+  title: 'Rate Limiting - Learn with Sabih',
+}
+
+# Rate Limiting
+
+A server can admit only so much work at a time. If one client sends more traffic than its share, a rate limiter can refuse some requests before they reach the application. That leaves capacity for other clients. Refusals reach the client as Hypertext Transfer Protocol (HTTP) responses. [HTTP and APIs](/topics/http-and-apis/) explains how a response carries the result. [Message Queues](/topics/message-queues/) covers what happens when a system holds work for later.
+
+## The token bucket
+
+Give each client a bucket with a fixed number of places for tokens. Each admitted request spends one token. The limiter adds tokens at a fixed rate, up to the bucket's capacity. Tokens that would overflow the bucket are discarded. When the bucket is empty, new requests are refused until tokens become available again.
+
+The refill rate governs how much traffic the limiter can admit over a long period. The capacity governs how many requests can pass at once when the bucket is full. For a bucket that starts full with six tokens and refills at two tokens per second, a client can spend six tokens at once. After that it can sustain two requests per second if it uses each refill as it arrives. [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html) is an example of a gateway that uses a token bucket to throttle requests.
+
+## Step through a burst
+
+**Predict:** The bucket starts with six tokens and the client sends eight requests at once. How many get through? If the client sends another eight immediately, before the next refill, how many get through?
+
+<RateLimitingViz />
+
+At the starting settings, the first burst spends all six tokens and leaves two requests refused. Another burst in the same tick refuses all eight. Pressing **Step** advances the clock by one second. It first adds two tokens, then processes the next batch in the seeded request stream. The first tick brings five requests, so two get through and three are refused if the burst emptied the bucket. **Burst** sends eight requests in the current tick. **Reset** and slider changes start a new run with a full bucket and the same request stream.
+
+## The fixed-window boundary
+
+A [fixed-window limiter](https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit#fixed-window-limiter) counts requests within a time interval and clears the count when the interval ends. With a limit of six per minute, a client can send six just before the minute ends and six just after the next minute begins. Both minutes obey the rule, but twelve requests can reach the application almost together.
+
+A six-token bucket keeps its balance when the minute changes. After six requests empty it, only the tokens actually refilled since those requests are available. The two algorithms can be configured for a similar long-run rate, yet expose the application to different short bursts.
+
+## Where the limit runs
+
+A gateway can apply the limit before it forwards a request. A [load balancer](/topics/load-balancing/) or proxy can also enforce one when it has the right identity and policy. Use a stable client key, such as an authenticated account identifier or an application programming interface (API) key identifier, so separate clients draw from separate buckets. Internet Protocol (IP) addresses can stand in for anonymous traffic, but users behind one shared address can then spend the same allowance.
+
+If two gateway instances enforce one client's quota independently, each can admit a burst from its own bucket. A service that needs a single quota across instances has to coordinate which bucket it checks and updates.
+
+## What the client sees
+
+A request refused by a rate limiter can return [`429 Too Many Requests`](https://www.rfc-editor.org/rfc/rfc6585.html#section-4). The response can include `Retry-After`. In the figure, a rejected request gets `Retry-After: 1` because the next refill is one simulated second away. In a real HTTP response, the [field value](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3) can be a delay in seconds or an HTTP date. It tells the client when to try again. Admission still depends on the balance when the retry reaches the limiter.
+
+## Summary
+
+A token bucket admits a request by spending a token and refills at a configured rate. Capacity sets the size of an immediate burst from a full bucket. Refill sets the sustainable rate. A fixed window can admit two windows' worth of requests around a boundary. Gateways and load balancers can enforce limits by client key, and a `429` response can tell a client when to retry.
