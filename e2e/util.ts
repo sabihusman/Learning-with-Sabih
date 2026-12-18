@@ -1,4 +1,4 @@
-import { type Page, type Locator } from '@playwright/test'
+import { expect, type Page, type Locator } from '@playwright/test'
 
 // Collect real errors (console.error + uncaught page errors). Deprecation
 // warnings and info logs are intentionally ignored.
@@ -30,6 +30,28 @@ export async function openFigure(page: Page, path: string, index = 0): Promise<{
 // Click a button n times, waiting for each click to land.
 export async function clickTimes(button: Locator, n: number): Promise<void> {
   for (let i = 0; i < n; i += 1) await button.click()
+}
+
+// Press Run, see the readout move off 0, press Pause, and see it hold still.
+export async function expectRunThenPause(page: Page, path: string, readout = 'tick'): Promise<void> {
+  const { fig } = await openFigure(page, path)
+  await fig.getByRole('button', { name: 'Run' }).click()
+  await expect(readoutValue(page, readout)).not.toHaveText('0')
+  await fig.getByRole('button', { name: 'Pause' }).click()
+  const held = await readoutValue(page, readout).textContent()
+  await page.waitForTimeout(1000)
+  await expect(readoutValue(page, readout)).toHaveText(held ?? '')
+}
+
+// The topic at `slug` links to every page in `out`, and every page in `back`
+// links to it exactly once.
+export async function expectTopicLinks(page: Page, slug: string, out: string[], back: string[]): Promise<void> {
+  await page.goto(`/topics/${slug}/`)
+  for (const s of out) await expect(page.locator(`article a[href="/topics/${s}/"]`).first()).toBeAttached()
+  for (const s of back) {
+    await page.goto(`/topics/${s}/`)
+    await expect(page.locator(`article a[href="/topics/${slug}/"]`)).toHaveCount(1)
+  }
 }
 
 // Project a 3D world point to canvas-relative pixels using the embeddings scene's

@@ -1,0 +1,59 @@
+import IdempotencyViz from '@/app/components/IdempotencyViz'
+
+export const metadata = {
+  title: 'Idempotency - Learn with Sabih',
+}
+
+# Idempotency
+
+An operation is idempotent when doing it twice leaves the same effect as doing it once. [HTTP and APIs](/topics/http-and-apis/) shows that the Hypertext Transfer Protocol (HTTP) defines GET, PUT and DELETE this way, so a client may resend them after a failure, and that POST is not (Fielding, Nottingham and Reschke, 2022, Sec. 9.2.2). Many of the operations that matter most are naturally POSTs: placing an order, sending money, charging a card. This page is about making a repeated request safe when the operation itself is not idempotent, so that a payment retried after a timeout charges the card once.
+
+## Why a retry is risky
+
+A client sends a request and waits. If no reply comes, the client cannot tell what went wrong. The request may have been lost on the way to the server, in which case nothing happened and the client should send it again. Or the server may have done the work and its reply was lost on the way back, in which case sending it again does the work twice. From the client's side the two cases look the same: silence until a timeout.
+
+For a read, a second request costs only time. For a charge, it costs money. The client is left with two bad choices: give up and risk a purchase that never went through, or retry and risk charging twice. Kleppmann (2017, Ch. 12) gives the same case for a database transaction whose commit succeeded but whose acknowledgement was lost, and points out that a retry by the client then runs it twice unless something recognizes the repeat.
+
+## Idempotency keys
+
+The fix is to give the request a name that both sides can recognize. The client makes up a unique value, the idempotency key, and sends it with the request. If it has to retry, it sends the same key again. The server can then tell a retry of an earlier request from a new request that merely looks the same.
+
+An Internet-Draft from the Internet Engineering Task Force (IETF) defines an HTTP header for this, Idempotency-Key, to make non-idempotent methods such as POST and PATCH fault-tolerant (Jena, Dalal and Tishkin, 2026). The draft says the key must be unique and must not be reused for a different request. Stripe, a payments company, suggests a random version 4 universally unique identifier (UUID) or another random string long enough that two clients never pick the same one, and warns against building keys from personal data such as email addresses (Stripe, API Reference).
+
+## Storing the first result
+
+A key on its own does nothing. The server has to remember which keys it has seen and what happened, so it keeps a key store. When a request arrives with a key it has not seen, the server does the work and saves the result under the key. When a request arrives with a key it has already stored, the server does not do the work again; it returns the saved result. The client gets the same answer to every attempt, and the card is charged once.
+
+Stripe saves the status code and body of the first request made with a key once the endpoint has begun to run, and returns that saved response to every retry with the same key, even when the first result was an error (Stripe, API Reference). The draft asks for a response consistent with the request having been completed, which leaves the exact copy to the server (Jena, Dalal and Tishkin, 2026, Sec. 2.6).
+
+The store also has to deal with two awkward cases. If a retry arrives while the first request is still running, the draft suggests the server reply 409 Conflict rather than start the work a second time. If a client reuses a key with a different request body, the server can detect it by comparing a fingerprint of the body and reply 422 Unprocessable Content, instead of returning a result that belongs to another request (Jena, Dalal and Tishkin, 2026, Sec. 2.4 and 2.7).
+
+## When keys expire
+
+A server cannot keep every key forever, so stored keys expire. The draft lets a server purge a key once it has expired and asks it to publish its expiry policy (Jena, Dalal and Tishkin, 2026, Sec. 2.3). Stripe removes keys once they are at least 24 hours old, and a request that reuses a removed key is treated as new (Stripe, API Reference).
+
+Expiry puts a limit on how long a client may keep retrying. A retry inside the window is matched to the first request; a retry after it is not, and the server does the work again. The window has to be longer than the longest a client will go on retrying.
+
+## Watching a retry
+
+In the figure a client buys something for $20 with POST /charges. A reply that is lost leaves the client hearing nothing, so it waits 10 seconds and sends the same request again. The Replies lost slider sets how many replies in a row are lost before one gets through. The two switches add an idempotency key to the request and a key store to the server, and Key kept for sets how long the store keeps a result.
+
+Before you run it: leave both switches off and two replies lost, and press Step until the client hears back. How many times is the card charged? Then turn on only the idempotency key and predict again.
+
+<IdempotencyViz />
+
+## What the run shows
+
+With both switches off, every attempt is a new charge. Two lost replies mean three attempts and three charges, $60 for one $20 purchase, and the reply the client finally reads names the third charge. Turning on the key alone changes nothing: the key arrives, but the server has nowhere to look it up, so it charges again.
+
+With the key store on as well, the first attempt charges the card and stores the result. The two retries find the key and get the stored result back, so the card is charged once and the final reply names the first charge. Setting Key kept for to 15 seconds shows expiry: the third attempt arrives 20 seconds after the first, the stored result has gone, and the card is charged a second time.
+
+## Duplicates in message queues
+
+The same problem appears inside a system. [Message Queues](/topics/message-queues/) explains at-least-once delivery, in which a broker may deliver a message more than once. A consumer that charges a card for each message has the same risk as a client that retries.
+
+The answer has the same shape. Each message carries an identifier, and the consumer saves the identifier of each message it has handled together with the result of handling it, so that a repeated message is recognized and skipped. Kleppmann (2017, Ch. 11) gives the example of a consumer that writes the queue position, or offset, of the message along with each write to a database, so that it can tell whether a redelivered message has already been applied. Kleppmann (2017, Ch. 12) argues that the identifier should be made by the client and carried through every step to the database, because a check at one step alone cannot catch a duplicate made at another.
+
+## Summary
+
+An operation is idempotent when repeating it has the same effect as doing it once. A client that gets no reply cannot tell whether its request was done, so a retry of a non-idempotent operation such as a charge can do the work twice. An idempotency key fixes this: the client sends the same unique key with every attempt, and the server keeps a key store, does the work for a new key, saves the result, and returns the saved result for a key it has already seen. The key does nothing without the store. Stored keys expire, so retries must finish inside the expiry window. Consumers of at-least-once queues use the same idea, recording message identifiers so that a repeated message is skipped.

@@ -61,7 +61,7 @@ Two properties decide what a client, a browser or a proxy may safely do with a r
 - **Safe:** the request asks only to read and does not change the server. GET is safe, so a browser may fetch a link ahead of time or a crawler may follow it.
 - **Idempotent:** sending the request many times has the same effect on the server as sending it once. GET, PUT and DELETE are idempotent; POST is not.
 
-Idempotent is about the server's state, not the response. The second DELETE /notes/2 returns 404, because the note is already gone, but the server ends up exactly as it was after the first. That is why a client that loses its connection mid-request may resend a PUT or a DELETE without fear, but must think before resending a POST: each POST to `/notes` here creates another note.
+Idempotent is about the server's state, not the response. The second DELETE /notes/2 returns 404, because the note is already gone, but the server ends up exactly as it was after the first. That is why a client that loses its connection mid-request may resend a PUT or a DELETE without fear, but must think before resending a POST: each POST to `/notes` here creates another note. [Idempotency](/topics/idempotency/) shows how a server can make a resent POST safe with an idempotency key.
 
 ## Resources and REST
 

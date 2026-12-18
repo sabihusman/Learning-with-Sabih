@@ -1,0 +1,25 @@
+{
+  "topic": "circuit-breaker",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Nygard, M. T.",
+      "year": 2018,
+      "title": "Release It! Design and Deploy Production-Ready Software",
+      "edition": "2nd ed.",
+      "venue": "Pragmatic Bookshelf",
+      "part": "Ch. 5"
+    },
+    {
+      "authors": "Fowler, M.",
+      "year": 2014,
+      "title": "CircuitBreaker",
+      "venue": "martinfowler.com"
+    },
+    {
+      "authors": "Microsoft",
+      "title": "Circuit Breaker pattern",
+      "venue": "Azure Architecture Center"
+    }
+  ]
+}

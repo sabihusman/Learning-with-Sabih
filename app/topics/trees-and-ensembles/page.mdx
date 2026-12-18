@@ -63,7 +63,7 @@ Boosting is the other main way to combine trees. It grows small trees one after 
 
 ## What trees are good at
 
-A tree compares one measurement with a threshold at a time, so it does not care about units or scale. Rescaling an input moves its thresholds but not which points fall on each side, so trees gain nothing from the standardising that helps gradient descent in [Linear Regression](/topics/linear-regression/). A small tree can be read as a list of rules, which makes it easy to explain. A forest gives up that readability for accuracy: fifty trees voting cannot be read the same way.
+A tree compares one measurement with a threshold at a time, so it does not care about units or scale. Rescaling an input moves its thresholds but not which points fall on each side, so trees gain nothing from the standardising that helps gradient descent in [Linear Regression](/topics/linear-regression/). A small tree can be read as a list of rules, which makes it easy to explain. Where a tree needs labels, [Clustering](/topics/clustering/) groups points by closeness alone, with no labels at all. A forest gives up that readability for accuracy: fifty trees voting cannot be read the same way.
 
 ## Summary
 

@@ -1,0 +1,76 @@
+{
+  "topic": "idempotency",
+  "version": 1,
+  "questions": [
+    {
+      "id": "idem-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "A client sends POST /charges and hears nothing before its timeout. Why is simply sending the same request again risky?",
+      "options": [
+        "The server will reject any request it has seen before",
+        "The server may already have charged the card and only the reply was lost",
+        "A second POST always cancels the first one",
+        "The timeout means the card was declined"
+      ],
+      "answer": 1,
+      "explanation": "Silence looks the same whether the request or the reply was lost. If the server did the work and the reply was lost, a resend does the work again and charges twice.",
+      "section": "Why a retry is risky"
+    },
+    {
+      "id": "idem-2",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What does the server need, besides the key on the request, to stop a retried charge from charging twice?",
+      "options": [
+        "A longer timeout on the client",
+        "A rule that POST requests are sent only once",
+        "A store of the keys it has seen, with the saved result of each",
+        "A second server that checks the first one's work"
+      ],
+      "answer": 2,
+      "explanation": "The server saves the result of the first request under its key. A retry with the same key gets that saved result back, and the work is not done again.",
+      "section": "Storing the first result"
+    },
+    {
+      "id": "idem-3",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "Key and key store both on, and the store keeps a result for 15 seconds. The client retries every 10 seconds, so its attempts arrive at 0, 10, 20 and 30 seconds, and the first three replies are lost. How many times is the card charged?",
+      "options": ["1", "2", "3", "4"],
+      "answer": 1,
+      "explanation": "The attempt at 0 s charges and stores the result. At 10 s the result is 10 s old and is returned. At 20 s it is 20 s old, past 15 s, so it has been purged and the card is charged again, with a new result stored. At 30 s that new result is 10 s old and is returned. Two charges.",
+      "section": "When keys expire"
+    },
+    {
+      "id": "idem-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A team adds an Idempotency-Key header to every payment request from its app but changes nothing on the server. After a lost reply, the app retries with the same key. What happens?",
+      "options": [
+        "The card is charged once, because the key makes the request idempotent",
+        "The server rejects the retry with 409 Conflict",
+        "The card is charged again, because the server has nowhere to look the key up",
+        "The retry is held until the first reply arrives"
+      ],
+      "answer": 2,
+      "explanation": "A key only names the request. Without a key store the server cannot tell that it has seen the key before, so it does the work again, exactly as with no key at all.",
+      "section": "What the run shows"
+    },
+    {
+      "id": "idem-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A consumer reads 'user signed up' messages from a queue with at-least-once delivery and sends a welcome email for each. Some users get two emails. Which change stops the duplicates?",
+      "options": [
+        "Acknowledge each message before sending the email",
+        "Run two consumers so that each message is handled faster",
+        "Make the broker's queue bigger so that it never redelivers",
+        "Record each message's identifier when its email is sent, and skip any message whose identifier is already recorded"
+      ],
+      "answer": 3,
+      "explanation": "At-least-once delivery can hand the same message over twice. Recording identifiers turns the consumer into an idempotent one: a repeat is recognized and skipped. Acknowledging first would risk losing emails instead of repeating them.",
+      "section": "Duplicates in message queues"
+    }
+  ]
+}

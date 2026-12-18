@@ -16,6 +16,7 @@ import S_caching from '../../../content/sources/caching.json'
 import S_caching_layers from '../../../content/sources/caching-layers.json'
 import S_cap_theorem from '../../../content/sources/cap-theorem.json'
 import S_classes_and_objects from '../../../content/sources/classes-and-objects.json'
+import S_clustering from '../../../content/sources/clustering.json'
 import S_composition_vs_inheritance from '../../../content/sources/composition-vs-inheritance.json'
 import S_concurrency from '../../../content/sources/concurrency.json'
 import S_confusion_matrix from '../../../content/sources/confusion-matrix.json'
@@ -50,6 +51,8 @@ import S_exceptions from '../../../content/sources/exceptions.json'
 import S_generics from '../../../content/sources/generics.json'
 import S_equals_and_hashcode from '../../../content/sources/equals-and-hashcode.json'
 import S_http_and_apis from '../../../content/sources/http-and-apis.json'
+import S_circuit_breaker from '../../../content/sources/circuit-breaker.json'
+import S_idempotency from '../../../content/sources/idempotency.json'
 import S_rate_limiting from '../../../content/sources/rate-limiting.json'
 import S_union_find from '../../../content/sources/union-find.json'
 import S_trees_and_ensembles from '../../../content/sources/trees-and-ensembles.json'
@@ -104,6 +107,7 @@ export const SOURCES = {
   'caching-layers': S_caching_layers,
   'cap-theorem': S_cap_theorem,
   'classes-and-objects': S_classes_and_objects,
+  clustering: S_clustering,
   'composition-vs-inheritance': S_composition_vs_inheritance,
   'concurrency': S_concurrency,
   'confusion-matrix': S_confusion_matrix,
@@ -138,6 +142,8 @@ export const SOURCES = {
   generics: S_generics,
   'equals-and-hashcode': S_equals_and_hashcode,
   'http-and-apis': S_http_and_apis,
+  'circuit-breaker': S_circuit_breaker,
+  idempotency: S_idempotency,
   'rate-limiting': S_rate_limiting,
   'union-find': S_union_find,
   'trees-and-ensembles': S_trees_and_ensembles,

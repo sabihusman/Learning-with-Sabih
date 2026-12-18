@@ -1,0 +1,61 @@
+import CircuitBreakerViz from '@/app/components/CircuitBreakerViz'
+
+export const metadata = {
+  title: 'Circuit breaker - Learn with Sabih',
+}
+
+# Circuit breaker
+
+A service rarely works alone. To answer one request it may call several other services over the network, each through a request like those in [HTTP and APIs](/topics/http-and-apis/). Each service it calls is a dependency, and any dependency can fail. A circuit breaker is a small piece of code that sits between a caller and one dependency, watches the calls that fail, and stops sending calls for a while once the dependency looks broken. Its name comes from the electrical switch that cuts a circuit before a fault can do more damage. Nygard popularized the pattern for software in *Release It!*, a book on keeping production systems running (Nygard, 2018, Ch. 5; Fowler, 2014).
+
+## When a dependency fails
+
+A call to a dependency that has stopped answering does not fail at once. The caller waits until a timeout ends the call, and only then learns that it failed. [Percentiles and Tail Latency](/topics/percentiles-and-tail-latency/) covers why slow responses matter and where timeouts come from; here the timeout is simply the long wait every call to a broken dependency pays.
+
+That wait is not free. While a call waits, the caller holds a thread, memory and a network connection for it. When many requests arrive and each one waits, the caller can run out of these resources, and then it fails even the requests that never needed the broken dependency. Its own callers then wait on it in turn, so one failure spreads outward through the system. This spread is called a cascading failure (Microsoft, Azure Architecture Center; Fowler, 2014).
+
+## The three states
+
+A circuit breaker avoids the wait by remembering recent failures and acting on them. It is always in one of three states.
+
+- **Closed:** calls pass through to the dependency as normal. The breaker counts failures, and when the count reaches a threshold, the breaker opens.
+- **Open:** the breaker refuses every call at once with an error, without calling the dependency. This is called failing fast. A timer, the cooldown, starts when the breaker opens.
+- **Half-open:** when the cooldown ends, the breaker lets a trial call through. If the trial succeeds, the dependency looks healthy again and the breaker closes, resetting its count. If the trial fails, the breaker opens again and the cooldown starts over.
+
+The names follow the electrical switch: a closed circuit lets current flow and an open one does not. Fowler (2014) describes these three states with a threshold of failures and a reset timeout, and the Azure Architecture Center describes the same cycle with a counter of failures within a time period (Microsoft, Azure Architecture Center).
+
+## Why failing fast helps both sides
+
+Failing fast protects the caller. A refused call returns at once, so the caller releases its thread and connection instead of holding them for the length of a timeout, and it can fall back to something useful, such as a cached answer or a clear error, while the dependency is down.
+
+Failing fast also protects the dependency. A service that is struggling under load gets worse when every caller keeps sending it requests. An open breaker stops that traffic and gives the dependency time to recover. The half-open state then tests recovery with one call rather than the full flood, which helps keep a service that has just recovered from being knocked over again (Microsoft, Azure Architecture Center).
+
+## Choosing the threshold and the cooldown
+
+The threshold sets how much evidence the breaker needs before it opens. A low threshold opens quickly, which saves waiting, but a brief glitch of two failed calls can then cut off a healthy dependency. A high threshold tolerates glitches, but every caller pays the full timeout on each failed call before the breaker opens.
+
+The cooldown sets how long the breaker waits before it tests the dependency again. A short cooldown notices recovery quickly but sends trial calls into a broken dependency often, and each failed trial is another full timeout. A long cooldown wastes fewer trials but keeps failing calls fast for a while after the dependency has already recovered.
+
+## Watching it trip
+
+The figure makes one call per tick. A healthy call takes 40 to 120 milliseconds, and a call to a failed dependency waits a 2 second timeout before it fails. Fail dependency takes the dependency down and Restore dependency brings it back.
+
+Before you run it: leave the threshold at 3 failures and the cooldown at 4 ticks, press Fail dependency, and then press Step 20 times. Of those 20 calls, how many wait the full 2 seconds, and how many does the breaker fail fast?
+
+<CircuitBreakerViz />
+
+## What the run shows
+
+The first three calls wait the timeout, and the third failure opens the breaker. The next four calls fail fast while the cooldown counts down, and then one trial call goes through, waits, fails, and opens the breaker again. The same cycle repeats, so 6 of the 20 calls wait and 14 fail fast. With no breaker, all 20 calls would have waited, 40 seconds in all; the breaker cut that to 12 seconds and saved 28.
+
+Restoring the dependency does not close the breaker by itself. Calls go on failing fast until the cooldown ends, and the breaker closes only when a trial call succeeds. Raising the cooldown widens the gaps between trials and saves more time while the outage lasts, at the cost of a slower return once it is over.
+
+## Breakers, retries and idempotency
+
+A circuit breaker sits beside two other tools for unreliable calls. A retry sends a failed call again, which helps when the fault is brief, such as a dropped connection. A breaker handles the opposite case, a fault that lasts. The two work together: retry logic should check the breaker and stop retrying once the breaker is open, because the breaker has already judged the fault not to be brief (Microsoft, Azure Architecture Center).
+
+Retries bring their own risk. A call that timed out may still have reached the dependency and done its work, so sending it again can do the work twice. A retry is safe only when the operation is idempotent, meaning that repeating it leaves the same effect as doing it once, as with the HTTP methods GET, PUT and DELETE in [HTTP and APIs](/topics/http-and-apis/). [Idempotency](/topics/idempotency/) shows how a server can make a retry safe even for an operation that is not idempotent by nature.
+
+## Summary
+
+A circuit breaker sits between a caller and a dependency and acts on recent failures. While closed it passes calls through and counts failures; at a threshold it opens and fails every call fast, without calling the dependency; after a cooldown it goes half-open and lets one trial call decide whether to close or open again. Failing fast frees the caller's threads and connections instead of holding them through timeouts, and gives a struggling dependency room to recover, which stops one failure from cascading. The threshold trades quick protection against tripping on a glitch, and the cooldown trades fewer failed trials against a slower return. Breakers sit beside retries, which suit brief faults and are safe only for idempotent operations.

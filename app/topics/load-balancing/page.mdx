@@ -22,7 +22,7 @@ Least connections adds one piece of feedback: send the request to the server cur
 
 ## When a server fails
 
-A balancer also has to cope with failure. A server marked down stops being a choice, so both policies route new requests around it. In the figure a kill is noticed instantly, and the requests the server was holding are lost and counted as dropped. A production balancer learns of a failure through health checks, after some delay, and the requests in flight may be retried elsewhere or drained.
+A balancer also has to cope with failure. A server marked down stops being a choice, so both policies route new requests around it. In the figure a kill is noticed instantly, and the requests the server was holding are lost and counted as dropped. A production balancer learns of a failure through health checks, after some delay, and the requests in flight may be retried elsewhere or drained. A caller facing a dependency that keeps failing can protect itself the same way, by refusing to call it for a while, as [Circuit Breaker](/topics/circuit-breaker/) shows.
 
 Before you run them: which policy will finish the 16 requests first, and which will let one server's queue grow longest?
 
