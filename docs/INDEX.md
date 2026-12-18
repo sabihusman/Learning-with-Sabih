@@ -5,12 +5,12 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-16 12:40 America/Chicago)
+## State (2026-12-18 15:26 America/Chicago)
 
-- Live: learnwithsabih.com, 88 topics. Tier 2 done; Tier 3 done so far:
+- Live: learnwithsabih.com, 89 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
-  completion, Message Queues, HTTP and APIs, Circuit Breaker, Idempotency, OOP
-  completion.
+  completion, Message Queues, HTTP and APIs, Circuit Breaker, Idempotency, Rate Limiting,
+  OOP completion.
 - In flight and the order: pinned queue issue #272. Owner status:
   pinned issue #304.
 - Parked Tier 3 items (Sabih to pick): Data and Compression (needs a
@@ -302,3 +302,4 @@ is made.
 - 2026-12-17 CT: #313 Circuit Breaker merged on Sabih's go-ahead (Claude Duet built it, Claude Code reviewed it before merge, twice); live with 87 topics, linked from Load Balancing and Percentiles and Tail Latency; StepSlider and useTickSim are now shared with Message Queues. Curl 200 on all four pages. Tests: CI full suite green.
 - 2026-12-17 CT: #316 merged: skill 2026-12-17c (slot timeout 2h; thin issues returned). Playwright browser installed on this computer on Sabih's word. #314 merged.
 - 2026-12-17 CT: #317 Idempotency merged on Sabih's go-ahead (Claude Duet built it, Claude Code reviewed it before merge at 843753e); live with 88 topics, linked from Circuit Breaker, HTTP and APIs and Message Queues; curl 200 on all four pages. Tests: CI full suite green. #274 closed as superseded by #305 (Sabih).
+- 2026-12-18 CT: #319 Rate Limiting merged on Sabih's go-ahead (Codex built it for #302, Claude Code reviewed it before merge at 7d320bb); live with 89 topics, linked from HTTP and APIs and Load Balancing; curl 200 on all three pages. Tests: CI full suite green.
