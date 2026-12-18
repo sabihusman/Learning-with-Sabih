@@ -1,12 +1,18 @@
 # Issues and backlog
-Skill version: 2026-12-17b. For issue writers/groomers (Scout, C). Key in SKILL.md. Template: templates.md.
+Skill version: 2026-12-17c. For issue writers/groomers (Scout, C). Key in SKILL.md. Template: templates.md.
 
-- One owner per issue. Labels: `for-<name>`, `needs-owner`, `blocked`, `ship-check`, `area:<name>`, `size:s|m|l`, `p0|p1|p2`.
-- Ready = origin (O brief/pick link, or bug it fixes), goal, limits, owned files (paths/globs it may change), numbered acceptance criteria, read-these pointers, area, hot files, depends-on, done test. Not ready → Scout fills gaps before assignment.
+- One owner per issue. Labels: `for-<name>`, `needs-owner`, `blocked`, `ship-check`, `not-ready`, `area:<name>`, `size:s|m|l`, `p0|p1|p2`.
+- Body stands alone: builders share no context, so the issue body is the whole brief. Comments never replace it; edit the body.
+- Ready (every size) = labels set (none → not ready), origin (O brief/pick link or bug it fixes), goal, limits, owned files (paths/globs), numbered acceptance checks (s: ≥1), done test, depends-on, size + priority, report-back line, privacy line, evidence C can open. m adds: read-these pointers, area, hot files. Missing anything → not ready; Scout or author fixes before assignment.
+- Pre-post checklist (author, before posting or marking ready):
+  - Every link and file opens for C from GitHub alone. Local paths, chat screenshots, private mockups don't count: commit the asset to a repo branch and link it, or embed it as text/table in the body.
+  - Labels set; size + priority filled.
+  - Scope fits one PR; larger → separate issues.
+  - Re-read the body as if it were all you had.
 - Two open issues never own the same file; second waits or is ordered after.
 - Self-contained: builder needs only the issue + lines it points to (one file + heading/line range each, never a whole doc).
 - 1 issue = 1 PR = 1 area, ≤~400 changed lines. Size picks the track:
-  - s (fix, tweak, one file): goal + done test; straight to a builder.
+  - s (fix, tweak, one file): full ready list, kept short; straight to a builder.
   - m (one feature, one area): full template with criteria.
   - l (several areas or new design choice): short spec first (goal, lettered options, O pick, areas), then split into s/m issues in order. Shared interfaces (names, inputs, outputs) written in the spec before the split; changing one after building starts needs a spec line + notice to every affected issue. Nobody builds from an l issue.
 - Change reaching inside another area: named in the issue, or one issue per area.

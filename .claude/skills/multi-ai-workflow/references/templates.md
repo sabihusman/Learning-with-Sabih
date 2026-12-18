@@ -1,5 +1,5 @@
 # Templates
-Skill version: 2026-12-17b. Copy only the one you need; don't read the rest.
+Skill version: 2026-12-17c. Copy only the one you need; don't read the rest.
 
 Issue:
 ```
@@ -10,9 +10,11 @@ Owned files (paths or globs this issue may change):
 Acceptance criteria (size m; numbered, each one checkable):
   1.
 Read these (file + heading or line range, decision links):
+Evidence (links C can open from GitHub; no local files or chat screenshots: commit or embed):
 Done means (test or check that proves it):
 Area / hot files touched:
 Depends on:
+Labels: for-<ai>, area:<name>, size:<s|m|l>, p<0-2>
 Size: s | m | l    Priority: p0 | p1 | p2
 Report back: done / PR / checks / next
 Privacy: no secrets, emails, full names or private data
@@ -55,7 +57,7 @@ INDEX Settings:
 Team: <AI>=<role>, ...   Captain: <AI> | order-only   Checker: <AI> | none
 Paths: INDEX docs/INDEX.md | CODEMAP ... | AREAS ... | log ... | scripts settings docs/workflow.json | gate: python <skill folder>/scripts/gate.py
 Structure: areas as modules on | none   split list: files over <lines> or in <n> conflicts per month
-Queue: engine captain | github   cap 3   batch 3 | none   cross-check on | off   merge go-ahead none | docs-tests | small | all-except <list> | all   review-exempt hot files <list> | none
+Queue: engine captain | github   cap 3   batch 3 | none   cross-check on | off   merge go-ahead none | docs-tests | small | all-except <list> | all   review-exempt hot files <list> | none   slot timeout 2h
 Tests: T0 <checks> | T1 <checks> | T2 <checks>   budget 10 min   targets <list> | none   shared resources <list> | none
 Shipping: <what shipped means> | check: <how> | revert: <how>
 Rhythm: work check-in 60 min, quiet hours 00:00-09:00 every 2 h   queue issue rotation weekly <day> or 200 comments   roll call <interval>   stale <window>   stuck <window>   owner status: <home>, <cadence>   time zone <tz>

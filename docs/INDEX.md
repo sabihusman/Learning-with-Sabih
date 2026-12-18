@@ -34,7 +34,8 @@ Learn's actual picks. "none" means Learn does not have it.
   hand) | AREAS `docs/AREAS.md` | log none (the update log below) |
   gate: `npm run gate` (`scripts/gate.mjs`: validate, build, eslint,
   then the targeted Playwright specs; CODEMAP step 7).
-- Queue: engine captain (issue #272) | cap "3 open code PRs; test-only PRs count; docs-only PRs do not"
+- Queue: engine captain (issue #272) | cap "3 open code PRs; test-only count; docs-only do not"; slot
+  timeout 2h (Sabih, 2026-12-17 CT)
   (Sabih, 2026-12-16 CT; new PRs only, none opens while the count is
   at the cap) |
   batch none | cross-check: one peer review per PR, after merge by
@@ -52,7 +53,7 @@ Learn's actual picks. "none" means Learn does not have it.
   shared resources none (each local run uses its own port and config
   file).
 - Skill: home `.claude/skills/multi-ai-workflow/` in this repo; version
-  line "Skill version: 2026-12-17b" (SKILL.md, the references and
+  line "Skill version: 2026-12-17c" (SKILL.md, the references and
   `scripts/`). Script settings: `docs/workflow.json`. Gate command,
   run before every push with its PASS line in the PR (Sabih,
   2026-12-16): `python .claude/skills/multi-ai-workflow/scripts/gate.py`
@@ -150,6 +151,10 @@ Learn's actual picks. "none" means Learn does not have it.
   skill 2026-12-17b, quoted): "Cap stays at 3 code PRs.
   Never raise it to speed things up. Reason: CI, conflicts and captain
   review are the bottleneck."
+- Cap (Sabih, 2026-12-17 20:28 CT, quoted): "Cap stays at 3 code PRs;
+  never raise it for speed."
+- Issues (Sabih, 2026-12-17 20:28 CT, quoted): "Issue bodies must stand
+  alone; thin issues are returned, not assigned."
 - Next slot (Sabih, 2026-12-17 00:41 CT, skill 2026-12-16j): the queue
   body has a "Next slot:" line above "Ready, not opened". A free slot
   goes to one named branch that is ready now (pushed, gate PASS),
