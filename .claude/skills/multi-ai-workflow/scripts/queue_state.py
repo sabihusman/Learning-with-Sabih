@@ -38,7 +38,9 @@ def gather(cfg, root, now):
     for pr in data["prs"]:
         pr["files"] = [f["path"] for f in pr.get("files") or []]
     data["issues"] = gh(["issue", "list", "--state", "open", "--limit", "100",
-                         "--json", "number,title,labels,createdAt,updatedAt"], root)
+                         "--json", "number,title,labels,createdAt,updatedAt,body"], root)
+    for i in data["issues"]:
+        i["body"] = (i.get("body") or "")[:4000]
     since = (now - timedelta(days=3)).strftime("%Y-%m-%dT%H:%M:%SZ")
     data["merged"] = gh(["pr", "list", "--state", "merged", "--limit", "50",
                          "--search", "merged:>=" + since[:10], "--json", "number,title,mergedAt"], root)
@@ -221,6 +223,21 @@ def build(cfg, root, data, now):
         pick = [r for r in ready if r not in waiting][:free]
         if pick:
             notes.append("Free code slots: %d. Suggested body line first, then quote it in a comment: Next slot: %s" % (free, "; ".join(pick)))
+    slot_h = q.get("slot_hours", 2)
+    expired = []
+    for s in waiting:
+        b = norm(s.split("(")[0])
+        named = [ts(c["at"]) for c in data["comments"] if "next slot" in c["body"].lower() and b and b in norm(c["body"])]
+        if named and now - max(named) > timedelta(hours=slot_h):
+            expired.append(s)
+            notes.append("Slot not opened within %dh, passes to the next ready branch: %s (named %s ago)" % (slot_h, s, age(max(named), now)))
+    cap_name = q.get("captain")
+    eligible = [r for r in ready if r not in expired]
+    if cap_name and q["cap"] - counted > 0 and eligible:
+        last_c = beats.get(cap_name)
+        if not last_c or now - last_c > timedelta(hours=slot_h):
+            notes.append("Captain silent %s with a free code slot: by the %dh rule %s may open its PR itself."
+                         % ((age(last_c, now) if last_c else "7d+"), slot_h, eligible[0]))
     ready = [p for p in queued + outside if p["status"] == "green"]
     if ready:
         notes.append("Merge now if its review is done or due after merge: " + ", ".join("#%d" % p["number"] for p in ready))
@@ -255,6 +272,21 @@ def build(cfg, root, data, now):
         notes.append("Branch names that match no AI: " + ", ".join("#%d" % n for n in unattributed))
     skip = {q["issue"]} | set(q["standing_issues"])
     work = [i for i in data["issues"] if i["number"] not in skip and i.get("labels")]
+    need = [("goal", r"\bgoal\b"), ("limits", r"\blimits?\b"), ("owned files", r"owned files"),
+            ("acceptance", r"acceptance"), ("done test", r"done (means|test)"), ("size", r"\bsize\b"),
+            ("evidence", r"\bevidence\b")]
+    local_path = re.compile(r"([A-Za-z]:\\|/Users/|/home/|file://|localhost|127\.0\.0\.1)")
+    for i in data["issues"]:
+        if i["number"] in skip or "body" not in i:
+            continue
+        body = i.get("body") or ""
+        missing = [n for n, rx in need if not re.search(rx, body, re.I)]
+        if not i.get("labels"):
+            missing.insert(0, "labels")
+        if local_path.search(body):
+            missing.append("link C can't open (local path)")
+        if missing:
+            notes.append("Thin issue #%d, return to author (label not-ready), missing: %s" % (i["number"], ", ".join(missing)))
     owner_labels = q["needs_owner_label"] if isinstance(q["needs_owner_label"], list) else [q["needs_owner_label"]]
     owner = [i for i in data["issues"] if labels(i) & {l.lower() for l in owner_labels}]
     last_status = None

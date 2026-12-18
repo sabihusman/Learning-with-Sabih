@@ -1,5 +1,5 @@
 # Peer review and shipped checks
-Skill version: 2026-12-17b. For the named reviewer and the checker. Key in SKILL.md.
+Skill version: 2026-12-17c. For the named reviewer and the checker. Key in SKILL.md.
 
 ## Peer review
 Exactly one review per PR, by another AI.

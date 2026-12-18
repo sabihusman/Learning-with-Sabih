@@ -1,5 +1,5 @@
 # Setup, index, structure, test tiers
-Skill version: 2026-12-17b. For whoever sets up, keeps the index, changes checks, or splits files. Key in SKILL.md.
+Skill version: 2026-12-17c. For whoever sets up, keeps the index, changes checks, or splits files. Key in SKILL.md.
 
 ## Starting
 - New project: INDEX Settings first, then CODEMAP, AREAS. Nothing works until Settings is filled.
@@ -32,7 +32,7 @@ Skill version: 2026-12-17b. For whoever sets up, keeps the index, changes checks
 - Settings: `docs/workflow.json` (copy `scripts/workflow.example.json`, keep only differences). INDEX points to it, doesn't repeat it.
 - `gate.py`: runs gate steps for changes vs base (committed, uncommitted, new files under `source_roots`). PASS, or FAIL + last 60 lines. `{tests}` = AREAS test ids of changed areas; `when` limits a step to matching changes; docs-only skips code steps; `--list` = plan only. Tier 0: no flags. CI PRs: `--tier 1 --base origin/main` (full-history checkout). Nightly: `--tier 2 --all`.
 - `codemap.py`: `--write` after adding/removing a folder or entry point; `--check` in CI. Owns the path list, keeps descriptions; new entries say TODO.
-- `queue_state.py`: read-only, C each check-in. Needs `queue.issue`, `queue.ais`. Names from branch prefixes and "<AI>:" comments; capacity from "cap N%, resets …". `--save` keeps data; `--from` replays offline.
+- `queue_state.py`: read-only, C each check-in. Needs `queue.issue`, `queue.ais`; `queue.captain` enables the silent-captain check. Also flags thin issues and slots unopened past `slot_hours`. Names from branch prefixes and "<AI>:" comments; capacity from "cap N%, resets …". `--save` keeps data; `--from` replays offline.
 - Script fails to start (no Python/gh, bad settings) → prints ERROR, exit 2. Report it, use manual steps; never fix the script in a feature PR.
 
 ## Areas as modules (INDEX; small project may say "none")
