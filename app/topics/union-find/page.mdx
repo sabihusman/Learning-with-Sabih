@@ -33,7 +33,7 @@ Before you run it: with both improvements switched on, will the tallest tree be 
 
 The first improvement changes only which root goes under which. Each root keeps a rank, a number that starts at 0 and bounds the height of its tree. Union points the root of lower rank at the root of higher rank, so a short tree joins a tall one without making it taller. Only when two ranks are equal does the new root's rank go up by one.
 
-A rank of r needs at least 2 to the power r items in the tree, so with n items no tree is taller than about log₂ n. In the figure, the same nine unions now leave the tallest tree at height 2, and the five finds take 11 hops in all instead of 24.
+A rank of r needs at least 2 to the power r items in the tree, so with n items no tree is taller than about log₂ n. In the figure, the same nine unions now leave the tallest tree at height 2, and the five finds take 5 hops in all instead of 24. The figure's total reads 11, because the unions themselves now spend 6 hops finding roots.
 
 ## Path compression
 
@@ -45,7 +45,7 @@ With path compression alone, the first find(A) takes 6 hops. Asking for A again 
 
 Used together, the two improvements make every operation nearly constant time. A sequence of m operations on n items takes time proportional to m × α(n), where α is the inverse of the Ackermann function. It grows so slowly that it is at most 4 for any number of items that could ever be stored. Tarjan proved this bound in 1975, and showed that this method cannot do better: the cost is not quite linear.
 
-On the figure's small example, both together give the same 11 hops as union by rank alone, because rank has already kept the trees short. Path compression pays off over long runs of finds on large groups.
+On the figure's small example, both together give the same counts as union by rank alone, 5 hops for the finds and 11 in total, because rank has already kept the trees short. Path compression pays off over long runs of finds on large groups.
 
 ## Where it is used
 

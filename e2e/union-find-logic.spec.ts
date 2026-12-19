@@ -28,7 +28,7 @@ test.describe('union-find', () => {
     expect(end(PLAIN).hops).toBe(24)
   })
 
-  test('union by rank keeps the tallest tree at 2 and the finds at 11 hops', () => {
+  test('union by rank keeps the tallest tree at 2: the finds take 5 hops, 11 in total', () => {
     expect(tallest(frames(RANK)[9])).toBe(2)
     expect(end(RANK).hops).toBe(11)
     expect(tallest(end(RANK))).toBeLessThanOrEqual(Math.floor(Math.log2(10)))
