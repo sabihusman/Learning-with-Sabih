@@ -32,7 +32,7 @@ The store also has to deal with two awkward cases. If a retry arrives while the 
 
 A server cannot keep every key forever, so stored keys expire. The draft lets a server purge a key once it has expired and asks it to publish its expiry policy (Jena, Dalal and Tishkin, 2026, Sec. 2.3). Stripe removes keys once they are at least 24 hours old, and a request that reuses a removed key is treated as new (Stripe, API Reference).
 
-Expiry puts a limit on how long a client may keep retrying. A retry inside the window is matched to the first request; a retry after it is not, and the server does the work again. The window has to be longer than the longest a client will go on retrying.
+Expiry puts a limit on how long a client may keep retrying. A retry inside the window is matched to the first request; a retry after it is not, and the server does the work again. The window has to be longer than the longest a client will go on retrying. Retrying has its own limit: once failures keep coming, a client can stop calling for a while, and [Circuit Breaker](/topics/circuit-breaker/) shows how it decides when.
 
 ## Watching a retry
 

@@ -59,7 +59,7 @@
         "Union points the two items at each other, which creates a cycle"
       ],
       "answer": 0,
-      "explanation": "union(x, y) links roots, not the items themselves, so it starts with two finds. In the figure, plain union leaves A 6 pointers deep, and five finds cost 24 hops; union by rank keeps the tallest tree at 2 and the same finds cost 11.",
+      "explanation": "union(x, y) links roots, not the items themselves, so it starts with two finds. In the figure, plain union leaves A 6 pointers deep, and five finds cost 24 hops; union by rank keeps the tallest tree at 2 and the same finds cost 5 (11 in total, counting the hops inside the unions).",
       "section": "How a plain union builds a tall tree"
     },
     {
