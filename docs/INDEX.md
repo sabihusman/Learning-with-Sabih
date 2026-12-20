@@ -5,7 +5,7 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-18 16:30 America/Chicago)
+## State (2026-12-20 01:25 America/Chicago)
 
 - Live: learnwithsabih.com, 89 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
@@ -311,3 +311,4 @@ is made.
 - 2026-12-18 CT: #325 merged (15:56 CT): skill 2026-12-18a (rules changed: self-hosted CI runner; adds references/runner.md). Settings: CI runners none (public repo).
 - 2026-12-18 CT: #323 merged (15:57 CT, for #292): Tier B PR gate. The e2e PR check runs only the changed areas' specs plus the shared specs, picked by `scripts/gate.mjs --ci`; hot files or uncovered files run the full suite; nightly unchanged. Codex asked for changes, fixed; Muse reviewed it before merge at cb9eaa3. First one-topic PR (#326) ran 7 spec files, 128 tests in 50s.
 - 2026-12-18 CT: #326 merged (16:27 CT, for #324): Message Queues article links to Rate Limiting (gap found by Muse's #266 live check); live.
+- 2026-12-20 CT: #329 merged (01:21 CT, for #328, posted by Muse, queued on Sabih's word): Union-Find now says the five finds take 5 hops with union by rank (11 in total counting the unions); Idempotency and HTTP and APIs link to Circuit Breaker. Muse reviewed it before merge at bb88486; live, curl 200 on all three pages.
