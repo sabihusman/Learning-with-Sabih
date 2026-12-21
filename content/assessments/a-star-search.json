@@ -1,0 +1,81 @@
+{
+  "topic": "a-star-search",
+  "version": 1,
+  "questions": [
+    {
+      "id": "as-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "A* has reached node N with a cost so far of g = 6. The heuristic guesses h = 4 for the cost left from N to the goal. What key does N get in the priority queue?",
+      "options": [
+        "6, the cost so far",
+        "4, the guess at the cost left",
+        "10, the sum f = g + h",
+        "2, the difference g - h"
+      ],
+      "answer": 2,
+      "explanation": "A* orders its queue by f = g + h, an estimate of the cost of the whole path through N: 6 + 4 = 10. Using g alone is Dijkstra; using h alone ignores the cost already paid.",
+      "section": "Adding a guess: f = g + h"
+    },
+    {
+      "id": "as-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, A* with the Manhattan guess finds a path of cost 13. The third setting triples the guess. What happens when you run it?",
+      "options": [
+        "It finds the same cost-13 path, after expanding fewer cells",
+        "It expands fewer cells but goes straight across the mud, paying 15",
+        "It expands more cells than Dijkstra and finds the same path",
+        "It finds no path, because the guess is too large"
+      ],
+      "answer": 1,
+      "explanation": "The tripled guess overestimates, so the detour around the wall looks worse than it is. The search heads straight for the goal, expands only 8 cells, and stops with the dearer path across the mud, cost 15.",
+      "section": "Reading the runs"
+    },
+    {
+      "id": "as-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "On a grid where you move up, down, left or right and every move costs at least 1, which heuristic is admissible?",
+      "options": [
+        "Manhattan distance to the goal, the rows plus the columns between",
+        "Twice the Manhattan distance, so the search is pulled harder toward the goal",
+        "The number of cells in the whole grid",
+        "The cost of the most expensive cell next to the current one"
+      ],
+      "answer": 0,
+      "explanation": "Every route to the goal needs at least as many moves as the rows plus columns between, and each move costs at least 1, so Manhattan distance never overestimates. Doubling it, or using the grid size, can guess more than the true cost left.",
+      "section": "Choosing a heuristic"
+    },
+    {
+      "id": "as-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says A* always finds the cheapest path, whatever heuristic you give it, because it still adds up the real costs in g. What is wrong with that?",
+      "options": [
+        "Nothing; g keeps the real cost, so the path is always the cheapest",
+        "A* only finds the cheapest path when h is exactly 0",
+        "A guess that overestimates can make a cheaper route look worse, so the goal is popped before that route is tried",
+        "A* never finds the cheapest path; it only finds a fast one"
+      ],
+      "answer": 2,
+      "explanation": "The guarantee needs an admissible heuristic, one that never overestimates. If h guesses too high near the cheap route, that route's f looks too big, and the goal can come out of the queue first with a dearer cost, as the tripled guess does in the figure.",
+      "section": "When the guess is safe"
+    },
+    {
+      "id": "as-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A route planner minimizes travel time in hours on roads with speed limits of at most 100 km/h. Which heuristic for the time left is admissible?",
+      "options": [
+        "The straight-line distance to the goal in kilometres",
+        "The straight-line distance in kilometres divided by 50 km/h, a typical speed",
+        "The straight-line distance in kilometres divided by 100 km/h, the top speed",
+        "The road distance of the last trip to the goal, divided by 100 km/h"
+      ],
+      "answer": 2,
+      "explanation": "No trip can be shorter than the straight line or faster than 100 km/h, so straight-line distance over the top speed never overestimates the time left. Kilometres are not hours, and dividing by a typical speed guesses longer times than the fastest trip.",
+      "section": "Choosing a heuristic"
+    }
+  ]
+}

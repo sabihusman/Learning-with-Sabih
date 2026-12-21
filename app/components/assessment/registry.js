@@ -46,6 +46,7 @@ export const ASSESSMENTS = {
   'linked-list-vs-array': () => import('../../../content/assessments/linked-list-vs-array.json'),
   'decision-boundary': () => import('../../../content/assessments/decision-boundary.json'),
   dijkstra: () => import('../../../content/assessments/dijkstra.json'),
+  'a-star-search': () => import('../../../content/assessments/a-star-search.json'),
   dns: () => import('../../../content/assessments/dns.json'),
   'dynamic-programming': () => import('../../../content/assessments/dynamic-programming.json'),
   'entropy-and-compression': () => import('../../../content/assessments/entropy-and-compression.json'),
