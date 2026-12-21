@@ -36,7 +36,7 @@ If two gateway instances enforce one client's quota independently, each can admi
 
 ## What the client sees
 
-A request refused by a rate limiter can return [`429 Too Many Requests`](https://www.rfc-editor.org/rfc/rfc6585.html#section-4). The response can include `Retry-After`. In the figure, a rejected request gets `Retry-After: 1` because the next refill is one simulated second away. In a real HTTP response, the [field value](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3) can be a delay in seconds or an HTTP date. It tells the client when to try again. Admission still depends on the balance when the retry reaches the limiter.
+A request refused by a rate limiter can return [`429 Too Many Requests`](https://www.rfc-editor.org/rfc/rfc6585.html#section-4). The response can include `Retry-After`. In the figure, a rejected request gets `Retry-After: 1` because the next refill is one simulated second away. In a real HTTP response, the [field value](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3) can be a delay in seconds or an HTTP date. It tells the client when to try again. Admission still depends on the balance when the retry reaches the limiter. A request refused with 429 never reached the application, so sending it again is safe. A request that timed out is different, because it may already have done its work; [Idempotency](/topics/idempotency/) shows how a key makes that retry safe too.
 
 ## Summary
 

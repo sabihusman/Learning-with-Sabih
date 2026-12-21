@@ -10,7 +10,7 @@ An operation is idempotent when doing it twice leaves the same effect as doing i
 
 ## Why a retry is risky
 
-A client sends a request and waits. If no reply comes, the client cannot tell what went wrong. The request may have been lost on the way to the server, in which case nothing happened and the client should send it again. Or the server may have done the work and its reply was lost on the way back, in which case sending it again does the work twice. From the client's side the two cases look the same: silence until a timeout.
+A client sends a request and waits. If no reply comes, the client cannot tell what went wrong. The request may have been lost on the way to the server, in which case nothing happened and the client should send it again. Or the server may have done the work and its reply was lost on the way back, in which case sending it again does the work twice. From the client's side the two cases look the same: silence until a timeout. A clear refusal is different. A server that answers 429 Too Many Requests has turned the request away before doing the work, so the client can wait and send it again; [Rate Limiting](/topics/rate-limiting/) shows where that refusal comes from.
 
 For a read, a second request costs only time. For a charge, it costs money. The client is left with two bad choices: give up and risk a purchase that never went through, or retry and risk charging twice. Kleppmann (2017, Ch. 12) gives the same case for a database transaction whose commit succeeded but whose acknowledgement was lost, and points out that a retry by the client then runs it twice unless something recognizes the repeat.
 
