@@ -25,6 +25,7 @@ import S_constructors_and_the_heap from '../../../content/sources/constructors-a
 import S_deadlock from '../../../content/sources/deadlock.json'
 import S_decision_boundary from '../../../content/sources/decision-boundary.json'
 import S_dijkstra from '../../../content/sources/dijkstra.json'
+import S_minimum_spanning_trees from '../../../content/sources/minimum-spanning-trees.json'
 import S_dns from '../../../content/sources/dns.json'
 import S_dynamic_programming from '../../../content/sources/dynamic-programming.json'
 import S_embeddings from '../../../content/sources/embeddings.json'
@@ -116,6 +117,7 @@ export const SOURCES = {
   'deadlock': S_deadlock,
   'decision-boundary': S_decision_boundary,
   'dijkstra': S_dijkstra,
+  'minimum-spanning-trees': S_minimum_spanning_trees,
   'dns': S_dns,
   'dynamic-programming': S_dynamic_programming,
   'embeddings': S_embeddings,

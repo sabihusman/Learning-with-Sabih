@@ -1,0 +1,95 @@
+/* Minimum spanning tree: the shared weighted graph with tree edges drawn thick, the
+   edge being examined in the accent colour, and a list under it (Kruskal's sorted
+   edges, or Prim's queue). Project paper/ink/accent palette. */
+
+.svg {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.edge {
+  transition:
+    stroke 0.18s ease,
+    stroke-width 0.18s ease;
+}
+
+.node circle {
+  transition: fill 0.18s ease;
+}
+
+/* SVG text in viewBox units (px), never rem, so it scales with the drawing. */
+.label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.weight {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  fill: var(--fade);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge,
+  .node circle {
+    transition: none;
+  }
+}
+
+.list {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.listHead {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fade);
+  margin-bottom: 8px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 30px;
+}
+
+.cell {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #f4f2ec;
+  color: var(--ink);
+}
+
+.cell[data-state='taken'] {
+  background: #e6f2ec;
+  border-color: #1f6f5c;
+}
+
+.cell[data-state='rejected'],
+.cell[data-state='stale'] {
+  color: var(--fade);
+  text-decoration: line-through;
+}
+
+.cell[data-current='true'] {
+  border: 2px solid #c0392b;
+}
+
+.empty {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--fade);
+}

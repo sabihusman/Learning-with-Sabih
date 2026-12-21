@@ -1,0 +1,34 @@
+{
+  "topic": "minimum-spanning-trees",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Kruskal, J. B.",
+      "year": 1956,
+      "title": "On the shortest spanning subtree of a graph and the traveling salesman problem",
+      "venue": "Proceedings of the American Mathematical Society",
+      "id": {
+        "kind": "doi",
+        "value": "10.1090/S0002-9939-1956-0078686-7"
+      }
+    },
+    {
+      "authors": "Prim, R. C.",
+      "year": 1957,
+      "title": "Shortest connection networks and some generalizations",
+      "venue": "Bell System Technical Journal",
+      "id": {
+        "kind": "doi",
+        "value": "10.1002/j.1538-7305.1957.tb01515.x"
+      }
+    },
+    {
+      "authors": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "edition": "4th ed.",
+      "venue": "MIT Press",
+      "part": "Ch. 21"
+    }
+  ]
+}
