@@ -1,5 +1,5 @@
 # Setup, index, structure, test tiers
-Skill version: 2026-12-18a. For whoever sets up, keeps the index, changes checks, or splits files. Key in SKILL.md.
+Skill version: 2026-12-21a. For whoever sets up, keeps the index, changes checks, or splits files. Key in SKILL.md.
 
 ## Starting
 - New project: INDEX Settings first, then CODEMAP, AREAS, then the CI runner (runner.md) if the repo is private. Nothing works until Settings is filled.
@@ -23,6 +23,9 @@ Skill version: 2026-12-18a. For whoever sets up, keeps the index, changes checks
 - `docs/log/<branch>.md`: one fragment per PR; keeper folds into INDEX State in one docs-only PR per batch/day, then archives them.
 - Agent instructions file (`AGENTS.md` or equal): <200 lines, says read INDEX first, paths in backticks, no imports.
 - Big docs (spec, PRD, architecture): one file per area, ≤200 lines, one-line-per-file index on top.
+- Living PRD (paths in INDEX Settings; none → skip), two versions, one source:
+  - Technical PRD: one file per area (what it does, rules, data, edge cases, decision links, test ids). The source. A PR that changes what users see or what the app does updates its area's file in the same PR; the file is in its owned files.
+  - Plain guide: for non-technical readers. Per area: what it does and how to use it, plain words, no code or file names; top line "as of <date>, technical PRD <commit>". Rewritten only from the technical PRD, by the keeper, in the daily docs-only PR (with the fragment fold), when the technical PRD changed that day. Nobody else edits it. Mismatch → technical wins; fix the guide at the next fold.
 - Hot files: touched by many changes (lockfile, schema, shared config, central registry, styles). Listed in AREAS.
 - Prompt caching: stable text first, changing text last.
 - Desktop extras: LSP symbol lookup, gate script, codemap script.
@@ -56,10 +59,11 @@ Skill version: 2026-12-18a. For whoever sets up, keeps the index, changes checks
 
 ## INDEX Settings (write "none" if absent; template in templates.md)
 - Team: AIs + roles, C or order-only, checker.
-- Paths: INDEX, CODEMAP, AREAS, log folder, `docs/workflow.json`, gate command.
+- Paths: INDEX, CODEMAP, AREAS, log folder, `docs/workflow.json`, gate command, living PRD (technical folder, plain guide) or none.
 - Structure: areas as modules on/none; split-list threshold (size or conflicts).
 - Queue: engine (C or GitHub queue), cap, batch, cross-check, merge go-ahead (none / docs+tests / plus small / all except list / all), review-exempt hot files.
 - Tests: checks per tier, PR gate budget, fixed targets, shared test resources.
+- CI minutes budget, or none.
 - CI runners: name, label and jobs per runner; the repo variables that switch them; how to switch back (delete the variable); or none.
 - Shipping: what shipped means, how checked, how reverted.
 - Rhythm: ivl (default 1h), quiet hours + their ivl (default 00:00-09:00, 2h), QI rotation (weekly or 200 comments), roll call ivl, stale window, stuck window, owner status home + cadence, time zone.

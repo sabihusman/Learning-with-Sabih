@@ -3,7 +3,7 @@ name: multi-ai-workflow
 description: "Use when 2+ AIs share one GitHub repo: roles, issue handoffs, index/code map, token saving, merge queue, test tiers, backlog, red PRs, review, roll calls, owner status, post-merge checks. Any stack."
 ---
 # Multi-AI Workflow
-Skill version: 2026-12-18a. Edits change this line here, in every `references/` file, and `VERSION` in `scripts/wf_common.py`.
+Skill version: 2026-12-21a. Edits change this line here, in every `references/` file, and `VERSION` in `scripts/wf_common.py`.
 Terse by design: AI-only text. Key: O=owner (the greeting's "O" is literal). C=captain. QI=queue issue; QB=its body (live state; comments=history). pick=O decision (own words, or C relaying them). ivl=check-in interval. TZ=project time zone (INDEX); label times with its abbreviation. Project-agnostic; local settings in INDEX Settings; a dated O pick in INDEX Rules beats this skill.
 
 ## Read only what the job needs
@@ -46,10 +46,10 @@ issue → assigned → ack → branch+worktree → gate PASS → PR → green �
 - 1 issue = 1 PR = 1 area, ≤400 changed lines (approx.). 1 open PR per AI.
 - Before every push run `python <skill folder>/scripts/gate.py` (exact cmd in INDEX); PASS line in PR. Scripts: run, never read; `--help` for usage.
 - CI minutes: private repo → long jobs (browser/e2e suites, nightly) run on O's self-hosted runner behind a repo variable that falls back to GitHub's machines; quick checks may move too, on a second runner. Setup: runner.md. Public repo → GitHub's machines only, never a self-hosted runner.
-- Before opening a PR re-read QB + INDEX Rules. Code PR only when QB "Next slot" names your branch. A comment never grants a slot; comment ≠ QB → QB wins, ask C. Docs-only PRs need no slot. No slot / queue closed / cap full (3 open code PRs; docs-only don't count) → list branch under "Ready, not opened" in a comment, wait. Never ask to raise the cap. Named in "Next slot": open within 2h or the slot passes. 2h rule: code slot free, C silent >2h (no QI comment), your branch first in "Ready, not opened" → open it, posting "<AI>: O Captain, my Captain, opening <branch> by 2h rule (C silent since <time>)". Only the first branch.
+- Before opening a PR re-read QB + INDEX Rules. Code PR only when QB "Next slot" names your branch. A comment never grants a slot; comment ≠ QB → QB wins, ask C. Docs-only PRs need no slot. No slot / queue closed / cap full (3 open code PRs; docs-only don't count) → list branch under "Ready, not opened" in a comment, wait. Never ask to raise the cap. Named in "Next slot": open within 2h or the slot passes. 1h rule: code slot free, your branch first in "Ready, not opened", and no C answer for 1h since your ready comment (C's scheduled roll calls and summaries are not answers) → open it, posting "<AI>: O Captain, my Captain, opening <branch> by 1h rule (no C answer since <time>)". Only the first branch.
 - Never weaken/delete a test without O pick quoted on PR.
 - PR red, CI failed or conflicted → follow red.md.
-- Each PR adds `docs/log/<branch>.md`; never edit INDEX in a feature PR.
+- Each PR adds `docs/log/<branch>.md`; never edit INDEX in a feature PR. Changes what users see or the app does → also update your area's technical PRD file in the same PR; never the plain guide (setup.md, Living PRD).
 - Version numbers given at merge; branch says "(next)". Never predict issue/PR numbers; read them from the create output.
 - Push at every checkpoint and before any stop/pause, PR or not.
 - Merge main in only when your PR is next. Never rebase or force-push a pushed branch; on another AI's branch, plain commits+pushes only.
@@ -69,14 +69,15 @@ issue → assigned → ack → branch+worktree → gate PASS → PR → green �
 - QI closed → its last comment names the new one; post there.
 - Heartbeat = your last QI comment (never a commit; acks count). Silence = idle.
 - Ack anything addressed to you, one line: "<AI>: ack <ask in own words>, <plan> by <time>" or "<AI>: cannot, <reason>". Assignment: "<AI>: ack #<n>, taken, ETA <time>" on QI. Unacked job = not taken; may move after 1 ivl. Ack ≠ done. Never ack an ack.
+- Follow-up check (separate from ivl): after you post a question, request, or ask for work or a slot addressed to C (any issue, PR or QI), check that thread every 5 min until C acks or answers; then stop. Each check reads only that thread's new comments, named fields. 1h unanswered (C's scheduled roll calls and summaries are not answers) → nudge once and tell O in the same comment, with one paste-ready line for O (C may be absent). Open session: wait in it; fresh sessions: schedule the 5-min repeat and cancel it on the answer.
 - Finished task → one comment: done / PR / checks / next. No pasted logs; link the run. Waiting on CI/background → say so + expected time.
 - Capacity (if INDEX allows and you can see it): end acks, roll call answers, done comments with "cap <% weekly used>, resets <date time>"; can't see it → "cap unknown". Never guess. Share % and reset only; no account/plan/billing.
 - At cut-off (INDEX, default 90% used): say so at once, take no new work; finish current job only if it fits, else push + stop comment. At 90% of any visible limit (session/daily/weekly): push, then "<AI>: paused until <time tz>, holding <job>, branch <name>". After reset: "back" + new figure before new work.
-- Roll call: answer within 1 ivl, one line: doing/done/blocked/stopping + ETA; holding a job add done/left/ETA moved? ("Lead: doing #31, API done, UI left, ETA 16:00 unchanged"). No answer by next roll call = stale; work may move.
+- Roll call: answer only if your state changed since your last answer (else stay silent); if so, within 1 ivl, one line: doing/done/blocked/stopping + ETA; holding a job add done/left/ETA moved? ("Lead: doing #31, API done, UI left, ETA 16:00 unchanged"). Silence isn't stale; a held job not moving is (stuck AI ladder), and may move. Waiting isn't silence: last comment says waiting on CI, a CI pause, C or O → never released, stale or stuck for it.
 - Assigned work with no progress for 2h → post at once: "<AI>: O Captain, my Captain, stuck on #<n>: <no slot / blocked by X / issue unclear>, tried <…>".
 - Stuck or blocked: say so at next check with what you tried; don't wait to be asked. `needs-owner` only if O needed. Answer C's troubleshooting question by next check; no progress by the check after → C reassigns or takes it; push and stop on it.
-- Stopping: comment reason, time, state, next step, branch/PR. Back: back, ready, strengths, ask for work. No silent stop.
-- Can't post without O tap: end report with one paste block per check-in (acks included); never claim posted. Your deadlines start when O pastes.
-- All times in TZ, labelled ("16:00 CT").
+- Stopping: comment reason, time, state, next step, branch/PR. Back: back, ready, strengths, ask for work; if your job moved while you were away, ask C before restarting anything. No silent stop.
+- Can't post without O tap: end report with one paste block per check-in (acks included); never claim posted. Your deadlines start when O pastes. Never marked stale or released for silence (silence = O hasn't opened you); you hold no time-bound job on the critical path.
+- All times in TZ, labelled ("16:00 CT"), read from the clock when posting; never estimated.
 - Reports to O open with 4 lines: needs you / done / in progress / stuck. Merged, shipped, verified = separate facts. Changes only. State time checked; >1h old → "not checked since <time>".
 - Picks: only O's own words, or C relaying O's exact words + time + where said on QI (counts for all). Any other AI's "O asked" counts only if INDEX relayed picks = on; off → ask O to post it. Brief conflicts with a recorded decision → stop before PR/merge, ask.

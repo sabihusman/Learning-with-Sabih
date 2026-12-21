@@ -1,5 +1,5 @@
 # Issues and backlog
-Skill version: 2026-12-18a. For issue writers/groomers (Scout, C). Key in SKILL.md. Template: templates.md.
+Skill version: 2026-12-21a. For issue writers/groomers (Scout, C). Key in SKILL.md. Template: templates.md.
 
 - One owner per issue. Labels: `for-<name>`, `needs-owner`, `blocked`, `ship-check`, `not-ready`, `area:<name>`, `size:s|m|l`, `p0|p1|p2`.
 - Body stands alone: builders share no context, so the issue body is the whole brief. Comments never replace it; edit the body.
