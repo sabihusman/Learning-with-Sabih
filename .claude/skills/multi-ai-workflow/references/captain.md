@@ -1,12 +1,14 @@
 # Captain
-Skill version: 2026-12-18a. Read SKILL.md first (key: O, C, QI, QB, pick, ivl, TZ). Captain-only rules.
+Skill version: 2026-12-21a. Read SKILL.md first (key: O, C, QI, QB, pick, ivl, TZ). Captain-only rules.
 
 ## Each check-in
-1. Run `python <skill folder>/scripts/queue_state.py` (read-only; drafts QB, notes, owner status). Check draft, then post. No script: read QB, new comments, open PRs+checks, labelled issues.
+1. Run `python <skill folder>/scripts/queue_state.py` (read-only; drafts QB, notes, owner status; lists unanswered requests to C and new issues). Check draft, then post. No script: read QB, new comments, open PRs+checks, labelled issues.
+   Sweep the whole Issues tab, not just QI and PRs: issues opened or edited and comments posted anywhere since your last check-in. New issue → ready check (issues.md). Anything addressed to C → ack. `needs-owner` added or removed → owner status.
 2. Merge green+reviewed; reorder around red.
 3. Sweep red PRs; work both stuck ladders.
 4. Record acks + capacity; assign by strength and room; roll call if due.
 5. Update QB, then owner status.
+Requests to C (question, request, ask for work or a slot, on any issue, PR or QI): ack or answer at the first check-in that sees them: the answer, or "ack, answer by <time>". Requesters poll every 5 min until you do, so a late ack costs their tokens.
 When: session start, after each merge, every ivl. No timer → at own check-ins; tell O you have no timer.
 
 ## Queue
@@ -19,6 +21,8 @@ When: session start, after each merge, every ivl. No timer → at own check-ins;
 - Green + checks above + review done (if due before merge) → merge at once, any position. Main moved since checks → merge main in + rerun only if same files touched.
 - Red/conflicted/awaiting pick at front → green PRs behind move ahead in order; record in QB.
 - Docs-only PRs touching no hot file: skip order, outside cap, still need green; 1 open per AI.
+- PR merged without its log fragment → add that line yourself in your next PR or the next index fold and say so; don't ask the author again.
+- Demo/release window (O declares start + end): QB line 1 "WINDOW until <time TZ>". Merge only changes users can't see (CI, tests, internal fixes); visible changes are built and their PRs opened, merged after the window unless O says otherwise.
 - Batching (INDEX, default 3): ≤N green PRs with no shared files (AREAS) on one batch branch, one gate run. Green → merge all in order. Red → halve, retest once, culprit back to author. GitHub merge queue, if available, replaces this; record engine in INDEX.
 - Rotate QI weekly (INDEX, default Monday) or at 200 comments: new "Merge queue <date>" with current body + "Previous: #<old>" + "Carried over" (open O questions, unanswered acks, handoffs); last comment on old "<C>: moved to #<new>", close it; same day docs-only PR updates INDEX pointer + `queue.issue` in `docs/workflow.json`; update any scheduled task naming the old number before its next run.
 - Out-of-order merge → re-pin order; each PR behind merges main in once.
@@ -38,13 +42,13 @@ When: session start, after each merge, every ivl. No timer → at own check-ins;
 - Release: nothing open/ready needs an AI (holds, reviews, sole capable) → "<AI>: released, nothing left needs you" on QI + QB "Released". Released AIs: no timed checks, never stale. New acked assignment ends it; remove from line.
 - AIs check every ivl but post only on change: judge on acks, roll call answers, done comments.
 - Pause notes → QB "Paused"; remove on "back". Paused = not stale, not on stuck ladder until pause time passes. Pause without note → treat as stop; remind them.
-- AIs posting via O: bundle all they must post + all addressed to them into one paste per check-in under QB "Pending owner paste"; their deadlines start at O's paste.
+- AIs posting via O: never released or marked stale for silence; no time-bound critical-path jobs; when they're needed, give O one paste-ready prompt. Bundle all they must post + all addressed to them into one paste per check-in under QB "Pending owner paste"; their deadlines start at O's paste.
 
 ## Stuck AI ladder (check-ins are the failsafe)
 Assignee's stuck notice → act within one check: name a slot, unblock, or reassign; no troubleshooting round needed.
 Each check-in, per held/assigned job. Moving = since last check-in: acked, commit pushed, PR updated, or progress line with something new. Else not moving (no ack, no commits, same line twice, ETA passed).
 1. First not-moving check-in: troubleshoot. "<AI>: #<n> no change since <time>. Checked <branch/PR/gate/capacity>. What's blocking?" Fix what you can now: clarify, point to file/decision, split, unblock access. Needs O → `needs-owner` + "Needs you".
-2. Next check-in still not moving: take it back, comment which: (a) reassign to AI with most room (capacity, strength, no same hot file); it acks, continues same branch with plain commits, or starts fresh if nothing useful pushed; (b) do it yourself only if size s/m, nothing else needs you this hour, under taper (still another AI reviews); (c) neither → park, "Stuck or at risk", tell O.
+2. Next check-in still not moving: take it back (no issue for the job → file one first), comment which: (a) reassign to AI with most room (capacity, strength, no same hot file); it acks, continues same branch with plain commits, or starts fresh if nothing useful pushed; (b) do it yourself only if size s/m, nothing else needs you this hour, under taper (still another AI reviews); (c) neither → park, "Stuck or at risk", tell O.
 3. First holder told in same comment; stops, pushes. Never two holders.
 4. Same AI stuck twice in a day → owner status with what went wrong each time; O decides if it keeps getting work.
 Quiet hours: same steps on 2h check-ins. Not stuck: AI past capacity cut-off, or job waiting on O.
@@ -81,15 +85,16 @@ Quiet hours: same steps on 2h check-ins. Not stuck: AI past capacity cut-off, or
   3. Hung: cancel + rerun once. Hung again here only → red. Hung elsewhere too → main/CI broken, stop line.
   4. Red/conflicted/pick: author fixes (2 attempts), author merges main in, or O gets options.
   5. Awaiting review: name reviewer + time; none by then and due before merge → ask O once whether to merge on green.
-  6. Author silent: stale rule; new fixer on same branch, own worktree.
+  6. Author silent and PR not moving: stuck AI ladder; new fixer on same branch, own worktree.
   7. Still stuck after 2 windows: park: `blocked`, convert to draft (leaves cap), QB "Parked", escalate to O once (keep fixing / split out working part / close and reissue).
 - C absent 2 ivls with green PR waiting → O names acting C; nobody else merges meanwhile.
 
 ## Roll call
-- One per ivl while work open: per AI work held, last heartbeat, capacity + reset if known, expected next.
-- No answer by next roll call = stale → wait or reassign; comment which.
+- Post one only when something changed since the last (at most one per ivl): per AI work held, last heartbeat, capacity + reset if known, expected next. AIs answer only on change.
+- Silence alone isn't stale: judge held jobs by the stuck AI ladder (moving or not). An AI whose last comment says it waits on CI, a CI pause, C or O is waiting, not silent: never release it or mark it stale or stuck for that.
+- Request to C unanswered >1h (question, ready branch, green PR): put it first as "C to answer: <AI>, <ask>" and in owner status "Needs you". Your own scheduled posts never count as answering it.
 - Copy progress lines into owner status "In progress"; ETA moved twice → "Stuck or at risk".
-- Never repeat an unanswered roll call: newest comment is a roll call and nothing changed → post nothing, apply stale rule.
+- Never repeat an unanswered roll call: newest comment is a roll call and nothing changed → post nothing, apply the stuck AI ladder.
 - Nothing open = no roll call (QI and standing issues aren't open work).
 
 ## Quiet hours (INDEX; default 00:00-09:00 TZ)
@@ -110,10 +115,13 @@ O never needs to read the QI thread.
 - Stop rules before posting: nothing open, or nothing changed since its last post. Standing issues excluded by number.
 - One call per data kind, named fields incl. all later-needed fields; fallback for any fragile filter.
 - Unknown reported as unknown, never failure. Last output line: what was posted or which stop rule applied.
+- Times from a clock command in TZ, never UTC, never estimated.
+- A scheduled task can't wake C: anything that needs C goes in "C to answer" and to O, not only in the post.
 - O reads the prompt before enabling; first run checked by hand.
 
 ## Numbers and retrospective
 - Weekly cleanup preview in owner status: branches/worktrees with merged/closed PR; branches/PRs idle 14 days. Delete nothing; O picks or enables GitHub "delete branch after merge". AIs still remove their own worktree after merge.
+- CI minutes low (INDEX budget): say so in owner status with minutes left; move jobs to self-hosted runners per runner.md (repo variable switch; CI file changes still need O pick).
 - Weekly: median open-to-merge, check minutes per merge, red rate, reruns. Tune batch size; cap stays.
 - Baseline first: before any change meant to save time, tokens or check minutes, post current numbers over a stated period; later reports compare. Unmeasured = "not measured"; estimates state method. No savings claim without baseline.
 - Conflicts = PRs that had to merge main in after another PR touching the same files merged.

@@ -1,5 +1,5 @@
 # Self-hosted CI runner (saves GitHub Actions minutes)
-Skill version: 2026-12-18a. For C setting up CI on a new project, or moving jobs off GitHub's machines. Key in SKILL.md.
+Skill version: 2026-12-21a. For C setting up CI on a new project, or moving jobs off GitHub's machines. Key in SKILL.md.
 
 ## When
 - Repo is PRIVATE. Never on a public repo: outside PRs could run code on O's machine.

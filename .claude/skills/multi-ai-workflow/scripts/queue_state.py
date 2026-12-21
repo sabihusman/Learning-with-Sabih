@@ -52,6 +52,11 @@ def gather(cfg, root, now):
                     "repos/{owner}/{repo}/issues/%s/comments?per_page=100&since=%s" % (q["issue"], since)], root)
         data["comments"] = [{"at": c["created_at"], "body": (c.get("body") or "")[:600]}
                             for page in pages for c in page]
+    since = (now - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    pages = gh(["api", "--paginate", "--slurp",
+                "repos/{owner}/{repo}/issues/comments?per_page=100&since=%s" % since], root)
+    data["all_comments"] = [{"issue": int(c["issue_url"].rstrip("/").split("/")[-1]), "at": c["created_at"],
+                             "body": (c.get("body") or "")[:300]} for page in pages for c in page]
     data["owner_comments"] = []
     osi = q.get("owner_status_issue")
     if osi and osi != q["issue"]:
@@ -171,6 +176,8 @@ def build(cfg, root, data, now):
         who = next((n for n, _ in ais if norm(first.split(":")[0]) == norm(n)), None) if ":" in first else None
         if not who:
             continue
+        if is_rollcall and q.get("captain") and norm(who) == norm(q["captain"]):
+            continue  # a scheduled roll call is not the captain answering or present
         beats[who] = at
         m = re.search(r"\bcap\s+(\d{1,3})\s*%(?:[^\n]*?\bresets?\s+([^\n,;|)]+))?", text, re.I)
         if m:
@@ -235,9 +242,9 @@ def build(cfg, root, data, now):
     eligible = [r for r in ready if r not in expired]
     if cap_name and q["cap"] - counted > 0 and eligible:
         last_c = beats.get(cap_name)
-        if not last_c or now - last_c > timedelta(hours=slot_h):
-            notes.append("Captain silent %s with a free code slot: by the %dh rule %s may open its PR itself."
-                         % ((age(last_c, now) if last_c else "7d+"), slot_h, eligible[0]))
+        if not last_c or now - last_c > timedelta(hours=1):
+            notes.append("Captain silent %s (roll calls not counted) with a free code slot: by the 1h rule %s may open its PR itself."
+                         % ((age(last_c, now) if last_c else "7d+"), eligible[0]))
     ready = [p for p in queued + outside if p["status"] == "green"]
     if ready:
         notes.append("Merge now if its review is done or due after merge: " + ", ".join("#%d" % p["number"] for p in ready))
@@ -266,12 +273,33 @@ def build(cfg, root, data, now):
         if norm(name) in released or norm(name) in paused:
             continue
         if not at or now - at > timedelta(hours=q["stale_hours"]):
-            notes.append("Stale: %s (last named comment %s)" % (name, age(at, now) + " ago" if at else "none in 7 days"))
+            notes.append("Silent: %s (last named comment %s); check its held jobs on the stuck AI ladder" % (name, age(at, now) + " ago" if at else "none in 7 days"))
     unattributed = [p["number"] for p in prs if p["ai"] == "?"]
     if unattributed:
         notes.append("Branch names that match no AI: " + ", ".join("#%d" % n for n in unattributed))
     skip = {q["issue"]} | set(q["standing_issues"])
     work = [i for i in data["issues"] if i["number"] not in skip and i.get("labels")]
+    if cap_name:
+        threads = {}
+        for cm in sorted(data.get("all_comments", []), key=lambda x: x["at"]):
+            threads.setdefault(cm["issue"], []).append(cm)
+        for num, cms in threads.items():
+            pending = None
+            for cm in cms:
+                first = cm["body"].strip().splitlines()[0] if cm["body"].strip() else ""
+                author = first.split(":", 1)[0] if ":" in first else ""
+                if norm(author) == norm(cap_name):
+                    rest = first.split(":", 1)[1] if ":" in first else ""
+                    if not ROLLCALL.match(rest):  # a scheduled roll call answers nothing
+                        pending = None
+                elif "o captain, my captain" in first.lower():
+                    pending = pending or (author.strip(), ts(cm["at"]))
+            if pending:
+                notes.append("Unanswered request to captain on #%d from %s, %s ago: ack or answer now" % (num, pending[0] or "?", age(pending[1], now)))
+        last_c = beats.get(cap_name)
+        new_issues = [i for i in data["issues"] if i["number"] not in skip and last_c and ts(i["createdAt"]) > last_c]
+        if new_issues:
+            notes.append("New issues since your last comment: " + ", ".join("#%d" % i["number"] for i in new_issues) + " (ready check each)")
     need = [("goal", r"\bgoal\b"), ("limits", r"\blimits?\b"), ("owned files", r"owned files"),
             ("acceptance", r"acceptance"), ("done test", r"done (means|test)"), ("size", r"\bsize\b"),
             ("evidence", r"\bevidence\b")]
@@ -299,9 +327,9 @@ def build(cfg, root, data, now):
     merged = [m for m in data.get("merged") or [] if ts(m.get("mergedAt")) and ts(m["mergedAt"]) > done_since]
     if not prs and not work and not body_lines(data["body"], "Ready, not opened:"):
         notes.append("Roll call: none, nothing open")
-    elif last_rollcall and newest and newest[1] and not any(
-            ts(x["updatedAt"]) > last_rollcall for x in data["prs"] + work):
-        notes.append("Roll call: do not post, the last one is unanswered and nothing changed. Apply the stale rule.")
+    elif last_rollcall and not any(ts(x["updatedAt"]) > last_rollcall for x in data["prs"] + work) and not any(
+            ts(c["at"]) > last_rollcall and not ROLLCALL.match(c["body"].split(":", 1)[-1]) for c in data["comments"]):
+        notes.append("Roll call: not needed, nothing changed since the last one.")
     else:
         notes.append("Roll call: due" + (" (last %s ago)" % age(last_rollcall, now) if last_rollcall else ""))
     out += ["", "Notes for the captain:"] + ["- " + n for n in notes]

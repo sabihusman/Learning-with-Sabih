@@ -1,5 +1,5 @@
 # Peer review and shipped checks
-Skill version: 2026-12-18a. For the named reviewer and the checker. Key in SKILL.md.
+Skill version: 2026-12-21a. For the named reviewer and the checker. Key in SKILL.md.
 
 ## Peer review
 Exactly one review per PR, by another AI.
@@ -16,7 +16,8 @@ Exactly one review per PR, by another AI.
 ## Shipped checks
 - What "shipped" means and how to check: INDEX. Nothing ships → run done test on main.
 - Read-only: never press/run anything that saves, sends or changes real data.
-- Quote only what you saw, short exact lines, never a whole page.
+- Quote only what you saw, short exact lines, never a whole page. Each reading names the page address, the time (clock, TZ) and the version shown.
+- A reading that contradicts an earlier one: confirm from a second source (a second look, or a read-only check by O) before anyone acts on it.
 - Unchecked = "not verified". Covered only by tests (screen sizes, platforms, versions) = "not checked, see test <id>"; no such test → O's manual list.
 - Merge changed slow work → run once, discard, report seconds.
 - One issue comment: pass, or fail + exact words. Small fail → hotfix; broken for users → revert first.
