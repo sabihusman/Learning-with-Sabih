@@ -107,7 +107,7 @@ export default function OverfittingViz() {
     { label: 'training error', value: trainErr.toFixed(3) },
     { label: 'validation error', value: testErr.toFixed(3) },
   ]
-  const status = `Training error keeps dropping; validation error has a U-shape ('${reg}')`
+  const status = `Training error mostly falls as the degree rises; validation error has a U-shape ('${reg}')`
 
   // x grid lines (just two: 0 and 1)
   const yTicks = [-1, 0, 1]

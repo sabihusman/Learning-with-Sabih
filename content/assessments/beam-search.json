@@ -38,13 +38,13 @@
       "difficulty": "medium",
       "prompt": "Why does ranking sequences by total log-probability favor short ones?",
       "options": [
-        "Each token adds a log-probability of zero or less, so a longer sequence can only total lower",
+        "Each token adds a log-probability of zero or less, so adding a token can never raise a total",
         "Short sequences are generated first, so the search ranks them before any long ones exist",
         "The end-of-sequence marker has a higher probability than any ordinary word",
         "A beam of width k drops every sequence once it has grown past k tokens"
       ],
       "answer": 0,
-      "explanation": "A probability is at most 1, so its logarithm is at most 0, and every extra token can only pull the total down. That is why rain with strong winds, whose later tokens are nearly certain, still totals below the two-token rain. Dividing by the number of tokens removes the advantage.",
+      "explanation": "A probability is at most 1, so its logarithm is at most 0, and an extra token can never raise the total. That is why rain with strong winds, whose later tokens are nearly certain, still totals below the two-token rain. Dividing by the number of tokens removes the advantage.",
       "section": "Short sequences score higher"
     },
     {
@@ -59,7 +59,7 @@
         "That is right, provided the sequences are ranked by total log-probability"
       ],
       "answer": 0,
-      "explanation": "Widening the beam improves the search for a high score, and the score is only a stand-in for quality: totals favor short sequences, and the most probable text is often bland. Quality can stall or fall as the beam widens, and no beam short of checking every sequence guarantees the best one.",
+      "explanation": "Widening the beam improves the search for a high score, and the score is only a stand-in for quality: totals favor short sequences, and the most probable text is often bland. Quality can stall or fall as the beam widens, and a beam search does not guarantee the best one.",
       "section": "What a wider beam does not promise"
     },
     {

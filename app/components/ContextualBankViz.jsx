@@ -70,8 +70,8 @@ export default function ContextualBankViz() {
 
       <p className={shared.caption}>
         The positions are hand-placed and the contextual rule is a toy: half of the word&apos;s own vector plus half
-        the average of the other plotted words that appear in the sentence. A real model mixes in every word of the
-        sentence, with weights it has learned, over many layers; the Attention topic shows that mixing.
+        the average of the other plotted words that appear in the sentence. A real model mixes in the
+        other words it can see (in a left-to-right model, only the earlier ones), with weights it has learned, over many layers; the Attention topic shows that mixing.
       </p>
     </Figure>
   )

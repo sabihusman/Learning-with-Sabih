@@ -59,7 +59,7 @@
         "It is the reverse: decoders are the ones that understand, and encoders are the ones that generate"
       ],
       "answer": 0,
-      "explanation": "The slogan summarizes how the shapes have mostly been used. A decoder can classify a review or answer a question about a passage by writing the answer, and most such work is now done by decoder-only models.",
+      "explanation": "The slogan summarizes how the shapes have mostly been used. A decoder can classify a review or answer a question about a passage by writing the answer, and decoder-only models are now widely used for such work.",
       "section": "Which shape is used for what"
     },
     {

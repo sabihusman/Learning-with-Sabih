@@ -58,7 +58,7 @@ export default function EmbeddingsViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis="Drag to orbit the cloud and scroll to zoom. Click any word to draw lines to its three nearest neighbors. Notice they are always its own cluster: king pulls in queen, prince, and princess, never car or banana. That is the whole idea of an embedding: closeness in space means closeness in meaning."
+      tryThis="Drag to orbit the cloud and scroll to zoom. Click any word to draw lines to its three nearest neighbors. Notice they are always its own cluster: king pulls in queen, prince, and princess, never car or banana. That is the whole idea of an embedding: closeness in space means closeness in use."
     >
       <EmbeddingsScene selected={selected} neighborIds={neighborIds} onSelect={setSelected} />
 

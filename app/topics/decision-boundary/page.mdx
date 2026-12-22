@@ -44,9 +44,9 @@ With these points, that never ends. After 200 steps the weight size is 9.65 and 
 
 ## When no line works
 
-Drag a point from one class deep into the other and the line shifts to reduce the total loss, but it cannot get that point right without getting others wrong. One point stays misclassified.
+Drag a point from one class deep into the other and the line shifts to reduce the total loss, but it cannot get that point right without getting others wrong. The point you moved stays misclassified and, depending on which point it was, a neighbor from the other class can end up misclassified too.
 
-Now the behavior is different. With a class 0 point sitting at (0.60, 0.45) among the class 1 points, the weights settle at a size of about 3.78 and the loss at about 0.28, and further training changes neither. The misplaced point punishes confidence: larger weights would make the model more wrong about it. So overlapping classes give the fit a resting place, and the model ends up less sure of itself everywhere.
+Now the behavior is different. With a class 0 point sitting at (0.60, 0.45) among the class 1 points, the weights settle at a size of about 3.8 to 4.1 and the loss at about 0.28 to 0.30, depending on which point you moved, and further training changes neither. The misplaced point punishes confidence: larger weights would make the model more wrong about it. So overlapping classes give the fit a resting place, and the model ends up less sure of itself everywhere.
 
 ## What a straight line cannot do
 

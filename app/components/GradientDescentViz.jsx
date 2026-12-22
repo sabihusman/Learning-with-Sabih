@@ -20,7 +20,7 @@ import styles from './GradientDescentViz.module.css'
 // the GLOBAL minimum, which a single convex bowl cannot teach.
 //   global min: x ≈ -2.056  (f ≈ -0.304)   the deeper, left well
 //   barrier   : x ≈ +0.118  (f ≈ +1.289)   local maximum between the wells
-//   local min : x ≈ +1.939  (f ≈ +0.296)   the shallower, right well
+//   local min : x ≈ +1.939  (f ≈ +0.295)   the shallower, right well
 //
 // Plain gradient descent only moves downhill, so it cannot cross the barrier.
 // Starting on the right settles in the local minimum; starting on the left

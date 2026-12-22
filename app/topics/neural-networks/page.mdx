@@ -58,7 +58,7 @@ Before you click anything: should the bias of the output go up or down to make t
 
 Take the weight from h2 to the output, which starts at -0.500. Its gradient is the error at the output, -0.476, times the value of h2, 0.462, which is -0.220. The gradient is negative, so raising the weight lowers the loss. With a learning rate of 0.5 the update is -0.500 - 0.5 × (-0.220) = -0.390. That one change takes the loss from 0.646 to 0.622.
 
-Every gradient starts with the same factor, the error at the output. A weight further back picks up more factors on the way: the weight that carries its neuron's value forward, and the slope of that neuron's activation. This is what backpropagation does. It computes the error once at the output and passes it backward, so the gradients for all the weights together cost about as much as one more forward pass.
+Every gradient starts with the same factor, the error at the output. A weight further back picks up more factors on the way: the weight that carries its neuron's value forward, and the slope of that neuron's activation. This is what backpropagation does. It computes the error once at the output and passes it backward, so the gradients for all the weights together cost about twice as much as one forward pass.
 
 Updating all nine numbers at once takes the loss from 0.646 to 0.426 in a single step. A real network does the same with millions of weights, and averages the gradient over many examples before each step.
 

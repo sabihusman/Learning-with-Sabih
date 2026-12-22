@@ -18,7 +18,7 @@ Real models learn their vocabulary from data, typically tens of thousands of tok
 
 Tokenization changes what the model can directly see. Since the model operates on tokens, not characters, it can struggle with tasks that need letter-level detail. Spelling a word backwards, counting the letters in a word, or making rhymes can be harder than you expect. If a whole word is swallowed into a single token, its letters are not in the model's input; the model can only know them from what it learned in training, which makes letter-level tasks harder, not impossible.
 
-Real tokenizers vary here. Many split a word like "strawberry" into several pieces, and byte-level tokenizers keep a path back to the letters, which softens the problem without removing it.
+Real tokenizers vary here. One may keep a word like "strawberry" whole where another splits it into several pieces, and byte-level tokenizers keep a path back to the letters, which softens the problem without removing it.
 
 Tokens are also why text length is measured in tokens, not words. Usage limits and the context window, the maximum number of tokens a model can read at once, are counted in tokens, because that is the unit the model processes.
 

@@ -27,7 +27,7 @@ export default function LengthBiasViz() {
 
   const status = perToken
     ? `Ranked by average log-probability per token, the ${winner.length}-token sequence "${winner.text}" comes first: each of its tokens is likely, and length no longer counts against it.`
-    : `Ranked by total log-probability, the ${winner.length}-token sequence "${winner.text}" comes first. Every extra token can only lower a total, so short sequences start with an advantage.`
+    : `Ranked by total log-probability, the ${winner.length}-token sequence "${winner.text}" comes first. An extra token can never raise a total, so short sequences start with an advantage.`
 
   return (
     <Figure
