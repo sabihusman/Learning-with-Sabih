@@ -44,7 +44,7 @@ The figure has one unmatched user and one unmatched session. INNER returns the
 fewest rows, LEFT and RIGHT each add back the unmatched rows from their side, and
 FULL adds back both. The join type decides whether unmatched rows are dropped or
 kept as NULLs, and that directly changes how many rows you get. Picking the wrong
-one is a common way to silently lose data.
+one can silently drop rows you needed.
 
 Duplicated rows have a different cause. A join pairs rows wherever the keys are
 equal, so a key that appears more than once on one side produces one result row per
@@ -56,5 +56,6 @@ counts that user once per session.
 
 A join pairs rows from two tables wherever their key columns are equal. INNER drops
 rows with no partner; LEFT, RIGHT, and FULL keep them from one or both sides and
-fill the gaps with NULL. The choice changes the row count, so it changes every
-number computed from the result.
+fill the gaps with NULL. When some rows have no
+partner, the choice changes the row count, and with it the numbers computed from
+the result.

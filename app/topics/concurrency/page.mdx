@@ -10,7 +10,7 @@ The previous topic looked at one transaction running by itself. Real databases d
 
 ## The lost update
 
-A common problem is the lost-update bug. Imagine two transactions both want to update the same value. Each one reads the current value, changes it, and writes the result back. If they run one after the other, the result is fine. But if they overlap, the second transaction may read the value before the first transaction has committed its change. A plain `SELECT` at the figure's isolation level, READ COMMITTED, sees only committed data and takes no lock, so reading after the other transaction's uncommitted write still gives the old value.
+A common problem is the lost-update bug. Imagine two transactions both want to update the same value. Each one reads the current value, changes it, and writes the result back. If they run one after the other, the result is fine. But if they overlap, the second transaction may read the value before the first transaction has committed its change. A plain `SELECT` at the figure's isolation level, READ COMMITTED, sees only data that other transactions have committed and takes no row lock, so reading after the other transaction's uncommitted write still gives the old value.
 
 Now the second transaction is working from a stale value. When it writes its result back, it overwrites the first transaction's update. One of the updates disappears. There may be no error message, no crash, and no obvious sign that anything went wrong. The database still contains a normal-looking value, but it is the wrong value.
 
@@ -18,7 +18,7 @@ Notice what the bug needs: the read and the write are separate steps, with a gap
 
 ## Why timing hides it
 
-This kind of bug is dangerous because it depends on timing. Most of the time, the two transactions do not overlap in the wrong order, so the code seems correct. Then, under load, the timing lines up and the bug appears. That makes it easy to miss in testing and hard to reproduce later. Most transactions are short and rarely overlap, so the bug needs a coincidence of timing that load makes more likely and testing rarely schedules.
+This kind of bug is dangerous because it depends on timing. When the two transactions do not overlap in the wrong order, the code seems correct. Then, under load, the timing lines up and the bug appears. That makes it easy to miss in testing and hard to reproduce later.
 
 ## Three fixes
 
@@ -30,7 +30,7 @@ Three common fixes follow, and the figure runs all of them. The list is not exha
 
 One statement removes the gap, locking moves the wait to the read, and the version check detects the clash that the other two prevent.
 
-Each fix has a cost. `SELECT ... FOR UPDATE` makes transactions queue for each other, and two transactions that lock rows in different orders can deadlock, the problem [Deadlock](/topics/deadlock/) steps through. PostgreSQL, like most databases, detects the cycle and cancels one of the two transactions with an error. The version check works only if every write increments the version and the application checks the affected-row count, and under heavy contention one transaction can keep losing and retrying.
+Each fix has a cost. `SELECT ... FOR UPDATE` makes transactions queue for each other, and two transactions that lock rows in different orders can deadlock, the problem [Deadlock](/topics/deadlock/) steps through. PostgreSQL detects the cycle and cancels one of the two transactions with an error. The version check works only if every write increments the version and the application checks the affected-row count, and under heavy contention one transaction can keep losing and retrying.
 
 ## The lost update in action
 

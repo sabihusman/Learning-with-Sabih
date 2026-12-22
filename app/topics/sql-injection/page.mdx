@@ -6,7 +6,7 @@ export const metadata = {
 
 # SQL injection and safe queries
 
-Most applications build SQL (Structured Query Language) queries that include something a user typed: a name to look up, a search term, an id from a web address. How that text gets into the query decides whether the user can only supply a value, or can rewrite the query.
+Many applications build SQL (Structured Query Language) queries that include something a user typed: a name to look up, a search term, an id from a web address. How that text gets into the query decides whether the user can only supply a value, or can rewrite the query.
 
 ## Building a query from input
 
@@ -56,22 +56,22 @@ The fix is to stop putting input into the query's text. The application writes t
 db.query('SELECT id, customer, item, total FROM orders WHERE customer = ? AND paid = 1', [name])
 ```
 
-The query text is now the same whatever the user types. The database driver either sends the text and the value to the database as two separate things, or quotes the value correctly itself. Either way the value can only ever be compared with `customer`. It cannot end a string, add an `OR`, or start a comment. With the placeholder, every one of the attack inputs finds no customer by that name and returns nothing.
+The query text is now the same whatever the user types. The query text and the value are kept apart, so the value can only ever be compared with `customer`. It cannot end a string, add an `OR`, or start a comment. With the placeholder, every one of the attack inputs finds no customer by that name and returns nothing.
 
-This is called a parameterized query, or a prepared statement. Most languages' database libraries support it, and so do the query builders and object-relational mappers built on top of them, as long as their raw-SQL features are not used to paste input in.
+This is called a parameterized query, or a prepared statement. Database libraries offer it, and so do query builders and object-relational mappers, as long as their raw-SQL features are not used to paste input in.
 
 ## Not only an attack
 
 Pasting input into SQL is a correctness bug before it is a security bug. One of the customers in the table is called `o'brien`. Pasted into the query, the apostrophe in the name ends the string, and the database rejects the query with a syntax error. The page fails for a real customer with an ordinary name.
 
-With the placeholder, `o'brien` is just a value and the query finds their order. Escaping quotes by hand can fix this one case, but every database has its own rules, and one missed case reopens the hole. Placeholders remove the whole class of problem.
+With the placeholder, `o'brien` is just a value and the query finds their order. Escaping quotes by hand can fix this one case, but every database has its own rules, and one missed case reopens the hole. Placeholders close it for every value they carry; the next section covers what they cannot carry.
 
 ## Where placeholders do not reach
 
 A placeholder stands for a value. It cannot stand for part of the query's structure.
 
 - **Table and column names, and sort direction.** `ORDER BY ?` does not let a user choose the column to sort by. When a query has to vary in its structure, the application should choose from a fixed list of allowed names, and reject anything else.
-- **Wildcards inside a value.** In `WHERE name LIKE ?`, a bound value of `%` still matches every name, because `%` and `_` mean something to `LIKE`. That cannot change the query, but it can return more rows than intended, so a value meant literally should have those characters escaped, and the escape character itself as well.
+- **Wildcards inside a value.** In `WHERE name LIKE ?`, a bound value of `%` still matches every name that is not NULL, because `%` and `_` mean something to `LIKE`. That cannot change the query, but it can return more rows than intended, so a value meant literally should have those characters escaped, and the escape character itself as well.
 - **SQL built inside the database.** A stored procedure that assembles a query from its arguments and runs it is injectable in the same way, one level down.
 
 ## Other layers

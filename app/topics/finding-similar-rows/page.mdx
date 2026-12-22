@@ -14,7 +14,7 @@ The figure works through one way to answer that, on a table small enough to chec
 
 The common way to answer "which rows look like this one" starts by giving every row a position: a short list of numbers, called an embedding, that describes the row. Rows that resemble each other get nearby positions. Finding similar rows then becomes arithmetic: measure the distance between positions and take the smallest.
 
-The embeddings here are four numbers per customer, set by hand so the groups are visible. Month-to-month customers cluster in one corner of the space, two-year customers in another, and one-year customers between them. A production embedding is produced by a model trained on the data and usually has hundreds of numbers. The Embeddings topic covers where those numbers come from; this topic is about what you do once a table has them.
+The embeddings here are four numbers per customer, set by hand so the groups are visible. Month-to-month customers cluster in one corner of the space, two-year customers in another, and one-year customers between them. A production embedding is produced by a model trained on the data and can have hundreds of numbers. The Embeddings topic covers where those numbers come from; this topic is about what you do once a table has them.
 
 PostgreSQL stores them in a column type called `vector`, added by an extension named pgvector. Similarity search then becomes an ordinary query against an ordinary table, with the database doing the measuring.
 
@@ -44,7 +44,7 @@ Exact SQL also has a "no match" result, and nearest-neighbor search does not. Wi
 
 L2 distance depends on length: a vector that points the same way as the query but is much longer is far away by `<->`. Cosine distance ignores length and compares only direction.
 
-With C06 as the query, the long vector C09 is seventh under `<->`, at 0.640, outside the `LIMIT 5` list. Under `<=>`, C09 comes first, at 0.001, because its direction is almost the same as C06's. Neither answer is wrong. One answers "how far" and the other "which way", and choosing the operator is choosing which of those "similar" means for you. In practice the embedding model mostly settles it: a model is trained with one measure in mind, and many models output vectors of length 1, for which L2 and cosine rank rows identically. The figure's hand-set vectors have different lengths, which is what lets the two disagree here.
+With C06 as the query, the long vector C09 is seventh under `<->`, at 0.640, outside the `LIMIT 5` list. Under `<=>`, C09 comes first, at 0.001, because its direction is almost the same as C06's. Neither answer is wrong. One answers "how far" and the other "which way", and choosing the operator is choosing which of those "similar" means for you. The embedding model's documentation may settle it by naming a measure. If a model outputs vectors of length 1, it does not matter, because for those L2 and cosine rank rows identically. The figure's hand-set vectors have different lengths, which is what lets the two disagree here.
 
 The two operators' numbers cannot be compared with each other. A cosine distance of 0.001 and an L2 distance of 0.067 do not measure the same thing. Only rankings within one operator, on one query, carry meaning.
 
@@ -58,15 +58,15 @@ HNSW (hierarchical navigable small world graph), the other index pgvector offers
 
 ## The representation decides
 
-The panel titled "How it worked before embeddings" shows an older method, in a simplified version this page built for comparison rather than any one product's implementation. It turns C04 into a bag of its own column values and weights how often values share a row using PPMI (positive pointwise mutual information). Its three nearest neighbors are C01, C02, and C05, all tied at a cosine of 0.925, so it cannot separate them. The embedding ranking puts the same three in its top four in a definite order, with C03 ahead of all of them.
+The panel titled "How it worked before embeddings" shows a count-based method, in a simplified version this page built for comparison rather than any one product's implementation. It turns C04 into a bag of its own column values and weights how often values share a row using PPMI (positive pointwise mutual information). Its three nearest neighbors are C01, C02, and C05, all tied at a cosine of 0.925, so it cannot separate them. The embedding ranking puts the same three in its top four in a definite order, with C03 ahead of all of them.
 
 The limit is the same in both methods. The older method's answer depends on which columns you turned into tokens. The embedding's answer depends on what the model was trained on. If the embedding was built from contract and tenure, it cannot rank by anything else. Similarity is a property of the rows as represented, and the representation is a choice someone made.
 
 ## Doing it in the database
 
-Once each row has a position, similarity is a number you can compute in a query, so the analysis stays where the data is. Nothing is exported to a separate system, and anyone who can write a query can ask the question.
+Once each row has a position, similarity is a number you can compute in a query, so the analysis stays where the data is. Nothing is exported to a separate system, and the question is asked with a query.
 
-IBM added a version of this to Db2 13 for z/OS (IBM's mainframe database) in 2022, called SQL Data Insights. It trains on your tables and adds functions like `AI_SIMILARITY` that you call in ordinary SQL. Other databases, PostgreSQL with pgvector among them, store vectors produced elsewhere in a dedicated column type and compare them in the query.
+IBM added a version of this to Db2 13 for z/OS (IBM's mainframe database) in 2022, called SQL Data Insights. It trains on your tables and adds functions like `AI_SIMILARITY` that you call in ordinary SQL. PostgreSQL with pgvector takes the other route: it stores vectors produced elsewhere in a dedicated column type and compares them in the query.
 
 Related: [Embeddings](/topics/embeddings/), the topic that builds the vectors this one searches.
 

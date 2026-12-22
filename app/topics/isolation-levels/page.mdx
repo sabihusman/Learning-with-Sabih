@@ -20,7 +20,7 @@ The SQL standard describes interference between transactions by naming things th
 
 ## The four levels
 
-The standard's four levels, from least strict to most, are Read Uncommitted, Read Committed, Repeatable Read, and Serializable. Each is defined by which of the first three problems it must prevent. Moving up the levels prevents more of them, and Serializable prevents all four.
+The standard's four levels, from least strict to most, are Read Uncommitted, Read Committed, Repeatable Read, and Serializable. The first three are defined by which of the first three problems they must prevent, and moving up prevents more of them. Serializable is defined by its result: the outcome must match running the transactions one at a time, in some order, which prevents all four.
 
 That list of problems is a useful map, not a full definition. The first three were written before some modern techniques existed, and a database can prevent all three and still allow a serialization anomaly. That is why the fourth entry is needed, and why the standard's own description is known to be incomplete.
 
@@ -44,12 +44,12 @@ PostgreSQL gets this behaviour without making readers wait for writers. The meth
 
 An update does not overwrite a row. It writes a new version of the row and leaves the old one in place. Each version records which transaction wrote it. A version written by a transaction that has not committed is invisible to everyone else, which is why dirty reads cannot happen.
 
-A transaction reads through a snapshot: a record of which transactions had committed at one moment. A statement sees, for each row, the newest version that was committed before its snapshot was taken.
+A transaction reads through a snapshot: a record of which transactions had committed at one moment. A statement sees, for each row, the newest version that was committed before its snapshot was taken, plus any changes its own transaction has already made.
 
-The two commonest levels differ in one thing only, which is when the snapshot is taken.
+For reads, the next two levels differ in when the snapshot is taken.
 
 - **Read Committed** takes a new snapshot for every statement.
-- **Repeatable Read** takes one snapshot at the transaction's first statement and uses it until the end.
+- **Repeatable Read** takes one snapshot at the transaction's first query or change (not at `BEGIN`) and uses it until the end.
 
 Before you step through: T1 reads a balance three times while T2 changes it and commits between the second and third reads. Under each level, what will the third read return?
 

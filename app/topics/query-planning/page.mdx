@@ -8,7 +8,7 @@ export const metadata = {
 
 # Query planning
 
-A SQL query says what result you want, not how to get it. The part of the database that works out how is the query planner. For most queries there are several ways to produce the same result, and they can differ in cost by a factor of thousands.
+A SQL query says what result you want, not how to get it. The part of the database that works out how is the query planner. For most queries there are several ways to produce the same result, and their costs can differ widely.
 
 ## What the planner decides
 
@@ -56,7 +56,7 @@ The gap is small here and enormous at scale. With 100,000 orders and 1,000 custo
 
 Most databases will show the plan they chose. In PostgreSQL the command is `EXPLAIN`. It prints the plan as a tree of steps, with the planner's estimated cost and estimated row count for each. It does not run the query.
 
-`EXPLAIN ANALYZE` does run it. It prints the same tree with two more facts on each step: how many rows the step really produced, and how long it took. Putting estimated rows beside actual rows is the quickest way to find out why a query is slow.
+`EXPLAIN ANALYZE` does run it. It prints the same tree with two more facts on each step: how many rows the step really produced, and how long it took. Putting estimated rows beside actual rows is a good first step in finding out why a query is slow.
 
 Before you switch to EXPLAIN ANALYZE: the planner expects 50 customers to match. If 60,000 match, will the plan it chose still be a good one?
 
