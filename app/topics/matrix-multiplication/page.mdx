@@ -62,7 +62,7 @@ Count the work for a batch of 32 examples, a layer with 1,024 inputs and 1,024 n
 
 The matrix multiplication is about a thousand times the bias additions, and about five hundred times the bias and activation work together. Training adds the backward pass, which for each layer is two more matrix multiplications of the same size: one passes the errors back to the layer's inputs, and one gives the gradient of every weight. Together, forward and backward, training costs roughly three times the forward multiplication.
 
-This is why hardware for neural networks is built around matrix multiplication. Graphics processing units (GPUs) run many multiply-adds in parallel, and Google's Tensor Processing Unit (TPU) is built around a large matrix multiply unit.
+This is why hardware for neural networks is built around matrix multiplication. Graphics processing units (GPUs), first built for graphics, run many multiply-adds in parallel, and Google's Tensor Processing Unit (TPU) is built around a large matrix multiply unit.
 
 ## Summary
 

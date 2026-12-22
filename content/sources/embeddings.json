@@ -22,7 +22,63 @@
       "authors": "Pennington, J., Socher, R., & Manning, C. D.",
       "year": 2014,
       "title": "GloVe: Global Vectors for Word Representation",
-      "venue": "EMNLP"
+      "venue": "EMNLP",
+      "id": {
+        "kind": "doi",
+        "value": "10.3115/v1/D14-1162"
+      }
+    },
+    {
+      "authors": "Jurafsky, D., & Martin, J. H.",
+      "year": 2026,
+      "title": "Speech and Language Processing, 3rd ed. draft",
+      "venue": "online manuscript",
+      "part": "Ch. 5",
+      "id": {
+        "kind": "web",
+        "value": "https://web.stanford.edu/~jurafsky/slp3/"
+      }
+    },
+    {
+      "authors": "Mrkšić, N., et al.",
+      "year": 2016,
+      "title": "Counter-fitting Word Vectors to Linguistic Constraints",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "1603.00892"
+      }
+    },
+    {
+      "authors": "Peters, M. E., Neumann, M., Iyyer, M., Gardner, M., Clark, C., Lee, K., & Zettlemoyer, L.",
+      "year": 2018,
+      "title": "Deep contextualized word representations",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "1802.05365"
+      }
+    },
+    {
+      "authors": "Karpukhin, V., et al.",
+      "year": 2020,
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2004.04906"
+      }
+    },
+    {
+      "authors": "Lewis, P., et al.",
+      "year": 2020,
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "venue": "arXiv preprint",
+      "part": "§2",
+      "id": {
+        "kind": "arxiv",
+        "value": "2005.11401"
+      }
     }
   ]
 }

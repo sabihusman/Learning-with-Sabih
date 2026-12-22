@@ -1,1 +1,43 @@
-{"label":"Sources","sources":[{"authors":"James, G., Witten, D., Hastie, T., & Tibshirani, R.","edition":"2nd ed.","part":"Ch. 12","title":"An Introduction to Statistical Learning","venue":"Springer","year":2021},{"authors":"Hastie, T., Tibshirani, R., & Friedman, J.","edition":"2nd ed.","part":"Section 14.3","title":"The Elements of Statistical Learning","venue":"Springer","year":2009},{"authors":"MacQueen, J.","title":"Some Methods for Classification and Analysis of Multivariate Observations","venue":"Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability","year":1967},{"authors":"Arthur, D., & Vassilvitskii, S.","title":"k-means++: The Advantages of Careful Seeding","venue":"Proceedings of the Eighteenth Annual ACM-SIAM Symposium on Discrete Algorithms","year":2007}],"topic":"clustering"}
+{
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "James, G., Witten, D., Hastie, T., & Tibshirani, R.",
+      "edition": "2nd ed.",
+      "part": "Ch. 12",
+      "title": "An Introduction to Statistical Learning",
+      "venue": "Springer",
+      "year": 2021
+    },
+    {
+      "authors": "Hastie, T., Tibshirani, R., & Friedman, J.",
+      "edition": "2nd ed.",
+      "part": "Section 14.3",
+      "title": "The Elements of Statistical Learning",
+      "venue": "Springer",
+      "year": 2009
+    },
+    {
+      "authors": "MacQueen, J.",
+      "title": "Some Methods for Classification and Analysis of Multivariate Observations",
+      "venue": "Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability",
+      "year": 1967
+    },
+    {
+      "authors": "Arthur, D., & Vassilvitskii, S.",
+      "title": "k-means++: The Advantages of Careful Seeding",
+      "venue": "Proceedings of the Eighteenth Annual ACM-SIAM Symposium on Discrete Algorithms",
+      "year": 2007
+    },
+    {
+      "authors": "pgvector contributors",
+      "title": "pgvector README",
+      "venue": "GitHub",
+      "id": {
+        "kind": "web",
+        "value": "https://github.com/pgvector/pgvector"
+      }
+    }
+  ],
+  "topic": "clustering"
+}

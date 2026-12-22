@@ -7,7 +7,11 @@
       "year": 2016,
       "title": "Deep Learning",
       "venue": "MIT Press",
-      "part": "Ch. 6"
+      "part": "Ch. 6",
+      "id": {
+        "kind": "web",
+        "value": "https://www.deeplearningbook.org/"
+      }
     },
     {
       "authors": "Cortes, C., & Vapnik, V.",
@@ -29,6 +33,17 @@
       "edition": "2nd ed.",
       "venue": "Springer",
       "part": "Ch. 12"
+    },
+    {
+      "authors": "Jurafsky, D., & Martin, J. H.",
+      "year": 2026,
+      "title": "Speech and Language Processing, 3rd ed. draft",
+      "venue": "online manuscript",
+      "part": "Ch. 7",
+      "id": {
+        "kind": "web",
+        "value": "https://web.stanford.edu/~jurafsky/slp3/"
+      }
     }
   ]
 }

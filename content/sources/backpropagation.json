@@ -17,7 +17,11 @@
       "year": 2016,
       "title": "Deep Learning",
       "venue": "MIT Press",
-      "part": "Ch. 6"
+      "part": "Ch. 6 and 8",
+      "id": {
+        "kind": "web",
+        "value": "https://www.deeplearningbook.org/"
+      }
     },
     {
       "authors": "Glorot, X., & Bengio, Y.",
@@ -30,6 +34,16 @@
       "year": 1994,
       "title": "Learning long-term dependencies with gradient descent is difficult",
       "venue": "IEEE Transactions on Neural Networks"
+    },
+    {
+      "authors": "Lu, L., Shin, Y., Su, Y., & Karniadakis, G. E.",
+      "year": 2019,
+      "title": "Dying ReLU and Initialization: Theory and Numerical Examples",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "1903.06733"
+      }
     }
   ]
 }

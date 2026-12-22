@@ -27,6 +27,37 @@
         "kind": "doi",
         "value": "10.1038/nature14539"
       }
+    },
+    {
+      "authors": "Goodfellow, I., Bengio, Y., & Courville, A.",
+      "year": 2016,
+      "title": "Deep Learning",
+      "venue": "MIT Press",
+      "part": "Ch. 6.2",
+      "id": {
+        "kind": "web",
+        "value": "https://www.deeplearningbook.org/"
+      }
+    },
+    {
+      "authors": "Zhang, C., Bengio, S., Hardt, M., Recht, B., & Vinyals, O.",
+      "year": 2016,
+      "title": "Understanding deep learning requires rethinking generalization",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "1611.03530"
+      }
+    },
+    {
+      "authors": "Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M., & Wichmann, F. A.",
+      "year": 2020,
+      "title": "Shortcut Learning in Deep Neural Networks",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2004.07780"
+      }
     }
   ]
 }

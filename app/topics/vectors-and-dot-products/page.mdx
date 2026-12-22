@@ -70,7 +70,7 @@ Turn b to (-4, 3) and the dot product is 3 × -4 + 4 × 3 = 0: the vectors are a
 
 ## Which one to use
 
-- **Dot product** when magnitude should count. In [Attention](/topics/attention/) the dot product of a query and a key is scaled by the square root of the dimension, d. The paper's reason is that the dot products spread more widely as d grows. The scaling does not divide out magnitude, so a query or key with a larger magnitude still gives a score further from zero, higher if the two point the same way and lower if they point apart.
+- **Dot product** when magnitude should count. In [Attention](/topics/attention/) the dot product of a query and a key is scaled by the square root of the dimension, d. The paper's reason is that the dot products spread more widely as d grows, and large scores leave softmax with very small gradients. The scaling does not divide out magnitude, so a query or key with a larger magnitude still gives a score further from zero, higher if the two point the same way and lower if they point apart.
 - **Cosine similarity** when only direction should count. Comparing two documents by the words they contain is the classic case: a long document and a short one on the same subject point the same way, though the long one has a bigger magnitude. [Embeddings](/topics/embeddings/) compares words the same way.
 
 ## Summary

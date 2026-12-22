@@ -31,6 +31,57 @@
         "kind": "arxiv",
         "value": "1905.09418"
       }
+    },
+    {
+      "authors": "Ba, J. L., Kiros, J. R., & Hinton, G. E.",
+      "year": 2016,
+      "title": "Layer Normalization",
+      "venue": "arXiv preprint",
+      "part": "§3",
+      "id": {
+        "kind": "arxiv",
+        "value": "1607.06450"
+      }
+    },
+    {
+      "authors": "He, K., Zhang, X., Ren, S., & Sun, J.",
+      "year": 2015,
+      "title": "Deep Residual Learning for Image Recognition",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "1512.03385"
+      }
+    },
+    {
+      "authors": "Tenney, I., Das, D., & Pavlick, E.",
+      "year": 2019,
+      "title": "BERT Rediscovers the Classical NLP Pipeline",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "1905.05950"
+      }
+    },
+    {
+      "authors": "Xiong, R., et al.",
+      "year": 2020,
+      "title": "On Layer Normalization in the Transformer Architecture",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2002.04745"
+      }
+    },
+    {
+      "authors": "Zhao, W. X., et al.",
+      "year": 2023,
+      "title": "A Survey of Large Language Models",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2303.18223"
+      }
     }
   ]
 }

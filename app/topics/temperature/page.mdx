@@ -30,7 +30,7 @@ Temperature acts on the scores, not on the probabilities. Nothing is multiplied 
 
 ## Cutting the tail: top-p
 
-A high temperature has a side effect: it raises the chance of every unlikely token, including the ones that are simply wrong. Real vocabularies have tens of thousands of tokens, and the combined chance of landing somewhere in that long tail adds up.
+A high temperature has a side effect: it raises the chance of every unlikely token, including the ones that are simply wrong. Real vocabularies have tens of thousands of tokens or more, and the combined chance of landing somewhere in that long tail adds up.
 
 Top-p sampling, also called nucleus sampling, removes the tail. After temperature is applied, the tokens are ranked by probability, and the most likely ones are kept until their probabilities add up to p. Everything else is cut and cannot be chosen. The kept tokens are then rescaled so that they sum to 1. Unlike keeping a fixed number of tokens, which is called top-k, the size of the kept set adjusts: when the model is confident it may be one or two tokens, and when it is unsure it is many.
 

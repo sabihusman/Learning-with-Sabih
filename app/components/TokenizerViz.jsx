@@ -111,7 +111,7 @@ export default function TokenizerViz() {
 
       <p className={shared.caption}>
         Token IDs come from a small fixed lookup, with a stable fallback ID for pieces it does not know. A real tokenizer
-        learns a vocabulary of tens of thousands of tokens from data; this one is hand-made to show the idea.
+        learns a vocabulary of tens of thousands of tokens or more from data; this one is hand-made to show the idea.
       </p>
     </Figure>
   )

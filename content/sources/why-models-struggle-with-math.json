@@ -21,6 +21,67 @@
         "kind": "arxiv",
         "value": "2201.11903"
       }
+    },
+    {
+      "authors": "Dziri, N., et al.",
+      "year": 2023,
+      "title": "Faith and Fate: Limits of Transformers on Compositionality",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2305.18654"
+      }
+    },
+    {
+      "authors": "Singh, A. K., & Strouse, D. J.",
+      "year": 2024,
+      "title": "Tokenization counts: the impact of tokenization on arithmetic in frontier LLMs",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2402.14903"
+      }
+    },
+    {
+      "authors": "Shin, A., & Kaneko, K.",
+      "year": 2024,
+      "title": "Large Language Models Lack Understanding of Character Composition of Words",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2405.11357"
+      }
+    },
+    {
+      "authors": "Razeghi, Y., Logan, R. L., Gardner, M., & Singh, S.",
+      "year": 2022,
+      "title": "Impact of Pretraining Term Frequencies on Few-Shot Reasoning",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2202.07206"
+      }
+    },
+    {
+      "authors": "Brown, T. B., et al.",
+      "year": 2020,
+      "title": "Language Models are Few-Shot Learners",
+      "venue": "arXiv preprint",
+      "part": "§3.9.1",
+      "id": {
+        "kind": "arxiv",
+        "value": "2005.14165"
+      }
+    },
+    {
+      "authors": "Gao, L., et al.",
+      "year": 2022,
+      "title": "PAL: Program-aided Language Models",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2211.10435"
+      }
     }
   ]
 }

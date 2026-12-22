@@ -13,6 +13,17 @@
       "year": 2011,
       "title": "Deep Sparse Rectifier Neural Networks",
       "venue": "AISTATS"
+    },
+    {
+      "authors": "Goodfellow, I., Bengio, Y., & Courville, A.",
+      "year": 2016,
+      "title": "Deep Learning",
+      "venue": "MIT Press",
+      "part": "Ch. 6.1",
+      "id": {
+        "kind": "web",
+        "value": "https://www.deeplearningbook.org/"
+      }
     }
   ]
 }

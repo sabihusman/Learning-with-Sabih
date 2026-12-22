@@ -27,7 +27,30 @@
       "year": 2016,
       "title": "Deep Learning",
       "venue": "MIT Press",
-      "part": "Ch. 2"
+      "part": "Ch. 2",
+      "id": {
+        "kind": "web",
+        "value": "https://www.deeplearningbook.org/"
+      }
+    },
+    {
+      "authors": "TensorFlow",
+      "title": "Introduction to Tensors",
+      "venue": "TensorFlow Guide",
+      "id": {
+        "kind": "web",
+        "value": "https://www.tensorflow.org/guide/tensor"
+      }
+    },
+    {
+      "authors": "Margalit, D., & Rabinoff, J.",
+      "title": "Interactive Linear Algebra",
+      "venue": "Georgia Institute of Technology",
+      "part": "The Rank Theorem",
+      "id": {
+        "kind": "web",
+        "value": "https://textbooks.math.gatech.edu/ila/rank-thm.html"
+      }
     }
   ]
 }

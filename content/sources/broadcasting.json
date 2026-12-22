@@ -15,7 +15,38 @@
     {
       "authors": "NumPy Developers",
       "title": "Broadcasting",
-      "venue": "NumPy documentation"
+      "venue": "NumPy documentation",
+      "id": {
+        "kind": "web",
+        "value": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+      }
+    },
+    {
+      "authors": "PyTorch Contributors",
+      "title": "Broadcasting semantics",
+      "venue": "PyTorch Documentation",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.pytorch.org/docs/stable/notes/broadcasting.html"
+      }
+    },
+    {
+      "authors": "TensorFlow",
+      "title": "Introduction to Tensors",
+      "venue": "TensorFlow Guide",
+      "id": {
+        "kind": "web",
+        "value": "https://www.tensorflow.org/guide/tensor"
+      }
+    },
+    {
+      "authors": "NumPy Developers",
+      "title": "numpy.matmul",
+      "venue": "NumPy Reference",
+      "id": {
+        "kind": "web",
+        "value": "https://numpy.org/doc/stable/reference/generated/numpy.matmul.html"
+      }
     }
   ]
 }
