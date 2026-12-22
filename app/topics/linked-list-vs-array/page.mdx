@@ -37,7 +37,7 @@ An array suits this well. Its items are side by side, so one line brings in seve
 
 A linked list suits it badly. Its nodes were allocated at different times and sit on different lines, and the address of the next node is only known after reading the current one, so the processor cannot fetch ahead. In the figure, reading index 6 touches 7 different lines, each one a potential trip to main memory.
 
-That is why, in real measurements, arrays often beat linked lists even at operations where the list has the better Big-O, such as inserting in the middle: the array's shift is a fast copy through memory it already has, while the list's walk stalls on every node. Big-O still decides as n grows large, but the constants that cache behavior sets are often large enough to matter first.
+That is why an array can beat a linked list even at inserting in the middle, where the list only has to rewire pointers once it gets there: the array's shift is a fast copy through memory it already has, while the list's walk stalls on every node. Big-O still decides as n grows large, but the constants that cache behavior sets can matter first.
 
 The array's advantage depends on what it stores. An array of values keeps the data itself together. An array of pointers to objects stored elsewhere keeps only the pointers together, and following them to the objects scatters the reads again, much like a list.
 

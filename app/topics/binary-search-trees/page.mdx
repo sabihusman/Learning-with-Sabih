@@ -22,7 +22,7 @@ Insertion walks the same path. When it steps off the tree, the new value goes in
 
 The same values can make very different trees. If they arrive sorted, each new value is larger than everything before it, goes right every time, and the tree collapses into a single line. Searching it is then no better than walking a linked list: n comparisons in the worst case.
 
-Sorted input is the worst case, not the typical one. If values arrive in random order, the tree is short on average: the expected depth of a node is about 2 ln n, roughly 1.39 log2 n, and the expected height also grows only in proportion to log n. That average case is why plain binary search trees often work well in practice, as long as nothing feeds them sorted data.
+Sorted input is the worst case, not the typical one. If values arrive in random order, the tree is short on average: the expected depth of a node grows like 2 ln n, which is about 1.39 log2 n, and the expected height also grows only in proportion to log n. So a plain binary search tree does well on input in random order, and badly on sorted input.
 
 Before you load the presets: the same seven values go in every time, only the order changes. How tall will the tree be when they arrive sorted, and how short can seven values possibly make it?
 
@@ -50,7 +50,7 @@ That is the payoff of the ordering rule: the tree answers "is this value here?" 
 
 ## Keeping trees short
 
-Self-balancing trees rearrange themselves as values are inserted and deleted so the height stays close to log2 n whatever the input order. AVL trees, described in 1962, were the first; red-black trees are the variant behind many standard library maps and sets. They spend a little extra work on each change to guarantee the short shape a plain tree only gets on average.
+Self-balancing trees rearrange themselves as values are inserted and deleted so the height stays close to log2 n whatever the input order. AVL trees, described in 1962, were the first; red-black trees are another kind, used by Java's TreeMap. They spend a little extra work on each change to guarantee the short shape a plain tree only gets on average.
 
 ## Summary
 

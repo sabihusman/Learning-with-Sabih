@@ -72,7 +72,7 @@ export default function DynamicArrayViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Play both modes to the end and compare writes per append. With doubling, the expensive appends get rarer as the array grows, and the average never reaches 3. Growing by one makes every append copy the whole array."
+      tryThis="Play both modes to the end and compare writes per append. With doubling, the expensive appends get rarer as the array grows, and the average never reaches 3. Growing by one makes every append after the first copy the whole array."
     >
       <div className={shared.group} role="group" aria-label="Growth rule">
         {MODES.map((m) => (
