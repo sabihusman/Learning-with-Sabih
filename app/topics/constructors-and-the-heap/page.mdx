@@ -12,7 +12,7 @@ export const metadata = {
 
 First, `Dog a` declares a variable that can hold a reference to a Dog. A reference is what lets code reach an object. No Dog exists yet, and the variable has no value yet.
 
-Second, `new` allocates. It sets aside memory for a new Dog, with room for its fields. The object and the variable are separate things: the variable belongs to the method that is running, and the object lives on its own for as long as something refers to it.
+Second, `new` allocates. It sets aside memory for a new Dog, with room for its fields. The object and the variable are separate things: the variable belongs to the method that is running, and the object lives on its own for as long as the program can still reach it.
 
 Third, the constructor runs and fills in the object's fields, here setting `name` to "Rex". Then `a` is given the reference.
 
@@ -56,7 +56,7 @@ At the end there are two references and one object, and `a.name` is "Max", thoug
 
 That matters when a constructor hands `this` to other code, for instance by adding the new object to a list, before it has finished setting the fields. That other code can then see an object that is only half set up. The safe habit is for a constructor to finish its own work before it lets `this` out.
 
-In a class that extends another, the parent's constructor runs first, then the field initialisers, then the body of the constructor. The Inheritance topic covers that order.
+In a class that extends another, the parent's constructor runs before the field initialisers, then the rest of the constructor. The Inheritance topic covers that order.
 
 ## Summary
 

@@ -113,6 +113,12 @@ test('buildDefinition: doJob() line is present when implemented, a dim placehold
   const implemented = buildDefinition({ ...DEFAULTS, implementsDoJob: true })
   expect(implemented.guardBotLines.some((l) => l.code.includes('void doJob() { ... }'))).toBe(true)
 
+  // An interface method can only be implemented by a public one, so GuardBot says public in both modes.
+  for (const kind of ['abstract', 'interface']) {
+    const def = buildDefinition({ ...DEFAULTS, kind, implementsDoJob: true })
+    expect(def.guardBotLines.some((l) => l.code.trim() === 'public void doJob() { ... }'), kind).toBe(true)
+  }
+
   const missing = buildDefinition({ ...DEFAULTS, implementsDoJob: false })
   const placeholder = missing.guardBotLines.find((l) => l.code.includes('doJob() not implemented'))
   expect(placeholder).toBeTruthy()

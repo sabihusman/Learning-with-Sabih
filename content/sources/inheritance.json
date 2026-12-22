@@ -27,6 +27,36 @@
         "kind": "doi",
         "value": "10.1145/96709.96721"
       }
+    },
+    {
+      "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., & Bierman, G.",
+      "year": 2025,
+      "title": "The Java Language Specification, Java SE 25 Edition",
+      "venue": "Oracle",
+      "part": "§8.2 to §8.4, §8.8, §12.5 and §15.12.4",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html"
+      }
+    },
+    {
+      "authors": "Martin, R. C.",
+      "year": 2020,
+      "title": "Solid Relevance",
+      "venue": "The Clean Code Blog",
+      "id": {
+        "kind": "web",
+        "value": "https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html"
+      }
+    },
+    {
+      "authors": "OpenJDK",
+      "title": "HotSpot Wiki: VirtualCalls",
+      "venue": "OpenJDK",
+      "id": {
+        "kind": "web",
+        "value": "https://wiki.openjdk.org/spaces/HotSpot/pages/11829285/VirtualCalls"
+      }
     }
   ]
 }

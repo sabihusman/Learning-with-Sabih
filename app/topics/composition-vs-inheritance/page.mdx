@@ -14,7 +14,7 @@ There are two common ways to give a class a capability. It can inherit it, or it
 
 ## Where inheritance strains
 
-Inheritance strains when capabilities need to be mixed. Suppose you need a robot that flies, one that swims, and one that does both. With a single parent per class, as in Java, each combination needs a class of its own: `FlyingRobot`, `SwimmingRobot`, `FlyingSwimmingRobot`, and the flying and swimming code is written twice. Three independent capabilities give seven combinations.
+Inheritance strains when capabilities need to be mixed. Suppose you need a robot that flies, one that swims, and one that does both. With a single parent per class, as in Java, each combination needs a class of its own: `FlyingRobot`, `SwimmingRobot`, `FlyingSwimmingRobot`, and at least one of the two pieces of code is written twice. Three independent capabilities give seven combinations.
 
 Some languages ease this with features that let a class take behavior from several sources. In Java, with one parent class, the combinations multiply.
 
@@ -51,7 +51,7 @@ Composition is not free.
 - **The interface becomes the shared dependency.** Changing one module leaves the others alone only while `Module` itself stays the same. Add a required method to the interface, or change an existing one, and every module has to change, just as a base-class change reaches every subclass.
 - **Modules need a way back.** A module sees itself, not the robot it belongs to. That is why `activate` takes the `Robot` as an argument, and it ties every module to `Robot`.
 
-Swapping modules while the program runs is possible in this design because `Robot` keeps them in a list it can change. That is a choice this design made. A class that receives its parts once and never changes them is composed too. Swapping also gives up some checking: a robot missing a module it needs is found when the program runs, not when it compiles.
+Adding modules while the program runs is possible in this design, and swapping them needs only a method that removes one, because `Robot` keeps them in a list it can change. That is a choice this design made. A class that receives its parts once and never changes them is composed too. Swapping also gives up some checking: a robot missing a module it needs is found when the program runs, not when it compiles.
 
 ## Choosing
 

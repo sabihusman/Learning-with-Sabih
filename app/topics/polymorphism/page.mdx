@@ -51,7 +51,7 @@ Before you press anything: every slot in the figure is declared as `Robot`. Afte
 
 One loop works across many robot types, and a new `DeliveryBot` that overrides `activate()` works in that loop with no change to it. Something still has to create the new robot and put it in the list, but the code that uses robots stays as it was. That is the Open/Closed principle, first stated by Bertrand Meyer: the loop is open to new robot types but closed to change, since adding `DeliveryBot` needed no edit to it. Open/Closed is the O in SOLID, the initials of five design principles: Single responsibility, Open/Closed, Liskov substitution, Interface segregation and Dependency inversion. The same mechanism lets a HashSet call each class's own `equals` and `hashCode`, the subject of [Equality: equals and hashCode](/topics/equals-and-hashcode/).
 
-The benefit depends on the promise from the Inheritance topic. The loop relies on `activate()` doing what a robot's `activate()` is meant to do. An override that throws an error, or does nothing, compiles without complaint and breaks the code that trusted it.
+The benefit depends on the promise from the Inheritance topic. The loop relies on `activate()` doing what a robot's `activate()` is meant to do. An override that throws an unchecked exception, or does nothing, compiles without complaint and breaks the code that trusted it.
 
 ## Not everything is decided at run time
 

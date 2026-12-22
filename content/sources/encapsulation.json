@@ -27,6 +27,37 @@
       "year": 1988,
       "title": "Object-Oriented Software Construction",
       "venue": "Prentice Hall"
+    },
+    {
+      "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., & Bierman, G.",
+      "year": 2023,
+      "title": "The Java Language Specification, Java SE 21 Edition",
+      "venue": "Oracle",
+      "part": "§6.6.1",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html"
+      }
+    },
+    {
+      "authors": "Oracle",
+      "year": 2023,
+      "title": "Java SE 21 API Specification: java.lang.reflect.AccessibleObject",
+      "venue": "Oracle",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/AccessibleObject.html"
+      }
+    },
+    {
+      "authors": "Oracle",
+      "year": 2023,
+      "title": "Java SE 21 API Specification: java.util.Collections",
+      "venue": "Oracle",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collections.html"
+      }
     }
   ]
 }

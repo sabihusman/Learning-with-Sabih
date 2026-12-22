@@ -188,11 +188,9 @@ export default function ClassesObjectsViz() {
             <li className={styles.member}>
               <span className={styles.methodName}>reportStatus()</span>
             </li>
-            {isPrivate && (
-              <li className={styles.member}>
-                <span className={styles.methodName}>charge()</span>
-              </li>
-            )}
+            <li className={styles.member}>
+              <span className={styles.methodName}>charge()</span>
+            </li>
           </ul>
         </div>
 

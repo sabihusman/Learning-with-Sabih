@@ -3,10 +3,15 @@
   "label": "Further reading",
   "sources": [
     {
-      "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., & Buckley, A.",
-      "year": 2014,
-      "title": "The Java Language Specification, Java SE 8 Edition",
-      "venue": "Addison-Wesley"
+      "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., & Bierman, G.",
+      "year": 2023,
+      "title": "The Java Language Specification, Java SE 21 Edition",
+      "venue": "Oracle",
+      "part": "§8.1, §8.4.8, §9.3, §9.4 and §15.9",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html"
+      }
     },
     {
       "authors": "Bloch, J.",
@@ -24,6 +29,17 @@
       "id": {
         "kind": "doi",
         "value": "10.1145/800233.807045"
+      }
+    },
+    {
+      "authors": "Gosling, J., & McGilton, H.",
+      "year": 1996,
+      "title": "The Java Language Environment: A White Paper",
+      "venue": "Sun Microsystems",
+      "part": "§2.2.5 and §3.3.7",
+      "id": {
+        "kind": "web",
+        "value": "https://www.oracle.com/java/technologies/language-environment.html"
       }
     }
   ]
