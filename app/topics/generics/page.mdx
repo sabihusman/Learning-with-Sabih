@@ -34,16 +34,17 @@ Before you step through it: the raw list and the `List<String>` hold the same fo
 
 <GenericsViz />
 
-## Reading the four cases
+## Reading the five cases
 
 - **Raw List.** It compiles with two unchecked warnings and runs. Line 3 puts 42 into the list without complaint. Line 4 casts it to `String` and throws a `ClassCastException`: the error surfaces one line after the mistake, and in real code it can be far away.
 - **`List<String>`.** The compiler rejects `names.add(42)` on line 3, so the program never runs. Line 4 needs no cast.
 - **`List<String>`, fixed.** It compiles cleanly and runs to the end with no casts.
+- **`List<Integer>` as `List<Number>`.** The compiler rejects line 2, for the reason given below.
 - **Erasure.** Both lists report the same class at run time.
 
 ## Erasure
 
-Generics are checked by the compiler and then erased. At run time a `List<String>` and a `List<Integer>` are both just `ArrayList`, which is why `names.getClass() == ints.getClass()` is true. Java chose erasure so that generic code could run alongside the millions of lines written before generics existed.
+Generics are checked by the compiler and then erased. At run time a `List<String>` and a `List<Integer>` are both just `ArrayList`, which is why `names.getClass() == ints.getClass()` is true. Java chose erasure so that generic code could run alongside the large amount of code written before generics existed.
 
 Erasure has visible limits. Code cannot ask at run time whether a list is a `List<String>`, and a generic class cannot write `new T()`, because `T` no longer exists when the code runs.
 
@@ -61,4 +62,4 @@ The compiler rejects the second line, as the fourth case in the figure shows. Wh
 
 ## Summary
 
-Generics let a class or method take a type as a parameter, so `List<String>` holds only strings and returns strings without a cast. The compiler checks every use, so a wrong value is rejected before the program runs instead of failing at a cast while it runs. Raw types still compile, with unchecked warnings. The type arguments are erased after checking, so at run time every list is the same class. `List<Integer>` is not a `List<Number>`, because that would let a `Double` into a list of integers; a wildcard such as `List<? extends Number>` covers the read-only case.
+Generics let a class or method take a type as a parameter, so `List<String>` holds only strings and returns strings without a cast. The compiler checks every use, so a wrong value is rejected before the program runs instead of failing at a cast while it runs. Raw types still compile, with unchecked warnings. The type arguments are erased after checking, so at run time an `ArrayList<String>` and an `ArrayList<Integer>` are the same class. `List<Integer>` is not a `List<Number>`, because that would let a `Double` into a list of integers; a wildcard such as `List<? extends Number>` covers the read-only case.

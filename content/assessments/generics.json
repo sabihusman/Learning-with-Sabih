@@ -45,7 +45,7 @@
       ],
       "answer": 0,
       "explanation": "A raw List accepts any object, so the compiler can only warn. The cast is checked when it runs, and an Integer is not a String.",
-      "section": "Reading the four cases"
+      "section": "Reading the five cases"
     },
     {
       "id": "ge-4",

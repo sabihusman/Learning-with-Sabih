@@ -138,13 +138,13 @@ export default function CompositionViz() {
 
   const readouts = [
     { label: 'inheritance classes', value: 1 + leaves.length },
-    { label: 'composition classes', value: 1 },
+    { label: 'composition classes', value: 1 + moduleCount },
     { label: 'modules snapped in', value: moduleCount },
   ]
 
   const status =
     leaves.length >= 3
-      ? `Inheritance: ${1 + leaves.length} classes and climbing. Composition: still 1 class, ${moduleCount} modules.`
+      ? `Inheritance: ${1 + leaves.length} classes and climbing. Composition: 1 Robot class plus one class per module in use, ${1 + moduleCount} in all.`
       : 'Build the same capabilities two ways and compare how each side grows'
 
   return (

@@ -74,7 +74,7 @@
         "Both, Robot's first and then Alarmed's"
       ],
       "answer": 0,
-      "explanation": "When a parent class and an interface both supply a method, the class's version wins silently. The compile error the page mentions arises only when two interfaces both give the method a default body.",
+      "explanation": "When a parent class and an interface both supply a method, the class's version wins silently. The compile error the page mentions arises when the clash is between two interfaces, with no parent class supplying the method.",
       "section": "Where the line has blurred"
     }
   ]

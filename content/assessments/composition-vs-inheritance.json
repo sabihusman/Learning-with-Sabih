@@ -53,13 +53,13 @@
       "difficulty": "medium",
       "prompt": "A classmate says: with composition, changing one module never forces changes elsewhere. Which correction matches the page?",
       "options": [
-        "Only while the Module interface stays the same; changing the interface forces every module to change",
+        "Only while the Module interface stays the same; changing what it requires forces every module to change",
         "That is right: modules are fully independent whatever changes",
         "It is the reverse: with composition every change forces changes in every module",
         "That is right, but only for modules that are added while the program runs"
       ],
       "answer": 0,
-      "explanation": "The interface is the shared dependency. Changing what is inside one module leaves the others alone. Changing the interface reaches every implementer, just as a base-class change reaches every subclass.",
+      "explanation": "The interface is the shared dependency. Changing what is inside one module leaves the others alone. Changing what the interface requires reaches every implementer, just as a base-class change reaches every subclass.",
       "section": "What composition costs"
     },
     {

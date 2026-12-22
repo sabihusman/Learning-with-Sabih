@@ -231,7 +231,7 @@ export default function ConstructorsHeapViz() {
                   appears once the constructor has initialized it (step 3). */}
               {state.heap.name === null ? (
                 <text x={HEAP_X + 12} y={HEAP_TOP + 50} className={styles.heapEmpty}>
-                  fields uninitialized
+                  name = null
                 </text>
               ) : (
                 <text x={HEAP_X + 12} y={HEAP_TOP + 50} className={styles.heapField}>

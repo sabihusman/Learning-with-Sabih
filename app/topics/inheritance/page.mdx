@@ -22,7 +22,7 @@ Shared behavior then lives in one place. A `Robot` parent can hold fields such a
 
 A subclass object contains every field the parent declares, and the subclass can call the parent's methods as its own. Three things do not come along the way people expect.
 
-- **Constructors are not inherited.** A subclass has to declare its own, and each one starts by running a parent constructor.
+- **Constructors are not inherited.** If a subclass declares none, Java adds one that calls the parent's constructor with no arguments. Either way, a parent constructor always runs.
 - **Private members are not accessible.** A parent's private field is there inside every subclass object, but the subclass's code cannot name it. It has to go through the parent's methods like any other code.
 - **Static methods and fields are not overridden.** If a subclass declares a field, or a static method, with the same name as one in the parent, the new one hides the old. Which one is used is then decided by the declared type of the variable, at compile time, not by the object's class.
 
@@ -55,7 +55,7 @@ Before you call anything: `reportStatus()` is declared in `Robot` and overridden
 
 Because every constructor begins by running a parent constructor, an object is built from the top of the chain down. For an `AttackGuardBot`, `Robot`'s constructor body runs first, then `GuardBot`'s, then `AttackGuardBot`'s.
 
-The call to the parent is written `super(...)`, and it has to come first. If a constructor does not write it, Java inserts a call to the parent's constructor with no arguments.
+The call to the parent is written `super(...)`, and before Java 25 it had to be the first statement. Since Java 25, statements that do not use the new object may come before it. If a constructor does not write it, Java inserts a call to the parent's constructor with no arguments.
 
 ```java
 class GuardBot extends Robot {
@@ -76,4 +76,4 @@ The rule is called the Liskov substitution principle, the L in SOLID: an object 
 
 ## Summary
 
-A subclass extends a parent, gets its fields and methods, and adds or overrides. Constructors are not inherited, private members are not accessible to the subclass, and fields and static methods are hidden, not overridden. A method call is resolved starting from the object's actual class and moving up, so an override wins. Objects are constructed from the top of the chain down, each constructor calling `super(...)` first. A subclass should behave so that it can stand in for its parent.
+A subclass extends a parent, gets its fields and methods, and adds or overrides. Constructors are not inherited, private members are not accessible to the subclass, and fields and static methods are hidden, not overridden. A method call is resolved starting from the object's actual class and moving up, so an override wins. Objects are constructed from the top of the chain down, with a parent constructor run for each class on the way. A subclass should behave so that it can stand in for its parent.
