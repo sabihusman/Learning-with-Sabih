@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Figure from './Figure'
-import { usePacedInterval } from './usePacedInterval'
+import { useTickSim } from './useTickSim'
 import { INK, FADE, ACCENT, OK, OK_BG, BLUE_BG, AMBER_BG, AMBER_STROKE, PANEL } from './vizPalette'
 import shared from './vizShared.module.css'
 import styles from './AStarViz.module.css'
@@ -11,6 +11,8 @@ import { COLS, GOAL, MODES, MUD, ROWS, START, cellId, isMud, isWall, runSearch }
 const PLAY_MS = 220
 const CELL = 32
 const MODE_KEYS = Object.keys(MODES)
+const firstFrame = () => ({ tick: 0 })
+const nextFrame = (s) => ({ tick: s.tick + 1 })
 const LEGEND = [
   [BLUE_BG, 'in the queue'],
   [OK_BG, 'expanded, labelled with g'],
@@ -21,25 +23,17 @@ const LEGEND = [
 
 export default function AStarViz() {
   const [mode, setMode] = useState('A*')
-  const [step, setStep] = useState(0)
-  const [playing, setPlaying] = useState(false)
-
   const run = useMemo(() => runSearch(mode), [mode])
-  const total = run.frames.length - 1
-  const f = run.frames[step]
-  const done = step >= total
-  const isPlaying = playing && !done
-
-  usePacedInterval(playing && !done, PLAY_MS, () => setStep((s) => Math.min(total, s + 1)))
-
-  const onStep = () => setStep((s) => Math.min(total, s + 1))
-  const reset = () => {
-    setPlaying(false)
-    setStep(0)
-  }
+  const { sim, playing, done, advance, togglePlay, reset } = useTickSim({
+    defaults: {},
+    initialState: firstFrame,
+    step: nextFrame,
+    maxTick: run.frames.length - 1,
+    playMs: PLAY_MS,
+  })
+  const f = run.frames[sim.tick]
   const selectMode = (m) => {
-    setPlaying(false)
-    setStep(0)
+    reset()
     setMode(m)
   }
 
@@ -63,9 +57,9 @@ export default function AStarViz() {
   const darkText = (id) => onPath.has(id) || f.current === id
 
   const controls = [
-    { label: 'Step', onClick: onStep, variant: 'primary', disabled: done },
-    { label: isPlaying ? 'Pause' : 'Play', onClick: () => setPlaying((p) => !p), disabled: done },
-    { label: 'Reset', onClick: reset, disabled: step === 0 },
+    { label: 'Step', onClick: advance, variant: 'primary', disabled: done },
+    { label: playing ? 'Pause' : 'Play', onClick: togglePlay, disabled: done },
+    { label: 'Reset', onClick: reset, disabled: sim.tick === 0 },
   ]
   const readouts = [
     { label: 'heuristic', value: MODES[mode].rule },
