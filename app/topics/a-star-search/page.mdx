@@ -16,9 +16,9 @@ Everything else is Dijkstra: pop the node with the smallest f, stop if it is the
 
 ## When the guess is safe
 
-A heuristic is admissible if it never overestimates: h(n) is never more than the true cheapest cost from n to the goal. With an admissible h, the first time the goal is popped, its cost is the cheapest possible. Any cheaper path would still have a node waiting in the queue with an f no larger than that cheaper cost, and that node would have come out first.
+A heuristic is admissible if it never overestimates: h(n) is never more than the true cheapest cost from n to the goal. With an admissible h, the first time the goal is popped its cost is the cheapest possible, as long as the search may reopen a node: if a cheaper route turns up to a node already expanded, that node goes back into the queue. Then any cheaper path to the goal would still have a node waiting in the queue with an f no larger than that cheaper cost, and that node would have come out first.
 
-A stronger property, consistency, says the guess never drops by more than the cost of the edge just crossed: h(u) is at most the cost of the edge from u to v plus h(v). A consistent heuristic is also admissible, and with it every node is expanded at most once, as in Dijkstra. Before the goal comes out, A* with a consistent heuristic expands every node whose f is below the cheapest cost.
+A stronger property, consistency, says the guess never drops by more than the cost of the edge just crossed: h(u) is at most the cost of the edge from u to v plus h(v). A consistent heuristic that is 0 at the goal is also admissible, and with it a node's cost is already the cheapest when it is first expanded, so nothing ever needs reopening, as in Dijkstra. The figure's search relies on this: it never reopens a cell, so for it admissible alone would not be enough. If a guess is admissible but not consistent, a search without reopening can close a node at too high a cost and return a dearer path. Before the goal comes out, A* with a consistent heuristic expands every node whose f is below the cheapest cost.
 
 ## Running it on a grid
 
@@ -38,12 +38,12 @@ The tripled guess expands only 8 cells, straight across the mud, and stops with 
 
 The heuristic must fit the moves allowed. On a grid with four directions, Manhattan distance is admissible. On a road map where the cost is distance, the straight-line distance is admissible, because no road between two places is shorter than the straight line.
 
-Among admissible heuristics, a larger one is better: it is closer to the true cost left, so fewer nodes have f below the cheapest cost, and fewer are expanded. h = 0 is admissible but gives no help, which is Dijkstra. A perfect h, equal to the true cost left, would expand little more than the path itself. Multiplying an admissible h by a weight above 1, as the third setting does, trades the guarantee for speed: the search is faster, and the cost it finds is at most that weight times the cheapest.
+Among consistent heuristics, a larger one is usually better: it is closer to the true cost left, so fewer nodes have f below the cheapest cost, and those are the ones that must be expanded. h = 0 is consistent but gives no help, which is Dijkstra. Multiplying the guess by 3, as the third setting does, gives up the guarantee. On this grid that cut the cells expanded from 31 to 8 and raised the cost from 13 to 15; another grid can turn out differently.
 
 ## What it costs
 
-A* uses the same min-heap as Dijkstra, so in the worst case, with a heuristic that does not help and heap operations done in place, it costs the same, O((V + E) log V). The figure's own code copies the heap array on each push and pop to stay easy to read, so it does more work than that bound; the cells expanded it counts are what the bound is about. In practice the cost depends on how good the guess is, and that is the point of it. A* also keeps every queued and expanded node in memory, which is what limits it on very large searches.
+A* uses the same min-heap as Dijkstra, so in the worst case, with a consistent heuristic that does not help and heap operations done in place, it costs the same, O((V + E) log V). The figure's own code copies the heap array on each push and pop to stay easy to read, so it does more work than that bound; the cells expanded it counts are what the bound is about. In practice the cost depends on how good the guess is, and that is the point of it. A* also keeps every queued and expanded node in memory, which is what limits it on very large searches.
 
 ## Summary
 
-A* is Dijkstra with a guess. It orders its queue by f = g + h, the cost so far plus a heuristic guess at the cost left. If the heuristic never overestimates, the first path it pops to the goal is the cheapest; if it is also consistent, each node is expanded at most once. On the grid, Manhattan distance lets A* find the same cost-13 path as Dijkstra with 31 cells expanded instead of 54, and tripling the guess cuts that to 8 at the price of a dearer path.
+A* is Dijkstra with a guess. It orders its queue by f = g + h, the cost so far plus a heuristic guess at the cost left. If the heuristic is consistent, each node is expanded at most once and the first path it pops to the goal is the cheapest. If it only never overestimates, the search must also be able to reopen nodes to keep that guarantee. On the grid, Manhattan distance lets A* find the same cost-13 path as Dijkstra with 31 cells expanded instead of 54, and tripling the guess cuts that to 8 at the price of a dearer path.

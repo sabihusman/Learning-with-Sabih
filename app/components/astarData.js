@@ -5,9 +5,10 @@
 // One search function runs three ways, set by the heuristic h(n), a guess at the
 // cost still left from cell n to the goal:
 //   - Dijkstra: h = 0, so the queue is ordered by g, the cost so far.
-//   - A*: h = Manhattan distance |dr| + |dc|, which never overestimates because
-//     every move costs at least 1. Then the first time the goal is popped its cost is
-//     the cheapest possible.
+//   - A*: h = Manhattan distance |dr| + |dc|. Every move costs at least 1 and changes
+//     h by exactly 1, so h is consistent. This search never reopens a closed cell, so
+//     it needs that (admissible alone is not enough) for the first pop of the goal to
+//     be the cheapest cost.
 //   - Overestimate: h = 3 x Manhattan, which can guess too high, so the search
 //     rushes toward the goal and may settle for a dearer path.
 // The queue is ordered by f = g + h, ties by smaller h, then by cell number, so every

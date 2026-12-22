@@ -59,7 +59,7 @@
         "A* never finds the cheapest path; it only finds a fast one"
       ],
       "answer": 2,
-      "explanation": "The guarantee needs an admissible heuristic, one that never overestimates. If h guesses too high near the cheap route, that route's f looks too big, and the goal can come out of the queue first with a dearer cost, as the tripled guess does in the figure.",
+      "explanation": "The guarantee needs, at the least, an admissible heuristic, one that never overestimates. If h guesses too high near the cheap route, that route's f looks too big, and the goal can come out of the queue first with a dearer cost, as the tripled guess does in the figure.",
       "section": "When the guess is safe"
     },
     {

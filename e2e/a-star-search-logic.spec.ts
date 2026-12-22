@@ -24,13 +24,20 @@ function costToGoal() {
 }
 
 test.describe('a* search logic', () => {
+  // The engine never reopens a closed cell, so A* here depends on consistency, not only
+  // on never overestimating.
   test('Manhattan distance never overestimates, and never drops by more than a move costs', () => {
     const exact = costToGoal()
     for (const id of cells) {
       expect(manhattan(id)).toBeLessThanOrEqual(exact.get(id)!)
       for (const n of moves(id)) expect(manhattan(id)).toBeLessThanOrEqual(stepCost(n) + manhattan(n))
     }
+    expect(manhattan(GOAL)).toBe(0)
     expect(exact.get(START)).toBe(13)
+    // So every cell A* closes already has its cheapest cost from the start.
+    const cheapest = runSearch('Dijkstra').frames.at(-1)!.g
+    const last = runSearch('A*').frames.at(-1)!
+    for (const id of last.closed) expect(last.g.get(id)).toBe(cheapest.get(id))
   })
 
   test('A* matches Dijkstra on cost with fewer cells; the overestimate pays more', () => {
