@@ -66,3 +66,21 @@ test('the header and the Contents tab stay visible at a narrow (zoomed) width', 
   // the left Contents opener tab stays visible
   await expect(page.locator('[aria-controls="contents-drawer-panel"]')).toBeVisible()
 })
+
+test('on phones the Contents tab stays clear of the article text, and a tap opens the drawer', async ({ page }) => {
+  for (const width of [375, 402, 640]) {
+    await page.setViewportSize({ width, height: 812 })
+    await page.goto('/topics/relational-model/')
+    for (const size of ['Small', 'Medium', 'Large']) {
+      await page.getByRole('button', { name: size, exact: true }).click()
+      const tab = (await tabOf(page).boundingBox())!
+      const text = (await page.locator('article > p').first().boundingBox())!
+      expect(tab.x + tab.width, `${width}px, ${size} text`).toBeLessThan(text.x)
+      expect(tab.width).toBeGreaterThanOrEqual(24)
+      expect(tab.height).toBeGreaterThanOrEqual(108)
+    }
+  }
+  await tabOf(page).click()
+  await expect(tabOf(page)).toHaveAttribute('aria-expanded', 'true')
+  await expect(panelOf(page)).toBeInViewport()
+})

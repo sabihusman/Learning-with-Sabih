@@ -324,9 +324,11 @@
 /* ── mobile (below the desktop breakpoint) ────────────────────────────────────────── */
 @media (max-width: 767.98px) {
   .tab {
-    /* comfortable tap target */
-    min-width: 44px;
-    min-height: 108px;
+    /* The article text starts 32px from the edge, so the tab must stay narrower than
+       that or it covers the start of each line. Its height keeps it easy to tap. */
+    min-width: 26px;
+    min-height: 132px;
+    padding: 14px 4px;
   }
 
   .root[data-mobile-open='true'] .backdrop {
