@@ -46,4 +46,4 @@ A balancer can also enforce [Rate Limiting](/topics/rate-limiting/) before it fo
 
 ## Summary
 
-A load balancer picks a server for each request. Round robin rotates by count and ignores how much work each server holds; least connections sends each request to the shortest queue. The figure's servers work one request at a time and its failures drop work outright, which production balancers avoid with health checks and retries.
+A load balancer picks a server for each request. Round robin rotates by count and ignores how much work each server holds; least connections sends each request to the shortest queue. The figure's servers work one request at a time and its failures drop work outright, which production balancers reduce with health checks and retries.

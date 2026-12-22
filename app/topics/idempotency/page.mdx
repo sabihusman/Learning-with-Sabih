@@ -10,7 +10,7 @@ An operation is idempotent when doing it twice leaves the same effect as doing i
 
 ## Why a retry is risky
 
-A client sends a request and waits. If no reply comes, the client cannot tell what went wrong. The request may have been lost on the way to the server, in which case nothing happened and the client should send it again. Or the server may have done the work and its reply was lost on the way back, in which case sending it again does the work twice. From the client's side the two cases look the same: silence until a timeout. A clear refusal is different. A server that answers 429 Too Many Requests has turned the request away before doing the work, so the client can wait and send it again; [Rate Limiting](/topics/rate-limiting/) shows where that refusal comes from.
+A client sends a request and waits. If no reply comes, the client cannot tell what went wrong. The request may have been lost on the way to the server, in which case nothing happened and the client should send it again. Or the server may have done the work and its reply was lost on the way back, in which case sending it again does the work twice. From the client's side the two cases look the same: silence until a timeout. A clear refusal is different. When a limiter in front of the server answers 429 Too Many Requests, it has turned the request away before any work was done, so the client can wait and send it again; [Rate Limiting](/topics/rate-limiting/) shows where that refusal comes from.
 
 For a read, a second request costs only time. For a charge, it costs money. The client is left with two bad choices: give up and risk a purchase that never went through, or retry and risk charging twice. Kleppmann (2017, Ch. 12) gives the same case for a database transaction whose commit succeeded but whose acknowledgement was lost, and points out that a retry by the client then runs it twice unless something recognizes the repeat.
 
@@ -24,13 +24,13 @@ An Internet-Draft from the Internet Engineering Task Force (IETF) defines an HTT
 
 A key on its own does nothing. The server has to remember which keys it has seen and what happened, so it keeps a key store. When a request arrives with a key it has not seen, the server does the work and saves the result under the key. When a request arrives with a key it has already stored, the server does not do the work again; it returns the saved result. The client gets the same answer to every attempt, and the card is charged once.
 
-Stripe saves the status code and body of the first request made with a key once the endpoint has begun to run, and returns that saved response to every retry with the same key, even when the first result was an error (Stripe, API Reference). The draft asks for a response consistent with the request having been completed, which leaves the exact copy to the server (Jena, Dalal and Tishkin, 2026, Sec. 2.6).
+In version 1 of its API, Stripe saves the status code and body of the first request made with a key once the endpoint has begun to run, and returns that saved response to later retries with the same key, even when the first result was an error (Stripe, API Reference). The draft asks for a response consistent with the request having been completed, which leaves the exact copy to the server (Jena, Dalal and Tishkin, 2026, Sec. 2.6).
 
 The store also has to deal with two awkward cases. If a retry arrives while the first request is still running, the draft suggests the server reply 409 Conflict rather than start the work a second time. If a client reuses a key with a different request body, the server can detect it by comparing a fingerprint of the body and reply 422 Unprocessable Content, instead of returning a result that belongs to another request (Jena, Dalal and Tishkin, 2026, Sec. 2.4 and 2.7).
 
 ## When keys expire
 
-A server cannot keep every key forever, so stored keys expire. The draft lets a server purge a key once it has expired and asks it to publish its expiry policy (Jena, Dalal and Tishkin, 2026, Sec. 2.3). Stripe removes keys once they are at least 24 hours old, and a request that reuses a removed key is treated as new (Stripe, API Reference).
+A server cannot keep every key forever, so stored keys expire. The draft lets a server purge a key once it has expired and asks it to publish its expiry policy (Jena, Dalal and Tishkin, 2026, Sec. 2.3). In version 1 of its API, Stripe removes keys once they are at least 24 hours old, and a request that reuses a removed key is treated as new (Stripe, API Reference).
 
 Expiry puts a limit on how long a client may keep retrying. A retry inside the window is matched to the first request; a retry after it is not, and the server does the work again. The window has to be longer than the longest a client will go on retrying. Retrying has its own limit: once failures keep coming, a client can stop calling for a while, and [Circuit Breaker](/topics/circuit-breaker/) shows how it decides when.
 

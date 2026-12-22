@@ -164,8 +164,8 @@ export default function CachingLayersViz() {
 
       <p className={shared.caption}>
         The read stream and the three resources are hand-written; who serves each read, what each layer stores, and
-        every count are computed by applying the Cache-Control and Redis rules to that stream. Latencies are typical
-        orders of magnitude shown as labels, not measurements. The CDN here keys its copies by URL alone; production
+        every count are computed by applying the Cache-Control and Redis rules to that stream. Latencies are
+        illustrative labels, not measurements. The CDN here keys its copies by URL alone; production
         CDNs can be configured to add cookies or headers to the key.
       </p>
     </Figure>

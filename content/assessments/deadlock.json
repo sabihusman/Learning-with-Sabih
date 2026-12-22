@@ -29,7 +29,7 @@
         "Mutual exclusion"
       ],
       "answer": 0,
-      "explanation": "No preemption says a lock cannot be taken from a thread and only its holder can release it, and here something other than the holder releases it. A itself still keeps its lock while waiting, so hold and wait describes A unchanged, and lock 1 is still held by one thread at a time, so mutual exclusion stands.",
+      "explanation": "No preemption says a lock cannot be taken from a thread and only its holder can release it, and here something other than the holder releases it. Threads may still hold locks while they ask for more, so hold and wait stands, and lock 1 is still held by one thread at a time, so mutual exclusion stands.",
       "section": "The four conditions"
     },
     {

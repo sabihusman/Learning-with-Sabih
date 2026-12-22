@@ -69,7 +69,7 @@
         "Record each message's identifier when its email is sent, and skip any message whose identifier is already recorded"
       ],
       "answer": 3,
-      "explanation": "At-least-once delivery can hand the same message over twice. Recording identifiers turns the consumer into an idempotent one: a repeat is recognized and skipped. Acknowledging first would risk losing emails instead of repeating them.",
+      "explanation": "At-least-once delivery can hand the same message over twice. Recording identifiers turns the consumer into an idempotent one: a repeat is recognized and skipped. A crash between sending the email and recording it can still repeat one, but that gap is small. Acknowledging first would risk losing emails instead of repeating them.",
       "section": "Duplicates in message queues"
     }
   ]

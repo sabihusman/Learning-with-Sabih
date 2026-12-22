@@ -8,7 +8,7 @@
       "difficulty": "easy",
       "prompt": "A response comes back with status 404. What does the first digit tell the client?",
       "options": [
-        "It is a client error: the request itself needs to change",
+        "It is a client error: the problem is on the side that sent the request",
         "It is a server error: the server failed while handling a good request",
         "It is a redirect: the resource has moved",
         "It is a success with nothing to send back"

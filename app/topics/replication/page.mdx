@@ -43,7 +43,7 @@ In asynchronous mode this costs confirmed data. The primary confirms each write 
 
 Synchronous mode in the figure closes that gap by not confirming a write until both replicas hold it. Nothing confirmed can be lost when the primary dies. The price is time: the same twenty operations take 44 steps where the asynchronous run took 20, because every write waits for the slowest replica.
 
-Waiting for every replica has a second cost the figure does not show: if one replica is slow or down, every write waits on it. So most production systems choose the middle. They confirm a write once a majority of the machines hold it, for example the primary and one of two replicas. A majority still guarantees that a confirmed write survives the loss of any one machine, and one slow replica no longer holds up every write.
+Waiting for every replica has a second cost the figure does not show: if one replica is slow or down, every write waits on it. So many systems offer a middle choice. They can confirm a write once a majority of the machines hold it, for example the primary and one of two replicas. A majority still guarantees that a confirmed write survives the loss of any one machine, and one slow replica no longer holds up every write.
 
 None of these protects against everything. They cover the failure of one machine. They do not cover several machines failing together, a damaged disk copying its damage, or the wrong machine being promoted.
 
@@ -69,4 +69,4 @@ A backup is a copy from a moment in the past that you keep so you can return to 
 
 ## Summary
 
-Single-leader replication sends every write through a primary and copies it to replicas, which can lag and serve stale reads; read-your-writes and monotonic reads are the guarantees those break. Confirming a write before the replicas have it can lose it in a failover, waiting for all of them is safe against one failure but slow, and waiting for a majority is the usual middle. A partition can leave two primaries unless a machine must reach a majority to accept writes. A replica copies mistakes too, so it does not replace a backup.
+Single-leader replication sends every write through a primary and copies it to replicas, which can lag and serve stale reads; read-your-writes and monotonic reads are the guarantees those break. Confirming a write before the replicas have it can lose it in a failover, waiting for all of them is safe against one failure but slow, and waiting for a majority sits between the two. A partition can leave two primaries unless a machine must reach a majority to accept writes. A replica copies mistakes too, so it does not replace a backup.
