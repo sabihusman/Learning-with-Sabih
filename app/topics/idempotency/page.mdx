@@ -22,7 +22,7 @@ An Internet-Draft from the Internet Engineering Task Force (IETF) defines an HTT
 
 ## Storing the first result
 
-A key on its own does nothing. The server has to remember which keys it has seen and what happened, so it keeps a key store. When a request arrives with a key it has not seen, the server does the work and saves the result under the key. When a request arrives with a key it has already stored, the server does not do the work again; it returns the saved result. The client gets the same answer to every attempt, and the card is charged once.
+A key on its own does nothing. The server has to remember which keys it has seen and what happened, so it keeps a key store. When a request arrives with a key it has not seen, the server does the work and saves the result under the key. When a request arrives with a key it has already stored, the server does not do the work again; it returns the saved result. The client gets the same answer to every attempt, and the card is charged once. This holds fully only if the charge and its key are saved together; a crash between the two leaves a small gap.
 
 In version 1 of its API, Stripe saves the status code and body of the first request made with a key once the endpoint has begun to run, and returns that saved response to later retries with the same key, even when the first result was an error (Stripe, API Reference). The draft asks for a response consistent with the request having been completed, which leaves the exact copy to the server (Jena, Dalal and Tishkin, 2026, Sec. 2.6).
 

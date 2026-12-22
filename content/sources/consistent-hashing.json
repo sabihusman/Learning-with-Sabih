@@ -21,6 +21,12 @@
         "kind": "doi",
         "value": "10.1145/1294261.1294281"
       }
+    },
+    {
+      "authors": "Chang, F. et al.",
+      "year": 2006,
+      "title": "Bigtable: A Distributed Storage System for Structured Data",
+      "venue": "USENIX OSDI"
     }
   ]
 }

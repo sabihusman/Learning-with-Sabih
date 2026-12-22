@@ -85,14 +85,14 @@ The CA signs the certificate with its own private key, so anyone can check it
 with the CA's widely distributed public key, and a forged certificate fails
 that check. A CA can also revoke a certificate before it expires, for example when its key
 is stolen, so a careful checker also asks whether the certificate has been
-revoked. When your browser shows a padlock for a website, this check is part
-of what it verified. The padlock's session key, though, is not made the way the
+revoked. When your browser shows a site as secure, it has checked the
+signature on its certificate, though browsers differ in how they check for revocation. The connection's session key, though, is not made the way the
 figure's first mode makes one. Modern HTTPS (TLS 1.3) has the browser and the
-server agree on a fresh shared secret with ephemeral Diffie-Hellman, so a key
+server agree on a fresh shared secret, usually with ephemeral Diffie-Hellman, so a key
 stolen later cannot unlock recorded traffic (forward secrecy), and the server's
 certificate key only signs its side of that exchange. Envelope encryption is
 real and common, for files, email, and stored data, but it is not how the
-padlock's session key is set up. The cryptography proves that keys match messages;
+connection's session key is set up. The cryptography proves that keys match messages;
 certificates are how you know whose key you are holding.
 
 ## What the demo shows

@@ -6,13 +6,77 @@
       "authors": "Belady, L. A.",
       "year": 1966,
       "title": "A Study of Replacement Algorithms for a Virtual-Storage Computer",
-      "venue": "IBM Systems Journal"
+      "venue": "IBM Systems Journal",
+      "id": {
+        "kind": "doi",
+        "value": "10.1147/sj.52.0078"
+      }
     },
     {
       "authors": "Mattson, R. L., Gecsei, J., Slutz, D. R. & Traiger, I. L.",
       "year": 1970,
       "title": "Evaluation Techniques for Storage Hierarchies",
-      "venue": "IBM Systems Journal"
+      "venue": "IBM Systems Journal",
+      "id": {
+        "kind": "doi",
+        "value": "10.1147/sj.92.0078"
+      }
+    },
+    {
+      "authors": "Redis",
+      "title": "Key eviction",
+      "venue": "Redis Documentation",
+      "id": {
+        "kind": "web",
+        "value": "https://redis.io/docs/latest/develop/reference/eviction/"
+      }
+    },
+    {
+      "authors": "Oracle",
+      "title": "Caching Data Sources",
+      "venue": "Oracle Coherence Documentation",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/en/middleware/fusion-middleware/coherence/12.2.1.4/develop-applications/caching-data-sources.html"
+      }
+    },
+    {
+      "authors": "Nishtala, R. et al.",
+      "year": 2013,
+      "title": "Scaling Memcache at Facebook",
+      "venue": "USENIX NSDI",
+      "id": {
+        "kind": "web",
+        "value": "https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala"
+      }
+    },
+    {
+      "authors": "Vattani, A., Chierichetti, F., & Lowenstein, K.",
+      "year": 2015,
+      "title": "Optimal Probabilistic Cache Stampede Prevention",
+      "venue": "Proceedings of the VLDB Endowment",
+      "id": {
+        "kind": "doi",
+        "value": "10.14778/2757807.2757813"
+      }
+    },
+    {
+      "authors": "The Go Authors",
+      "title": "Package singleflight",
+      "venue": "Go Packages",
+      "id": {
+        "kind": "web",
+        "value": "https://pkg.go.dev/golang.org/x/sync/singleflight"
+      }
+    },
+    {
+      "authors": "Amazon Web Services",
+      "title": "Caching Best Practices",
+      "venue": "AWS",
+      "id": {
+        "kind": "web",
+        "value": "https://aws.amazon.com/caching/best-practices/"
+      }
     }
   ]
 }

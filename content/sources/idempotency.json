@@ -6,12 +6,20 @@
       "authors": "Jena, J., Dalal, S., & Tishkin, D.",
       "year": 2026,
       "title": "The Idempotency-Key HTTP Header Field",
-      "venue": "IETF Internet-Draft draft-ietf-httpapi-idempotency-key-header-09, work in progress"
+      "venue": "IETF Internet-Draft draft-ietf-httpapi-idempotency-key-header-09, work in progress",
+      "id": {
+        "kind": "web",
+        "value": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/"
+      }
     },
     {
       "authors": "Stripe",
       "title": "Idempotent requests",
-      "venue": "Stripe API Reference"
+      "venue": "Stripe API Reference",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.stripe.com/api/idempotent_requests"
+      }
     },
     {
       "authors": "Kleppmann, M.",

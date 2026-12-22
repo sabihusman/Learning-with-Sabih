@@ -19,6 +19,67 @@
         "kind": "rfc",
         "value": "1035"
       }
+    },
+    {
+      "authors": "Abley, J., & Lindqvist, K.",
+      "year": 2006,
+      "title": "Operation of Anycast Services",
+      "part": "§1",
+      "id": {
+        "kind": "rfc",
+        "value": "4786"
+      }
+    },
+    {
+      "authors": "Thomson, S., Huitema, C., Ksinant, V., & Souissi, M.",
+      "year": 2003,
+      "title": "DNS Extensions to Support IP Version 6",
+      "part": "§2.1",
+      "id": {
+        "kind": "rfc",
+        "value": "3596"
+      }
+    },
+    {
+      "authors": "Barnes, R., Hoffman-Andrews, J., McCarney, D., & Kasten, J.",
+      "year": 2019,
+      "title": "Automatic Certificate Management Environment (ACME)",
+      "part": "§8.4",
+      "id": {
+        "kind": "rfc",
+        "value": "8555"
+      }
+    },
+    {
+      "authors": "Hoffman, P., & McManus, P.",
+      "year": 2018,
+      "title": "DNS Queries over HTTPS (DoH)",
+      "part": "§1 and §8",
+      "id": {
+        "kind": "rfc",
+        "value": "8484"
+      }
+    },
+    {
+      "authors": "Wicinski, T. (Ed.)",
+      "year": 2021,
+      "title": "DNS Privacy Considerations",
+      "part": "§6.1",
+      "id": {
+        "kind": "rfc",
+        "value": "9076"
+      }
+    },
+    {
+      "authors": "Moura, G. C. M., Heidemann, J., Schmidt, R. de O., & Hardaker, W.",
+      "year": 2019,
+      "title": "Cache Me If You Can: Effects of DNS Time-to-Live",
+      "venue": "Proceedings of IMC '19",
+      "part": "§5.1",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/3355369.3355568"
+      }
     }
   ]
 }

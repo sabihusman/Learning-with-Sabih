@@ -25,7 +25,59 @@
       "authors": "Saltzer, J. H., Reed, D. P. & Clark, D. D.",
       "year": 1984,
       "title": "End-to-End Arguments in System Design",
-      "venue": "ACM Transactions on Computer Systems"
+      "venue": "ACM Transactions on Computer Systems",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/357401.357402"
+      }
+    },
+    {
+      "authors": "Braden, R. (Ed.)",
+      "year": 1989,
+      "title": "Requirements for Internet Hosts: Communication Layers",
+      "part": "§1.3.3",
+      "id": {
+        "kind": "rfc",
+        "value": "1122"
+      }
+    },
+    {
+      "authors": "Socolofsky, T. J., & Kale, C. J.",
+      "year": 1991,
+      "title": "TCP/IP Tutorial",
+      "id": {
+        "kind": "rfc",
+        "value": "1180"
+      }
+    },
+    {
+      "authors": "Peterson, L. L., & Davie, B. S.",
+      "title": "Computer Networks: A Systems Approach",
+      "venue": "open online edition",
+      "part": "§3.2",
+      "id": {
+        "kind": "web",
+        "value": "https://book.systemsapproach.org/internetworking/ethernet.html"
+      }
+    },
+    {
+      "authors": "Zúñiga, J. C., Bernardos, C. J. (Ed.), & Andersdotter, A.",
+      "year": 2025,
+      "title": "State of Affairs for Randomized and Changing Media Access Control (MAC) Addresses",
+      "id": {
+        "kind": "rfc",
+        "value": "9724"
+      }
+    },
+    {
+      "authors": "Srisuresh, P., & Egevang, K.",
+      "year": 2001,
+      "title": "Traditional IP Network Address Translator (Traditional NAT)",
+      "part": "§1",
+      "id": {
+        "kind": "rfc",
+        "value": "3022"
+      }
     }
   ]
 }

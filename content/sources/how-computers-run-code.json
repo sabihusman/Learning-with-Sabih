@@ -8,7 +8,11 @@
       "title": "Operating Systems: Three Easy Pieces",
       "edition": "Version 1.00",
       "venue": "Arpaci-Dusseau Books",
-      "part": "Ch. 4, 6, 13 and 26"
+      "part": "Ch. 4, 6, 13 and 26",
+      "id": {
+        "kind": "web",
+        "value": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      }
     },
     {
       "authors": "Bryant, R. E., & O'Hallaron, D. R.",
@@ -30,7 +34,11 @@
       "authors": "Li, C., Ding, C., & Shen, K.",
       "year": 2007,
       "title": "Quantifying the cost of context switch",
-      "venue": "Workshop on Experimental Computer Science (ExpCS)"
+      "venue": "Workshop on Experimental Computer Science (ExpCS)",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/1281700.1281702"
+      }
     }
   ]
 }

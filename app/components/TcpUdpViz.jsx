@@ -357,7 +357,7 @@ export default function TcpUdpViz() {
         run ends; a real connection can also give up with an error. In the QUIC
         model, odd packets carry stream A and even packets stream B. Loss is
         pseudo-random from a fixed seed, so each loss setting gives the same
-        drops to all three protocols; real loss comes in bursts.
+        drops to all three protocols; real loss often comes in bursts.
       </p>
     </Figure>
   )

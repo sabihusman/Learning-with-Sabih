@@ -16,7 +16,33 @@
       "authors": "Lamport, L.",
       "year": 1974,
       "title": "A New Solution of Dijkstra's Concurrent Programming Problem",
-      "venue": "Communications of the ACM"
+      "venue": "Communications of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/361082.361093"
+      }
+    },
+    {
+      "authors": "Arpaci-Dusseau, R. H., & Arpaci-Dusseau, A. C.",
+      "year": 2018,
+      "title": "Operating Systems: Three Easy Pieces",
+      "venue": "Arpaci-Dusseau Books",
+      "part": "Ch. 26, 28 and 29",
+      "id": {
+        "kind": "web",
+        "value": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      }
+    },
+    {
+      "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., & Bierman, G.",
+      "year": 2023,
+      "title": "The Java Language Specification, Java SE 21 Edition",
+      "venue": "Oracle",
+      "part": "§17.4",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+      }
     }
   ]
 }

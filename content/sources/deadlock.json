@@ -11,6 +11,37 @@
         "kind": "doi",
         "value": "10.1145/356586.356588"
       }
+    },
+    {
+      "authors": "Arpaci-Dusseau, R. H., & Arpaci-Dusseau, A. C.",
+      "year": 2018,
+      "title": "Operating Systems: Three Easy Pieces",
+      "venue": "Arpaci-Dusseau Books",
+      "part": "Ch. 32",
+      "id": {
+        "kind": "web",
+        "value": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "Explicit Locking",
+      "venue": "PostgreSQL Documentation",
+      "part": "§13.3.4",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/explicit-locking.html"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "Client Connection Defaults",
+      "venue": "PostgreSQL Documentation",
+      "part": "lock_timeout",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/runtime-config-client.html"
+      }
     }
   ]
 }

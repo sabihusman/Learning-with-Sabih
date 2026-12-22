@@ -44,7 +44,7 @@
         "UDP packets travel more slowly, but each one is sent twice to make up for losses"
       ],
       "answer": 0,
-      "explanation": "On the wire a UDP packet moves exactly as a TCP packet does. UDP's advantage is that nothing waits: no connection setup, no pause for a resend, and no data held back to keep the order, which matters when late data is useless.",
+      "explanation": "On the wire a UDP packet generally moves as a TCP packet does. UDP's advantage is that nothing waits: no connection setup, no pause for a resend, and no data held back to keep the order, which matters when late data is useless.",
       "section": "What each one costs"
     },
     {

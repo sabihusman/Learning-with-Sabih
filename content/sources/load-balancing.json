@@ -6,13 +6,45 @@
       "authors": "Mitzenmacher, M.",
       "year": 2001,
       "title": "The Power of Two Choices in Randomized Load Balancing",
-      "venue": "IEEE Transactions on Parallel and Distributed Systems"
+      "venue": "IEEE Transactions on Parallel and Distributed Systems",
+      "id": {
+        "kind": "doi",
+        "value": "10.1109/71.963420"
+      }
     },
     {
       "authors": "Eisenbud, D. E. et al.",
       "year": 2016,
       "title": "Maglev: A Fast and Reliable Software Network Load Balancer",
       "venue": "USENIX NSDI"
+    },
+    {
+      "authors": "NGINX",
+      "title": "Using nginx as HTTP load balancer",
+      "venue": "NGINX Documentation",
+      "id": {
+        "kind": "web",
+        "value": "https://nginx.org/en/docs/http/load_balancing.html"
+      }
+    },
+    {
+      "authors": "NGINX",
+      "title": "Module ngx_http_proxy_module",
+      "venue": "NGINX Documentation",
+      "part": "proxy_next_upstream",
+      "id": {
+        "kind": "web",
+        "value": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+      }
+    },
+    {
+      "authors": "NGINX",
+      "title": "Module ngx_http_limit_req_module",
+      "venue": "NGINX Documentation",
+      "id": {
+        "kind": "web",
+        "value": "https://nginx.org/en/docs/http/ngx_http_limit_req_module.html"
+      }
     }
   ]
 }

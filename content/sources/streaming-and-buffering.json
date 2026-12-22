@@ -20,6 +20,25 @@
         "kind": "rfc",
         "value": "8216"
       }
+    },
+    {
+      "authors": "Android Developers",
+      "title": "DefaultLoadControl",
+      "venue": "AndroidX Media3 API Reference",
+      "id": {
+        "kind": "web",
+        "value": "https://developer.android.com/reference/androidx/media3/exoplayer/DefaultLoadControl"
+      }
+    },
+    {
+      "authors": "Pantos, R. (Ed.)",
+      "title": "HTTP Live Streaming 2nd Edition",
+      "venue": "IETF Internet-Draft draft-pantos-hls-rfc8216bis, work in progress",
+      "part": "§4.4.3.8",
+      "id": {
+        "kind": "web",
+        "value": "https://datatracker.ietf.org/doc/draft-pantos-hls-rfc8216bis/"
+      }
     }
   ]
 }
