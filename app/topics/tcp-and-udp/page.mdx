@@ -37,7 +37,7 @@ At 10 percent loss a single packet is dropped, packet 4, which belongs to stream
 
 ## Bytes, not packets
 
-The figure numbers its packets, which suits UDP and QUIC but hides something about TCP. TCP does not deliver packets or messages to the application at all. It delivers a stream of bytes. The sender's writes are joined end to end, and the receiver reads however many bytes it asks for. Where one write stopped and the next began is not recorded anywhere.
+The figure numbers its packets, which suits UDP but hides something about TCP. TCP does not deliver packets or messages to the application at all. It delivers a stream of bytes. The sender's writes are joined end to end, and the receiver reads however many bytes it asks for. Where one write stopped and the next began is not recorded anywhere.
 
 UDP is the opposite. Each datagram is delivered whole or not at all, and one read returns exactly one datagram.
 
@@ -61,4 +61,4 @@ Reliability also costs time and bandwidth: 11 sends and 11 ticks here, where UDP
 
 ## Summary
 
-UDP sends each datagram once and delivers whatever arrives, with gaps and no waiting. TCP resends what is lost and delivers one stream of bytes in order, so data behind a gap waits, and message boundaries are left to the application. QUIC runs over UDP and resends lost data too, but it orders each stream separately, so a loss holds back only its own stream. TCP delivers in order or reports failure; it does not promise that a connection survives.
+UDP sends each datagram once and delivers whatever arrives, with gaps and no waiting. TCP resends what is lost and delivers one stream of bytes in order, so data behind a gap waits, and message boundaries are left to the application. QUIC runs over UDP and resends lost data too, but it orders each stream separately, so a loss holds back only its own stream; each stream is also a run of bytes with no message boundaries. TCP delivers in order or reports failure; it does not promise that a connection survives.

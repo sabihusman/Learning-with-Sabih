@@ -6,7 +6,7 @@ export const metadata = {
 
 # Consistent hashing
 
-The last topic ended with a problem. If you place rows with hash mod n, then adding a shard changes n, and most rows' hash mod n now points somewhere new. Most of your data has to move at once. For a cache or a database that means a stall or an outage. Consistent hashing is one widely used fix, especially in distributed caches and key-value stores. Not every system uses a ring: some partition by key range, some hash into a fixed set of buckets and move whole buckets, and some keep a lookup table.
+The last topic ended with a problem. If you place rows with hash mod n, then adding a shard changes n, and most rows' hash mod n now points somewhere new. Most of your data has to move at once. For a cache, most stored copies become useless at once; for a database, most rows have to be copied to another shard. Consistent hashing is one widely used fix, especially in distributed caches and key-value stores. Not every system uses a ring: some partition by key range, some hash into a fixed set of buckets and move whole buckets, and some keep a lookup table.
 
 This page says node for each machine on the ring. A node plays the role a shard played in the Sharding topic: it holds some of the keys.
 

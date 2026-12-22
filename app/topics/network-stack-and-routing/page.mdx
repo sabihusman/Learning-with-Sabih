@@ -44,7 +44,7 @@ A packet from Host A to Host B never reaches the router. Both hosts sit in the
 same network, so the switch alone can finish the job. The switch reads the
 layer 2 header, looks the destination up in its forwarding table, and forwards
 the frame out of the port for that host. The layer 3 header is present the
-whole time and no device reads it.
+whole time, but the switch never reads it; Host B does, when the packet arrives.
 
 A switch moves frames inside one network. It never needs to know that any other
 network exists.

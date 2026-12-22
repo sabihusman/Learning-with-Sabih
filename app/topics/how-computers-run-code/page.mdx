@@ -52,7 +52,7 @@ A processor core runs one thread at a time. Many modern cores use simultaneous m
 
 A switch happens when a thread's time slice runs out, signalled by a timer, or when the thread has to wait, for example for a file to be read or a lock to be released.
 
-Switching takes time that does no useful work for the program. Saving and loading registers costs on the order of microseconds. The larger cost is often indirect: the next thread finds the processor's caches full of the previous thread's data, and runs slowly until they refill. A switch between threads of the same process is cheaper than one between processes, because the memory map stays the same.
+Switching takes time that does no useful work for the program. The switch itself costs from under a microsecond to a few microseconds, depending on the machine. The larger cost is often indirect: the next thread finds the processor's caches full of the previous thread's data, and runs slowly until they refill. A switch between threads of the same process is cheaper than one between processes, because the memory map stays the same.
 
 Before you step through: T1 adds 1 to the shared count, then T2 runs the same line. Will T2 see the count T1 wrote? And when B1, in another process, runs that line, what count will it start from?
 

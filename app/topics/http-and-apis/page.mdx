@@ -48,7 +48,7 @@ The response starts with a status code, a three-digit number whose first digit g
 - **4xx, client error:** the request itself was wrong. 404 Not Found; 405 Method Not Allowed, with an `Allow` header listing the methods that do work.
 - **5xx, server error:** the request may have been fine, but the server failed. 500 Internal Server Error.
 
-The class tells a client what kind of outcome it has even when it does not know the specific code: a 4xx says the request needs to change, while a 5xx says the fault is on the server's side. Headers and an optional body follow the status. A client that keeps getting 5xx replies from one server can stop sending it requests for a while, so the server has time to recover; [Circuit Breaker](/topics/circuit-breaker/) shows how.
+The class tells a client what kind of outcome it has even when it does not know the specific code: a 4xx says the problem is on the client's side and the request usually needs to change, while a 5xx says the fault is on the server's side. Headers and an optional body follow the status. A client that keeps getting 5xx replies from one server can stop sending it requests for a while, so the server has time to recover; [Circuit Breaker](/topics/circuit-breaker/) shows how.
 
 Before you step through it: you send DELETE /notes/2 and get 204. You send the same request again. What status comes back, and has DELETE broken its promise to be idempotent?
 

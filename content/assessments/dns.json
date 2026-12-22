@@ -15,7 +15,7 @@
       ],
       "answer": 0,
       "explanation": "No server holds every name. The root knows only which servers are responsible for each top-level domain, so it points the resolver one step closer, and the .com server does the same for example.com. Only the authoritative server for example.com has the address.",
-      "section": "One question, three referrals"
+      "section": "One question, two referrals"
     },
     {
       "id": "dns-2",
@@ -53,13 +53,13 @@
       "difficulty": "medium",
       "prompt": "After editing a DNS record, a colleague says the update is now propagating across the internet's servers and will arrive everywhere in a few hours. Which correction matches the page?",
       "options": [
-        "Nothing is sent out: each cache keeps its old copy until its TTL expires, then fetches the new one",
+        "Nothing is sent to resolvers: each cache keeps its old copy until its TTL expires, then fetches the new one",
         "Right: the authoritative server notifies the resolvers that hold the record, region by region",
         "Right: the root servers copy the change to the TLD servers, which pass it on to resolvers",
         "Changes apply at once everywhere, because a resolver checks the authoritative server each time"
       ],
       "answer": 0,
-      "explanation": "The authoritative server does not know who holds copies and tells no one. The delay people call propagation is each cache running out its own TTL on its own schedule, which is why different users can get different answers for up to one TTL after a change.",
+      "explanation": "The authoritative server does not know which resolvers hold copies, so it cannot tell them. The delay people call propagation is each cache running out its own TTL on its own schedule, which is why different users can get different answers for up to one TTL after a change.",
       "section": "Each cache runs its own clock"
     },
     {

@@ -20,7 +20,7 @@ export const DB_ID = 'database'
 export const READERS = ['ana', 'ben']
 export const READER_NAME = { ana: 'Ana', ben: 'Ben' }
 
-// Per-layer lookup cost, as labels (typical orders of magnitude, not measured).
+// Per-layer lookup cost, as labels (illustrative, not measured).
 // Redis in the same region is always faster than a CDN round trip.
 export const LATENCY_LABEL = {
   browser: '~0 ms',

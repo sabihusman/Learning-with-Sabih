@@ -9,7 +9,7 @@ export const metadata = {
 
 Networks route by address, and people remember names. Type app.example.com into a browser and something has to turn that name into an IP address before any request can be sent; [HTTP and APIs](/topics/http-and-apis/) follows that request once the address is known. That job belongs to DNS, the Domain Name System. The obvious design would be one global directory of every name. The real design has no such directory: the information is spread across many servers, and no single one holds it all.
 
-## One question, three referrals
+## One question, two referrals
 
 Your device does almost nothing. It sends one question to a recursive resolver, usually run by your internet provider or a public DNS service, and waits. The resolver does the work.
 
@@ -29,11 +29,11 @@ Before you step through the first lookup: the resolver's cache is empty, and fou
 
 The first lookup takes 8 steps and asks 4 servers, and only the last one, the authoritative server, knew the address. The second takes 2 steps and asks 1: the resolver answers from its cache, and the root, TLD, and authoritative servers are never contacted.
 
-The cold walk from the root is the textbook path, not the usual one. A busy resolver already has the referrals for .com and for popular domains cached, so even a name it has never seen usually costs one question to an authoritative server. Each box in the figure also stands for many machines in many places that share an address, and resolvers cache "no such name" answers as well as addresses.
+The cold walk from the root is the textbook path, not the usual one. A busy resolver already has the referrals for .com and for popular domains cached, so even a name it has never seen can cost as little as one question to an authoritative server. Each box in the figure also stands for many machines in many places that share an address, and resolvers cache "no such name" answers as well as addresses.
 
 ## A change does not propagate
 
-Caching has a consequence that surprises people the first time they change a record. The owner of a name edits the record at its authoritative server. Nothing is sent to anyone. Every resolver that already holds the old answer keeps using it until its own copy expires, and resolvers fetched their copies at different times.
+Caching has a consequence that surprises people the first time they change a record. The owner of a name edits the record at its authoritative server. Nothing is sent to the resolvers. Every resolver that already holds the old answer keeps using it until its own copy expires, and resolvers fetched their copies at different times.
 
 Before you play it: the owner changes the address at minute 4. Resolver A cached the old address at minute 0 and resolver B at minute 3, each for 10 minutes. At which minute does each one start giving the new address?
 
