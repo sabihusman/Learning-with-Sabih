@@ -31,13 +31,13 @@ With k = 2, beam search keeps "clear" alive alongside "cloudy". One step later t
 
 ## What a wider beam does not promise
 
-A wider beam searches more of the tree and costs more computation. It does not guarantee the single most probable sequence; only checking every sequence does, and real vocabularies make that impossible.
+A wider beam searches more of the tree and costs more computation. It does not guarantee the single most probable sequence. Exact search methods can, by dropping branches that can no longer win, but they are too slow for everyday use with real vocabularies.
 
 It also does not guarantee better text. A wider beam finds sequences with higher scores, and the highest-scoring sequence is not always the best one to read. In practice, output quality often stops improving and can get worse as the beam widens, and one reason is the bias in the next section.
 
 ## Short sequences score higher
 
-In the first figure every sequence has three tokens, which hides a problem. Each token added to a sequence contributes a log-probability that is zero or negative, so a total can only go down as a sequence gets longer. When sequences can end at different points, ranking by the total favors the ones that end early.
+In the first figure every sequence has three tokens, which hides a problem. Each token added to a sequence contributes a log-probability that is zero or negative, so adding a token can never raise a sequence's total. When sequences can end at different points, ranking by the total favors the ones that end early.
 
 Before you switch the ranking: "rain ." has 2 tokens and "rain with strong winds ." has 5. Which do you expect to have the higher total log-probability?
 

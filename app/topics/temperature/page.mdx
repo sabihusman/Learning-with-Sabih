@@ -14,7 +14,7 @@ The raw scores are called logits. A function called softmax turns them into prob
 
 ## Sampling
 
-Picking a token at random according to those probabilities is called sampling. The alternative is to always take the most likely token, which is called greedy decoding. Greedy output is the same every time and tends to be flat and repetitive. Sampling lets less likely tokens through now and then, which makes text more varied, and how often they get through is what the two settings on this page control.
+Picking a token at random according to those probabilities is called sampling. The alternative is to always take the most likely token, which is called greedy decoding. For the same scores, greedy decoding always gives the same output, and that output tends to be flat and repetitive. Sampling lets less likely tokens through now and then, which makes text more varied, and how often they get through is what the two settings on this page control.
 
 ## Temperature
 
@@ -24,7 +24,7 @@ Temperature is a number, T, that divides every score before softmax is applied:
 probability of a token = e^(score / T), divided by the sum of e^(score / T) over all tokens
 ```
 
-At T = 1 the scores are used as they are. A temperature below 1 makes the scores larger and spreads them apart, so the top token takes more of the probability; near zero it takes almost all of it. A temperature above 1 shrinks the scores toward each other, so the probabilities flatten and unlikely tokens get a real chance.
+At T = 1 the scores are used as they are. A temperature below 1 moves the scores further from zero and spreads them apart, so the top token takes more of the probability; near zero it takes almost all of it. A temperature above 1 shrinks the scores toward each other, so the probabilities flatten and unlikely tokens get a real chance.
 
 Temperature acts on the scores, not on the probabilities. Nothing is multiplied or capped directly; the whole distribution is recomputed from the divided scores.
 
@@ -46,7 +46,7 @@ With temperature 2 and top-p at 0.90, the figure keeps "mat", "floor", and "chai
 
 ## What sampling many times shows
 
-A probability describes the long run, not any single draw. Starting from a fresh figure at temperature 1, the first ten samples are 7 of "mat", 2 of "chair", 1 of "roof", and none of "floor", even though "floor" has a 15.7% chance. The largest gap between a word's share of the samples and its probability is 15.7 points. After 100 samples the largest gap is 5.7 points, and after 1,000 it is 1.1.
+A probability describes the long run, not any single draw. Starting from a fresh figure at temperature 1, the first ten samples are 7 of "mat", 2 of "chair", 1 of "roof", and none of "floor", even though "floor" has a 15.7% chance. The largest gap between a word's share of the samples and its probability is 15.7 points. In a fresh run of 100 samples the largest gap is 5.7 points, and in a fresh run of 1,000 it is 1.1.
 
 That is why one output tells you little about a setting. The effect of temperature or top-p is on the distribution, and it shows up across many generations.
 
@@ -54,8 +54,8 @@ That is why one output tells you little about a setting. The effect of temperatu
 
 A common rule of thumb is a low temperature for factual answers and code, and a higher one for brainstorming or fiction. It is a rule of thumb, not a law. Very low temperatures have failures of their own: always taking the most likely token can lock a model into repeating itself, and it commits to an early mistake without ever trying an alternative. A temperature near zero is also not a guarantee of identical output from a hosted model, because small numerical differences between runs can change which of two nearly tied tokens comes out on top.
 
-In practice the two settings are used together: a moderate temperature for variety, with top-p cutting off the tail that a higher temperature would otherwise let through.
+The two settings can be combined: a moderate temperature for variety, with top-p cutting off the tail that a higher temperature would otherwise let through.
 
 ## Summary
 
-A model scores every token, and softmax turns the scores into probabilities. Temperature divides the scores first: below 1 sharpens the distribution toward the top token, above 1 flattens it. Top-p then keeps only the most likely tokens, up to a total probability of p, and rescales them, which removes the unlikely tail. A single sample says little; the settings change how often each token appears over many draws. Low temperature is steadier but can repeat itself, and the usual practice combines a moderate temperature with top-p.
+A model scores every token, and softmax turns the scores into probabilities. Temperature divides the scores first: below 1 sharpens the distribution toward the top token, above 1 flattens it. Top-p then keeps only the most likely tokens, up to a total probability of p, and rescales them, which removes the unlikely tail. A single sample says little; the settings change how often each token appears over many draws. Low temperature is steadier but can repeat itself, and a moderate temperature can be combined with top-p.

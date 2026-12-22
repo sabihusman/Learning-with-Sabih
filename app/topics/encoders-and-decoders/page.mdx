@@ -44,8 +44,8 @@ The shapes are often summed up as "encoders understand, decoders generate". That
 
 Encoder-only models are common where the output is a label or a vector: classifying text, or turning text into embeddings for search. Encoder-decoder models are used for translation and for speech recognition, where the input and the output are different sequences.
 
-Decoder-only models, the GPT family and most current chat models, write text. They are also now used for much of the rest. A decoder can classify a review or answer a question about a passage by writing the answer, and most such work is done that way today. In the other direction, an encoder can be made to produce text by filling in hidden words a few at a time.
+Decoder-only models, the GPT family and most current chat models, write text. They are also now used for much of the rest. A decoder can classify a review or answer a question about a passage by writing the answer, and they are now widely used that way. In the other direction, an encoder can be made to produce text by filling in hidden words a few at a time.
 
 ## Summary
 
-An encoder lets every word look at the whole sentence and is trained to fill in hidden words. A decoder lets each word look only at itself and earlier words, and is trained to predict the next word; the mask keeps it from seeing the answer. An encoder-decoder model joins them with cross-attention, in which each output word looks at every input word. Which shape is used for which task is a matter of practice: decoder-only models now do most kinds of work.
+An encoder lets every word look at the whole sentence and is trained to fill in hidden words. A decoder lets each word look only at itself and earlier words, and is trained to predict the next word; the mask keeps it from seeing the answer. An encoder-decoder model joins them with cross-attention, in which each output word looks at every input word. Which shape is used for which task is a matter of practice: decoder-only models are now used for many kinds of work.

@@ -91,7 +91,7 @@ export default function TreesViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis="Step the tree one level at a time and watch both scores. Training points keep improving; new points peak at depth 3 and then fall. Grow it fully, then switch to the forest and step from 1 tree to 50."
+      tryThis="Step the tree one level at a time and watch both scores. Training points improve at almost every level; new points peak at depth 3 and then fall. Grow it fully, then switch to the forest and step from 1 tree to 50."
     >
       <div className={shared.group} role="group" aria-label="Choose the model">
         <span className={shared.groupLabel}>model</span>

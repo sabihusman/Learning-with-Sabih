@@ -6,7 +6,7 @@ export const metadata = {
 
 # Backpropagation
 
-Training needs the gradient of the loss for every weight in the network. The Neural Networks topic worked one out by hand. Backpropagation is the method that finds all of them at once, at about the cost of running the network one more time.
+Training needs the gradient of the loss for every weight in the network. The Neural Networks topic worked one out by hand. Backpropagation is the method that finds all of them at once, at about twice the cost of running the network once.
 
 ## The chain rule as bookkeeping
 
@@ -59,4 +59,4 @@ In a deep network, an error travelling back through many layers is multiplied by
 
 ## Summary
 
-Backpropagation finds the gradient of the loss for every weight. The forward pass computes and keeps every neuron's value. The backward pass starts from the output's error and works back layer by layer, giving each neuron an error once, from the errors of the neurons it feeds and the slope of its own activation. Each weight's gradient is then its incoming value times the error ahead of it. This costs about as much as one more forward pass. A flat activation slope stops the error at that neuron, which is how gradients vanish and how ReLU neurons die.
+Backpropagation finds the gradient of the loss for every weight. The forward pass computes and keeps every neuron's value. The backward pass starts from the output's error and works back layer by layer, giving each neuron an error once, from the errors of the neurons it feeds and the slope of its own activation. Each weight's gradient is then its incoming value times the error ahead of it. This costs about twice as much as a forward pass. A flat activation slope stops the error at that neuron, which is how gradients vanish and how ReLU neurons die.

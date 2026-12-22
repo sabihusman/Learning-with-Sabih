@@ -271,7 +271,7 @@ export default function ModelsAndMathViz() {
         The calculator side runs long multiplication and a letter scan in JavaScript, so it is correct for any operands
         from 1 to 999. The model side is a stand-in, not a real model: for multiplication, each digit&apos;s probabilities
         come from a formula built to blur more on later digits and larger answers, and the letter-counting probabilities
-        are hand-set. It shows the shape of the failure, not any real model&apos;s error rate.
+        are hand-set. It shows how a guess can look right and be wrong, not which digits a real model gets wrong or how often.
       </p>
     </Figure>
   )

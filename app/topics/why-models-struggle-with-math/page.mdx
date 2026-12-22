@@ -12,7 +12,7 @@ It can feel surprising: a language model can write fluent essays and code, yet g
 
 A language model generates an answer one token at a time. At each step the network computes a probability for every possible next token, based on patterns learned from its training data, and one token is picked. Asked "27 x 14" and answering in one go, it does not run long multiplication, digit by digit with carries, the way a calculator does. It predicts the digits of the product directly, as tokens that fit the patterns it has learned. That prediction may be close, and it may be right, but nothing in the process guarantees it.
 
-A calculator follows an exact procedure and gives the same correct answer every time. The model's output is only as reliable as its learned patterns are for that particular problem. Long products tend to fail first: each extra digit is another token that must be exactly right, and carries tie each digit to many others.
+A calculator follows an exact procedure and gives the same correct answer every time. The model's output is only as reliable as its learned patterns are for that particular problem. Long products tend to fail first: a longer answer has more digits that must all be exactly right, and carries tie each digit to many others.
 
 ## Why tokens make it harder
 
@@ -24,7 +24,7 @@ Models can still answer many math questions correctly. Common problems appeared 
 
 ## Writing the steps out
 
-A model does better when it writes its working out first. Prompted to show intermediate steps, a technique called chain-of-thought prompting (Wei et al., 2022), a model can carry out long multiplication in its own output, one partial product at a time. Each step is then a small prediction, and the earlier steps sit in front of it as context. That makes multi-step arithmetic far more reliable, but not guaranteed: every written step is still a prediction that can slip. The figure shows the model answering in one go, without written steps.
+A large model does better when it writes its working out first; in the paper that introduced the idea, small models gained little or got worse. Prompted to show intermediate steps, a technique called chain-of-thought prompting (Wei et al., 2022), a model can carry out long multiplication in its own output, one partial product at a time. Each step is then a small prediction, and the earlier steps sit in front of it as context. That makes multi-step arithmetic far more reliable, but not guaranteed: every written step is still a prediction that can slip. The figure shows the model answering in one go, without written steps.
 
 For exact work, a model can be given a tool, such as a calculator or a code interpreter. The model writes the expression, the tool computes it, and the result goes back into the answer.
 

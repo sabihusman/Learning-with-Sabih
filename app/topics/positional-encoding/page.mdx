@@ -43,7 +43,7 @@ Before you move the slider: is a position always more similar to a nearer positi
 
 Two things stand out.
 
-The shading runs in diagonal stripes. Positions 3 and 7 have the same similarity as positions 12 and 16, 0.66 with 12 dimensions. The similarity of two patterns depends only on how far apart the positions are, not on where they sit in the sentence. That is the property the designers wanted: "four words back" looks the same everywhere.
+The shading runs in diagonal stripes. Positions 3 and 7 have the same similarity as positions 12 and 16, 0.66 with 12 dimensions. The similarity of two patterns depends only on how far apart the positions are, not on where they sit in the sentence. That is useful, because "four words back" looks the same everywhere. The designers chose sines and cosines in the hope that a model could easily learn to attend by relative position.
 
 The stripes do not simply fade. With 12 dimensions, positions 1 apart have similarity 0.92, positions 3 apart have 0.63, and positions 6 apart have 0.87. Six apart is more alike than two, three, four, or five apart, because the fastest wave has almost completed a full cycle by then. Similarity falls with distance overall, but not at every step.
 

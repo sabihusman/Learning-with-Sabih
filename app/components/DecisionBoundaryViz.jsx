@@ -263,7 +263,7 @@ export default function DecisionBoundaryViz() {
       <p className={styles.equation}>{equation}</p>
 
       <p className={shared.caption}>
-        Fit live in the browser: binary cross-entropy loss, full-batch gradient descent, learning rate {LR}, {STEPS_PER_TICK} steps per tick, {TOTAL_ITERS} steps per run. Weights start at w1 = w2 = b = 0 every time the run restarts from Refit or Reset; moving a point restarts the timer but keeps the current weights, so the fit resumes instead of starting over.
+        Fit live in the browser: binary cross-entropy loss, full-batch gradient descent, learning rate {LR}, {STEPS_PER_TICK} steps per tick, {TOTAL_ITERS} steps per run. Weights start at w1 = 0.001 and w2 = b = 0 every time the run restarts from Refit or Reset; moving a point restarts the timer but keeps the current weights, so the fit resumes instead of starting over.
         The shading is the predicted probability of class 1, in six bands; the line is where it is
         exactly 0.5. Train 200 more keeps the current weights and runs another {TOTAL_ITERS} steps.
       </p>

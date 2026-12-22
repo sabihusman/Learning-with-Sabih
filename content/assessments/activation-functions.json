@@ -14,7 +14,7 @@
         "It drops below 56%, because extra units make the network harder to train"
       ],
       "answer": 0,
-      "explanation": "With no activation, a network of 8 units computes the same kind of map as a network of 1, a weighted sum plus a bias, so the best it can draw is the same straight line and the readout stays at 56% for every unit count. Extra units add weights, not new shapes: the lines they would draw add together into one line.",
+      "explanation": "With no activation, a network of 8 units computes the same kind of map as a network of 1, a weighted sum plus a bias, so all it can draw is one straight line, training lands on the same line each time, and the readout stays at 56% for every unit count. Extra units add weights, not new shapes: the lines they would draw add together into one line.",
       "section": "Toggling the activation"
     },
     {

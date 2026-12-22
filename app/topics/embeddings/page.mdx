@@ -12,7 +12,7 @@ Computers work with numbers, not words. An embedding turns each word into a list
 
 ## Meaning becomes position
 
-Nobody tells the model that a king and a queen are related. It learns from text: words that appear in similar surroundings are given vectors close together, and words that never share surroundings end up far apart. The idea that a word's meaning shows in the company it keeps is older than computers, and embeddings are that idea turned into arithmetic.
+Nobody tells the model that a king and a queen are related. It learns from text: words that appear in similar surroundings are given vectors close together, and words that never share surroundings end up far apart. The idea that a word's meaning shows in the company it keeps goes back to linguists of the 1950s, and embeddings are that idea turned into arithmetic.
 
 Before you click a word in the scene: its three nearest neighbors will be highlighted. For "king", which words do you expect, and will any come from another cluster?
 
@@ -46,13 +46,13 @@ Before you try it: with "king" selected, the nearest word by straight-line dista
 
 By distance, the word nearest to "king" is "prince", 0.78 away. By cosine it is "monarch", which is 4.24 away, more than five times as far, but points in almost exactly the same direction. Which answer is right depends on whether length should count, and for embeddings it usually should not.
 
-In the arithmetic, king - man + woman lands at (4.10, 3.10). The nearest other word is "queen", 0.10 away, and the next nearest, "princess", is 0.72 away. The result is near "queen", not exactly on it, and that is typical: in real embeddings these analogies hold approximately, for some relationships and not others.
+In the arithmetic, king - man + woman lands at (4.10, 3.10). By distance, the nearest other word is "queen", 0.10 away, and the next nearest, "princess", is 0.72 away. The result is near "queen", not exactly on it, and that is typical: in real embeddings these analogies hold approximately, for some relationships and not others.
 
 ## One vector per word, or one per use
 
 Everything so far gives each word a single vector. That is called a static embedding, and it has a built-in limit: a word with two meanings gets one position. "Bank" is a place for money and the edge of a river, and one vector has to serve both.
 
-The models behind current language systems do not work that way. They compute a vector for each word in each sentence, using the other words around it, so the same word gets different vectors in different sentences. These are contextual embeddings.
+The models behind current language systems do not work that way. They compute a vector for each word in each sentence, using the other words around it (in a model that reads left to right, only the earlier ones), so the same word gets different vectors in different sentences. These are contextual embeddings.
 
 Before you switch modes: with one vector per word, where can "bank" sit so that it serves both "the bank of the river" and "cash into the bank"?
 
