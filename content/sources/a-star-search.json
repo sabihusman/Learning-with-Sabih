@@ -1,0 +1,34 @@
+{
+  "topic": "a-star-search",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Hart, P. E., Nilsson, N. J., & Raphael, B.",
+      "year": 1968,
+      "title": "A formal basis for the heuristic determination of minimum cost paths",
+      "venue": "IEEE Transactions on Systems Science and Cybernetics",
+      "id": {
+        "kind": "doi",
+        "value": "10.1109/TSSC.1968.300136"
+      }
+    },
+    {
+      "authors": "Russell, S., & Norvig, P.",
+      "year": 2021,
+      "title": "Artificial Intelligence: A Modern Approach",
+      "edition": "4th ed.",
+      "venue": "Pearson",
+      "part": "Ch. 3"
+    },
+    {
+      "authors": "Dijkstra, E. W.",
+      "year": 1959,
+      "title": "A note on two problems in connexion with graphs",
+      "venue": "Numerische Mathematik",
+      "id": {
+        "kind": "doi",
+        "value": "10.1007/BF01386390"
+      }
+    }
+  ]
+}

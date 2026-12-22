@@ -47,6 +47,7 @@ export const ASSESSMENTS = {
   'decision-boundary': () => import('../../../content/assessments/decision-boundary.json'),
   dijkstra: () => import('../../../content/assessments/dijkstra.json'),
   'minimum-spanning-trees': () => import('../../../content/assessments/minimum-spanning-trees.json'),
+  'a-star-search': () => import('../../../content/assessments/a-star-search.json'),
   dns: () => import('../../../content/assessments/dns.json'),
   'dynamic-programming': () => import('../../../content/assessments/dynamic-programming.json'),
   'entropy-and-compression': () => import('../../../content/assessments/entropy-and-compression.json'),

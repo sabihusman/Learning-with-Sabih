@@ -48,6 +48,8 @@ The alternative to lazy deletion is decrease-key, which lowers an entry in place
 
 For negative weights, the standard choice is the Bellman-Ford algorithm, which relaxes every edge V - 1 times for O(VE) and can detect a negative cycle. The figure cannot show a negative edge, because its graph is undirected. An undirected edge can be crossed back and forth, so a negative one is a negative cycle that lowers the cost without limit, and no shortest path exists.
 
+When only one goal matters, [A* Search](/topics/a-star-search/) keeps this method but adds a guess at the distance left, so it can reach the goal while expanding fewer nodes.
+
 ## Summary
 
 Dijkstra's algorithm finalizes the nearest unfinalized node and relaxes its edges until every reachable node has its cheapest distance from the source. A binary min-heap finds the nearest node, and lazy deletion pushes each lowered distance as a new entry and skips stale ones. The run costs O((V + E) log V) and needs non-negative weights; Bellman-Ford handles negative ones. A different question about the same kind of graph, the cheapest set of edges that connects every node, is a [Minimum Spanning Tree](/topics/minimum-spanning-trees/), which Kruskal's algorithm finds with [Union-Find](/topics/union-find/).

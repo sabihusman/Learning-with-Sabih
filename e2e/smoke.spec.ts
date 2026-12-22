@@ -55,6 +55,7 @@ const TOPICS = [
   { slug: 'topological-sort', name: 'Topological Sort' },
   { slug: 'dijkstra', name: "Dijkstra's Shortest Path" },
   { slug: 'minimum-spanning-trees', name: 'Minimum Spanning Trees' },
+  { slug: 'a-star-search', name: 'A* Search' },
   { slug: 'dynamic-programming', name: 'Dynamic Programming' },
   { slug: 'relational-model', name: 'Tables and the Relational Model' },
   { slug: 'select-where-case', name: 'SELECT, WHERE and CASE' },
