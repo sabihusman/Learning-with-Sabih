@@ -5,12 +5,12 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-21 19:35 America/Chicago)
+## State (2026-12-21 22:15 America/Chicago)
 
-- Live: learnwithsabih.com, 90 topics. Tier 2 done; Tier 3 done so far:
+- Live: learnwithsabih.com, 91 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
   completion, Message Queues, HTTP and APIs, Circuit Breaker, Idempotency, Rate Limiting,
-  Minimum Spanning Trees,
+  Minimum Spanning Trees, A* Search,
   OOP completion.
 - In flight and the order: pinned queue issue #272. Owner status:
   pinned issue #304.
@@ -45,7 +45,8 @@ Learn's actual picks. "none" means Learn does not have it.
   Sabih's OK (Sabih, 2026-12-16).
 - Tests: T0 local before push: validate, build, eslint, targeted specs
   | T1 PR gate: CI build, lint, link-check and test on every PR,
-  plus SonarCloud; test runs the changed areas' specs plus the shared
+  plus SonarCloud, which must pass before a merge (Sabih, 2026-12-21,
+  quoted: "sonarcloud must pass"); test runs the changed areas' specs plus the shared
   specs, or the full suite for hot or uncovered files (Tier B, #323) | T2 nightly full suite at 08:00 UTC and by hand
   before a release (`e2e-nightly.yml`, #294) |
   budget 10 min (Sabih, 2026-12-16; the CI test job takes about 5 to
@@ -316,4 +317,6 @@ is made.
 - 2026-12-20 CT: #332 merged (20:38 CT, for #331, Sabih's pick): Idempotency and Rate Limiting now link each other in-article (429 refusal versus a timed-out request). Live on both pages.
 - 2026-12-21 CT: #334 closed: Codex's phone-width check (375 and 800 px) passed on six topic pages.
 - 2026-12-21 CT: #337 merged (16:42 CT, Sabih in chat: "merge #337, then start #335 and #336"): skill 2026-12-21a (rules changed: 1h ready rule, 5-minute follow-up check, PRD file updates, roll call answers only on change).
-- 2026-12-21 CT: #338 Minimum Spanning Trees merged (19:00 CT, for #335, Sabih in chat: "yes, merge #338 when green and reviewed"; Claude Code built it, Codex asked for changes at 4071fcb, then passed it before merge at c0d687a); live with 90 topics, linked from Dijkstra and Union-Find; curl 200 on all three pages. Tests: CI full suite green. Muse's browser check on #266 still to do.
+- 2026-12-21 CT: #338 Minimum Spanning Trees merged (19:00 CT, for #335, Sabih in chat: "yes, merge #338 when green and reviewed"; Claude Code built it, Codex asked for changes at 4071fcb, then passed it before merge at c0d687a); live with 90 topics, linked from Dijkstra and Union-Find; curl 200 on all three pages. Tests: CI full suite green. Muse's live check on #266 passed at desktop width.
+- 2026-12-21 CT: #339 A* Search merged (21:52 CT, for #336, Sabih in chat: "merge #340 now, and #339 when green and confirmed"; Claude Code built it, Codex asked for changes at 8def7f8 (optimality needs a consistent guess when nodes are never reopened), then passed it at 7febc37 and 27aad53); live with 91 topics, linked both ways with Dijkstra; figure checked live at 375 px. Tests: CI full suite and SonarCloud green. Muse's desktop check on #266 still to do.
+- 2026-12-21 CT: #342 merged (22:12 CT, for #341, Sabih's phone screenshot; Sabih in chat: "sure"): below 768 px the Contents tab is 26 px wide, so it no longer covers the article text. New phone test in e2e/drawer.spec.ts. Tests: CI and SonarCloud green. Muse reviews after merge.
