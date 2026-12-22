@@ -108,7 +108,7 @@ export function buildDefinition({ kind, implementsDoJob, hasBattery, takesAlarme
   const guardBotLines = [
     { code: `class GuardBot ${parentKeyword} ${parents} {`, error: isAbstract && takesAlarmed },
     implementsDoJob
-      ? { code: '    void doJob() { ... }' }
+      ? { code: '    public void doJob() { ... }' }
       : { code: '    // doJob() not implemented', dim: true },
     { code: '}' },
   ]

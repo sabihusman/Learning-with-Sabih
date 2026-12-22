@@ -53,7 +53,7 @@ Before you press anything: after three robots have been made, how many `batteryL
 
 ## Controlling access
 
-By default, code anywhere can change a robot's fields directly, including to values that make no sense, such as a battery level of 500. Marking a field `private` stops code outside the class from touching it. Access then goes through the class's own methods.
+By default, any code in the same package can change a robot's fields directly, and a `public` field can be changed from anywhere, including to values that make no sense, such as a battery level of 500. Marking a field `private` stops code outside the class from touching it. Access then goes through the class's own methods.
 
 A method does not make a field safe just by existing. A setter that stores whatever it is given protects nothing. The protection comes from the check inside the method, such as refusing a level below 0 or above 100.
 

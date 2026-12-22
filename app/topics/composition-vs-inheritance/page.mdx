@@ -48,7 +48,7 @@ Before you build anything: with flying, swimming, and digging as capabilities, h
 Composition is not free.
 
 - **Forwarding.** The outer class has to pass each request on to the object that does the work. In the code above that is the loop in `activateAll()`.
-- **The interface becomes the shared dependency.** Changing one module leaves the others alone only while `Module` itself stays the same. Change the interface and every module has to change, just as a base-class change reaches every subclass.
+- **The interface becomes the shared dependency.** Changing one module leaves the others alone only while `Module` itself stays the same. Add a required method to the interface, or change an existing one, and every module has to change, just as a base-class change reaches every subclass.
 - **Modules need a way back.** A module sees itself, not the robot it belongs to. That is why `activate` takes the `Robot` as an argument, and it ties every module to `Robot`.
 
 Swapping modules while the program runs is possible in this design because `Robot` keeps them in a list it can change. That is a choice this design made. A class that receives its parts once and never changes them is composed too. Swapping also gives up some checking: a robot missing a module it needs is found when the program runs, not when it compiles.

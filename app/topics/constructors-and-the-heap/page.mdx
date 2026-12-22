@@ -60,4 +60,4 @@ In a class that extends another, the parent's constructor runs first, then the f
 
 ## Summary
 
-`new` does three things: a variable is declared, an object is allocated, and a constructor sets its fields. Fields start at defaults such as `null` and `0`; local variables have no default and cannot be read before they are assigned. Assigning one reference to another copies the reference, not the object, so two variables can name one object and a change through either is seen through both. During construction `this` already refers to the object, so a constructor should not hand it out before it has finished.
+A line like `Dog a = new Dog("Rex")` does three things: a variable is declared, an object is allocated, and a constructor sets its fields. Fields start at defaults such as `null` and `0`; local variables have no default and cannot be read before they are assigned. Assigning one reference to another copies the reference, not the object, so two variables can name one object and a change through either is seen through both. During construction `this` already refers to the object, so a constructor should not hand it out before it has finished.

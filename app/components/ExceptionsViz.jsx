@@ -106,8 +106,8 @@ export default function ExceptionsViz() {
       </div>
       <p className={shared.caption}>
         The highlighted line is the one running. A red highlight means an exception is on its way up: each method it leaves
-        is popped off the call stack, and each finally block on the way runs first. The trace comes from running the same
-        program with real try, catch and finally, so the order is the language&apos;s, not a script&apos;s. open() and close()
+        is popped off the call stack, and each finally block on the way runs first. The trace comes from a JavaScript
+        copy of this program, run with real try, catch and finally, and the order matches Java&apos;s rules. open() and close()
         stand for any resource that must be released.
       </p>
     </Figure>

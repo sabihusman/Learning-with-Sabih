@@ -51,7 +51,7 @@ export default function DispatchLanesViz() {
 
       <pre className={styles.code}>{`${declared} r = new ${actual}();
 inspect(r);      // overloads: inspect(Robot r), inspect(GuardBot r)
-r.activate();    // overridden in Robot, GuardBot and CleaningBot`}</pre>
+r.activate();    // declared in Robot, overridden in GuardBot and CleaningBot`}</pre>
 
       <div className={styles.lanes}>
         <div className={styles.lane} data-lane="compile">
