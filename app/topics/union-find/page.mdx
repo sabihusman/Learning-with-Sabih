@@ -49,7 +49,7 @@ On the figure's small example, both together give the same counts as union by ra
 
 ## Where it is used
 
-Kruskal's algorithm for a minimum spanning tree, the cheapest set of edges that connects every node of a weighted graph, is the classic use. It sorts the edges from cheapest to dearest and takes each one only if its two ends are not yet connected: one find on each end, then a union when the roots differ. [Dijkstra's Shortest Path](/topics/dijkstra/) answers a different question about the same kind of graph, the cheapest route from one node to the others.
+Kruskal's algorithm for a [minimum spanning tree](/topics/minimum-spanning-trees/), the cheapest set of edges that connects every node of a weighted graph, is the classic use. It sorts the edges from cheapest to dearest and takes each one only if its two ends are not yet connected: one find on each end, then a union when the roots differ. [Dijkstra's Shortest Path](/topics/dijkstra/) answers a different question about the same kind of graph, the cheapest route from one node to the others.
 
 The same structure finds the connected components of any graph in one pass over its edges: one union per edge, then one find per node to read off its group.
 

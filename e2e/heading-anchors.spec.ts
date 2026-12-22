@@ -9,7 +9,7 @@ const OUT = join(process.cwd(), 'out', 'topics')
 
 test('every h2 and h3 on every topic page has a unique id', () => {
   const slugs = readdirSync(OUT, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)
-  expect(slugs).toHaveLength(90)
+  expect(slugs).toHaveLength(91)
   for (const slug of slugs) {
     const html = readFileSync(join(OUT, slug, 'index.html'), 'utf8')
     const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'))

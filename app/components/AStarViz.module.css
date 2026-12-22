@@ -36,11 +36,17 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  gap: 4px 14px;
   margin: 10px 0 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.75rem;
   color: var(--fade);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .key {
@@ -49,5 +55,5 @@
   height: 12px;
   border: 1px solid var(--rule);
   border-radius: 2px;
-  margin-right: -6px;
+  flex: none;
 }

@@ -11,6 +11,13 @@ import { COLS, GOAL, MODES, MUD, ROWS, START, cellId, isMud, isWall, runSearch }
 const PLAY_MS = 220
 const CELL = 32
 const MODE_KEYS = Object.keys(MODES)
+const LEGEND = [
+  [BLUE_BG, 'in the queue'],
+  [OK_BG, 'expanded, labelled with g'],
+  [AMBER_BG, `mud, costs ${MUD} to enter`],
+  [INK, 'wall'],
+  [OK, 'path found'],
+]
 
 export default function AStarViz() {
   const [mode, setMode] = useState('A*')
@@ -111,13 +118,14 @@ export default function AStarViz() {
         {cells}
       </svg>
 
-      <p className={styles.legend}>
-        <span className={styles.key} style={{ background: BLUE_BG }} /> in the queue
-        <span className={styles.key} style={{ background: OK_BG }} /> expanded, labelled with g
-        <span className={styles.key} style={{ background: AMBER_BG }} /> mud, costs {MUD} to enter
-        <span className={styles.key} style={{ background: INK }} /> wall
-        <span className={styles.key} style={{ background: OK }} /> path found
-      </p>
+      <div className={styles.legend}>
+        {LEGEND.map(([color, text]) => (
+          <span key={text} className={styles.item}>
+            <span className={styles.key} style={{ background: color }} />
+            {text}
+          </span>
+        ))}
+      </div>
 
       <p className={shared.caption}>
         Each move up, down, left or right costs 1, or {MUD} into mud. All three runs use the same queue ordered by
