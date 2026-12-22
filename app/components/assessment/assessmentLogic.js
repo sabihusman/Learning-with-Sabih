@@ -14,6 +14,7 @@ import { slug as githubSlug } from 'github-slugger'
 export const QUESTIONS_PER_TOPIC = 5
 export const OPTIONS_PER_QUESTION = 4
 export const STORAGE_PREFIX = 'lws.assessment.v1.'
+export const DRAFT_PREFIX = 'lws.assessment.draft.v1.'
 
 // The address "Report a problem" writes to (D11). Kept in one place.
 export const REPORT_EMAIL = 'hello@learnwithsabih.com'
@@ -127,6 +128,66 @@ export function noteCompleted(record, questions, picks, now = new Date()) {
     record: { ...record, completed: record.completed + 1, best, lastScore: score, lastAt: now.toISOString(), perQuestion },
     score,
     newBest: record.best === null || score > record.best,
+  }
+}
+
+// ── an unfinished attempt, kept so a reader can leave and come back ──────────────
+//
+// { print, state } under DRAFT_PREFIX + slug. `print` identifies the exact questions,
+// so an attempt saved before a question was edited is dropped, never misread.
+
+// Nothing chosen yet: there is nothing worth keeping.
+export const isUntouched = (state) => state.selected === null && state.picks.every((p) => p === null)
+
+export function questionsPrint(questions) {
+  let h = 5381
+  for (const ch of JSON.stringify(questions)) h = (h * 33 + ch.codePointAt(0)) % 4294967296
+  return h
+}
+
+const isOption = (x) => Number.isInteger(x) && x >= 0 && x < OPTIONS_PER_QUESTION
+const isOrder = (o) =>
+  Array.isArray(o) && o.length === OPTIONS_PER_QUESTION && o.every(isOption) && new Set(o).size === OPTIONS_PER_QUESTION
+
+// Could the reducer have produced this state for `total` questions?
+function isOpenAttempt(s, total) {
+  if (s?.phase !== 'question' || !Number.isInteger(s.index) || s.index < 0 || s.index >= total) return false
+  if (typeof s.checked !== 'boolean' || !(s.selected === null || isOption(s.selected))) return false
+  if (!Array.isArray(s.orders) || s.orders.length !== total || !s.orders.every((o) => isOrder(o))) return false
+  if (!Array.isArray(s.picks) || s.picks.length !== total) return false
+  if (s.checked && s.picks[s.index] !== s.selected) return false
+  const answered = s.index + (s.checked ? 1 : 0)
+  return s.picks.every((p, i) => (i < answered ? isOption(p) : p === null))
+}
+
+export function loadDraft(slug, questions, storage) {
+  try {
+    const d = JSON.parse(storage?.getItem(DRAFT_PREFIX + slug) ?? 'null')
+    if (d?.print !== questionsPrint(questions) || !isOpenAttempt(d.state, questions.length)) return null
+    return d.state
+  } catch {
+    return null
+  }
+}
+
+// Keep an attempt that is under way; forget one that is untouched or finished.
+export function saveDraft(slug, questions, state, storage) {
+  try {
+    if (state.phase !== 'question' || isUntouched(state)) storage?.removeItem(DRAFT_PREFIX + slug)
+    else storage?.setItem(DRAFT_PREFIX + slug, JSON.stringify({ print: questionsPrint(questions), state }))
+    return true
+  } catch {
+    return false
+  }
+}
+
+// The question number an unfinished attempt is on, for the button's label, or null.
+export function draftQuestion(slug, storage) {
+  try {
+    const index = JSON.parse(storage?.getItem(DRAFT_PREFIX + slug) ?? 'null')?.state?.index
+    return Number.isInteger(index) ? index + 1 : null
+  } catch {
+    return null
   }
 }
 

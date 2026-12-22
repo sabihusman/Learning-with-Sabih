@@ -6,12 +6,15 @@ import {
   attemptReducer,
   emptyRecord,
   inlineRuns,
+  draftQuestion,
+  loadDraft,
   loadRecord,
   noteCompleted,
   noteStarted,
   optionOrder,
   permutation,
   reportHref,
+  saveDraft,
   saveRecord,
   scoreOf,
   startAttempt,
@@ -93,6 +96,58 @@ test.describe('assessment logic', () => {
     expect(loadRecord('joins', null)).toEqual(emptyRecord())
     const corrupt = { getItem: () => '{not json', setItem: () => {} }
     expect(loadRecord('joins', corrupt)).toEqual(emptyRecord())
+  })
+
+  test('an unfinished attempt is kept as it was; anything else is dropped', () => {
+    const qs = load('hash-tables')
+    const map = new Map<string, string>()
+    const storage = {
+      getItem: (k: string) => map.get(k) ?? null,
+      setItem: (k: string, v: string) => void map.set(k, v),
+      removeItem: (k: string) => void map.delete(k),
+    }
+    const run = (state: ReturnType<typeof startAttempt>, ...types: string[]) =>
+      types.reduce((s, type) => attemptReducer(s, { type, option: 1 }), state)
+    const fresh = startAttempt(qs)
+
+    // every state on the way to the results comes back exactly
+    let state = fresh
+    for (const type of ['select', 'check', 'next', 'select', 'check', 'next', 'select']) {
+      state = run(state, type)
+      saveDraft('t', qs, state, storage)
+      expect(loadDraft('t', qs, storage)).toEqual(state)
+      expect(draftQuestion('t', storage)).toBe(state.index + 1)
+    }
+
+    // questions edited since: dropped, not misread
+    const edited = qs.map((q, i) => (i === 0 ? { ...q, options: [...q.options].reverse() } : q))
+    expect(loadDraft('t', edited, storage)).toBeNull()
+
+    // a damaged save is dropped
+    const saved = [...map.values()][0]
+    const key = [...map.keys()][0]
+    for (const bad of [{ index: 9 }, { selected: 7 }, { orders: [] }, { picks: [1, null, 1, null, null] }, { phase: 'results' }]) {
+      const d = JSON.parse(saved)
+      map.set(key, JSON.stringify({ ...d, state: { ...d.state, ...bad } }))
+      expect(loadDraft('t', qs, storage), JSON.stringify(bad)).toBeNull()
+    }
+    map.set(key, '{not json')
+    expect(loadDraft('t', qs, storage)).toBeNull()
+    expect(draftQuestion('t', storage)).toBeNull()
+
+    // untouched or finished: nothing is kept
+    const finished = run(fresh, ...Array(5).fill(['select', 'check', 'next']).flat())
+    expect(finished.phase).toBe('results')
+    for (const s of [fresh, finished]) {
+      map.set(key, saved)
+      saveDraft('t', qs, s, storage)
+      expect(map.size).toBe(0)
+    }
+
+    // blocked storage never throws
+    const blocked = { getItem: () => { throw new Error('no') }, setItem: () => { throw new Error('no') }, removeItem: () => { throw new Error('no') } }
+    expect(loadDraft('t', qs, blocked)).toBeNull()
+    expect(saveDraft('t', qs, state, blocked)).toBe(false)
   })
 
   test('inline code is the only formatting; nothing else is interpreted', () => {

@@ -3,14 +3,15 @@
 import { useEffect, useId, useReducer, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import styles from './AssessmentDialog.module.css'
-import { anchorFor, attemptReducer, inlineRuns, isCorrect, reportHref, scoreOf, startAttempt } from './assessmentLogic'
+import { anchorFor, attemptReducer, inlineRuns, isCorrect, isUntouched, reportHref, scoreOf, startAttempt } from './assessmentLogic'
 
 // The assessment popup. A native <dialog> opened with showModal(): the browser puts
 // it in the top layer and makes the page behind it inert (the focus trap), and
 // Escape fires `cancel`, which closes it. It is rendered into a portal on
 // document.body, outside the topic column, so the column's wide-screen CSS zoom
 // does not enlarge it. Focus returns to the opening button on close (the caller
-// passes `returnFocus`).
+// passes `returnFocus`). It opens on `initial` and reports every change through
+// `onChange`, so the caller can keep the attempt while the popup is closed.
 
 function Inline({ text }) {
   return inlineRuns(text).map((r, i) => (r.code ? <code key={i}>{r.text}</code> : <span key={i}>{r.text}</span>))
@@ -25,14 +26,14 @@ function resultOf(checked, isAnswer, chosen) {
   return chosen ? 'wrong' : undefined
 }
 
-export default function AssessmentDialog({ topicTitle, slug, questions, onClose, onComplete, returnFocus }) {
+export default function AssessmentDialog({ topicTitle, slug, questions, initial, onChange, onClose, onComplete, returnFocus }) {
   const dialogRef = useRef(null)
   const promptRef = useRef(null)
   const scoreRef = useRef(null)
   const nextRef = useRef(null)
   const titleId = useId()
-  const [state, dispatch] = useReducer(attemptReducer, undefined, () => startAttempt(questions))
-  const [result, setResult] = useState(null) // { score, newBest } once finished
+  const [state, dispatch] = useReducer(attemptReducer, initial.state)
+  const [result, setResult] = useState(initial.result) // { score, newBest } once finished
   const [announce, setAnnounce] = useState('')
 
   // open as a modal on mount; restore page scroll and focus on unmount
@@ -49,6 +50,10 @@ export default function AssessmentDialog({ topicTitle, slug, questions, onClose,
       opener?.focus()
     }
   }, [returnFocus])
+
+  useEffect(() => {
+    onChange({ state, result })
+  }, [onChange, state, result])
 
   // move focus to the new question, or to the score on the results screen
   useEffect(() => {
@@ -88,6 +93,7 @@ export default function AssessmentDialog({ topicTitle, slug, questions, onClose,
     dispatch({ type: 'next' })
   }
 
+  // Retake after the results, or Start over part way through
   const retake = () => {
     setResult(null)
     setAnnounce('')
@@ -127,9 +133,16 @@ export default function AssessmentDialog({ topicTitle, slug, questions, onClose,
 
       {state.phase === 'question' ? (
         <form className={styles.body} onSubmit={state.checked ? (e) => e.preventDefault() : check}>
-          <p className={styles.progress} data-testid="assessment-progress">
-            Question {state.index + 1} of {total}
-          </p>
+          <div className={styles.progressRow}>
+            <p className={styles.progress} data-testid="assessment-progress">
+              Question {state.index + 1} of {total}
+            </p>
+            {!isUntouched(state) && (
+              <button type="button" className={styles.startOver} onClick={retake}>
+                Start over
+              </button>
+            )}
+          </div>
           <fieldset className={styles.fieldset} disabled={state.checked}>
             <legend className={styles.prompt} ref={promptRef} tabIndex={-1}>
               <Inline text={q.prompt} />
@@ -159,7 +172,9 @@ export default function AssessmentDialog({ topicTitle, slug, questions, onClose,
                     {LETTERS[d]}
                   </span>
                   <span className={styles.optionText}>
-                    <Inline text={q.options[opt]} />
+                    <span>
+                      <Inline text={q.options[opt]} />
+                    </span>
                     {mark && <span className={styles.mark}>{mark}</span>}
                   </span>
                 </label>

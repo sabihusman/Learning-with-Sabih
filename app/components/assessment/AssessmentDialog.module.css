@@ -75,8 +75,30 @@
   padding: 1rem 1.25rem 1.25rem;
 }
 
+/* The row is always tall enough for Start over, so nothing shifts when it appears. */
+.progressRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  margin: 0 0 0.35rem;
+}
+
 .progress {
-  margin: 0 0 0.75rem;
+  margin: 0;
+}
+
+.startOver {
+  min-height: 32px;
+  padding: 0 0.25rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--fade);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
 }
 
 .fieldset {
@@ -231,6 +253,7 @@
 
 .primary:focus-visible,
 .secondary:focus-visible,
+.startOver:focus-visible,
 .close:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

@@ -156,6 +156,97 @@ test.describe('assessment flow', () => {
   })
 })
 
+test.describe('leaving the assessment and coming back', () => {
+  const button = (page: Page) => page.getByTestId('assessment-button')
+  const dialog = (page: Page) => page.getByTestId('assessment-dialog')
+  const close = (page: Page) => page.getByRole('button', { name: 'Close assessment' }).click()
+
+  // question 1 answered, question 2 chosen but not checked
+  async function reachQuestionTwo(page: Page, qs: Q[]) {
+    await choose(page, qs[0], qs[0].answer)
+    await page.getByRole('button', { name: 'Check answer' }).click()
+    await page.getByRole('button', { name: 'Next question' }).click()
+    await choose(page, qs[1], 2)
+  }
+
+  test('it carries on from the same question, option order and choice, even after a reload', async ({ page }) => {
+    const qs = questions('relational-model')
+    await open(page, 'relational-model')
+    await reachQuestionTwo(page, qs)
+    const order = await dialog(page).locator('label').allInnerTexts()
+    await close(page)
+    await expect(button(page)).toContainText('Continue assessment')
+    await expect(button(page)).toContainText('Question 2 of 5')
+
+    const expectResumed = async () => {
+      await expect(page.getByTestId('assessment-progress')).toHaveText('Question 2 of 5')
+      expect(await dialog(page).locator('label').allInnerTexts()).toEqual(order)
+      await expect(dialog(page).locator('input:checked')).toHaveValue('2')
+    }
+    await button(page).click()
+    await expectResumed()
+    await open(page, 'relational-model') // loads the page again
+    await expectResumed()
+
+    // a checked answer comes back checked, and the first answer still counts
+    await page.getByRole('button', { name: 'Check answer' }).click()
+    await close(page)
+    await button(page).click()
+    await expect(page.getByTestId('assessment-feedback')).toBeVisible()
+    await page.getByRole('button', { name: 'Next question' }).click()
+    for (let i = 2; i < 5; i += 1) {
+      await choose(page, qs[i], qs[i].answer)
+      await page.getByRole('button', { name: 'Check answer' }).click()
+      await page.getByRole('button', { name: i === 4 ? 'See results' : 'Next question' }).click()
+    }
+    const score = 4 + (qs[1].answer === 2 ? 1 : 0)
+    await expect(page.getByTestId('assessment-score')).toContainText(`You scored ${score} of 5.`)
+
+    // the results are still there after a look at the page; the button is back to normal
+    await close(page)
+    await expect(button(page)).toContainText('Take assessment')
+    await expect(button(page)).toContainText(`Best ${score} of 5`)
+    await button(page).click()
+    await expect(page.getByTestId('assessment-score')).toContainText(`You scored ${score} of 5.`)
+  })
+
+  test('Start over begins again, and an untouched attempt is not offered to continue', async ({ page }) => {
+    await open(page, 'relational-model')
+    const startOver = page.getByRole('button', { name: 'Start over' })
+    await expect(startOver).toHaveCount(0)
+    await reachQuestionTwo(page, questions('relational-model'))
+    await startOver.click()
+    await expect(page.getByTestId('assessment-progress')).toHaveText('Question 1 of 5')
+    await expect(dialog(page).locator('input:checked')).toHaveCount(0)
+    await close(page)
+    await expect(button(page)).toContainText('Take assessment')
+  })
+
+  test('moving to the next topic opens that topic\'s own questions', async ({ page }) => {
+    await open(page, 'relational-model')
+    await reachQuestionTwo(page, questions('relational-model'))
+    await close(page)
+    await page.locator('nav[aria-label="Topic navigation"] a[href="/topics/select-where-case/"]').click()
+    await expect(page).toHaveURL(/select-where-case/)
+    await expect(button(page)).toContainText('Take assessment')
+    await button(page).click()
+    await expect(dialog(page).locator('legend')).toHaveText(questions('select-where-case')[0].prompt.replace(/`/g, ''))
+    await close(page)
+    await page.goBack()
+    await expect(button(page)).toContainText('Question 2 of 5')
+  })
+
+  test('code inside an option sits in the line of text', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 })
+    const qs = questions('relational-model')
+    await open(page, 'relational-model')
+    await reachQuestionTwo(page, qs)
+    const code = dialog(page).locator('label code').first()
+    expect(await code.evaluate((el) => getComputedStyle(el).display)).toBe('inline')
+    expect((await code.boundingBox())!.width).toBeLessThan(150)
+  })
+})
+
 test.describe('assessment on a phone', () => {
   test.use({ viewport: { width: 390, height: 800 } })
 
