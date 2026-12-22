@@ -8,7 +8,7 @@ export const metadata = {
 
 # Indexes
 
-A database table is rows of data in no particular order. An index is a second structure, kept beside the table, that lets the database find rows by the value of a column without reading the whole table.
+Think of a database table as rows of data in no useful order; some databases do keep them in the order of one index, covered at the end. An index is a second structure, kept beside the table, that lets the database find rows by the value of a column without reading the whole table.
 
 ## The full scan
 
@@ -16,7 +16,7 @@ With no index, the only way to find the rows that match a query is to check ever
 
 ## What an index is
 
-An index is built on a column, such as `email` or `created_at`. It holds one entry for every row: the column's value, and a pointer to where that row lives in the table. The entries are kept sorted by value.
+An index is built on a column, such as `email` or `created_at`. An ordinary index holds one entry for every row: the column's value, and a pointer to where that row lives in the table. The entries are kept sorted by value.
 
 The usual structure is a B+-tree, which databases generally just call a B-tree. It has two kinds of node:
 
@@ -35,7 +35,7 @@ Before you turn the index on: the table has 14 rows. How many index nodes do you
 
 ## Why the tree stays shallow
 
-The tree in that figure holds four entries per leaf so that it fits on the page. A real node is one page of storage and holds hundreds of entries. That number is the fan-out, and it is why indexes scale so well.
+The tree in that figure holds four entries per leaf so that it fits on the page. A real node is one page of storage and can hold hundreds of entries when the keys are short. That number is the fan-out, and it is why indexes scale so well.
 
 Each level multiplies the number of rows the tree can reach by the fan-out. With 100 entries per node, one level reaches 100 rows, two levels reach 10,000, and three reach 1,000,000. So the depth grows by one only when the table grows a hundredfold.
 
@@ -67,11 +67,11 @@ A query that tests `last_name` can jump to the first matching entry and read on 
 
 A query that tests only `first_name` gets no such help. The three Saras are spread across the index, one under each of three last names, so all 12 entries have to be read. That is no better than scanning.
 
-This is the leftmost-prefix rule: a multi-column index helps a query only if the query constrains the index's first column, then optionally the second, and so on in order. The order of the columns is part of the design. Put first the column that queries always filter on.
+This is the leftmost-prefix rule: a multi-column index can narrow the search only if the query constrains the index's first column, then optionally the second, and so on in order. The order of the columns is part of the design. A column that every query filters on is a good candidate to go first.
 
 ## What an index costs, and when it is used
 
-Indexes are not free. Each one takes storage, and each one makes writes slower, because every insert, update, or delete on the table has to update the index too. So indexes go on the columns that queries search, join, or sort by, not on every column.
+Indexes are not free. Each one takes storage, and each one makes writes slower, because the index has to be kept up to date when rows are added, removed, or changed in the indexed column. So indexes go on the columns that queries search, join, or sort by, not on every column.
 
 An index that exists is not always used. Following pointers from the index to the table costs one row fetch per match. If a query matches a large share of the table, reading the whole table once is cheaper than hundreds of thousands of separate fetches, and the database will scan. Making that choice is the job of the query planner, the subject of the next topic.
 

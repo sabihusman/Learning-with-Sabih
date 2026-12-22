@@ -38,9 +38,9 @@ Inside the figure's model, the break-even has a simple rule, which the figure's 
 
 ## Choosing a shape
 
-A document layout stores data pre-assembled for one question. That question becomes cheap, while questions that cut across the assembly, or updates to a fact held in many copies, become expensive. Normalized tables pre-assemble nothing. Every fact lives in one place and every cross-cutting question stays reachable, at the price of join work on every read.
+A document layout stores data pre-assembled for one question. That question becomes cheap, while questions that cut across the assembly, or updates to a fact held in many copies, become expensive. Normalized tables pre-assemble nothing. Each fact lives in one place and cross-cutting questions stay reachable, at the price of a join whenever a read needs more than one table.
 
-So the modeling question is what this data will be asked most often, and by whom. Read-heavy access to one self-contained entity at a time leans toward documents. Shared facts, frequent updates, and cross-entity questions lean relational. Many systems use both, one as the source of truth and the other as a shaped copy.
+So the modeling question is what this data will be asked most often, and by whom. Read-heavy access to one self-contained entity at a time leans toward documents. Shared facts, frequent updates, and cross-entity questions lean relational. A system can also use both, one as the source of truth and the other as a shaped copy.
 
 An embedded copy is not always a defect. A price stored in an order as the price paid at purchase is a correct snapshot and should not change when the plan's price does. The document model's real weak points are many-to-many relationships, which have no natural place to nest, and nested arrays that grow without bound. And the wider SQL versus NoSQL divide is less about shape than scaling: many NoSQL stores were built to partition data across machines, often weakening consistency guarantees to do it. This page compares data shapes only.
 

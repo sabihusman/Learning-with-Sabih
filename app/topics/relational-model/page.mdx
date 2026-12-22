@@ -14,11 +14,11 @@ The relational model stores data as relations, which a database shows as tables 
 
 ## Primary keys and foreign keys
 
-Keys are how tables connect. A primary key (PK) uniquely identifies each row in a table. For example, `user_id` is the primary key of `users`, and `session_id` is the primary key of `sessions`. SQL does not force a table to have one. Without one, a table can hold duplicate rows, and SQL tables also allow `NULL` for missing values; the strict relational model allows neither, which is one reason well-designed tables nearly always declare a primary key.
+Keys are how tables connect. A primary key (PK) uniquely identifies each row in a table. For example, `user_id` is the primary key of `users`, and `session_id` is the primary key of `sessions`. SQL does not force a table to have one. Without one, a table can hold duplicate rows, and SQL tables also allow `NULL` for missing values; the strict relational model allows neither, which is one reason to declare a primary key.
 
 A foreign key (FK) is a column in one table that points to a unique key in another. The target is usually the primary key, but any column guaranteed to be unique (a candidate key) can serve. Here, `sessions.user_id` is a foreign key pointing to `users.user_id`. That link encodes "this session belongs to this user."
 
-Most transactional databases enforce foreign keys. An enforcing database rejects a session whose `user_id` matches no user, so orphan rows cannot be stored. Enforcement is not universal: a `NULL` foreign key is allowed, SQLite checks foreign keys only when they are switched on, and many analytics warehouses do not enforce them at all.
+A database can enforce foreign keys. One that does rejects a session whose `user_id` matches no user, so orphan rows cannot be stored. Enforcement is not universal: a `NULL` foreign key is allowed, SQLite checks foreign keys only when they are switched on, and some systems accept the declaration without enforcing it.
 
 ## Why splitting leads to joins
 

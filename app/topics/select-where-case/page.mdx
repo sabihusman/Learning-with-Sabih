@@ -22,7 +22,7 @@ export const metadata = {
 
 One habit to avoid: the `ELSE` here labels anything that is not `'pro'` as `'free'`. That includes a typo like `'por'` and a `NULL` plan (`NULL` is SQL's marker for a missing value). A safer pattern ends with `ELSE 'unknown'`, so bad data shows up as unknown instead of silently joining a valid bucket. A `CASE` with no `ELSE` at all gives `NULL` to a row that matches no `WHEN`.
 
-These three show up in everyday SQL. Most queries combine choosing columns with `SELECT`, filtering rows with `WHERE`, and sometimes a `CASE` label. When a query also joins or groups, the database joins first, then applies `WHERE`, then groups, and computes the `SELECT` list, `CASE` included, last.
+A single query can combine all three: choosing columns with `SELECT`, filtering rows with `WHERE`, and adding a `CASE` label. When a query also joins or groups, the database joins first, then applies `WHERE`, then groups, and computes the `SELECT` list, `CASE` included, last.
 
 ## Shaping a query
 
