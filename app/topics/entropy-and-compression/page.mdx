@@ -40,7 +40,7 @@ No other prefix-free code that assigns a fixed bit string to each symbol can bea
 
 ## What the bound covers
 
-The entropy in the figure is the floor for symbols coded independently of each other. Practical compressors go further in two ways. Coding long blocks of symbols together averages out the fractional bits, so the cost per symbol can approach the entropy. Using context can go lower. A real compressor must also store or send its code table, which counts against its savings on short inputs. When symbols predict each other, the limit is the conditional entropy: the average information in a symbol given the symbols before it. For a correlated source it is lower, so Shannon's bound still holds but sits lower.
+The entropy in the figure is the floor for symbols coded independently of each other. Practical compressors go further in two ways. Coding long blocks of symbols together averages out the fractional bits, so the cost per symbol can approach the entropy. Using context can go lower. Unless the reader already knows the code, a compressor must also store or send its code table, which counts against its savings on short inputs. When symbols predict each other, the limit is the conditional entropy: the average information in a symbol given the symbols before it. For a correlated source it is lower, so Shannon's bound still holds but sits lower.
 
 ## Summary
 

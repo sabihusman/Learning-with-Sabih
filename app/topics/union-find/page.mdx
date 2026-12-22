@@ -6,7 +6,7 @@ export const metadata = {
 
 # Union-Find
 
-Some problems only ever ask one question about a graph: are these two items connected? Links arrive one at a time, such as cables added to a network or pairs of accounts found to belong to the same person, and after each one the question may come again. A breadth-first search from [Graph Traversal](/topics/graph-traversal/) answers it, but it walks the whole group every time. Union-Find, also called a disjoint-set structure, keeps the groups up to date as links arrive, so each question takes only a few steps.
+Some problems only ever ask one question about a graph: are these two items connected? Links arrive one at a time, such as cables added to a network or pairs of accounts found to belong to the same person, and after each one the question may come again. A breadth-first search from [Graph Traversal](/topics/graph-traversal/) answers it, but each question can mean walking a whole group again. Union-Find, also called a disjoint-set structure, keeps the groups up to date as links arrive, so that, with the two improvements below, each question takes only a few steps on average.
 
 ## One pointer per item
 
@@ -17,7 +17,7 @@ Two operations do all the work:
 - **find(x)** follows parent pointers from x until it reaches the root, and returns it. Each pointer followed is one hop.
 - **union(x, y)** finds the roots of x and y. If they differ, it points one root at the other, and the two groups become one.
 
-Nothing else is stored: no list of members, no edges. A group is just the tree of pointers that ends at its root. Galler and Fischer described this tree of pointers in 1964, to group the variables a FORTRAN program declared equivalent.
+The plain version stores nothing else: no list of members, no edges. A group is just the tree of pointers that ends at its root. Galler and Fischer described this tree of pointers in 1964, to group the variables a FORTRAN program declared equivalent.
 
 ## How a plain union builds a tall tree
 
@@ -43,7 +43,7 @@ With path compression alone, the first find(A) takes 6 hops. Asking for A again 
 
 ## Both together
 
-Used together, the two improvements make every operation nearly constant time. A sequence of m operations on n items takes time proportional to m × α(n), where α is the inverse of the Ackermann function. It grows so slowly that it is at most 4 for any number of items that could ever be stored. Tarjan proved this bound in 1975, and showed that this method cannot do better: the cost is not quite linear.
+Used together, the two improvements make every operation nearly constant time. A sequence of m operations on n items takes time proportional to m × α(n), where α is the inverse of the Ackermann function. It grows so slowly that it is at most 4 for any number of items that could ever be stored. Tarjan proved this bound in 1975, and showed that in the worst case this method cannot do better: the cost is not quite linear.
 
 On the figure's small example, both together give the same counts as union by rank alone, 5 hops for the finds and 11 in total, because rank has already kept the trees short. Path compression pays off over long runs of finds on large groups.
 
@@ -51,7 +51,7 @@ On the figure's small example, both together give the same counts as union by ra
 
 Kruskal's algorithm for a [minimum spanning tree](/topics/minimum-spanning-trees/), the cheapest set of edges that connects every node of a weighted graph, is the classic use. It sorts the edges from cheapest to dearest and takes each one only if its two ends are not yet connected: one find on each end, then a union when the roots differ. [Dijkstra's Shortest Path](/topics/dijkstra/) answers a different question about the same kind of graph, the cheapest route from one node to the others.
 
-The same structure finds the connected components of any graph in one pass over its edges: one union per edge, then one find per node to read off its group.
+The same structure finds the connected components of any graph in one pass over its edges: for each edge, find both roots and join them if they differ, then one find per node to read off its group.
 
 ## Summary
 

@@ -39,7 +39,7 @@ For `fib(6)`, the naive tree makes 25 calls. The memoized tree makes 11: 5 compu
 
 ## Optimal substructure
 
-Fibonacci has overlapping subproblems but nothing to optimize: each value is a fixed sum, not a best choice. Most dynamic programming problems are optimization problems, and for those the second condition matters. Optimal substructure means an optimal solution contains optimal solutions to its subproblems. If it did not, storing the best answer to each subproblem would not help, because the best whole might need a worse part.
+Fibonacci has overlapping subproblems but nothing to optimize: each value is a fixed sum, not a best choice. Many dynamic programming problems are optimization problems, and for those the second condition matters. Optimal substructure means an optimal solution contains optimal solutions to its subproblems. If it did not, storing the best answer to each subproblem would not help, because the best whole might need a worse part.
 
 Coin change shows it. Given coin values and an amount, find the fewest coins that add up to the amount, with as many of each coin as you like. Suppose the fewest coins for amount a end with a coin c. The coins before it make a - c, and they must be the fewest coins for a - c: if a smaller set made a - c, swapping it in would make a with fewer coins, contradicting that we started from the fewest. So the best answer for a is one coin plus the best answer for a - c, for whichever coin c gives the smallest total:
 
