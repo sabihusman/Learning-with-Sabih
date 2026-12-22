@@ -1,0 +1,57 @@
+import MstViz from '@/app/components/MstViz'
+
+export const metadata = {
+  title: 'Minimum spanning trees - Learn with Sabih',
+}
+
+# Minimum spanning trees
+
+Suppose every node of a weighted graph is a building, and every edge is a cable that could be laid between two of them, with its weight as the cost. The goal is to connect every building, directly or through others, for the least total cost. No cable should close a loop, because a loop always has one cable that could be removed while everything stays connected.
+
+A set of edges that connects all V nodes with no loop, or cycle, is a spanning tree. It always has exactly V - 1 edges. A minimum spanning tree (MST) is a spanning tree whose edge weights add up to the smallest possible total.
+
+## Why a greedy choice is safe
+
+Split the nodes into any two groups, and look at the edges that cross from one group to the other. The cut property says that the cheapest crossing edge belongs to a minimum spanning tree. If it is strictly cheaper than every other crossing edge, it belongs to every minimum spanning tree.
+
+The reason is an exchange. Take a spanning tree without that edge and add it. That closes a cycle, and the cycle must cross between the groups a second time through another edge. Removing that other edge leaves a spanning tree again, and its total is no larger, because the edge added was the cheapest crossing. Both algorithms on this page are greedy: each step takes one cheapest edge, and the cut property shows the choice is never a mistake.
+
+## Kruskal: cheapest edge first
+
+Kruskal's algorithm sorts every edge from cheapest to dearest and examines them in that order. It takes an edge only when its two ends are not yet connected by the edges taken so far. An edge whose ends are already connected would close a cycle, so it is skipped.
+
+Checking whether two ends are connected is exactly what [Union-Find](/topics/union-find/) does. Each node starts in its own group. For each edge, one find on each end gives two roots; different roots mean different groups, so the edge is taken and a union merges them. The run stops once V - 1 edges are taken, when one group holds every node.
+
+## Prim: grow one tree
+
+Prim's algorithm grows a single tree from a start node. At each step it takes the cheapest edge that leaves the tree, which adds one new node. Here the two groups of the cut property are the tree and everything else, so each choice is safe.
+
+Finding the cheapest leaving edge works like [Dijkstra's Shortest Path](/topics/dijkstra/): a binary min-heap holds candidate edges keyed by weight, with lazy deletion. When a node joins the tree, every edge from it to a node outside goes into the queue. A popped edge whose far end has already joined is stale and skipped. The difference from Dijkstra is the key: Prim compares the weight of one edge, while Dijkstra compares a total distance from the source.
+
+## Running both on the shared graph
+
+The figure uses the same weighted graph as Graph Traversal and Dijkstra. Before you step Kruskal, predict which edge it will skip.
+
+<MstViz />
+
+## Reading the runs
+
+Kruskal takes D-E (1), B-E (2), F-H (2), A-D (3) and E-F (3). The next edge, A-B (4), is skipped: A and B are already connected through D and E, so A-B would close the cycle A-B-E-D-A. It then takes G-H (4) and B-C (5), and the seventh edge ends the run. It examined 8 edges, and C-F, D-G and E-H were never looked at. The total weight is 20.
+
+Prim from A adds the nodes in the order A, D, E, B, F, H, G, C. It ends with the same seven edges and the same total of 20, after 11 pushes and 8 pops. One pop is stale: A-B (4), whose ends are both in the tree by then. The weights repeat (two edges of 2, two of 3, two of 4), yet only one spanning tree of this graph costs 20, so every start node gives that tree.
+
+## Not a shortest-path tree
+
+A minimum spanning tree keeps the total weight of all its edges small. It does not keep the route from any one node short. In the tree above, the only route from A to G is A, D, E, F, H, G, which costs 13. Dijkstra from A finds a route of 10, A, D, G, using the edge D-G (7) that the spanning tree leaves out. The tree Dijkstra builds from A has edges weighing 25 in total, more than 20, because it answers a different question.
+
+## What the runs cost
+
+For Kruskal, sorting E edges costs O(E log E), and since E is less than V², log E is at most 2 log V, so that is O(E log V). With union by rank and path compression, the finds and unions add almost nothing, and the sort sets the cost.
+
+Prim with a binary heap, an adjacency list for finding each node's edges, and heap operations done in place does at most one push and one pop per edge, each O(log E), so it is also O(E log V). Scanning every outside node for the cheapest connection instead of using a heap costs O(V²), which is the better choice when the graph is dense and E is close to V².
+
+These bounds count the pushes, pops, finds and unions, which the figure shows. The figure's own code is written to be easy to read, not fast: it copies the heap array on each push and pop, so it does more work than the bounds on a large graph.
+
+## Summary
+
+A minimum spanning tree connects all V nodes of a weighted graph with V - 1 edges and the smallest total weight. The cut property makes a greedy choice safe. Kruskal takes edges cheapest first and skips any that would close a cycle, using Union-Find; Prim grows one tree, always taking the cheapest edge that leaves it, using a min-heap. On the shared graph, both find the same tree of weight 20, and with the usual data structures both run in O(E log V) time. It is not the tree of shortest routes, which [Dijkstra's Shortest Path](/topics/dijkstra/) finds.

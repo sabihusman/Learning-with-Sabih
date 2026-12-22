@@ -1,0 +1,81 @@
+{
+  "topic": "minimum-spanning-trees",
+  "version": 1,
+  "questions": [
+    {
+      "id": "mst-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Kruskal's algorithm reaches the edge X-Y. One find on X and one find on Y return the same root. What does it do with the edge?",
+      "options": [
+        "Takes it, because it is the cheapest edge not yet examined",
+        "Takes it and merges the two groups with a union",
+        "Skips it, because X and Y are already connected and the edge would close a cycle",
+        "Puts it back at the end of the sorted list to try again later"
+      ],
+      "answer": 2,
+      "explanation": "The same root means X and Y are already in one group, joined by edges taken earlier. Adding X-Y would close a cycle, so Kruskal skips it for good. A union happens only when the roots differ.",
+      "section": "Kruskal: cheapest edge first"
+    },
+    {
+      "id": "mst-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "In the figure, Kruskal's sorted list starts D-E (1), B-E (2), F-H (2), A-D (3), E-F (3), A-B (4). The first five are all taken. What happens to A-B?",
+      "options": [
+        "It is taken, because it is the next cheapest edge",
+        "It is skipped, because A and B are already connected through D and E",
+        "It is taken, because A has only one tree edge so far",
+        "It is skipped, because G-H has the same weight and comes first"
+      ],
+      "answer": 1,
+      "explanation": "After A-D, D-E and B-E are taken, A and B are in one group, so A-B would close the cycle A-B-E-D-A. Kruskal skips it. Being cheap does not matter once the ends are connected, and the tie with G-H is broken by name, so A-B comes first.",
+      "section": "Reading the runs"
+    },
+    {
+      "id": "mst-3",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A classmate says a minimum spanning tree also gives the shortest route from any node to every other node, since it uses the cheapest edges. What is wrong with that?",
+      "options": [
+        "Nothing; the minimum spanning tree route between two nodes is always a shortest path",
+        "It is only wrong when some edge weights are negative",
+        "It is only wrong when the graph has more than one minimum spanning tree",
+        "The tree minimizes the total of all its edges, not any one route; on the shared graph its route from A to G costs 13, while the shortest path costs 10"
+      ],
+      "answer": 3,
+      "explanation": "A minimum spanning tree keeps the sum of its edges small. It can leave out an edge, such as D-G (7), that a shortest route needs, so the route through the tree can be longer. Dijkstra's tree from A is a different tree, with a larger total of 25.",
+      "section": "Not a shortest-path tree"
+    },
+    {
+      "id": "mst-4",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "Prim's algorithm and Dijkstra's algorithm both pop the smallest entry from a min-heap. What key does Prim compare?",
+      "options": [
+        "The weight of a single edge that leaves the tree",
+        "The total distance from the start node to the far end of the edge",
+        "The number of edges between the start node and the far end",
+        "The weight of the edge plus the weight of the cheapest edge already in the tree"
+      ],
+      "answer": 0,
+      "explanation": "Prim wants the cheapest edge crossing from the tree to the rest of the graph, so the key is that one edge's weight. Dijkstra adds the edge weight to the distance already found, because it wants the cheapest total route from the source.",
+      "section": "Prim: grow one tree"
+    },
+    {
+      "id": "mst-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A road planner has 1,000 towns and a possible road between almost every pair, about 500,000 edges. Which way of finding the minimum spanning tree does the least work?",
+      "options": [
+        "Kruskal, because sorting is always cheaper than a heap",
+        "Prim with a binary heap, at about E log V, or 5 million steps",
+        "Prim scanning every outside town for its cheapest connection, at about V², or 1 million steps",
+        "Any of them, since every method costs the same on a dense graph"
+      ],
+      "answer": 2,
+      "explanation": "With E close to V², the O(V²) scan does about 1,000² = 1 million steps, while O(E log V) is about 500,000 × 10 = 5 million. Kruskal is also O(E log V), set by the sort. On a sparse graph the heap versions win instead.",
+      "section": "What the runs cost"
+    }
+  ]
+}
