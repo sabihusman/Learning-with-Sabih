@@ -42,7 +42,7 @@ Among admissible heuristics, a larger one is better: it is closer to the true co
 
 ## What it costs
 
-A* uses the same min-heap as Dijkstra, so in the worst case, with a heuristic that does not help, it costs the same, O((V + E) log V). In practice the cost depends on how good the guess is, and that is the point of it. A* also keeps every queued and expanded node in memory, which is what limits it on very large searches.
+A* uses the same min-heap as Dijkstra, so in the worst case, with a heuristic that does not help and heap operations done in place, it costs the same, O((V + E) log V). The figure's own code copies the heap array on each push and pop to stay easy to read, so it does more work than that bound; the cells expanded it counts are what the bound is about. In practice the cost depends on how good the guess is, and that is the point of it. A* also keeps every queued and expanded node in memory, which is what limits it on very large searches.
 
 ## Summary
 
