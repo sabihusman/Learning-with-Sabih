@@ -15,11 +15,21 @@ test('every topic has a sources file, and the registry holds exactly those files
   expect(Object.keys(SOURCES).sort()).toEqual(files)
 })
 
-test('identifiers link to doi.org, arxiv.org and the RFC Editor', () => {
+test('no topic lists more than 8 sources, and every web address is https', () => {
+  for (const [slug, data] of Object.entries(SOURCES)) {
+    const list = (data as { sources: { id?: { kind: string; value: string } }[] }).sources
+    expect(list.length, slug).toBeLessThanOrEqual(8)
+    for (const s of list) if (s.id?.kind === 'web') expect(new URL(s.id.value).protocol, slug).toBe('https:')
+  }
+})
+
+test('identifiers link to doi.org, arxiv.org, the RFC Editor and official documentation', () => {
   expect(idHref({ kind: 'doi', value: '10.1145/362384.362685' })).toBe('https://doi.org/10.1145/362384.362685')
   expect(idHref({ kind: 'arxiv', value: '1706.03762' })).toBe('https://arxiv.org/abs/1706.03762')
   expect(idHref({ kind: 'rfc', value: '1034' })).toBe('https://www.rfc-editor.org/rfc/rfc1034')
   expect(idHref(undefined)).toBeNull()
+  const web = { kind: 'web', value: 'https://www.postgresql.org/docs/current/mvcc.html' }
+  expect([idHref(web), idLabel(web)]).toEqual([web.value, 'postgresql.org'])
   expect([idLabel({ kind: 'arxiv', value: '1706.03762' }), idLabel({ kind: 'rfc', value: '791' })]).toEqual(['arXiv:1706.03762', 'RFC 791'])
 })
 

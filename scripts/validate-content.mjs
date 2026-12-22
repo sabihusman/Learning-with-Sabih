@@ -120,10 +120,11 @@ for (const slug of REGISTERED) {
 
 // ── Sources lines (content/sources/<slug>.json) ──────────────────────────────────
 // One file per topic, every topic covered, the registry listing exactly these files,
-// 1 to 4 entries each, no dashes, and identifiers in a form that links correctly.
+// 1 to 8 entries each, no dashes, and identifiers in a form that links correctly.
 const SRC_DIR = join(ROOT, 'content', 'sources')
 const LABELS = ['Sources', 'Further reading']
-const ID_FORMAT = { doi: /^10\.\d{4,9}\/\S+$/, arxiv: /^\d{4}\.\d{4,5}$/, rfc: /^\d{1,5}$/ }
+const ID_FORMAT = { doi: /^10\.\d{4,9}\/\S+$/, arxiv: /^\d{4}\.\d{4,5}$/, rfc: /^\d{1,5}$/, web: /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/ }
+const MAX_SOURCES = 8 // Sabih, 2026-12-22
 const srcFiles = existsSync(SRC_DIR) ? readdirSync(SRC_DIR).filter((f) => f.endsWith('.json')) : []
 const srcRegistry = readFileSync(join(ROOT, 'app', 'components', 'sources', 'registry.js'), 'utf8')
 const SRC_REGISTERED = new Set([...srcRegistry.matchAll(/content\/sources\/([a-z0-9-]+)\.json/g)].map((m) => m[1]))
@@ -143,7 +144,7 @@ for (const file of srcFiles) {
   if (!LABELS.includes(data.label)) err(where, `label must be one of ${LABELS.join(', ')}`)
   if (DASH.test(JSON.stringify(data))) err(where, 'contains an em or en dash')
   const list = Array.isArray(data.sources) ? data.sources : []
-  if (list.length < 1 || list.length > 4) err(where, `has ${list.length} sources, expected 1 to 4`)
+  if (list.length < 1 || list.length > MAX_SOURCES) err(where, `has ${list.length} sources, expected 1 to ${MAX_SOURCES}`)
   list.forEach((s, i) => {
     const at = `${where} source ${i + 1}`
     if (!s.authors || typeof s.authors !== 'string') err(at, 'needs authors')

@@ -45,7 +45,8 @@ Areas, their test ids and hot files: [AREAS.md](AREAS.md).
 These are checked by `validate:content`, the e2e specs, or the build.
 Breaking one costs a CI round trip, so check before pushing.
 
-- Sources: at most 4 per topic (`content/sources/<slug>.json`).
+- Sources: at most 8 per topic (`content/sources/<slug>.json`). An `id` is
+  `doi`, `arxiv`, `rfc`, or `web` for official documentation (https only).
 - Assessment: exactly 5 questions, mix 2 core, 1 predict,
   1 misconception, 1 transfer; difficulty 2 easy, 2 medium, 1 hard.
 - No Markdown tables in page content. There is no remark-gfm plugin,
