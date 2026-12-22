@@ -5,7 +5,7 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-21 22:15 America/Chicago)
+## State (2026-12-22 00:55 America/Chicago)
 
 - Live: learnwithsabih.com, 91 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
@@ -16,7 +16,8 @@ Code map: [CODEMAP.md](CODEMAP.md)
   pinned issue #304.
 - Parked Tier 3 items (Sabih to pick): Data and Compression (needs a
   chapter home), TLS in Action (depends on an Encryption rebuild),
-  Consensus in One Page, Software practice.
+  Consensus in One Page, Software practice. They wait for the source
+  audit (#346); the site stops at 95 topics.
 - History before this date: `docs/log/archive/index-2026-12-16.md`.
 
 ## Settings
@@ -287,6 +288,15 @@ is made.
   its own PRs when Sabih names the PR in his go-ahead. This replaces
   "the non-author merges" for Claude Code's PRs. Cross-review and the
   post-merge live check by another AI still apply.
+- 2026-12-22, chat with Claude Code, quoted: "halt new topics after 95."
+  With 91 live, at most 4 more.
+- 2026-12-22, chat with Claude Code ("YES"): audit all 91 topics claim by
+  claim against their cited sources (#346) before any new topic.
+- 2026-12-22, chat with Claude Code ("YES" to option A on each point):
+  peer review stays after merge by default, as in Settings, also while
+  the merge go-ahead is "all"; log fragments stay optional and unused;
+  the `gate.py` print crash on Windows waits for Sabih's next skill
+  release, and until then AIs set `PYTHONIOENCODING=utf-8`.
 
 ## Where detail lives
 
@@ -318,5 +328,7 @@ is made.
 - 2026-12-21 CT: #334 closed: Codex's phone-width check (375 and 800 px) passed on six topic pages.
 - 2026-12-21 CT: #337 merged (16:42 CT, Sabih in chat: "merge #337, then start #335 and #336"): skill 2026-12-21a (rules changed: 1h ready rule, 5-minute follow-up check, PRD file updates, roll call answers only on change).
 - 2026-12-21 CT: #338 Minimum Spanning Trees merged (19:00 CT, for #335, Sabih in chat: "yes, merge #338 when green and reviewed"; Claude Code built it, Codex asked for changes at 4071fcb, then passed it before merge at c0d687a); live with 90 topics, linked from Dijkstra and Union-Find; curl 200 on all three pages. Tests: CI full suite green. Muse's live check on #266 passed at desktop width.
-- 2026-12-21 CT: #339 A* Search merged (21:52 CT, for #336, Sabih in chat: "merge #340 now, and #339 when green and confirmed"; Claude Code built it, Codex asked for changes at 8def7f8 (optimality needs a consistent guess when nodes are never reopened), then passed it at 7febc37 and 27aad53); live with 91 topics, linked both ways with Dijkstra; figure checked live at 375 px. Tests: CI full suite and SonarCloud green. Muse's desktop check on #266 still to do.
-- 2026-12-21 CT: #342 merged (22:12 CT, for #341, Sabih's phone screenshot; Sabih in chat: "sure"): below 768 px the Contents tab is 26 px wide, so it no longer covers the article text. New phone test in e2e/drawer.spec.ts. Tests: CI and SonarCloud green. Muse reviews after merge.
+- 2026-12-21 CT: #339 A* Search merged (21:52 CT, for #336, Sabih in chat: "merge #340 now, and #339 when green and confirmed"; Claude Code built it, Codex asked for changes at 8def7f8 (optimality needs a consistent guess when nodes are never reopened), then passed it at 7febc37 and 27aad53); live with 91 topics, linked both ways with Dijkstra; figure checked live at 375 px. Tests: CI full suite and SonarCloud green. Muse's desktop check on #266 passed.
+- 2026-12-21 CT: #342 merged (22:12 CT, for #341, Sabih's phone screenshot; Sabih in chat: "sure"): below 768 px the Contents tab is 26 px wide, so it no longer covers the article text. New phone test in e2e/drawer.spec.ts. Tests: CI and SonarCloud green. Muse's review after merge passed.
+- 2026-12-21 CT: #343 merged (INDEX after #339 and #342); Muse's review after merge passed.
+- 2026-12-21 CT: #345 merged (22:31 CT, for #344, Sabih's phone report; Sabih in chat: "sure"): a topic's assessment keeps its place when you leave and come back, has a Start over link, and always shows that topic's own questions. Checked live at 402 px. Tests: CI and SonarCloud green. Codex reviews after merge.
