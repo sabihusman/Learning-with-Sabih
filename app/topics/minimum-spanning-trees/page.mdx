@@ -48,8 +48,10 @@ A minimum spanning tree keeps the total weight of all its edges small. It does n
 
 For Kruskal, sorting E edges costs O(E log E), and since E is less than V², log E is at most 2 log V, so that is O(E log V). With union by rank and path compression, the finds and unions add almost nothing, and the sort sets the cost.
 
-Prim with a binary heap does at most one push and one pop per edge, each O(log E), so it is also O(E log V). Scanning every outside node for the cheapest connection instead of using a heap costs O(V²), which is the better choice when the graph is dense and E is close to V².
+Prim with a binary heap, an adjacency list for finding each node's edges, and heap operations done in place does at most one push and one pop per edge, each O(log E), so it is also O(E log V). Scanning every outside node for the cheapest connection instead of using a heap costs O(V²), which is the better choice when the graph is dense and E is close to V².
+
+These bounds count the pushes, pops, finds and unions, which the figure shows. The figure's own code is written to be easy to read, not fast: it copies the heap array on each push and pop, so it does more work than the bounds on a large graph.
 
 ## Summary
 
-A minimum spanning tree connects all V nodes of a weighted graph with V - 1 edges and the smallest total weight. The cut property makes a greedy choice safe. Kruskal takes edges cheapest first and skips any that would close a cycle, using Union-Find; Prim grows one tree, always taking the cheapest edge that leaves it, using a min-heap. On the shared graph, both find the same tree of weight 20 in O(E log V) time. It is not the tree of shortest routes, which [Dijkstra's Shortest Path](/topics/dijkstra/) finds.
+A minimum spanning tree connects all V nodes of a weighted graph with V - 1 edges and the smallest total weight. The cut property makes a greedy choice safe. Kruskal takes edges cheapest first and skips any that would close a cycle, using Union-Find; Prim grows one tree, always taking the cheapest edge that leaves it, using a min-heap. On the shared graph, both find the same tree of weight 20, and with the usual data structures both run in O(E log V) time. It is not the tree of shortest routes, which [Dijkstra's Shortest Path](/topics/dijkstra/) finds.

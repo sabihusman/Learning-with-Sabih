@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { E, SORTED, V, queueView, runKruskal, runPrim } from '../app/components/mstData'
-import { NODE_IDS } from '../app/components/graphData'
+import { EDGES, NODE_IDS } from '../app/components/graphData'
+import { runDijkstra } from '../app/components/dijkstraData'
 
 // Invariants for the Minimum Spanning Trees figure: Kruskal and Prim from every start
 // give the same tree of V - 1 edges, that tree is the cheapest of all spanning trees
@@ -58,6 +59,29 @@ test.describe('minimum spanning trees logic', () => {
       expect([...r.taken].sort()).toEqual(kruskal)
       expect(r.order).toHaveLength(V)
     }
+  })
+
+  test('not a shortest-path tree: A to G is 13 in the tree, 10 by Dijkstra, whose tree weighs 25', () => {
+    const tree = runKruskal().taken
+    const w = new Map(EDGES.map((e) => [[e.from, e.to].sort().join('-'), e.weight]))
+    // The only route in a tree: walk from A, never back along the edge just used.
+    const route = (at: string, goal: string, from: string | null): number | null => {
+      if (at === goal) return 0
+      for (const k of tree) {
+        const [a, b] = k.split('-')
+        const next = a === at ? b : b === at ? a : null
+        if (!next || next === from) continue
+        const rest = route(next, goal, at)
+        if (rest !== null) return w.get(k)! + rest
+      }
+      return null
+    }
+    expect(route('A', 'G', null)).toBe(13)
+    const { dist, pred } = runDijkstra('A')
+    expect(dist.get('G')).toBe(10)
+    let spt = 0
+    for (const [node, p] of pred) spt += w.get([node, p].sort().join('-'))!
+    expect(spt).toBe(25)
   })
 
   test('Prim from A: adds ADEBFHGC, 11 pushes, 8 pops, 1 stale', () => {

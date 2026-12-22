@@ -21,6 +21,9 @@ export const SORTED = EDGES.map(({ from, to, weight }) => ({ key: edgeKey(from, 
   (x, y) => x.w - y.w || (x.key < y.key ? -1 : 1),
 )
 
+// Each node's edges, cheapest first, so Prim reads only the edges of the node it adds.
+const INCIDENT = new Map(NODE_IDS.map((id) => [id, SORTED.filter((e) => e.a === id || e.b === id)]))
+
 function makeUnionFind() {
   const parent = new Map(NODE_IDS.map((id) => [id, id]))
   const rank = new Map(NODE_IDS.map((id) => [id, 0]))
@@ -83,8 +86,7 @@ export function runPrim(start = 'A') {
   let pops = 0
   let stale = 0
   const pushFrom = (u) => {
-    for (const e of SORTED) {
-      if (e.a !== u && e.b !== u) continue
+    for (const e of INCIDENT.get(u)) {
       const to = e.a === u ? e.b : e.a
       if (inTree.has(to)) continue
       heap = heapPush(heap, { d: e.w, node: e.key, to })
