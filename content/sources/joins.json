@@ -16,7 +16,20 @@
       "authors": "Graefe, G.",
       "year": 1993,
       "title": "Query Evaluation Techniques for Large Databases",
-      "venue": "ACM Computing Surveys"
+      "venue": "ACM Computing Surveys",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/152610.152611"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: SELECT",
+      "part": "FROM Clause",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/sql-select.html"
+      }
     }
   ]
 }

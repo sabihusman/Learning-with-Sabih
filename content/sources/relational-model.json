@@ -18,6 +18,31 @@
       "title": "Database Management Systems",
       "edition": "3rd ed.",
       "venue": "McGraw-Hill"
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: CREATE TABLE",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/sql-createtable.html"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: SELECT",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/sql-select.html"
+      }
+    },
+    {
+      "authors": "SQLite",
+      "title": "SQLite Foreign Key Support",
+      "venue": "SQLite Documentation",
+      "id": {
+        "kind": "web",
+        "value": "https://www.sqlite.org/foreignkeys.html"
+      }
     }
   ]
 }

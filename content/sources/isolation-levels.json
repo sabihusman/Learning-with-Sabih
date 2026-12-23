@@ -15,7 +15,27 @@
     {
       "authors": "PostgreSQL Global Development Group",
       "title": "PostgreSQL Documentation: Transaction Isolation",
-      "part": "§13.2"
+      "part": "§13.2",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Explicit Locking",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/explicit-locking.html"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Routine Vacuuming",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/routine-vacuuming.html"
+      }
     }
   ]
 }

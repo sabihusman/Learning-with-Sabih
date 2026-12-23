@@ -21,6 +21,39 @@
         "kind": "doi",
         "value": "10.1145/356770.356776"
       }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Indexes: Introduction",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/indexes-intro.html"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Index Types",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/indexes-types.html"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Index-Only Scans and Covering Indexes",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/indexes-index-only-scans.html"
+      }
+    },
+    {
+      "authors": "Microsoft",
+      "title": "Clustered and nonclustered indexes",
+      "venue": "SQL Server Documentation",
+      "id": {
+        "kind": "web",
+        "value": "https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described"
+      }
     }
   ]
 }

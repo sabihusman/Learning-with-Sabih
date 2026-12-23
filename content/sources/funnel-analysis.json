@@ -7,6 +7,14 @@
       "year": 2020,
       "title": "Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing",
       "venue": "Cambridge University Press"
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: WITH Queries (Common Table Expressions)",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/queries-with.html"
+      }
     }
   ]
 }

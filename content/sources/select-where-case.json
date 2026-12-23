@@ -16,6 +16,22 @@
       "authors": "ISO/IEC",
       "title": "Database languages: SQL",
       "venue": "ISO/IEC 9075"
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: SELECT",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/sql-select.html"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Conditional Expressions",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/functions-conditional.html"
+      }
     }
   ]
 }

@@ -17,6 +17,20 @@
       "year": 2014,
       "title": "Neural Word Embedding as Implicit Matrix Factorization",
       "venue": "Advances in Neural Information Processing Systems"
+    },
+    {
+      "authors": "pgvector contributors",
+      "title": "pgvector README",
+      "venue": "GitHub",
+      "id": {
+        "kind": "web",
+        "value": "https://github.com/pgvector/pgvector"
+      }
+    },
+    {
+      "authors": "IBM",
+      "title": "AI_SIMILARITY and SQL Data Insights",
+      "venue": "Db2 13 for z/OS Documentation"
     }
   ]
 }

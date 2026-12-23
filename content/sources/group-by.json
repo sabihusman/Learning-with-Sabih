@@ -13,6 +13,30 @@
       "title": "Database Management Systems",
       "edition": "3rd ed.",
       "venue": "McGraw-Hill"
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Table Expressions",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Aggregate Functions",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Window Functions",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/functions-window.html"
+      }
     }
   ]
 }
