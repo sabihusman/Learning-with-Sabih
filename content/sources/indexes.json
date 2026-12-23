@@ -54,6 +54,14 @@
         "kind": "web",
         "value": "https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described"
       }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Multicolumn Indexes",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/indexes-multicolumn.html"
+      }
     }
   ]
 }

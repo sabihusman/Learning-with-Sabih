@@ -38,7 +38,7 @@ Before you race them: if n doubles from 20 to 40, which of the six will do exact
 
 A quick way to recognize a class is to double the input and see what the work does. At n = 20 the figure shows it: constant work is unchanged, logarithmic work gains one step (about 1.23 times here), and linear work doubles. Linearithmic work slightly more than doubles, 2.46 times here and closer to 2 as n grows, and quadratic work quadruples.
 
-Exponential work does not multiply by a fixed number at all. Doubling 20 to 40 multiplies the calls by about 15,000, and doubling 40 to 80 multiplies them by about 229 million. That is why the exponential lane leaves the chart: at two billion operations a second, naive Fibonacci passes the age of the universe before n reaches 130.
+Exponential work does not multiply by a fixed number at all. Doubling 20 to 40 multiplies the calls by about 15,000, and doubling 40 to 80 multiplies them by about 229 million. That is why the exponential line climbs far above the others even on a log scale: at two billion operations a second, naive Fibonacci passes the age of the universe before n reaches 130.
 
 The test also works in reverse on real measurements. If the time grows about fourfold at each of several doublings of the input, that points to quadratic growth. One doubling is only a clue.
 
@@ -52,10 +52,10 @@ The choices are independent. Bubble sort that stops after a pass with no swaps i
 
 Time is one resource; memory is the other. Space complexity describes how the extra memory an algorithm needs, beyond its input, grows with n, using the same notation.
 
-The six examples show that the two are independent. Bubble sort is slow but swaps in place, O(1) extra space. Merge sort is fast but needs a buffer as large as its input, O(n). Naive Fibonacci makes exponentially many calls, yet only one chain of calls is waiting at any moment, at most n deep, so its call stack is O(n). Binary search written as a loop needs O(1); written recursively it holds O(log n) on the call stack.
+The examples show that knowing one does not tell you the other. Bubble sort is slow but swaps in place, O(1) extra space. Merge sort is fast but needs a buffer as large as its input, O(n). Naive Fibonacci makes exponentially many calls, yet only one chain of calls is waiting at any moment, at most n deep, so its call stack is O(n). Binary search written as a loop needs O(1); written recursively it holds O(log n) on the call stack.
 
 Time and space often trade against each other. The Dynamic Programming topic turns naive Fibonacci's exponential time into O(n) by spending O(n) memory on stored answers.
 
 ## Summary
 
-Big-O describes how an algorithm's work grows with input size n, ignoring constant factors and hardware. O is an upper bound and Θ an exact rate, and either can describe the worst, average, or best case; quoting the worst case is a convention. Doubling n separates the common classes: unchanged, one more step, doubled, a little more than doubled, quadrupled, or multiplied beyond any fixed factor. Space complexity applies the same idea to extra memory, and an algorithm's time and space classes are independent.
+Big-O describes how an algorithm's work grows with input size n, ignoring constant factors and hardware. O is an upper bound and Θ an exact rate, and either can describe the worst, average, or best case; quoting the worst case is a convention. Doubling n separates the common classes: unchanged, one more step, doubled, a little more than doubled, quadrupled, or multiplied beyond any fixed factor. Space complexity applies the same idea to extra memory, and an algorithm's time class does not tell you its space class.

@@ -88,7 +88,7 @@ export default function MvccViz() {
 
       <p className={shared.caption}>
         Every read is worked out from one rule: a statement sees the newest version that was committed before its
-        snapshot was taken. The two levels differ only in when the snapshot is taken. The behaviour matches
+        snapshot was taken. For reads, the two levels differ only in when the snapshot is taken. The behaviour matches
         PostgreSQL&apos;s; the step numbers stand in for its internal transaction ids, and old versions that no
         transaction can still see are cleaned up later.
       </p>
