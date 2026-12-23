@@ -66,7 +66,7 @@
       "id": "ai-5",
       "kind": "transfer",
       "difficulty": "hard",
-      "prompt": "GuardBot extends Robot and implements Alarmed. Robot has a method describe(), and Alarmed has a default method describe(). GuardBot declares neither. What does describe() run on a GuardBot?",
+      "prompt": "GuardBot extends Robot and implements Alarmed. Robot has a public method describe(), and Alarmed has a default method describe(). GuardBot declares neither. What does describe() run on a GuardBot?",
       "options": [
         "Robot's describe(): a parent class's method wins over an interface default, with no error",
         "Alarmed's describe(), because the interface default is more specific",

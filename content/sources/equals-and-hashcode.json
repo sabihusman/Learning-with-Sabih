@@ -22,6 +22,25 @@
       "title": "The Java Language Specification, Java SE 21 Edition",
       "venue": "Oracle",
       "part": "§8.10.3 and §15.21.3"
+    },
+    {
+      "authors": "OpenJDK",
+      "title": "java.util.HashMap source code, JDK 21",
+      "venue": "OpenJDK",
+      "id": {
+        "kind": "web",
+        "value": "https://github.com/openjdk/jdk21u/blob/master/src/java.base/share/classes/java/util/HashMap.java"
+      }
+    },
+    {
+      "authors": "Oracle",
+      "year": 2023,
+      "title": "Java SE 21 API Specification: java.util.List",
+      "venue": "Oracle",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html"
+      }
     }
   ]
 }

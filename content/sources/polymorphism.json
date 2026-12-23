@@ -33,6 +33,36 @@
       "year": 1988,
       "title": "Object-Oriented Software Construction",
       "venue": "Prentice Hall"
+    },
+    {
+      "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., & Bierman, G.",
+      "year": 2023,
+      "title": "The Java Language Specification, Java SE 21 Edition",
+      "venue": "Oracle",
+      "part": "§8.4.8, §8.4.9, §15.11.1 and §15.12",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html"
+      }
+    },
+    {
+      "authors": "Martin, R. C.",
+      "year": 2020,
+      "title": "Solid Relevance",
+      "venue": "The Clean Code Blog",
+      "id": {
+        "kind": "web",
+        "value": "https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html"
+      }
+    },
+    {
+      "authors": "OpenJDK",
+      "title": "java.util.HashMap source code, JDK 21",
+      "venue": "OpenJDK",
+      "id": {
+        "kind": "web",
+        "value": "https://github.com/openjdk/jdk21u/blob/master/src/java.base/share/classes/java/util/HashMap.java"
+      }
     }
   ]
 }

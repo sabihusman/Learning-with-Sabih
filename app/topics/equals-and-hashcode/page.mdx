@@ -56,7 +56,7 @@ The third version has one more trap. After `a.x = 5`, `a` hashes to 1,118, bucke
 
 ## Records do it for you
 
-A Java record, such as `record Point(int x, int y) {}`, gets `equals` and `hashCode` generated from its fields, together with fields that cannot be reassigned. That covers both problems above for classes that are just data.
+A Java record, such as `record Point(int x, int y) {}`, gets `equals` and `hashCode` generated from its fields, together with fields that cannot be reassigned. That covers both problems above for classes that are just data, as long as the parts cannot change either. A record that holds a changeable list still has the second problem.
 
 ## Summary
 

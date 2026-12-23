@@ -22,7 +22,31 @@
       "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., & Buckley, A.",
       "year": 2014,
       "title": "The Java Language Specification, Java SE 8 Edition",
-      "venue": "Addison-Wesley"
+      "venue": "Addison-Wesley",
+      "part": "§4.3.1, §6.6.1, §8.3.1.1 and §15.9"
+    },
+    {
+      "authors": "Lindholm, T., Yellin, F., Bracha, G., Buckley, A., & Smith, D.",
+      "year": 2023,
+      "title": "The Java Virtual Machine Specification, Java SE 21 Edition",
+      "venue": "Oracle",
+      "part": "§2.5.4",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html"
+      }
+    },
+    {
+      "authors": "Ecma International",
+      "year": 2015,
+      "title": "ECMAScript 2015 Language Specification",
+      "edition": "6th ed.",
+      "venue": "Ecma International",
+      "part": "§4.2.1",
+      "id": {
+        "kind": "web",
+        "value": "https://262.ecma-international.org/6.0/"
+      }
     }
   ]
 }

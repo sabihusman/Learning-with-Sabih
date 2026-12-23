@@ -30,7 +30,7 @@ Without generics, a list's `get` returns `Object`, and the caller casts it to wh
 
 A raw `List`, the old form without a type argument, still compiles for compatibility, but with unchecked warnings: the compiler is telling you it cannot check those lines.
 
-Before you step through it: the raw list and the `List<String>` hold the same four lines, including `names.add(42)`. Which one fails at compile time, which at run time, and on which line?
+Before you step through it: the raw list and the `List<String>` do the same four things, including `names.add(42)`. Which one fails at compile time, which at run time, and on which line?
 
 <GenericsViz />
 
@@ -58,7 +58,7 @@ List<Number> nums = ints;   // rejected by the compiler
 nums.add(3.14);             // would put a Double into ints
 ```
 
-The compiler rejects the second line, as the fourth case in the figure shows. When a method only needs to read numbers from a list, it can accept `List<? extends Number>`, a wildcard meaning a list of some subtype of `Number`. It can read numbers from such a list, but it cannot add to it.
+The compiler rejects the second line, as the `List<Integer>` as `List<Number>` case in the figure shows. When a method only needs to read numbers from a list, it can accept `List<? extends Number>`, a wildcard meaning a list of some subtype of `Number`. It can read numbers from such a list, but it cannot add a number to it.
 
 ## Summary
 

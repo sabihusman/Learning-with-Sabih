@@ -10,7 +10,7 @@ A method cannot always do its job. The file it should read is missing, or the te
 
 ## Throw, then unwind
 
-When a line throws an exception, the rest of its method does not run. Java looks for a handler in the current method: a `try` block around the line with a `catch` clause for that kind of exception. If there is none, the method ends at once, its frame is popped off the call stack, and the search continues in the caller, at the line that made the call. This continues, frame by frame, until a matching `catch` is found. If the search leaves `main`, nothing catches the exception, and the program stops with a stack trace.
+When a line throws an exception, the rest of its method does not run. Java looks for a handler in the current method: a `try` block around the line with a `catch` clause for that kind of exception. If there is none, the method ends at once, its frame is popped off the call stack, and the search continues in the caller, at the line that made the call. This continues, frame by frame, until a matching `catch` is found. If the search leaves `main`, nothing catches the exception, and a program with one thread stops with a stack trace.
 
 Nothing between the throw and the catch returns a value or runs its remaining lines. That is the point: the code in the middle does not need to check for the error at every step.
 
@@ -46,4 +46,4 @@ The usual advice is to catch an exception only where something useful can be don
 
 ## Summary
 
-When a line throws an exception, the rest of its method is skipped, and Java searches up the call stack, popping frames, for a `catch` clause that matches the exception's class or one of its parent classes. `finally` blocks on the way run before their method is left, so cleanup always happens. If no clause matches, the exception leaves `main` and the program stops with a stack trace. Checked exceptions must be caught or declared; unchecked ones, `RuntimeException`, `Error` and their subclasses, need not be. Catch an exception where you can act on it, and let it travel otherwise.
+When a line throws an exception, the rest of its method is skipped, and Java searches up the call stack, popping frames, for a `catch` clause that matches the exception's class or one of its parent classes. `finally` blocks on the way run before their method is left, so cleanup happens whether or not the exception is caught. Ending the whole program with `System.exit` inside the `try` is the exception. If no clause matches, the exception leaves `main` and a program with one thread stops with a stack trace. Checked exceptions must be caught or declared; unchecked ones, `RuntimeException`, `Error` and their subclasses, need not be. Catch an exception where you can act on it, and let it travel otherwise.

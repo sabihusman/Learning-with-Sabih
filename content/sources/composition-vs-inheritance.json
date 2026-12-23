@@ -31,6 +31,26 @@
       "year": 2000,
       "title": "Design Principles and Design Patterns",
       "venue": "objectmentor.com"
+    },
+    {
+      "authors": "Python Software Foundation",
+      "title": "The Python Tutorial",
+      "venue": "Python 3 Documentation",
+      "part": "§9.5.1",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.python.org/3/tutorial/classes.html"
+      }
+    },
+    {
+      "authors": "Martin, R. C.",
+      "year": 2020,
+      "title": "Solid Relevance",
+      "venue": "The Clean Code Blog",
+      "id": {
+        "kind": "web",
+        "value": "https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html"
+      }
     }
   ]
 }

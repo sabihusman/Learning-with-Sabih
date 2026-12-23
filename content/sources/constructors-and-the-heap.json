@@ -6,7 +6,8 @@
       "authors": "Gosling, J., Joy, B., Steele, G., Bracha, G., & Buckley, A.",
       "year": 2014,
       "title": "The Java Language Specification, Java SE 8 Edition",
-      "venue": "Addison-Wesley"
+      "venue": "Addison-Wesley",
+      "part": "§4.3.1, §4.12.5, §12.5, §15.9.4 and §17.5"
     },
     {
       "authors": "Choi, J.-D., Gupta, M., Serrano, M., Sreedhar, V. C., & Midkiff, S. P.",

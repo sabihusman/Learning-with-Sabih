@@ -22,13 +22,13 @@ An interface is a thinner contract. It lists methods an implementing class must 
 
 A Java class can extend only one class, abstract or not. If it could extend two, and both supplied a field or a method of the same name, something would have to decide which one the subclass gets. Java's designers avoided the question by allowing one parent class.
 
-A class can implement any number of interfaces, because a list of required methods creates no such clash.
+A class can implement any number of interfaces, because a list of required methods rarely creates such a clash.
 
 ## Where the line has blurred
 
 Since Java 8 an interface method can have a body, marked `default`. Implementers get that body unless they override it. Interfaces can also have `static` methods, and since Java 9 `private` ones.
 
-Default methods bring back a small version of the clash. If two interfaces give the same method a default body, a class implementing both will not compile until it overrides the method and chooses. If a parent class and an interface both supply the method, the parent class's version wins without any error.
+Default methods bring back a small version of the clash. If two interfaces give the same method a default body, a class implementing both will not compile until it overrides the method and chooses. If a parent class has a `public` version of the method and an interface supplies one too, the parent class's version wins without any error.
 
 Before you try the toggles: with `Robot` as an interface, add a `battery` field to it. Will each robot get its own battery?
 
@@ -46,7 +46,7 @@ Java does allow one form that looks like an exception:
 
 ```java
 Robot r = new Robot() {
-  void doJob() { System.out.println("patrol"); }
+  public void doJob() { System.out.println("patrol"); }
 };
 ```
 

@@ -90,7 +90,7 @@ export default function AbstractInterfaceViz() {
       controls={controls}
       status={verdict.message}
       readouts={readouts}
-      tryThis="Remove doJob() from GuardBot and read the error. Switch to interface and add the battery field back: what does the note say? Turn on Alarmed in each mode. Press try new Robot() in each mode."
+      tryThis="Remove doJob() from GuardBot and read the error. Switch to interface with the battery field on: what does the note say? Turn on Alarmed in each mode. Press try new Robot() in each mode."
     >
       <div className={shared.group}>
         <span className={shared.groupLabel}>contract kind</span>

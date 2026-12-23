@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test'
-import { readdirSync, readFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { idHref, idLabel } from '../app/components/sources/TopicSources'
 import { SOURCES } from '../app/components/sources/registry'
@@ -50,6 +52,36 @@ test('a topic page shows its sources, with only the identifiers linked', async (
   const sourcesBox = await block.boundingBox()
   const navBox = await page.locator('nav[aria-label="Topic navigation"]').boundingBox()
   expect(sourcesBox!.y).toBeLessThan(navBox!.y)
+})
+
+test('the validator rejects a web address that is not https, no sources, and more than 8', () => {
+  const root = mkdtempSync(join(tmpdir(), 'lws-validate-'))
+  try {
+    for (const dir of ['app', 'content', 'scripts']) cpSync(join(process.cwd(), dir), join(root, dir), { recursive: true })
+    const file = join(root, 'content', 'sources', 'inheritance.json')
+    const good = read('inheritance')
+    const one = { authors: 'A', title: 'T' }
+    const run = (sources: unknown[]) => {
+      writeFileSync(file, JSON.stringify({ ...good, sources }))
+      const r = spawnSync(process.execPath, [join(root, 'scripts', 'validate-content.mjs')], { encoding: 'utf8' })
+      return { ok: r.status === 0, out: r.stdout + r.stderr }
+    }
+    expect(run(Array(8).fill(one)).ok).toBe(true)
+    expect(run([]).out).toContain('has 0 sources, expected 1 to 8')
+    expect(run(Array(9).fill(one)).out).toContain('has 9 sources, expected 1 to 8')
+    const http = run([{ ...one, id: { kind: 'web', value: 'http://example.com/' } }])
+    expect(http.ok).toBe(false)
+    expect(http.out).toContain('is not in the expected form')
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('official documentation is linked by site name', async ({ page }) => {
+  await page.goto('/topics/inheritance/')
+  const link = page.getByTestId('topic-sources').locator('div a', { hasText: 'docs.oracle.com' })
+  await expect(link).toHaveCount(1)
+  await expect(link).toHaveAttribute('href', 'https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html')
 })
 
 test('a textbook-only topic is labelled Further reading', async ({ page }) => {
