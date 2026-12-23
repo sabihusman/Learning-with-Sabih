@@ -26,7 +26,11 @@
       "title": "Algorithms",
       "edition": "4th ed.",
       "venue": "Addison-Wesley",
-      "part": "Sec. 4.2"
+      "part": "Sec. 4.2",
+      "id": {
+        "kind": "web",
+        "value": "https://algs4.cs.princeton.edu/42digraph/"
+      }
     }
   ]
 }

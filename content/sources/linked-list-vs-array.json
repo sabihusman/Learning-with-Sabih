@@ -16,7 +16,40 @@
       "title": "Algorithms",
       "edition": "4th ed.",
       "venue": "Addison-Wesley",
-      "part": "Ch. 1"
+      "part": "Ch. 1",
+      "id": {
+        "kind": "web",
+        "value": "https://algs4.cs.princeton.edu/"
+      }
+    },
+    {
+      "authors": "Drepper, U.",
+      "year": 2007,
+      "title": "What Every Programmer Should Know About Memory, Part 2: CPU Caches",
+      "venue": "LWN.net",
+      "id": {
+        "kind": "web",
+        "value": "https://lwn.net/Articles/252125/"
+      }
+    },
+    {
+      "authors": "Python Software Foundation",
+      "title": "listobject.c: list growth",
+      "venue": "CPython source code",
+      "id": {
+        "kind": "web",
+        "value": "https://github.com/python/cpython/blob/main/Objects/listobject.c"
+      }
+    },
+    {
+      "authors": "Oracle",
+      "year": 2023,
+      "title": "Java SE 21 API Specification: java.util.ArrayList",
+      "venue": "Oracle",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html"
+      }
     }
   ]
 }

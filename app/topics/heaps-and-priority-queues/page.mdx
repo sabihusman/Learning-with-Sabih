@@ -30,7 +30,7 @@ The second half of the array holds leaves, nodes with no children. Each leaf is 
 
 So the build starts at the last item with children, index `floor(n / 2) - 1`, and sifts it down. Sifting down swaps the item with its larger child while that child is bigger. The build then steps back one index at a time to index 0. Everything below the current item is already a heap, so one downward pass is enough.
 
-This build is O(n). An item can sift down no further than its height, the number of levels below it. Half the items are leaves with height 0, a quarter have height 1, an eighth have height 2. Most items sit near the bottom, where the trip is short.
+This build is O(n). An item can sift down no further than its height, the number of levels below it. About half the items are leaves with height 0, about a quarter have height 1, and about an eighth have height 2. Most items sit near the bottom, where the trip is short.
 
 The alternative is inserting items one at a time. Each new item enters at the bottom and sifts up, and its trip can be as long as its depth. Most items are deep, so in the worst case that build is O(n log n).
 

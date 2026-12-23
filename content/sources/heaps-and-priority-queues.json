@@ -29,6 +29,16 @@
       "edition": "4th ed.",
       "venue": "MIT Press",
       "part": "Ch. 6"
+    },
+    {
+      "authors": "Sedgewick, R., & Wayne, K.",
+      "title": "Algorithms, 4th ed.: book site",
+      "venue": "Princeton University",
+      "part": "§2.4",
+      "id": {
+        "kind": "web",
+        "value": "https://algs4.cs.princeton.edu/24pq/"
+      }
     }
   ]
 }
