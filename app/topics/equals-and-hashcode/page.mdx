@@ -6,7 +6,7 @@ export const metadata = {
 
 # Equality: equals and hashCode
 
-Two Point objects can hold the same x and y and still be two objects. Whether a program treats them as the same depends on which question it asks: are these the same object, or do they mean the same thing? Java answers the first with `==` and the second with `equals`. Hash-based collections such as HashSet and HashMap need a third method, `hashCode`, to agree with `equals`, and when the two disagree, sets keep duplicates and lose elements. This topic builds on [Polymorphism](/topics/polymorphism/), because `equals` and `hashCode` are methods every class inherits and can override, and on [Hash Tables](/topics/hash-tables/), which covers buckets.
+Two Point objects can hold the same x and y and still be two objects. Whether a program treats them as the same depends on which question it asks: are these the same object, or do they mean the same thing? Java answers the first with `==` and the second with `equals`. Hash-based collections such as HashSet and HashMap need a third method, `hashCode`, to agree with `equals`, and when the two disagree, sets keep duplicates and lose elements. This topic builds on [Polymorphism](/topics/polymorphism/), because `equals` and `hashCode` are methods that classes inherit and can usually override, and on [Hash Tables](/topics/hash-tables/), which covers buckets.
 
 ## Same object, or equal value?
 

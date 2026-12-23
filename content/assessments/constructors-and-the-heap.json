@@ -74,7 +74,7 @@
         "A compile error, because this cannot be used inside a constructor"
       ],
       "answer": 0,
-      "explanation": "The object is allocated, with its fields at their defaults, before the constructor body starts, and this refers to it throughout. Handing this out early lets other code see a half-built object. A constructor should finish its own work first.",
+      "explanation": "The object is allocated with its fields at their defaults, and here nothing sets name before the constructor body does, while this refers to the object throughout. Handing this out early lets other code see a half-built object. A constructor should finish its own work first.",
       "section": "While the constructor is running"
     }
   ]

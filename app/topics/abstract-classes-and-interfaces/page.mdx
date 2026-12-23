@@ -16,19 +16,19 @@ An abstract class can have constructors, and they run when a subclass object is 
 
 ## An interface
 
-An interface is a thinner contract. It lists methods an implementing class must provide. It carries no per-object state: there is no `battery` that each robot has for itself. A field written in an interface is a constant, one value shared by every implementer. An interface has no constructors. Generic code leans on interfaces: a bound such as `T extends Comparable<T>` in [Generics](/topics/generics/) accepts any type that implements one.
+An interface is a thinner contract. It lists methods an implementing class must provide. It carries no per-object state: there is no `battery` that each robot has for itself. A field written in an interface is a constant, one value shared by every implementer. An interface has no constructors. Generic code leans on interfaces: a bound such as `T extends Comparable<T>` in [Generics](/topics/generics/) accepts any type that implements `Comparable` for itself.
 
 ## One parent class, many interfaces
 
-A Java class can extend only one class, abstract or not. If it could extend two, and both supplied a field or a method of the same name, something would have to decide which one the subclass gets. Java's designers avoided the question by allowing one parent class.
+A Java class can extend only one class, abstract or not. If it could extend two, and both supplied a field or a method of the same name, something would have to decide which one the subclass gets. Allowing one parent class avoids the question.
 
-A class can implement any number of interfaces, because a list of required methods rarely creates such a clash.
+A class can implement any number of interfaces. If two of them require the same method, one method in the class can satisfy both.
 
 ## Where the line has blurred
 
 Since Java 8 an interface method can have a body, marked `default`. Implementers get that body unless they override it. Interfaces can also have `static` methods, and since Java 9 `private` ones.
 
-Default methods bring back a small version of the clash. If two interfaces give the same method a default body, a class implementing both will not compile until it overrides the method and chooses. If a parent class has a `public` version of the method and an interface supplies one too, the parent class's version wins without any error.
+Default methods bring back a small version of the clash. If two unrelated interfaces give the same method a default body, a class implementing both will not compile until it overrides the method and chooses. If a parent class has a finished `public` version of the method and an interface supplies one too, the parent class's version wins without any error.
 
 Before you try the toggles: with `Robot` as an interface, add a `battery` field to it. Will each robot get its own battery?
 

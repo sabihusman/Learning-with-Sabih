@@ -6,17 +6,17 @@ export const metadata = {
 
 # Encapsulation
 
-The previous topic ended with a warning: two references to one object mean anyone holding a reference can change it. This topic is about how a class defends itself.
+The previous topic ended with a warning: two references to one object mean anyone holding a reference can change it, if the object allows changes. This topic is about how a class defends itself.
 
 ## An invariant the class must keep
 
 Consider a `BankAccount` with two rules it must never break: the balance can never go negative, and a withdrawal can never add money. Rules like these are called invariants, conditions that must hold no matter what the rest of the program does.
 
-If `balance` is a public field, the class cannot enforce its own rule. Any code anywhere can write `account.balance = -500` and the account is instantly in a state that should be impossible. Nothing malicious is required. A typo, a sign error, or a refund applied twice is enough. The class has an invariant but no way to defend it.
+If `balance` is a public field, the class cannot enforce its own rule. Any code that can reach the account can write `account.balance = -500` and the account is instantly in a state that should be impossible. Nothing malicious is required. A typo, a sign error, or a refund applied twice is enough. The class has an invariant but no way to defend it.
 
 ## Who may touch the data
 
-Encapsulation fixes this by changing who is allowed to touch the data. Make `balance` private and it can only be changed from inside the class. Outside code must go through a method like `withdraw()`, and that method is where the rules live: the amount must be positive and no larger than the balance, or the withdrawal is refused. Both halves of that check matter. Without the positive check, `withdraw(-100)` would pass the size test and add $100 to the account: no balance goes negative, but a withdrawal has added money. Outside code can no longer write the field at all, so every change it makes goes through this one check.
+Encapsulation fixes this by changing who is allowed to touch the data. Make `balance` private and it can only be changed from inside the class. Outside code must go through a method like `withdraw()`, and that method is where the rules live: the amount must be positive and no larger than the balance, or the withdrawal is refused. Both halves of that check matter. Without the positive check, `withdraw(-100)` would pass the size test and add $100 to the account: no balance goes negative, but a withdrawal has added money. Outside code can no longer write the field at all, so every withdrawal it makes goes through this check. Any other method that changes the balance, such as a deposit, needs a check of its own.
 
 This is the point of `private`. It is not about secrecy. It is about responsibility. When outside code cannot write a field, only the class's own code has to be correct for the invariant to hold.
 
@@ -30,7 +30,7 @@ Before you step through: with the balance private, one of the three actions neve
 
 In Java, `private` is private to the class, not to the object. Code inside `BankAccount` can read and write the balance of any `BankAccount`, not only its own. A `transferTo(BankAccount other)` method is allowed to change `other.balance` directly, so it has to respect the invariant too.
 
-`private` is also not the only door. Classes nested inside `BankAccount` can reach its private fields, and so can reflection, a Java feature that lets a program inspect and change objects by name. For everyday code the rule holds: code outside the class cannot write the field.
+`private` is also not the only door. Classes nested inside `BankAccount` can reach its private fields, and so can reflection, a Java feature that lets a program inspect and change objects by name, unless Java's module system blocks it. For everyday code the rule holds: code outside the class cannot write the field.
 
 ## Leaking the inside
 
@@ -50,4 +50,4 @@ So encapsulation is wider than a keyword. It means no outside code can put the o
 
 ## Summary
 
-An invariant is a rule an object must always satisfy. With a public field, any code can break it. Making the field private forces outside code through the class's methods, and the checks in those methods are what defend the rule. In Java `private` is scoped to the class, so all of the class's own code shares the responsibility. A private field is still exposed if the class returns a reference to a changeable object it holds, so encapsulation means closing every route, not only writing the keyword.
+An invariant is a rule an object must always satisfy. With a public field, any code that can reach the object can break it. Making the field private forces outside code through the class's methods, and the checks in those methods are what defend the rule. In Java `private` is scoped to the class, so all of the class's own code shares the responsibility. A private field is still exposed if the class returns a reference to a changeable object it holds, so encapsulation means closing every route, not only writing the keyword.

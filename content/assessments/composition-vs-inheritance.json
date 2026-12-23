@@ -44,7 +44,7 @@
         "Encapsulation, because the modules are private"
       ],
       "answer": 0,
-      "explanation": "Robot depends on the interface, and the concrete modules depend on it too, so new modules can be added without touching Robot. Plugging different versions in behind that interface is the Strategy pattern.",
+      "explanation": "Robot depends on the interface, and the concrete modules depend on it too, so new modules can be added without touching Robot. Plugging different versions of a behavior in behind that interface is the idea behind the Strategy pattern.",
       "section": "Composing instead"
     },
     {
