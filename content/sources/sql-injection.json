@@ -6,7 +6,11 @@
       "authors": "rain.forest.puppy",
       "year": 1998,
       "title": "NT Web Technology Vulnerabilities",
-      "venue": "Phrack Magazine"
+      "venue": "Phrack Magazine",
+      "id": {
+        "kind": "web",
+        "value": "https://phrack.org/issues/54/8"
+      }
     },
     {
       "authors": "Halfond, W. G. J., Viegas, J., & Orso, A.",
@@ -17,12 +21,34 @@
     {
       "authors": "OWASP Foundation",
       "title": "SQL Injection Prevention Cheat Sheet",
-      "venue": "OWASP Cheat Sheet Series"
+      "venue": "OWASP Cheat Sheet Series",
+      "id": {
+        "kind": "web",
+        "value": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      }
     },
     {
       "authors": "PostgreSQL Global Development Group",
       "title": "PostgreSQL Documentation: Pattern Matching",
-      "part": "§9.7"
+      "part": "§9.7",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/functions-matching.html"
+      }
+    },
+    {
+      "authors": "Oracle",
+      "title": "MySQL Reference Manual: Comments",
+      "venue": "MySQL Documentation"
+    },
+    {
+      "authors": "SQLite",
+      "title": "SQL Comment Syntax",
+      "venue": "SQLite Documentation",
+      "id": {
+        "kind": "web",
+        "value": "https://www.sqlite.org/lang_comment.html"
+      }
     }
   ]
 }

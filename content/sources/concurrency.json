@@ -21,6 +21,32 @@
         "kind": "doi",
         "value": "10.1145/319566.319567"
       }
+    },
+    {
+      "authors": "Haerder, T., & Reuter, A.",
+      "year": 1983,
+      "title": "Principles of Transaction-Oriented Database Recovery",
+      "venue": "ACM Computing Surveys",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/289.291"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Transaction Isolation",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Explicit Locking",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/explicit-locking.html"
+      }
     }
   ]
 }

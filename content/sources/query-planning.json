@@ -21,6 +21,22 @@
         "kind": "doi",
         "value": "10.1145/275487.275492"
       }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Using EXPLAIN",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/using-explain.html"
+      }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Planner/Optimizer",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/planner-optimizer.html"
+      }
     }
   ]
 }

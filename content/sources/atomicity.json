@@ -17,6 +17,14 @@
         "kind": "doi",
         "value": "10.1145/289.291"
       }
+    },
+    {
+      "authors": "PostgreSQL Global Development Group",
+      "title": "PostgreSQL Documentation: Transaction Isolation",
+      "id": {
+        "kind": "web",
+        "value": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      }
     }
   ]
 }

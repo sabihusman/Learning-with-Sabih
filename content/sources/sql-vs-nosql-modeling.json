@@ -18,6 +18,33 @@
         "kind": "doi",
         "value": "10.1145/1978915.1978919"
       }
+    },
+    {
+      "authors": "MongoDB",
+      "title": "Best Practices for Data Modeling in MongoDB",
+      "venue": "MongoDB Database Manual",
+      "id": {
+        "kind": "web",
+        "value": "https://www.mongodb.com/docs/manual/data-modeling/best-practices/"
+      }
+    },
+    {
+      "authors": "MongoDB",
+      "title": "Embedded Data in Your MongoDB Schema",
+      "venue": "MongoDB Database Manual",
+      "id": {
+        "kind": "web",
+        "value": "https://www.mongodb.com/docs/manual/data-modeling/embedding/"
+      }
+    },
+    {
+      "authors": "MongoDB",
+      "title": "Reference Data in Your MongoDB Schema",
+      "venue": "MongoDB Database Manual",
+      "id": {
+        "kind": "web",
+        "value": "https://www.mongodb.com/docs/manual/data-modeling/referencing/"
+      }
     }
   ]
 }

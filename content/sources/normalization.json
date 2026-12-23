@@ -14,6 +14,16 @@
       "title": "Database Management Systems",
       "edition": "3rd ed.",
       "venue": "McGraw-Hill"
+    },
+    {
+      "authors": "Ramakrishnan, R., & Gehrke, J.",
+      "title": "Database Management Systems, 3rd ed.: lecture slides",
+      "venue": "University of Wisconsin-Madison",
+      "part": "Ch. 19",
+      "id": {
+        "kind": "web",
+        "value": "https://pages.cs.wisc.edu/~dbbook/openAccess/thirdEdition/slides/slides3ed.html"
+      }
     }
   ]
 }
