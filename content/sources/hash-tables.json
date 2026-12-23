@@ -49,6 +49,15 @@
         "kind": "web",
         "value": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html"
       }
+    },
+    {
+      "authors": "Redis",
+      "title": "dict.c: incremental rehashing",
+      "venue": "Redis source code",
+      "id": {
+        "kind": "web",
+        "value": "https://github.com/redis/redis/blob/unstable/src/dict.c"
+      }
     }
   ]
 }

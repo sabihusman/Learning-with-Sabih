@@ -39,7 +39,7 @@ The tree in that figure holds four entries per leaf so that it fits on the page.
 
 Each level multiplies the number of rows the tree can reach by the fan-out. With 100 entries per node, one level reaches 100 rows, two levels reach 10,000, and three reach 1,000,000. So the depth grows by one only when the table grows a hundredfold.
 
-What a lookup costs is the number of pages it reads, one per level. This is not the halving of binary search. Each page read narrows the search by a factor of the fan-out, not by two.
+What a lookup costs is the number of pages it reads, one per level. Fetching the row itself takes one more page, which the counts below leave out. This is not the halving of binary search. Each page read narrows the search by a factor of the fan-out, not by two.
 
 Before you change the size: the 14-row index fits in one node. If every node holds 100 entries, how many levels will 1,000,000 rows need?
 
@@ -65,9 +65,9 @@ Before you try the queries: the index is sorted by last name first. Will it help
 
 A query that tests `last_name` can jump to the first matching entry and read on from there, because all its matches sit together. For `last_name = 'Khan'` the lookup reads 4 of the 12 entries. Adding `first_name = 'Sara'` narrows it to 2.
 
-A query that tests only `first_name` gets no such help. The three Saras are spread across the index, one under each of three last names, so all 12 entries have to be read. That is no better than scanning.
+A query that tests only `first_name` gets no such help. The three Saras are spread across the index, one under each of three last names, so walking the index means reading all 12 entries. That is no better than scanning.
 
-This is the leftmost-prefix rule: a multi-column index can narrow the search only if the query constrains the index's first column, then optionally the second, and so on in order. The order of the columns is part of the design. A column that every query filters on is a good candidate to go first.
+This is the leftmost-prefix rule: a multi-column index narrows the search best when the query constrains the index's first column, then optionally the second, and so on in order. Some databases, PostgreSQL among them, can skip through the index without a condition on the first column, but that pays off mainly when that column has few different values. The order of the columns is part of the design. A column that every query filters on is a good candidate to go first.
 
 ## What an index costs, and when it is used
 
@@ -79,4 +79,4 @@ Two variations avoid the trip to the table. If an index already contains every c
 
 ## Summary
 
-A full scan reads every row. An index keeps a column's values sorted in a B+-tree, with the entries in linked leaves and inner nodes that steer a lookup from the root down. A lookup reads one page per level, and a high fan-out keeps the tree to three or four levels even for very large tables. Sorted leaves also serve range queries. A multi-column index helps only queries that constrain its leading column. Indexes cost storage and slow writes, and the planner decides when using one is worth it.
+A full scan reads every row. An index keeps a column's values sorted in a B+-tree, with the entries in linked leaves and inner nodes that steer a lookup from the root down. A lookup reads one page per level, and a high fan-out keeps the tree to three or four levels even for very large tables. Sorted leaves also serve range queries. A multi-column index mainly helps queries that constrain its leading column. Indexes cost storage and slow writes, and the planner decides when using one is worth it.

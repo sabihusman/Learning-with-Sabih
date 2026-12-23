@@ -36,7 +36,7 @@
       "id": "ix-3",
       "kind": "core",
       "difficulty": "medium",
-      "prompt": "A table has 1,000,000 rows and its index holds 100 entries per node. About how many pages does a lookup of one id read, compared with a full scan?",
+      "prompt": "A table has 1,000,000 rows and its index holds 100 entries per node. About how many index pages does a lookup of one id read, compared with the table pages a full scan reads?",
       "options": [
         "3 for the index, 10,000 for the scan",
         "20 for the index, 10,000 for the scan",
@@ -44,7 +44,7 @@
         "1 for the index, 100 for the scan"
       ],
       "answer": 0,
-      "explanation": "Each level multiplies the reach by 100: one level covers 100 rows, two cover 10,000, three cover 1,000,000. So the tree is three levels deep and a lookup reads three pages. A scan reads the whole table, 10,000 pages at 100 rows each. Twenty would be the count for halving, as in binary search, which is not how the tree narrows.",
+      "explanation": "Each level multiplies the reach by 100: one level covers 100 rows, two cover 10,000, three cover 1,000,000. So the tree is three levels deep and a lookup reads three index pages, plus one more to fetch the row. A scan reads the whole table, 10,000 pages at 100 rows each. Twenty would be the count for halving, as in binary search, which is not how the tree narrows.",
       "section": "Reading the scale"
     },
     {
@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "A classmate says: an index on (last_name, first_name) speeds up any query that filters on either of those columns. Which correction matches the page?",
       "options": [
-        "It helps only if the query constrains last_name, the first column; a filter on first_name alone has to read every entry",
+        "As a rule it helps only if the query constrains last_name, the first column; here, first_name alone means reading every entry",
         "That is right: both columns are stored in the index, so either one can be searched directly",
         "It helps only queries that filter on both columns together, never on one alone",
         "It helps a filter on first_name but not on last_name, because the last column is the most specific"

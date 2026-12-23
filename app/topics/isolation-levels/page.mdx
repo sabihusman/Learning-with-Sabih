@@ -11,7 +11,7 @@ A transaction is a group of database steps treated as one unit of work. When man
 
 ## Four ways to interfere
 
-The SQL standard describes interference between transactions by naming things that can go wrong.
+The SQL standard describes interference between transactions by naming things that can go wrong. The first three below are the standard's own; the fourth covers what those three miss.
 
 - **Dirty read.** You read a change another transaction has made but not committed. If that transaction rolls back, you have read something that was never part of the database.
 - **Non-repeatable read.** You read a row, another transaction changes it and commits, and reading the same row again gives a different value.
@@ -71,4 +71,4 @@ The database chapter has three topics on transactions, each about a different wa
 
 ## Summary
 
-Isolation levels decide what concurrent transactions see of each other. The standard names four problems, dirty reads, non-repeatable reads, phantom reads, and serialization anomalies, and four levels that prevent more of them as they get stricter. PostgreSQL is stricter than the standard in two places. It works by keeping several versions of each row and letting each statement see the newest version committed before its snapshot. Read Committed takes a snapshot per statement; Repeatable Read takes one per transaction, and refuses an update based on an out-of-date version.
+Isolation levels decide what concurrent transactions see of each other. The standard names three problems, dirty reads, non-repeatable reads, and phantom reads; a fourth, the serialization anomaly, covers what those three miss. The standard's four levels prevent more of them as they get stricter. PostgreSQL is stricter than the standard in two places. It works by keeping several versions of each row and letting each statement see the newest version committed before its snapshot, plus its own transaction's changes. Read Committed takes a snapshot per statement; Repeatable Read takes one per transaction, and refuses an update based on an out-of-date version.

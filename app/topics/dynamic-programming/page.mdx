@@ -15,7 +15,7 @@ This page starts with Fibonacci, which shows the first condition clearly, then t
 
 Each Fibonacci number is the sum of the two before it, so a direct recursive version says `fib(n)` calls `fib(n - 1)` and `fib(n - 2)`. Each of those calls two more, and the calls branch until they reach the base cases, `fib(1) = 1` and `fib(0) = 0`.
 
-Many branches ask the same question. `fib(6)` calls `fib(4)` directly and again inside `fib(5)`, and the repetition multiplies further down. The naive version forgets each answer as soon as its call returns, so it recomputes the same values over and over. The number of calls grows exponentially, roughly by a factor of 1.618 each time n goes up by one, the growth the Big-O topic shows as its worst case.
+Many branches ask the same question. `fib(6)` calls `fib(4)` directly and again inside `fib(5)`, and the repetition multiplies further down. The naive version forgets each answer as soon as its call returns, so it recomputes the same values over and over. The number of calls grows exponentially, roughly by a factor of 1.618 each time n goes up by one, the fastest-growing of the six shapes in the Big-O topic.
 
 ## Memoization: top-down
 
