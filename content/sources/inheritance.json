@@ -33,7 +33,7 @@
       "year": 2025,
       "title": "The Java Language Specification, Java SE 25 Edition",
       "venue": "Oracle",
-      "part": "§8.2 to §8.4, §8.8, §12.5 and §15.12.4",
+      "part": "§6.6, §8.2 to §8.4, §8.8, §12.5, §14.20 and §15.12.4",
       "id": {
         "kind": "web",
         "value": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html"

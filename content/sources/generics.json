@@ -7,7 +7,11 @@
       "year": 2023,
       "title": "The Java Language Specification, Java SE 21 Edition",
       "venue": "Oracle",
-      "part": "§4.4 to §4.6, §4.8, §4.10.2, §5.1.9 and §15.20.2"
+      "part": "§4.4 to §4.8, §4.10.2, §5.1.9, §8.4.4, §15.9.1 and §15.20.2",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html"
+      }
     },
     {
       "authors": "Bloch, J.",
@@ -33,6 +37,16 @@
       "title": "Java Generics and Collections",
       "venue": "O'Reilly",
       "part": "Ch. 1 to 6"
+    },
+    {
+      "authors": "Oracle",
+      "year": 2023,
+      "title": "The javac Command, Java SE 21",
+      "venue": "Oracle",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html"
+      }
     }
   ]
 }

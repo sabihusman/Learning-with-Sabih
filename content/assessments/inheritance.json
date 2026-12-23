@@ -14,7 +14,7 @@
         "Nothing until each inherited method is declared again in CleaningBot"
       ],
       "answer": 0,
-      "explanation": "A subclass object contains the parent's fields, and the subclass can use the parent's methods as its own, add new members, and override methods. Constructors are the exception: they are not inherited, and each subclass constructor starts by calling one of the parent's.",
+      "explanation": "A subclass object contains the parent's instance fields, and the subclass can use the parent's methods as its own, add new members, and override methods. Constructors are the exception: they are not inherited, and creating a subclass object always runs one of the parent's.",
       "section": "Extending a class"
     },
     {
@@ -44,7 +44,7 @@
         "All three at the same time"
       ],
       "answer": 0,
-      "explanation": "Every constructor begins by calling a parent constructor with super(...), written out or inserted by Java. So the chain is entered from the bottom, but each body runs only after the one above it has finished: the object is built from the top down.",
+      "explanation": "Each class's constructor leads to a parent constructor, through a super(...) call that is written out or inserted by Java. So the chain is entered from the bottom, but each body runs only after the one above it has finished: the object is built from the top down.",
       "section": "The order of construction"
     },
     {
