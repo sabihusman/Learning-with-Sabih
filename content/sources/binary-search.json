@@ -15,6 +15,26 @@
       "title": "Introduction to Algorithms",
       "edition": "4th ed.",
       "venue": "MIT Press"
+    },
+    {
+      "authors": "Oracle",
+      "year": 2023,
+      "title": "Java SE 21 API Specification: java.util.Arrays",
+      "venue": "Oracle",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+      }
+    },
+    {
+      "authors": "Oracle",
+      "year": 2023,
+      "title": "Java SE 21 API Specification: java.util.Collections",
+      "venue": "Oracle",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collections.html"
+      }
     }
   ]
 }

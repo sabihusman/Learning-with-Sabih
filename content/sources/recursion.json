@@ -19,6 +19,27 @@
       "edition": "4th ed.",
       "venue": "MIT Press",
       "part": "Chs. 4, 10"
+    },
+    {
+      "authors": "Lindholm, T., Yellin, F., Bracha, G., Buckley, A., & Smith, D.",
+      "year": 2023,
+      "title": "The Java Virtual Machine Specification, Java SE 21 Edition",
+      "venue": "Oracle",
+      "part": "§2.5.2, §2.6 and §2.10",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html"
+      }
+    },
+    {
+      "authors": "Saboff, M.",
+      "year": 2016,
+      "title": "ECMAScript 6 Proper Tail Calls in WebKit",
+      "venue": "WebKit Blog",
+      "id": {
+        "kind": "web",
+        "value": "https://webkit.org/blog/6240/ecmascript-6-proper-tail-calls-in-webkit/"
+      }
     }
   ]
 }

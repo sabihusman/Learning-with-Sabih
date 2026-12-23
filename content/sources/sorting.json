@@ -25,7 +25,35 @@
       "title": "Introduction to Algorithms",
       "edition": "4th ed.",
       "venue": "MIT Press",
-      "part": "Chs. 2, 8"
+      "part": "Chs. 2, 7, 8"
+    },
+    {
+      "authors": "Sedgewick, R., & Wayne, K.",
+      "title": "Algorithms, 4th ed.: book site",
+      "venue": "Princeton University",
+      "part": "§2.3",
+      "id": {
+        "kind": "web",
+        "value": "https://algs4.cs.princeton.edu/23quicksort/"
+      }
+    },
+    {
+      "authors": "Python Software Foundation",
+      "title": "listsort.txt: the design of Timsort",
+      "venue": "CPython source code",
+      "id": {
+        "kind": "web",
+        "value": "https://github.com/python/cpython/blob/main/Objects/listsort.txt"
+      }
+    },
+    {
+      "authors": "LLVM Project",
+      "title": "libc++ std::sort source code",
+      "venue": "LLVM source code",
+      "id": {
+        "kind": "web",
+        "value": "https://github.com/llvm/llvm-project/blob/main/libcxx/include/__algorithm/sort.h"
+      }
     }
   ]
 }
