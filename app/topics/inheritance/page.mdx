@@ -20,7 +20,7 @@ Shared behavior then lives in one place. A `Robot` parent can hold fields such a
 
 ## What is inherited, and what is not
 
-A subclass object contains every field the parent declares, and the subclass can call the parent's methods as its own. Three things do not come along the way people expect.
+A subclass object contains every instance field the parent declares, and the subclass can call the parent's methods as its own. Three things do not come along the way people expect.
 
 - **Constructors are not inherited.** If a subclass declares none, Java adds one that calls the parent's constructor with no arguments. Either way, a parent constructor always runs.
 - **Private members are not accessible.** A parent's private field is there inside every subclass object, but the subclass's code cannot name it. It has to go through the parent's methods like any other code.
@@ -55,7 +55,7 @@ Before you call anything: `reportStatus()` is declared in `Robot` and overridden
 
 Because every constructor runs a parent constructor before it sets up its own part, an object is built from the top of the chain down. For an `AttackGuardBot`, `Robot`'s constructor body runs first, then `GuardBot`'s, then `AttackGuardBot`'s.
 
-The call to the parent is written `super(...)`, and before Java 25 it had to be the first statement. Since Java 25, statements that do not use the new object may come before it. If a constructor does not write it, Java inserts a call to the parent's constructor with no arguments.
+The call to the parent is written `super(...)`, and before Java 25 it had to be the first statement. Since Java 25, statements that do not use the new object may come before it. A constructor may instead call another constructor of its own class with `this(...)`, which leads to a parent constructor in the end. If it does neither, Java inserts a call to the parent's constructor with no arguments.
 
 ```java
 class Robot {

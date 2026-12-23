@@ -22,7 +22,7 @@ class Box<T> {
 
 `Box<String>` is a box of strings and `Box<Integer>` a box of integers, written once. Calling `get()` on a `Box<String>` gives back a `String`, so no cast is needed.
 
-Methods can take type parameters too, and a parameter can be bounded. In `<T extends Comparable<T>> T max(List<T> items)`, `T` can be any type that can compare itself with another `T`, so `max` can call `compareTo` on its items. [Abstract Classes and Interfaces](/topics/abstract-classes-and-interfaces/) covers interfaces such as `Comparable`.
+Methods can take type parameters too, and a parameter can be bounded. In `<T extends Comparable<T>> T max(List<T> items)`, `T` can be any type that implements `Comparable` for its own type, as `String` does, so `max` can call `compareTo` on its items. [Abstract Classes and Interfaces](/topics/abstract-classes-and-interfaces/) covers interfaces such as `Comparable`.
 
 ## Compile time, not run time
 
