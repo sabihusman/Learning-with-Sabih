@@ -14,7 +14,7 @@
         "All three tie, since they hold exactly the same 15 values"
       ],
       "answer": 0,
-      "explanation": "In ascending order every child sits at a higher index than its parent, so every parent starts below both children and the build needs 11 swaps, against 8 for scrambled and 0 for descending. Being sorted is not what counts: descending happens to satisfy the parent rule, while ascending breaks it at every parent.",
+      "explanation": "In ascending order every child sits at a higher index than its parent, so every parent starts below both children and the build needs 11 swaps, against 8 for scrambled and 0 for descending. Being sorted is not what counts: descending always satisfies the parent rule, while ascending breaks it at every parent.",
       "section": "What the swap counts show"
     },
     {

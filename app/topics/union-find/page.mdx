@@ -43,7 +43,7 @@ With path compression alone, the first find(A) takes 6 hops. Asking for A again 
 
 ## Both together
 
-Used together, the two improvements make every operation nearly constant time. A sequence of m operations on n items takes time proportional to m × α(n), where α is the inverse of the Ackermann function. It grows so slowly that it is at most 4 for any number of items that could ever be stored. Tarjan proved this bound in 1975, and showed that in the worst case this method cannot do better: the cost is not quite linear.
+Used together, the two improvements make the average cost per operation nearly constant over a long run, though a single find can still take up to about log₂ n hops. A sequence of m operations on n items takes time proportional to m × α(n), where α is the inverse of the Ackermann function. It grows so slowly that it is at most 4 for any number of items that could ever be stored. Tarjan proved a bound of this kind in 1975 for a close relative, which puts the smaller group under the larger instead of comparing ranks, and showed that its worst case is not quite linear.
 
 On the figure's small example, both together give the same counts as union by rank alone, 5 hops for the finds and 11 in total, because rank has already kept the trees short. Path compression pays off over long runs of finds on large groups.
 
@@ -55,4 +55,4 @@ The same structure finds the connected components of any graph in one pass over 
 
 ## Summary
 
-Union-Find keeps items in groups using one parent pointer per item: the root of each tree names its group. find follows pointers to the root, and union points one root at the other. Plain union can build a chain, so a find can take about n hops; here A sits 6 below its root and five finds take 24 hops. Union by rank keeps every tree at most about log₂ n tall, and path compression flattens each path a find walks. Together they make each operation nearly constant time, which is why Kruskal's minimum spanning tree algorithm uses them.
+Union-Find keeps items in groups using one parent pointer per item: the root of each tree names its group. find follows pointers to the root, and union points one root at the other. Plain union can build a chain, so a find can take about n hops; here A sits 6 below its root and five finds take 24 hops. Union by rank keeps every tree at most about log₂ n tall, and path compression flattens each path a find walks. Together they make the average cost per operation nearly constant, which is why Kruskal's minimum spanning tree algorithm uses them.

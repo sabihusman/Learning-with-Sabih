@@ -74,7 +74,7 @@
         "Depth of about a million, since every call adds a frame"
       ],
       "answer": 0,
-      "explanation": "The second `count(n - 1)` starts only after the first has returned and been popped, so the stack holds one chain from 20 down to 1, never more than 20 deep; but each call below the top branches into two, giving `2^20 - 1`, about a million calls. Total calls set the time, depth sets the memory, and the two grow at very different rates.",
+      "explanation": "The second `count(n - 1)` starts only after the first has returned and been popped, so the stack holds one chain from 20 down to 1, never more than 20 deep; but each call below the top branches into two, giving `2^20 - 1`, about a million calls. Each call here does a fixed amount of work, so total calls set the time and depth sets the memory, and the two grow at very different rates.",
       "section": "What recursion costs"
     }
   ]

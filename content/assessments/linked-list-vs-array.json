@@ -38,7 +38,7 @@
       "difficulty": "medium",
       "prompt": "A classmate says a linked list always beats an array at inserting into the middle, because rewiring is O(1) and shifting is O(n). Which response matches the page?",
       "options": [
-        "Both do O(n) work, and the list's walk misses the cache at each node, so the array can win",
+        "Both do O(n) work, and the list's walk can miss the cache at each node, so the array can win",
         "Agreed: rewriting pointers always beats moving data, whatever the size of the structures",
         "The array wins on Big-O alone, since shifting is O(1) when the slots are side by side",
         "Agreed, once the list is long enough for its O(1) rewire to outweigh the array's shift"

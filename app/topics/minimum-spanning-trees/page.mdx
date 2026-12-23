@@ -14,7 +14,7 @@ A set of edges that connects all V nodes with no loop, or cycle, is a spanning t
 
 Split the nodes into any two groups, and look at the edges that cross from one group to the other. The cut property says that the cheapest crossing edge belongs to a minimum spanning tree. If it is strictly cheaper than every other crossing edge, it belongs to every minimum spanning tree.
 
-The reason is an exchange. Take a spanning tree without that edge and add it. That closes a cycle, and the cycle must cross between the groups a second time through another edge. Removing that other edge leaves a spanning tree again, and its total is no larger, because the edge added was the cheapest crossing. Both algorithms on this page are greedy: each step takes one cheapest edge, and the cut property shows the choice is never a mistake.
+The reason is an exchange. Take a spanning tree without that edge and add it. That closes a cycle, and the cycle must cross between the groups a second time through another edge. Removing that other edge leaves a spanning tree again, and its total is no larger, because the edge added was the cheapest crossing. Both algorithms on this page are greedy: each step takes a cheapest edge across a split that no edge taken so far crosses. If the edges so far are part of a minimum spanning tree, adding that edge keeps them part of one.
 
 ## Kruskal: cheapest edge first
 

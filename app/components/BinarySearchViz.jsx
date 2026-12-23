@@ -98,7 +98,7 @@ export default function BinarySearchViz() {
         ? `${target} is not in the list (${search.comparisons} comparisons)`
         : search.comparisons === 0
           ? `Searching for ${target}. Step to compare the middle of the range.`
-          : `Step ${search.comparisons}: comparing the middle of the active range`
+          : `${search.comparisons} ${search.comparisons === 1 ? 'comparison' : 'comparisons'} made. Next: the middle of the remaining range`
 
   const readouts = [
     { label: 'target', value: target },

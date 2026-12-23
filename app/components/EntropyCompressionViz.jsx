@@ -155,7 +155,7 @@ export default function EntropyCompressionViz() {
     { label: 'nonzero symbols', value: nonzeroCount },
     {
       label: `${MESSAGE_LENGTH}-symbol message`,
-      value: `${encoded.bits.length} bits (fixed ${FIXED_BITS}-bit code: ${MESSAGE_LENGTH * FIXED_BITS}; entropy floor: ${(entropy * MESSAGE_LENGTH).toFixed(1)})`,
+      value: `${encoded.bits.length} bits (fixed ${FIXED_BITS}-bit code: ${MESSAGE_LENGTH * FIXED_BITS}; ${MESSAGE_LENGTH} x entropy: ${(entropy * MESSAGE_LENGTH).toFixed(1)})`,
     },
   ]
 
@@ -319,7 +319,7 @@ export default function EntropyCompressionViz() {
         sum to 100%, and entropy, the tree, the codes and the averages are computed from the current values (on a tie,
         the node waiting longer is merged first). The {MESSAGE_LENGTH}-symbol message uses whole-symbol counts in
         proportion to the probabilities, so its bit count can differ slightly from {MESSAGE_LENGTH} times the Huffman
-        average. The figure codes one symbol at a time and does not model context between symbols.
+        average, and can even land just below {MESSAGE_LENGTH} times the entropy. The figure codes one symbol at a time and does not model context between symbols.
       </p>
     </Figure>
   )

@@ -50,9 +50,9 @@ Before you run the figure, check the presets against the parent rule. Can an arr
 
 ## What the swap counts show
 
-Descending needs no swaps: every parent is already larger than its children, so the rule holds by accident. It is not free, though: the build still compares each parent with its children to find that out. Ascending is just as sorted but breaks the rule at every parent. It needs 11 swaps bottom-up and 34 one at a time, and scrambled needs 8 and 9.
+Descending needs no swaps: every parent is already larger than its children, as in any array sorted from largest to smallest. It is not free, though: the build still compares each parent with its children to find that out. Ascending is just as sorted but breaks the rule at every parent. It needs 11 swaps bottom-up and 34 one at a time, and scrambled needs 8 and 9.
 
-Ascending input is a worst case for both methods. The bottom-up worst case is the sum of node heights. For 15 items that is 4 nodes of height 1, 2 of height 2 and 1 of height 3: 4 + 4 + 3 = 11. In general the sum is n minus the number of 1 bits in n. 15 is 1111 in binary, so 15 - 4 = 11. That is always below n, so bottom-up building takes under one swap per item at every size: 0.73 at 15 items, and 4083 swaps for 4095.
+For the sizes used here, ascending input is a worst case for both methods. The bottom-up worst case is the sum of node heights. For 15 items that is 4 nodes of height 1, 2 of height 2 and 1 of height 3: 4 + 4 + 3 = 11. In general the sum is n minus the number of 1 bits in n. 15 is 1111 in binary, so 15 - 4 = 11. That is always below n, so bottom-up building takes under one swap per item at every size: 0.73 at 15 items, and 4083 swaps for 4095.
 
 The one-at-a-time worst case is the sum of node depths. Here 2 nodes at depth 1, 4 at depth 2 and 8 at depth 3 give 2 + 8 + 24 = 34. Per item it grows with log2 n, from 2.27 at 15 items to 10.00 at 4095.
 

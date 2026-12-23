@@ -16,13 +16,13 @@ To find a value, start at the top node, the root, and compare. If the value you 
 
 Each comparison rules out one whole subtree. When the tree is balanced, with both sides of every node about the same size, that subtree is about half of what remains, so search behaves like binary search on a sorted array: about log2 n comparisons for n values. When the tree is lopsided, the subtree you rule out can be almost empty, and the halving disappears.
 
-Insertion walks the same path. When it steps off the tree, the new value goes in that empty spot as a new node. Search, insert, and delete all cost one comparison per level they pass, so each takes time proportional to the tree's height.
+Insertion walks the same path. When it steps off the tree, the new value goes in that empty spot as a new node. Search and insert cost one comparison per level they pass. Delete finds its value the same way and may then walk further down for a replacement. So each takes time at most proportional to the tree's height.
 
 ## Shape depends on insert order
 
 The same values can make very different trees. If they arrive sorted, each new value is larger than everything before it, goes right every time, and the tree collapses into a single line. Searching it is then no better than walking a linked list: n comparisons in the worst case.
 
-Sorted input is the worst case, not the typical one. If values arrive in random order, the tree is short on average: the expected depth of a node grows like 2 ln n, which is about 1.39 log2 n, and the expected height also grows only in proportion to log n. So a plain binary search tree does well on input in random order, and badly on sorted input.
+Sorted input is a worst case, not the typical one. If values arrive in random order, the tree is short on average: the expected depth of a node grows like 2 ln n, which is about 1.39 log2 n, and the expected height also grows only in proportion to log n. So a plain binary search tree does well on input in random order, and badly on sorted input.
 
 Before you load the presets: the same seven values go in every time, only the order changes. How tall will the tree be when they arrive sorted, and how short can seven values possibly make it?
 
@@ -30,7 +30,7 @@ Before you load the presets: the same seven values go in every time, only the or
 
 ## Reading the presets
 
-The balanced preset inserts the middle value first, then the middles of each half, and gets the shortest tree seven values allow: 3 levels. The shuffled preset is one fixed scrambled order and lands at 4 levels, a little above the minimum. The sorted preset makes a line of 7. Searching for 7 takes 3 comparisons in the first two trees and 7 in the line.
+The balanced preset inserts the middle value first, then the middles of each half, and gets the shortest tree seven values allow: 3 levels. The shuffled preset is one fixed scrambled order and lands at 4 levels, a little above the minimum. The degenerate preset inserts the values in sorted order and makes a line of 7. Searching for 7 takes 3 comparisons in the first two trees and 7 in the line.
 
 ## Deleting a value
 
@@ -50,8 +50,8 @@ That is the payoff of the ordering rule: the tree answers "is this value here?" 
 
 ## Keeping trees short
 
-Self-balancing trees rearrange themselves as values are inserted and deleted so the height stays close to log2 n whatever the input order. AVL trees, described in 1962, were the first; red-black trees are another kind, used by Java's TreeMap. They spend a little extra work on each change to guarantee the short shape a plain tree only gets on average.
+Self-balancing trees rearrange themselves as values are inserted and deleted so the height stays within a small constant factor of log2 n whatever the input order. AVL trees, described in 1962, were the first; red-black trees are another kind, used by Java's TreeMap. They spend a little extra work on each change to guarantee the short shape a plain tree only gets on average.
 
 ## Summary
 
-A binary search tree keeps smaller values left and larger values right, so search, insert, and delete each follow one path from the root and cost time proportional to the height. Sorted input collapses the tree to a line of height n, random input keeps it about log n on average, and self-balancing trees guarantee the short shape. Delete has three cases, and the two-children case hands the node's place to its in-order successor. An in-order walk reads the values back sorted.
+A binary search tree keeps smaller values left and larger values right, so search, insert, and delete each follow one path from the root and cost time proportional to the height. Sorted input collapses the tree to a line of height n, random input keeps the height in proportion to log n on average, and self-balancing trees guarantee the short shape. Delete has three cases, and the two-children case hands the node's place to its in-order successor. An in-order walk reads the values back sorted.
