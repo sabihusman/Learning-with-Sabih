@@ -66,7 +66,7 @@
       "id": "qp-5",
       "kind": "transfer",
       "difficulty": "hard",
-      "prompt": "EXPLAIN ANALYZE on a slow report shows a nested loop whose index scan was estimated at 1,000 rows and actually produced 1,200,000. What is the most likely cause, and the first thing to try?",
+      "prompt": "EXPLAIN ANALYZE on a slow report shows a nested loop estimated at 1,000 rows that actually produced 1,200,000. What is the most likely cause, and the first thing to try?",
       "options": [
         "The planner's row estimate was far too low, probably from out-of-date statistics; refresh them so it can choose a different join",
         "The index is too small; rebuild it with more entries per node so each lookup returns more rows",

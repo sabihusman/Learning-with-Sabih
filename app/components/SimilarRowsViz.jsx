@@ -142,7 +142,7 @@ export default function SimilarRowsViz() {
       </div>
 
       <section className={styles.bridge} data-testid="vec-bridge">
-        <div className={styles.indexHead}>How it worked before embeddings</div>
+        <div className={styles.indexHead}>A count-based method, without a model</div>
         <p>
           {`Without a model, ${queryId} becomes a bag of its own values (${ppmiBag}), counted against how often values share a row and weighted with PPMI (positive pointwise mutual information). Its three nearest that way: ${ppmiList}.`}
         </p>

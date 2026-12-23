@@ -138,4 +138,11 @@ test.describe('funnel figure', () => {
     await page.getByRole('button', { name: 'Ordered funnel', exact: true }).click()
     await expect(page.getByTestId('step-2')).toHaveText('45')
   })
+
+  test('the old way says the totals match only when they do', async ({ page }) => {
+    await page.getByRole('button', { name: 'Old way (incorrect): each step alone' }).click()
+    await expect(page.getByTestId('old-way-warning')).toContainText('the totals happen to match the ordered funnel')
+    await page.getByTestId('window-1').click()
+    await expect(page.getByTestId('old-way-warning')).toContainText('the totals differ from the ordered funnel')
+  })
 })

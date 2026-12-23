@@ -353,7 +353,8 @@ export default function SqlNoSqlViz() {
         Three users, two plans, and five orders, hand-set and stored in both shapes. Places opened and copies
         written are counted by running each operation over that data, and the workload score averages them over
         your slider mix. Places opened is this page&apos;s own measure, not an engine cost: it ignores rows read
-        inside a place and any secondary index a document store could add.
+        inside a place. It assumes an index that finds the pro users&apos; documents for the price change, and no index
+        for the orders question.
       </p>
     </Figure>
   )

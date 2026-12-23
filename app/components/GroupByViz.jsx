@@ -268,7 +268,7 @@ export default function GroupByViz() {
       <p className={shared.caption}>
         Sixteen sessions from the site&apos;s seed dataset, each carrying its user&apos;s country and plan and
         its event count. The groups, aggregates, and HAVING filter are computed in the browser from those
-        rows. The slice has no NULLs, so it cannot show COUNT(col), SUM, and AVG skipping missing values.
+        rows, with averages rounded to one decimal place. The slice has no NULLs, so it cannot show COUNT(col), SUM, and AVG skipping missing values.
       </p>
     </Figure>
   )

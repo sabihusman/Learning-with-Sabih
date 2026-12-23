@@ -89,7 +89,7 @@ const STATUS = [
   'This one table is doing three jobs. Two smells: a list crammed into a cell, and plan_price repeated on every row.',
   'First normal form: no cell holds a list that queries need to take apart, so the order list becomes one row per order.',
   'An update anomaly: the same fact stored in several places can disagree. pro reads 25 in one row and 20 in the others.',
-  "Third normal form: every non-key column depends on its own table's key, so plan_price lives in exactly one place.",
+  "Third normal form: every non-key column depends directly on its own table's key, so plan_price lives in exactly one place.",
   'Replay the same price update on the split shape: one cell changes, and nothing can disagree.',
 ]
 
@@ -286,8 +286,8 @@ export default function NormalizationViz() {
       </svg>
 
       <p className={shared.caption}>
-        The table count and the number of places the pro price lives are counted from the
-        live shape at each step, not typed in, so they always match the tables drawn. The
+        The number of places the pro price lives is counted from the tables at each step. The
+        order_total column in the split orders table is added for illustration. The
         does-not-agree and price-update steps are simulated, and the data is a fixed,
         deterministic excerpt, not the shared SQL dataset.
       </p>

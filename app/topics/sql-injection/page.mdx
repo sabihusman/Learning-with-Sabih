@@ -34,7 +34,7 @@ Type `x' OR '1'='1` and the pasted query becomes:
 SELECT id, customer, item, total FROM orders WHERE customer = 'x' OR '1'='1' AND paid = 1
 ```
 
-The `x` is still a value. But `OR`, the `=`, and the quotes that open and close `'1'` are now code, written by the user. This is SQL injection.
+The `x` is still a value. But `OR`, the `=`, and the quotes that open and close `'1'` are now code, written by the user. This is SQL injection. If the value is a number with no quotes around it, the input does not need a quote at all: `1 OR 1=1` is enough.
 
 Before you try the presets: with `x' OR '1'='1` pasted in, will the page show no orders, one customer's orders, or other customers' orders too?
 
@@ -44,7 +44,7 @@ Before you try the presets: with `x' OR '1'='1` pasted in, will the page show no
 
 `x' OR '1'='1` returns 5 rows: every paid order in the table, for every customer. SQL applies `AND` before `OR`, so the condition reads as `customer = 'x' OR ('1'='1' AND paid = 1)`. The second half is true for every paid order.
 
-`x' OR 1=1 --` goes further and returns all 7 rows, unpaid orders included. The two dashes start a comment, so the rest of the line, including the application's own `AND paid = 1`, is ignored. That is how standard SQL, PostgreSQL and SQLite read `--`. MySQL treats it as a comment only when a space follows the dashes, so there an attacker would add one, typing `x' OR 1=1 -- ` instead.
+`x' OR 1=1 --` goes further and returns all 7 rows, unpaid orders included. The two dashes start a comment, so the rest of the line, including the application's own `AND paid = 1`, is ignored. That is how standard SQL, PostgreSQL and SQLite read `--`. MySQL treats it as a comment only when a space or other whitespace follows the dashes, so there an attacker would add one, typing `x' OR 1=1 -- ` instead.
 
 Neither input needed to know a password or break into anything. Each one changed the question the application asked.
 
@@ -58,7 +58,7 @@ db.query('SELECT id, customer, item, total FROM orders WHERE customer = ? AND pa
 
 The query text is now the same whatever the user types. The query text and the value are kept apart, so the value can only ever be compared with `customer`. It cannot end a string, add an `OR`, or start a comment. With the placeholder, every one of the attack inputs finds no customer by that name and returns nothing.
 
-This is called a parameterized query, or a prepared statement. Database libraries offer it, and so do query builders and object-relational mappers, as long as their raw-SQL features are not used to paste input in.
+This is called a parameterized query, or a prepared statement. Database libraries offer it, and so do query builders and object-relational mappers, as long as their raw-SQL features are not used to paste input in. Some libraries accept `?` but fill it in themselves with escaped text, so check that yours sends real parameters.
 
 ## Not only an attack
 
@@ -82,4 +82,4 @@ The database account the application uses should have only the permissions it ne
 
 ## Summary
 
-Pasting user input into the text of a SQL query lets that input end a string and add code of its own, which is SQL injection. AND binds before OR, and `--` starts a comment, so short inputs can widen a query to every row. A parameterized query keeps the query text fixed and sends the input as a separate value, so it can only ever be a value. Placeholders cannot stand for table or column names, which should come from a fixed list. Least-privilege database accounts and input checks add layers, but do not replace placeholders.
+Pasting user input into the text of a SQL query lets that input add code of its own, often by ending a string early, which is SQL injection. AND binds before OR, and `--` starts a comment, so short inputs can widen a query to every row. A parameterized query keeps the query text fixed and sends the input as a separate value, so it can only ever be a value. Placeholders cannot stand for table or column names, which should come from a fixed list. Least-privilege database accounts and input checks add layers, but do not replace placeholders.

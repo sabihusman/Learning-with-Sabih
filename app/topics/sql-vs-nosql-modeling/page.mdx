@@ -28,13 +28,13 @@ Fetch everything about one user. The relational side opens 3 places, users, plan
 
 Change the pro plan's price. The relational side opens 1 place and changes one cell, and no other copy exists to disagree with it. The document side rewrites 2 copies, because the price is embedded in every pro user's document. It opens 2 places if it can find the pro users' documents directly, through an index on the embedded plan; without one it would open all 3. This is the update anomaly from the Normalization topic, reintroduced on purpose. Embedding is denormalization: it makes the fetch cheap by copying facts, and copies can drift apart.
 
-List all orders over 25. The relational side opens 1 place, the orders table, though it still reads all 5 order rows inside it. Places opened and rows read are different counts, and which one matters depends on the question. The document side opens 3 places, one document per user, and searches each nested array. A document store can reduce this cost with secondary indexes, but that is an engine feature, not a property of the shape.
+List all orders over 25. The relational side opens 1 place, the orders table, though with no index on the total it still reads all 5 order rows inside it. Places opened and rows read are different counts, and which one matters depends on the question. The document side opens 3 places, one document per user, and searches each nested array. Either kind of store can reduce its cost with an index, but that is an engine feature, not a property of the shape.
 
 ## The workload decides
 
 The three costs point in different directions, so neither shape wins until you say how often each operation runs. The workload sliders set that mix. At the default mix, 60 percent fetches, 10 percent price changes, and 30 percent cross-user queries, the relational side averages 2.20 places opened per operation and the document side 1.70. Documents are cheaper for that workload, and the copies count stays visible beside the score.
 
-Inside the figure's model, the break-even has a simple rule, which the figure's tests check at every mix. It is exact only for these three operations and this places-opened measure; real costs also depend on rows read, indexes, and the network. Documents win exactly when twice the fetch share is more than the price-change share plus twice the cross-user share. Fetches carry double weight toward documents because the fetch is where the 3-to-1 gap is. Cross-user queries carry the same double weight toward tables, and price changes count toward tables with single weight.
+Inside the figure's model, the break-even has a simple rule, which the figure's tests check at every mix. It is exact only for these three operations and this places-opened measure, with an index that finds the pro users' documents and none for the orders question; real costs also depend on rows read, indexes, and the network. Documents win exactly when twice the fetch share is more than the price-change share plus twice the cross-user share. Fetches carry double weight toward documents because the fetch is where the 3-to-1 gap is. Cross-user queries carry the same double weight toward tables, and price changes count toward tables with single weight.
 
 ## Choosing a shape
 
@@ -46,4 +46,4 @@ An embedded copy is not always a defect. A price stored in an order as the price
 
 ## Summary
 
-The document model stores data that is read together in one place, so single-entity reads open fewer places. The cost is copied facts that every update must rewrite, and questions across entities that must open every document. Which shape is cheaper depends on the workload mix, not on the shapes alone.
+The document model stores data that is read together in one place, so single-entity reads open fewer places. The cost is copied facts that every update must rewrite, and questions across entities that, without an index, must open every document. Which shape is cheaper depends on the workload mix, not on the shapes alone.

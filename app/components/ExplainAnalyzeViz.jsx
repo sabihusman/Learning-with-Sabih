@@ -92,7 +92,8 @@ export default function ExplainAnalyzeViz() {
         This is a small stated cost model, not output from a database. 100,000 customers and 2,000,000 orders, 20
         per customer, with an index on the orders&apos; customer id. The planner picks the plan with the lower
         estimated cost; the run charges the same model for the actual rows, with steps one after another. Real
-        output has the same parts: a plan tree, estimated cost and rows, and under ANALYZE the actual rows and time.
+        output has the same parts: a plan tree, estimated cost and rows, and under ANALYZE the actual rows and time, but
+        PostgreSQL shows a repeated step per run, with a loops count, where this figure shows totals.
       </p>
     </Figure>
   )

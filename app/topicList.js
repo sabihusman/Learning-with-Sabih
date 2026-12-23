@@ -56,15 +56,15 @@ Databases and SQL|48|SQL Injection and Safe Queries|Type a customer name with a 
 Databases and SQL|49|Joins|Match rows across tables, and watch INNER, LEFT, RIGHT, and FULL change the result|joins
 Databases and SQL|50|GROUP BY and Aggregation|Collapse rows into one summary per group, and see how COUNT, DISTINCT, and HAVING behave|group-by
 Databases and SQL|51|Window Functions|Rank, number, and total across rows without collapsing them, and see how ties split the ranks|window-functions
-Databases and SQL|52|Normalization|Watch one wide table that stores each fact many times step into first normal form, hit an update anomaly, then split into three linked tables so every fact lives in exactly one place|normalization
+Databases and SQL|52|Normalization|Watch one wide table that stores each fact many times step into first normal form, hit an update anomaly, then split into three linked tables so the plan price lives in exactly one place|normalization
 Databases and SQL|53|Indexes|Run the same query with the index off then on, and watch rows examined collapse from the whole table to a handful|indexes
 Databases and SQL|54|Query Planning|Slide selectivity to watch the planner flip between an index and a full scan, then compare a good and a bad join order|query-planning
 Databases and SQL|55|Funnel Analysis|Count distinct sessions through each step and watch where users drop off|funnel-analysis
 Databases and SQL|56|SQL vs NoSQL Modeling|Model the same users, plans, and orders as normalized tables and as one document per user, then run three queries and watch which shape touches fewer places as the access pattern changes|sql-vs-nosql-modeling
-Databases and SQL|57|Atomicity: All or Nothing|Transfer money between two accounts as one transaction, trigger a failure between the debit and the credit, and watch the rollback restore the balances so the total never changes|atomicity
+Databases and SQL|57|Atomicity: All or Nothing|Transfer money between two accounts as one transaction, trigger a failure between the debit and the credit, and watch the rollback restore the balances and the total|atomicity
 Databases and SQL|58|Concurrency and the Lost Update|Run two transactions that both add to one balance, watch a stale read make an update vanish, then switch on locking so the second waits and the total comes out right|concurrency
 Databases and SQL|59|Isolation Levels: What Transactions See|Turn the isolation dial and pick a concurrency phenomenon, then watch a two-transaction timeline show whether PostgreSQL lets it happen or prevents it|isolation-levels
-Databases and SQL|60|Finding Similar Rows|Turn each row into a bag of values and ask which rows sit closest|finding-similar-rows
+Databases and SQL|60|Finding Similar Rows|Give each row a vector and ask the database which rows sit closest|finding-similar-rows
 Systems and Networking|61|Network Stack and Routing|Walk a packet through two switched networks joined by a router and watch the layer 2 header get rewritten at the crossing while the layer 3 addresses ride through unchanged|network-stack-and-routing
 Systems and Networking|62|Replication|One primary, two lagging replicas, and what a failover loses|replication
 Systems and Networking|63|Caching|Feed a fixed request stream through a real least-recently-used cache of three slots and watch hits skip the slow origin while each miss fetches a key and evicts the one used longest ago|caching
