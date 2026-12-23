@@ -12,7 +12,7 @@ A server can admit only so much work at a time. If one client sends more traffic
 
 Give each client a bucket with a fixed number of places for tokens. Each admitted request spends one token. The limiter adds tokens at a fixed rate, up to the bucket's capacity. Tokens that would overflow the bucket are discarded. When the bucket is empty, new requests are refused until tokens become available again.
 
-The refill rate governs how much traffic the limiter can admit over a long period. The capacity governs how many requests can pass at once when the bucket is full. For a bucket that starts full with six tokens and refills at two tokens per second, a client can spend six tokens at once. After that it can sustain two requests per second if it uses each refill as it arrives. [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html) is an example of a gateway that uses a token bucket to throttle requests.
+The refill rate governs how much traffic the limiter can admit over a long period. The capacity governs how many requests can pass at once when the bucket is full. For a bucket that starts full with six tokens and refills at two tokens per second, a client can spend six tokens at once. After that it can sustain two requests per second if it uses each refill as it arrives. [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html) is an example of a gateway that uses a token bucket to throttle requests, though it applies its limits on a best-effort basis.
 
 ## Step through a burst
 

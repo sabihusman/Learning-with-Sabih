@@ -21,13 +21,62 @@
       }
     },
     {
-      "authors": "Jacobson, V.",
-      "year": 1988,
-      "title": "Congestion Avoidance and Control",
-      "venue": "ACM SIGCOMM",
+      "authors": "Iyengar, J., & Thomson, M. (Eds.)",
+      "year": 2021,
+      "title": "QUIC: A UDP-Based Multiplexed and Secure Transport",
+      "part": "§2",
       "id": {
-        "kind": "doi",
-        "value": "10.1145/52324.52356"
+        "kind": "rfc",
+        "value": "9000"
+      }
+    },
+    {
+      "authors": "Bishop, M. (Ed.)",
+      "year": 2022,
+      "title": "HTTP/3",
+      "part": "§1.1 and §2",
+      "id": {
+        "kind": "rfc",
+        "value": "9114"
+      }
+    },
+    {
+      "authors": "The Open Group",
+      "year": 2024,
+      "title": "recv",
+      "venue": "POSIX.1-2024, The Open Group Base Specifications Issue 8",
+      "id": {
+        "kind": "web",
+        "value": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/recv.html"
+      }
+    },
+    {
+      "authors": "Kühlewind, M., & Trammell, B.",
+      "year": 2022,
+      "title": "Applicability of the QUIC Transport Protocol",
+      "part": "§2",
+      "id": {
+        "kind": "rfc",
+        "value": "9308"
+      }
+    },
+    {
+      "authors": "Pauly, T., Kinnear, E., & Schinazi, D.",
+      "year": 2022,
+      "title": "An Unreliable Datagram Extension to QUIC",
+      "part": "§1",
+      "id": {
+        "kind": "rfc",
+        "value": "9221"
+      }
+    },
+    {
+      "authors": "Koodli, R., & Ravikanth, R.",
+      "year": 2002,
+      "title": "One-way Loss Pattern Sample Metrics",
+      "id": {
+        "kind": "rfc",
+        "value": "3357"
       }
     }
   ]

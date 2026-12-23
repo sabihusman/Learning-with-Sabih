@@ -24,6 +24,16 @@
       "title": "Designing Data-Intensive Applications",
       "venue": "O'Reilly",
       "part": "Ch. 6"
+    },
+    {
+      "authors": "Noll, L., Vo, K., Eastlake, D., & Hansen, T.",
+      "year": 2026,
+      "title": "The FNV Non-Cryptographic Hash Algorithm",
+      "part": "§1.4 and §6",
+      "id": {
+        "kind": "rfc",
+        "value": "9923"
+      }
     }
   ]
 }

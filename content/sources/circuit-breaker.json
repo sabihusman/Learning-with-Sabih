@@ -14,12 +14,29 @@
       "authors": "Fowler, M.",
       "year": 2014,
       "title": "CircuitBreaker",
-      "venue": "martinfowler.com"
+      "venue": "martinfowler.com",
+      "id": {
+        "kind": "web",
+        "value": "https://martinfowler.com/bliki/CircuitBreaker.html"
+      }
     },
     {
       "authors": "Microsoft",
       "title": "Circuit Breaker pattern",
-      "venue": "Azure Architecture Center"
+      "venue": "Azure Architecture Center",
+      "id": {
+        "kind": "web",
+        "value": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"
+      }
+    },
+    {
+      "authors": "Microsoft",
+      "title": "Retry pattern",
+      "venue": "Azure Architecture Center",
+      "id": {
+        "kind": "web",
+        "value": "https://learn.microsoft.com/en-us/azure/architecture/patterns/retry"
+      }
     }
   ]
 }

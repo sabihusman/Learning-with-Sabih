@@ -53,7 +53,7 @@ So an application that sends messages over TCP has to mark the boundaries itself
 
 ## What each one costs
 
-UDP is not faster on the wire: its packets travel exactly as TCP's do. What it saves is waiting. There is no connection setup, no pause for a resend, and no head-of-line blocking. That suits a phone call, a game, or live video, where data that arrives late is useless and the next moment matters more than the last one. Applications that need some reliability over UDP build it themselves, which is what QUIC does.
+UDP is not faster on the wire: its packets generally travel as TCP's do, though some networks block UDP. What it saves is waiting. There is no connection setup, no pause for a resend, and no head-of-line blocking. That suits a phone call, a game, or live video, where data that arrives late is useless and the next moment matters more than the last one. Applications that need some reliability over UDP build it themselves, which is what QUIC does.
 
 TCP's promise is narrower than "nothing is ever lost". It delivers the bytes in order with no gaps, or it reports an error. If the network stays broken, the connection times out or is reset, and the application is left with whatever arrived before that. The figure's resends always arrive; a real connection can fail.
 

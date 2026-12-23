@@ -15,7 +15,29 @@
       "authors": "Nishtala, R. et al.",
       "year": 2013,
       "title": "Scaling Memcache at Facebook",
-      "venue": "USENIX NSDI"
+      "venue": "USENIX NSDI",
+      "id": {
+        "kind": "web",
+        "value": "https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala"
+      }
+    },
+    {
+      "authors": "Amazon Web Services",
+      "title": "Understand the cache key",
+      "venue": "Amazon CloudFront Developer Guide",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html"
+      }
+    },
+    {
+      "authors": "Cloudflare",
+      "title": "Cache keys",
+      "venue": "Cloudflare Docs",
+      "id": {
+        "kind": "web",
+        "value": "https://developers.cloudflare.com/cache/how-to/cache-keys/"
+      }
     }
   ]
 }

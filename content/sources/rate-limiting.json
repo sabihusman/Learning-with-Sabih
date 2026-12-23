@@ -25,12 +25,29 @@
     {
       "authors": "Amazon Web Services",
       "title": "Throttle requests to your REST APIs for better throughput in API Gateway",
-      "venue": "Amazon API Gateway Developer Guide"
+      "venue": "Amazon API Gateway Developer Guide",
+      "id": {
+        "kind": "web",
+        "value": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+      }
     },
     {
       "authors": "Kahbazi, A., Balliauw, M., & Anderson, R.",
       "title": "Rate limiting middleware in ASP.NET Core",
-      "venue": "Microsoft Learn"
+      "venue": "Microsoft Learn",
+      "id": {
+        "kind": "web",
+        "value": "https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit"
+      }
+    },
+    {
+      "authors": "NGINX",
+      "title": "Module ngx_http_limit_req_module",
+      "venue": "NGINX Documentation",
+      "id": {
+        "kind": "web",
+        "value": "https://nginx.org/en/docs/http/ngx_http_limit_req_module.html"
+      }
     }
   ]
 }

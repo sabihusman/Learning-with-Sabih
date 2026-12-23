@@ -30,6 +30,56 @@
         "kind": "rfc",
         "value": "5280"
       }
+    },
+    {
+      "authors": "Barnes, R., Bhargavan, K., Lipp, B., & Wood, C.",
+      "year": 2022,
+      "title": "Hybrid Public Key Encryption",
+      "part": "§1",
+      "id": {
+        "kind": "rfc",
+        "value": "9180"
+      }
+    },
+    {
+      "authors": "McGrew, D.",
+      "year": 2008,
+      "title": "An Interface and Algorithms for Authenticated Encryption",
+      "part": "§1",
+      "id": {
+        "kind": "rfc",
+        "value": "5116"
+      }
+    },
+    {
+      "authors": "National Institute of Standards and Technology",
+      "year": 2023,
+      "title": "Digital Signature Standard (DSS)",
+      "venue": "FIPS 186-5",
+      "id": {
+        "kind": "doi",
+        "value": "10.6028/NIST.FIPS.186-5"
+      }
+    },
+    {
+      "authors": "Josefsson, S., & Liusvaara, I.",
+      "year": 2017,
+      "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+      "part": "§1",
+      "id": {
+        "kind": "rfc",
+        "value": "8032"
+      }
+    },
+    {
+      "authors": "Rescorla, E.",
+      "year": 2026,
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+      "part": "§1.3 and §2",
+      "id": {
+        "kind": "rfc",
+        "value": "9846"
+      }
     }
   ]
 }
