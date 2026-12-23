@@ -41,7 +41,7 @@ const PLANS = {
     steps: [
       { id: 'scan-customers', depth: 2, label: "Seq Scan on customers (country = 'PT')", cost: () => CUSTOMER_ROWS * SEQ_ROW, rows: (n) => n },
       { id: 'hash-build', depth: 1, label: 'Hash (build a table of those customers)', cost: (n) => n * HASH_BUILD_ROW, rows: (n) => n },
-      { id: 'scan-orders', depth: 1, label: 'Seq Scan on orders, probing the hash table', cost: () => ORDER_ROWS * (SEQ_ROW + HASH_PROBE_ROW), rows: (n) => n * ORDERS_PER_CUSTOMER },
+      { id: 'scan-orders', depth: 1, label: 'Seq Scan on orders, probing the hash table (rows that match)', cost: () => ORDER_ROWS * (SEQ_ROW + HASH_PROBE_ROW), rows: (n) => n * ORDERS_PER_CUSTOMER },
     ],
   },
 }

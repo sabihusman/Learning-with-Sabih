@@ -14,7 +14,7 @@ In SQL (Structured Query Language), a funnel is built from an events table. Each
 
 The counting rule is what makes it a funnel rather than three separate totals: a session counts at a step only if it fired the earlier steps first, in order. A session that completes a topic without ever opening one has not travelled the funnel, whatever its events say.
 
-Order alone is not enough, either. The steps must also happen inside a time window that starts at the session's first step. Without one, a session that opens a topic in January and completes one in June counts as a conversion nobody made. Here the window starts at the session's first topic open, so a session that leaves, comes back hours later, and then opens a topic again and finishes quickly is still not counted: its clock started at the first open. Events with exactly the same timestamp count as in order, by this page's convention (the SQL compares with `>=`).
+Order alone is not enough, either. The steps must also happen inside a time window that starts at the session's first step. Without one, a session that opens a topic in January and completes one in June counts as a conversion nobody made. Here the window starts at the session's first topic open, so a session that leaves, comes back hours later, and then opens a topic again and finishes quickly is still not counted as a completion: its clock started at the first open. Events with exactly the same timestamp count as in order, by this page's convention (the SQL compares with `>=`).
 
 Distinct counting still matters. One session can fire the same event many times, and you are counting sessions, not raw events.
 
@@ -40,10 +40,10 @@ Before you add the messy sessions and switch to the old counting: will the compl
 
 ## What the old counting gets wrong
 
-With the default 30-minute window, 45 of the 143 sessions that opened a topic complete one, which is 31.5%. Tightening the window to 1 minute drops the funnel to 143, 59, and 5, because most sessions take longer than a minute to use the interactive and finish a topic.
+With the default 30-minute window, 45 of the 143 sessions that opened a topic complete one, which is 31.5%. Tightening the window to 1 minute drops the funnel to 143, 59, and 5, because 40 of the 45 sessions that finish a topic take longer than a minute to do it.
 
 The messy sessions are five sessions whose events arrive out of order or incomplete, as event data often does. The ordered funnel still counts 45 completions with them added. The old way counts each step on its own, and completions rise to 50. The warning shows that 2 of the sessions counted at a later step never opened a topic. The other 3 extra completions did open one, but out of order or too late, so the ordered funnel rejects them too. The old way counts journeys that never happened.
 
 ## Summary
 
-A funnel counts a session at a step only if it reached the earlier steps first, in order, inside a time window. Every rate divides by the same base, the sessions that entered at step one. Counting each step on its own inflates later steps with sessions that skipped earlier ones.
+A funnel counts a session at a step only if it reached the earlier steps first, in order, inside a time window. Every percentage in this funnel divides by the same base, the sessions that entered at step one. Counting each step on its own inflates later steps with sessions that skipped earlier ones.

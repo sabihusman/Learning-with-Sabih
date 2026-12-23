@@ -14,7 +14,7 @@
         "Total 60 after the debit; then B credited 40 and the total at 100"
       ],
       "answer": 0,
-      "explanation": "The debit really runs inside the transaction, so A reads 60 and the total reads 60 until the failure; the rollback then undoes that debit and restores A to 100. A rollback neither stops at the failed step, leaving the debit in place, nor finishes the transfer by crediting B: it undoes every change the transaction made.",
+      "explanation": "The debit really runs inside the transaction, so A reads 60 and the total reads 60 until the failure; the rollback then undoes that debit and restores A to 100. A rollback neither stops at the failed step, leaving the debit in place, nor finishes the transfer by crediting B: it undoes the row changes the transaction made.",
       "section": "Running the transfer"
     },
     {
@@ -29,7 +29,7 @@
         "It is allowed, since atomicity only applies to transactions that end in failure"
       ],
       "answer": 0,
-      "explanation": "Atomicity forbids committing a half-done transfer, not passing through one: the two statements still run one after the other, and the guarantee is that they commit together or not at all. That guarantee covers a successful transaction too, since commit makes all of its changes take effect together rather than some of them.",
+      "explanation": "Atomicity does not require a balanced total after each statement: the two statements still run one after the other, and the guarantee is that their changes commit together or not at all. That guarantee covers a successful transaction too, since commit makes all of its changes take effect together rather than some of them.",
       "section": "The total at commit"
     },
     {

@@ -14,7 +14,7 @@
         "The pairs are equally close, because each pair is first in its own ranking"
       ],
       "answer": 0,
-      "explanation": "A cosine distance and an L2 distance are different quantities, so setting 0.001 beside 0.067 compares nothing; only a ranking within one operator, on one query, carries meaning. Being first in two different queries does not make two pairs equally close either, since each first place is relative to its own query's other rows.",
+      "explanation": "A cosine distance and an L2 distance are different quantities, so setting 0.001 beside 0.067 compares nothing; only distances from the same operator over the same vectors can be compared. Being first in two rankings does not make two pairs equally close either, since each first place says only that no other row was closer to that query.",
       "section": "L2 versus cosine distance"
     },
     {

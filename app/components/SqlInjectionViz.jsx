@@ -40,7 +40,7 @@ function SafeSql({ sql, bound }) {
 }
 
 function statusLine(result, leaked, input) {
-  if (result.error) return `The database rejects the query: ${result.error}.`
+  if (result.error) return `The query cannot be read: ${result.error}.`
   if (leaked.length > 0) return `The query returned ${result.rows.length} rows, ${leaked.length} of them not this customer's paid orders. Part of the input was read as code.`
   if (result.rows.length === 0) return `No customer is named ${JSON.stringify(input)}, so no rows come back.`
   const n = result.rows.length
@@ -151,8 +151,9 @@ export default function SqlInjectionViz() {
 
       <p className={shared.caption}>
         The query runs against a seven-row table. In the first mode the input is pasted into the query text, and the
-        text is then tokenized and evaluated as a database would read it, with strings, AND binding tighter than OR, and
-        -- comments; nothing about the attacks is scripted. In the second mode the text is fixed and the input is
+        text is then read by a small evaluator that knows only =, AND, OR, brackets, strings, whole numbers and
+        -- comments; nothing about the attacks is scripted. A real database would also run inputs that use &gt;, LIKE or
+        UNION, which show as errors here. In the second mode the text is fixed and the input is
         compared as one value. The query starts <code>{PREFIX.trim()}</code>.
       </p>
     </Figure>

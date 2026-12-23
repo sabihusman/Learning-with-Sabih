@@ -14,7 +14,7 @@ A common problem is the lost-update bug. Imagine two transactions both want to u
 
 Now the second transaction is working from a stale value. When it writes its result back, it overwrites the first transaction's update. One of the updates disappears. There may be no error message, no crash, and no obvious sign that anything went wrong. The database still contains a normal-looking value, but it is the wrong value.
 
-Notice what the bug needs: the read and the write are separate steps, with a gap between them. The stale value enters through that gap, and every fix below is a way of closing it.
+Notice what the bug needs: the read and the write are separate steps, with a gap between them. The stale value enters through that gap, and each fix below either closes the gap or notices that the value went stale.
 
 ## Why timing hides it
 
@@ -25,7 +25,7 @@ This kind of bug is dangerous because it depends on timing. When the two transac
 Three common fixes follow, and the figure runs all of them. The list is not exhaustive: raising the isolation level is a fourth, because at Repeatable Read in PostgreSQL, or at Serializable, the database aborts one of the two updaters and the application retries it.
 
 - One `UPDATE` statement removes the gap. `UPDATE accounts SET balance = balance + 50` reads and writes in a single statement, so whenever it runs it computes from the current value. If the other transaction holds the row lock, the statement waits for it, as it would in PostgreSQL, but it never works from an old read.
-- `SELECT ... FOR UPDATE` takes the lock early. A row lock works like the locks in [Race Conditions and Locks](/topics/race-conditions/), in Systems, held by a transaction in place of a thread. It locks the row at the read, so the second transaction waits before it reads, then reads the updated value and applies its change to that.
+- `SELECT ... FOR UPDATE` takes the lock early. A row lock works like the locks in [Race Conditions and Locks](/topics/race-conditions/), in Systems, held by a transaction in place of a thread. It locks the row at the read, so a second transaction that also reads with `FOR UPDATE` waits, then reads the updated value and applies its change to that.
 - The version check is optimistic concurrency control: instead of locking, each transaction proceeds and checks for a clash at write time. Give the row a version number, and write only if the version is still the one you read. If it has moved, the write matches no rows, the clash is detected instead of silent, and you retry with the fresh value.
 
 One statement removes the gap, locking moves the wait to the read, and the version check detects the clash that the other two prevent.

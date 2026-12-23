@@ -38,7 +38,7 @@
       "difficulty": "medium",
       "prompt": "In the wide table, why does plan_price belong in a table of its own?",
       "options": [
-        "It depends on the plan, not on the user, so it reaches the table's key only through the plan column",
+        "It depends on the plan, not directly on the user, so it reaches the table's key only through the plan column",
         "It is a number, and numbers should be kept apart from text columns",
         "It changes more often than the other columns, and frequently changed columns need their own table",
         "It is the widest column, so moving it out makes the table narrower and faster to scan"

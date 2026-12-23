@@ -21,7 +21,7 @@
       "id": "snq-2",
       "kind": "misconception",
       "difficulty": "easy",
-      "prompt": "To list all orders over 25, the relational shape opens just 1 place, the orders table. How many order rows does it read inside that table?",
+      "prompt": "To list all orders over 25, the relational shape opens just 1 place, the orders table, which has no index on the total. How many order rows does it read inside that table?",
       "options": [
         "All 5, because every row has to be checked against the threshold",
         "3, because only the orders over 25 are touched once the table is open",
@@ -29,7 +29,7 @@
         "3, one per user, because the orders are grouped under each user"
       ],
       "answer": 0,
-      "explanation": "Opening one table still means checking each of its 5 rows to find the 3 that exceed 25, so places opened and rows read are different counts. Only 3 rows end up in the answer, but the matches are not known until every row has been read.",
+      "explanation": "Opening one table still means checking each of its 5 rows to find the 3 that exceed 25, so places opened and rows read are different counts. Only 3 rows end up in the answer, but with no index the matches are not known until every row has been read.",
       "section": "What each operation costs"
     },
     {

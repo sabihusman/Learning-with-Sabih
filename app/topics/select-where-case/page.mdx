@@ -20,9 +20,9 @@ export const metadata = {
 
 `CASE` creates a new derived column by labeling or bucketing rows with conditions. The pattern is `CASE WHEN ... THEN ... ELSE ... END`. For example, you can compute a label called `tier`: return `'paid'` when `plan = 'pro'`, otherwise `'free'`. Or you can bucket a number into `'low'`, `'medium'`, or `'high'`. `CASE` does not change the stored data; it computes a value on the fly for the result.
 
-One habit to avoid: the `ELSE` here labels anything that is not `'pro'` as `'free'`. That includes a typo like `'por'` and a `NULL` plan (`NULL` is SQL's marker for a missing value). A safer pattern ends with `ELSE 'unknown'`, so bad data shows up as unknown instead of silently joining a valid bucket. A `CASE` with no `ELSE` at all gives `NULL` to a row that matches no `WHEN`.
+One habit to avoid: the `ELSE` here labels anything that is not `'pro'` as `'free'`. That includes a typo like `'por'` and a `NULL` plan (`NULL` is SQL's marker for a missing value). A safer pattern tests each valid value, `WHEN plan = 'free' THEN 'free'` included, and ends with `ELSE 'unknown'`, so bad data shows up as unknown instead of silently joining a valid bucket. A `CASE` with no `ELSE` at all gives `NULL` to a row that matches no `WHEN`.
 
-A single query can combine all three: choosing columns with `SELECT`, filtering rows with `WHERE`, and adding a `CASE` label. When a query also joins or groups, the database joins first, then applies `WHERE`, then groups, and computes the `SELECT` list, `CASE` included, last.
+A single query can combine all three: choosing columns with `SELECT`, filtering rows with `WHERE`, and adding a `CASE` label. When a query also joins or groups, read it in this order: join, then `WHERE`, then grouping, then the `SELECT` list, and finally any sorting. The database may do the work in another order, as long as the result is the same.
 
 ## Shaping a query
 
@@ -32,4 +32,4 @@ Before you filter: of the eight users shown, how many will `WHERE plan = 'pro'` 
 
 ## Summary
 
-`SELECT` decides which columns come back, `WHERE` decides which rows come back, and `CASE` computes a new column from conditions on each row. None of them change the stored table. A `CASE` with a catch-all `ELSE` hides unexpected values inside a valid bucket.
+`SELECT` decides which columns come back, `WHERE` decides which rows come back, and `CASE` computes a new column from conditions on each row. None of them change the stored table. A `CASE` whose `ELSE` returns a valid label hides unexpected values in that bucket; `ELSE 'unknown'` keeps them visible.

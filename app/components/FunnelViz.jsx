@@ -35,6 +35,8 @@ export default function FunnelViz() {
   const windowMinutes = WINDOWS.find((w) => w.id === windowId).minutes
   const ordered = mode === 'ordered'
   const { steps, base, completion, outsideBase } = computeFunnel({ cohortId, mode, windowMinutes, messy })
+  const orderedSteps = computeFunnel({ cohortId, mode: 'ordered', windowMinutes, messy }).steps
+  const sameAsOrdered = steps.every((s, i) => s.count === orderedSteps[i].count)
   const cohortLabel = COHORTS.find((c) => c.id === cohortId).label
 
   // Bars scale against step 1, the funnel's one denominator.
@@ -66,7 +68,7 @@ export default function FunnelViz() {
       controls={controls}
       status={status}
       readouts={readouts}
-      tryThis="Set the window to 1 minute and note which step loses the most sessions. Then add the messy sessions and switch to the old counting. Find the extra completions: which sessions are they, and what did each one do?"
+      tryThis="Set the window to 1 minute and note which step loses the most sessions. Set it back to 30 minutes, add the messy sessions and switch to the old counting. Find the extra completions: which sessions are they, and what did each one do?"
     >
       <div className={shared.scroll}>
         <svg
@@ -159,7 +161,9 @@ export default function FunnelViz() {
             {`Old way, incorrect: each step is counted on its own, ignoring order and the window. ${
               outsideBase > 0
                 ? `${neverOpened}.`
-                : 'On this data the totals happen to match the ordered funnel; add the messy sessions to see them diverge.'
+                : sameAsOrdered
+                  ? 'On this data the totals happen to match the ordered funnel.'
+                  : 'Here the totals differ from the ordered funnel.'
             }`}
           </p>
         )}
