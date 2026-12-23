@@ -21,6 +21,16 @@
         "kind": "arxiv",
         "value": "1706.03762"
       }
+    },
+    {
+      "authors": "Jain, S., & Wallace, B. C.",
+      "year": 2019,
+      "title": "Attention is not Explanation",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "1902.10186"
+      }
     }
   ]
 }

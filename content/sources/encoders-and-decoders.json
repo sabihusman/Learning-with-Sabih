@@ -31,6 +31,48 @@
         "kind": "arxiv",
         "value": "1910.10683"
       }
+    },
+    {
+      "authors": "Zhao, W. X., et al.",
+      "year": 2023,
+      "title": "A Survey of Large Language Models",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2303.18223"
+      }
+    },
+    {
+      "authors": "Reimers, N., & Gurevych, I.",
+      "year": 2019,
+      "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+      "venue": "arXiv preprint",
+      "part": "§1",
+      "id": {
+        "kind": "arxiv",
+        "value": "1908.10084"
+      }
+    },
+    {
+      "authors": "Radford, A., Kim, J. W., Xu, T., Brockman, G., McLeavey, C., & Sutskever, I.",
+      "year": 2022,
+      "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "venue": "arXiv preprint",
+      "part": "§2.2",
+      "id": {
+        "kind": "arxiv",
+        "value": "2212.04356"
+      }
+    },
+    {
+      "authors": "Wang, A., & Cho, K.",
+      "year": 2019,
+      "title": "BERT has a Mouth, and It Must Speak: BERT as a Markov Random Field Language Model",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "1902.04094"
+      }
     }
   ]
 }

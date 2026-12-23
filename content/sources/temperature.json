@@ -6,13 +6,51 @@
       "authors": "Ackley, D. H., Hinton, G. E., & Sejnowski, T. J.",
       "year": 1985,
       "title": "A Learning Algorithm for Boltzmann Machines",
-      "venue": "Cognitive Science"
+      "venue": "Cognitive Science",
+      "id": {
+        "kind": "doi",
+        "value": "10.1207/s15516709cog0901_7"
+      }
     },
     {
       "authors": "Holtzman, A., Buys, J., Du, L., Forbes, M., & Choi, Y.",
       "year": 2020,
       "title": "The Curious Case of Neural Text Degeneration",
-      "venue": "ICLR"
+      "venue": "ICLR",
+      "id": {
+        "kind": "arxiv",
+        "value": "1904.09751"
+      }
+    },
+    {
+      "authors": "Zhao, W. X., et al.",
+      "year": 2023,
+      "title": "A Survey of Large Language Models",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2303.18223"
+      }
+    },
+    {
+      "authors": "Grattafiori, A., et al.",
+      "year": 2024,
+      "title": "The Llama 3 Herd of Models",
+      "venue": "arXiv preprint",
+      "part": "§3.2",
+      "id": {
+        "kind": "arxiv",
+        "value": "2407.21783"
+      }
+    },
+    {
+      "authors": "Anthropic",
+      "title": "Glossary: Temperature",
+      "venue": "Claude Docs",
+      "id": {
+        "kind": "web",
+        "value": "https://platform.claude.com/docs/en/about-claude/glossary"
+      }
     }
   ]
 }

@@ -31,6 +31,26 @@
         "kind": "arxiv",
         "value": "2108.12409"
       }
+    },
+    {
+      "authors": "Zhao, W. X., et al.",
+      "year": 2023,
+      "title": "A Survey of Large Language Models",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2303.18223"
+      }
+    },
+    {
+      "authors": "Haviv, A., Ram, O., Press, O., Izsak, P., & Levy, O.",
+      "year": 2022,
+      "title": "Transformer Language Models without Positional Encodings Still Learn Positional Information",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2203.16634"
+      }
     }
   ]
 }

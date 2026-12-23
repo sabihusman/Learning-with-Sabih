@@ -106,7 +106,8 @@ not of gradient descent itself.
 
 This is the central limitation the figure shows: gradient descent finds a
 minimum near where it begins, not necessarily the best minimum overall. It is
-why the initial values of the parameters matter. Several techniques exist to
+why the initial values of the parameters matter. With many parameters, the
+larger obstacle is often saddle points, which are flat but not minima. Several techniques exist to
 give the optimizer a chance to escape a local minimum and find a deeper one.
 Random restarts run the descent again from several different starting points
 and keep the best result. Momentum adds a fraction of the previous step to each

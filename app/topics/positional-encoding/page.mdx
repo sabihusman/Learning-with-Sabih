@@ -13,7 +13,7 @@ Attention compares every word with every other word, but nothing in that compari
 
 Take attention with no position signal, where every word is allowed to look at every other word. Give it "the dog bit the man" and then "the man bit the dog". Each word finds the same set of other words in both sentences, with the same match scores, so each word comes out with the same result. The model cannot tell who bit whom.
 
-One kind of model gets a weak hint for free. A model that hides later words from earlier ones, as a decoder does, treats the first word differently from the fifth, because the fifth can see more. The Encoders and Decoders topic covers that mask. In practice these models are still given position directly.
+One kind of model gets a hint for free. A model that hides later words from earlier ones, as a decoder does, treats the first word differently from the fifth, because the fifth can see more. The Encoders and Decoders topic covers that mask. Models trained with only that hint have come close to matching ones that are given position. In practice these models are still given position directly.
 
 ## A pattern for each position
 

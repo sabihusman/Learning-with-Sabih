@@ -16,7 +16,11 @@
       "authors": "Fawcett, T.",
       "year": 2006,
       "title": "An introduction to ROC analysis",
-      "venue": "Pattern Recognition Letters"
+      "venue": "Pattern Recognition Letters",
+      "id": {
+        "kind": "doi",
+        "value": "10.1016/j.patrec.2005.10.010"
+      }
     }
   ]
 }

@@ -21,6 +21,46 @@
         "kind": "arxiv",
         "value": "2004.04906"
       }
+    },
+    {
+      "authors": "Anthropic",
+      "year": 2024,
+      "title": "Contextual Retrieval",
+      "venue": "Anthropic",
+      "id": {
+        "kind": "web",
+        "value": "https://www.anthropic.com/research/contextual-retrieval"
+      }
+    },
+    {
+      "authors": "Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P.",
+      "year": 2023,
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2307.03172"
+      }
+    },
+    {
+      "authors": "Nogueira, R., & Cho, K.",
+      "year": 2019,
+      "title": "Passage Re-ranking with BERT",
+      "venue": "arXiv preprint",
+      "part": "§2",
+      "id": {
+        "kind": "arxiv",
+        "value": "1901.04085"
+      }
+    },
+    {
+      "authors": "Microsoft",
+      "title": "Chunk large documents for vector search solutions",
+      "venue": "Azure AI Search Documentation",
+      "id": {
+        "kind": "web",
+        "value": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents"
+      }
     }
   ]
 }

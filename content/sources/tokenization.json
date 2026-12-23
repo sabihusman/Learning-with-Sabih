@@ -27,6 +27,37 @@
       "year": 1994,
       "title": "A New Algorithm for Data Compression",
       "venue": "The C Users Journal"
+    },
+    {
+      "authors": "Brown, T. B., et al.",
+      "year": 2020,
+      "title": "Language Models are Few-Shot Learners",
+      "venue": "arXiv preprint",
+      "part": "§3.3 and §3.9",
+      "id": {
+        "kind": "arxiv",
+        "value": "2005.14165"
+      }
+    },
+    {
+      "authors": "Shin, A., & Kaneko, K.",
+      "year": 2024,
+      "title": "Large Language Models Lack Understanding of Character Composition of Words",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2405.11357"
+      }
+    },
+    {
+      "authors": "Kaushal, A., & Mahowald, K.",
+      "year": 2022,
+      "title": "What do tokens know about their characters and how do they know it?",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2206.02608"
+      }
     }
   ]
 }

@@ -12,7 +12,42 @@
       "authors": "Holtzman, A., Buys, J., Du, L., Forbes, M., & Choi, Y.",
       "year": 2020,
       "title": "The Curious Case of Neural Text Degeneration",
-      "venue": "ICLR"
+      "venue": "ICLR",
+      "id": {
+        "kind": "arxiv",
+        "value": "1904.09751"
+      }
+    },
+    {
+      "authors": "Koehn, P., & Knowles, R.",
+      "year": 2017,
+      "title": "Six Challenges for Neural Machine Translation",
+      "venue": "arXiv preprint",
+      "part": "§3.6",
+      "id": {
+        "kind": "arxiv",
+        "value": "1706.03872"
+      }
+    },
+    {
+      "authors": "Wu, Y., et al.",
+      "year": 2016,
+      "title": "Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "1609.08144"
+      }
+    },
+    {
+      "authors": "Zhao, W. X., et al.",
+      "year": 2023,
+      "title": "A Survey of Large Language Models",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2303.18223"
+      }
     }
   ]
 }

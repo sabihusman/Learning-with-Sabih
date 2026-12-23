@@ -15,7 +15,11 @@
       "year": 2016,
       "title": "Deep Learning",
       "venue": "MIT Press",
-      "part": "Ch. 4.3, 5.1.4 and 5.9"
+      "part": "Ch. 4.3, 5.1.4, 5.2, 5.7.1 and 5.9",
+      "id": {
+        "kind": "web",
+        "value": "https://www.deeplearningbook.org/"
+      }
     },
     {
       "authors": "LeCun, Y., Bottou, L., Orr, G. B., & Müller, K.-R.",

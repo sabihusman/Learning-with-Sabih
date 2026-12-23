@@ -27,7 +27,21 @@
       "year": 2016,
       "title": "Deep Learning",
       "venue": "MIT Press",
-      "part": "Ch. 8"
+      "part": "Ch. 4.3 and 8",
+      "id": {
+        "kind": "web",
+        "value": "https://www.deeplearningbook.org/"
+      }
+    },
+    {
+      "authors": "Ruder, S.",
+      "year": 2016,
+      "title": "An overview of gradient descent optimization algorithms",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "1609.04747"
+      }
     }
   ]
 }

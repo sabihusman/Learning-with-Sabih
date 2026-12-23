@@ -31,6 +31,27 @@
         "kind": "arxiv",
         "value": "2210.17323"
       }
+    },
+    {
+      "authors": "Zhao, W. X., et al.",
+      "year": 2023,
+      "title": "A Survey of Large Language Models",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "2303.18223"
+      }
+    },
+    {
+      "authors": "Wu, H., Judd, P., Zhang, X., Isaev, M., & Micikevicius, P.",
+      "year": 2020,
+      "title": "Integer Quantization for Deep Learning Inference: Principles and Empirical Evaluation",
+      "venue": "arXiv preprint",
+      "part": "§3.1 and §3.4",
+      "id": {
+        "kind": "arxiv",
+        "value": "2004.09602"
+      }
     }
   ]
 }

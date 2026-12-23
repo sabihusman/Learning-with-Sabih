@@ -28,6 +28,26 @@
         "kind": "arxiv",
         "value": "1611.03530"
       }
+    },
+    {
+      "authors": "Belkin, M., Hsu, D., Ma, S., & Mandal, S.",
+      "year": 2019,
+      "title": "Reconciling modern machine learning practice and the bias-variance trade-off",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "1812.11118"
+      }
+    },
+    {
+      "authors": "Nakkiran, P., Kaplun, G., Bansal, Y., Yang, T., Barak, B., & Sutskever, I.",
+      "year": 2020,
+      "title": "Deep Double Descent: Where Bigger Models and More Data Hurt",
+      "venue": "arXiv preprint",
+      "id": {
+        "kind": "arxiv",
+        "value": "1912.02292"
+      }
     }
   ]
 }
