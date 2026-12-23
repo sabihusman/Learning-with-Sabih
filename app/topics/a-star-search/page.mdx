@@ -30,13 +30,13 @@ In the figure, each cell is a node, and a move up, down, left or right costs 1 t
 
 The straight route from S to G crosses two mud cells and costs 15. The cheapest route goes down around the wall below the mud and back up, 13 moves at a cost of 1 each, for 13.
 
-Dijkstra finds the cost-13 path after expanding 54 cells, most of the grid. A* finds the same path, of the same cost, after expanding 31. It is not 14, the cells on the path, because the guess ignores mud: cells near the mud look cheaper than they are, so their f is no more than 13, and A* expands them before it reaches the goal.
+Dijkstra finds the cost-13 path after expanding 54 cells, most of the grid. A* finds the same path, of the same cost, after expanding 31. It is not 14, the cells on the path, because the guess ignores the mud and the wall: many cells on the start's side look closer to the goal than they are, so their f is no more than 13, and A* expands them before it reaches the goal.
 
 The tripled guess expands only 8 cells, straight across the mud, and stops with a cost of 15. It overestimated the cost left from the cells beside the mud, so the detour looked worse than it was, and the goal came out of the queue before the cheaper route was tried.
 
 ## Choosing a heuristic
 
-The heuristic must fit the moves allowed. On a grid with four directions, Manhattan distance is admissible. On a road map where the cost is distance, the straight-line distance is admissible, because no road between two places is shorter than the straight line.
+The heuristic must fit the moves allowed. On a grid with four directions where every move costs at least 1, Manhattan distance is admissible. On a road map where the cost is distance, the straight-line distance is admissible, because no road between two places is shorter than the straight line.
 
 Among consistent heuristics, a larger one is usually better: it is closer to the true cost left, so fewer nodes have f below the cheapest cost, and those are the ones that must be expanded. h = 0 is consistent but gives no help, which is Dijkstra. Multiplying the guess by 3, as the third setting does, gives up the guarantee. On this grid that cut the cells expanded from 31 to 8 and raised the cost from 13 to 15; another grid can turn out differently.
 

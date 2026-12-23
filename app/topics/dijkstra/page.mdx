@@ -40,7 +40,7 @@ When E is finalized at 4, the edge E-H of weight 8 pushes (12, H). When F is fin
 
 ## What the run costs
 
-A push or pop on a binary heap costs O(log n) for n entries. With V nodes and E edges, there is at most one push per edge relaxation and one pop per push. The heap holds at most about E entries, and log E is at most 2 log V. So the whole run is O((V + E) log V). Scanning every unfinalized node for the minimum instead makes the run O(V²), which only competes when E is close to V².
+A push or pop on a binary heap costs O(log n) for n entries. With V nodes and E edges, there is at most one push per edge relaxation and one pop per push. The heap holds at most about E entries, and log E is at most 2 log V. So the whole run is O((V + E) log V). Scanning every unfinalized node for the minimum instead makes the run O(V²), which is the better bound only on dense graphs, once E is above about V² / log V.
 
 The alternative to lazy deletion is decrease-key, which lowers an entry in place and moves it up the heap. It keeps one entry per node but needs an index from each node to its slot in the array. The [Heaps and Priority Queues](/topics/heaps-and-priority-queues/) topic shows the mirror operation, increase-key, on a max-heap. With decrease-key, the run is still O((V + E) log V).
 

@@ -180,7 +180,7 @@ export default function RecursionViz() {
       </div>
 
       <p className={shared.caption}>
-        Every move and readout comes from running the recursive solver. The disk count is limited to 3 to 6 so the stack
+        Every move and readout comes from running the recursive solver, and the stack shown is the one at the latest move. The disk count is limited to 3 to 6 so the stack
         stays readable; larger towers follow the same pattern with many more moves.
       </p>
     </Figure>

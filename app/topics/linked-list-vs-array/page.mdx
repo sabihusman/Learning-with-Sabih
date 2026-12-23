@@ -25,7 +25,7 @@ Before you run the operations: the array shifts 7 items to insert at the front, 
 
 ## Counting the work
 
-The shift, walk, and pointer counts are the Big-O story, and they match the table above: insert at the front costs the array 7 shifts and the list 2 pointer writes; reading index 6 costs the array one jump and the list 6 steps along the chain.
+The shift, walk, and pointer counts are the Big-O story, and they match the costs described above: insert at the front costs the array 7 shifts and the list 2 pointer writes; reading index 6 costs the array one jump and the list 6 steps along the chain.
 
 Those counts treat every unit of work as equally expensive. On real hardware they are not.
 
@@ -35,15 +35,15 @@ A processor does not read memory one value at a time. It moves whole cache lines
 
 An array suits this well. Its items are side by side, so one line brings in several of them, and reading in order is exactly the pattern prefetching predicts. Shifting a block of items is one fast bulk copy. In the figure, every array operation stays inside one cache line.
 
-A linked list suits it badly. Its nodes were allocated at different times and sit on different lines, and the address of the next node is only known after reading the current one, so the processor cannot fetch ahead. In the figure, reading index 6 touches 7 different lines, each one a potential trip to main memory.
+A linked list suits it badly. Its nodes are often allocated at different times and sit on different lines. The address of the next node is only known after reading the current one, so when the nodes are scattered the processor cannot reliably fetch ahead. In the figure, reading index 6 touches 7 different lines, each one a potential trip to main memory.
 
-That is why an array can beat a linked list even at inserting in the middle, where the list only has to rewire pointers once it gets there: the array's shift is a fast copy through memory it already has, while the list's walk stalls on every node. Big-O still decides as n grows large, but the constants that cache behavior sets can matter first.
+That is why an array can beat a linked list even at inserting in the middle, where the list only has to rewire pointers once it gets there: the array's shift is a fast copy through memory it already has, while the list's walk can stall on each scattered node. Here both are O(n), so the constants that cache behavior sets decide. Where the Big-O differs, it wins once n is large enough.
 
 The array's advantage depends on what it stores. An array of values keeps the data itself together. An array of pointers to objects stored elsewhere keeps only the pointers together, and following them to the objects scatters the reads again, much like a list.
 
 ## Growing an array
 
-An array is one block, so it cannot simply extend past the end of its block. Most languages still let you append to an array forever, because their arrays are dynamic arrays: the block has spare room, called capacity, beyond the items in use. While there is room, an append writes one value. When the block is full, the array allocates a bigger block, copies every item across, and then appends.
+An array is one block, so it cannot simply extend past the end of its block. Many languages offer a dynamic array, such as Python's list or Java's ArrayList, that you can keep appending to: the block has spare room, called capacity, beyond the items in use. While there is room, an append writes one value. When the block is full, the array allocates a bigger block, copies every item across, and then appends.
 
 How much bigger matters. Predict before you play: if the array grows by just one slot each time it fills, how many values will it copy over 16 appends?
 
@@ -61,4 +61,4 @@ The two structures also differ in space. An array of 8-byte values uses 8 bytes 
 
 ## Summary
 
-An array stores items in one block and finds any position by arithmetic in O(1); a linked list chains separate nodes and must walk O(n) to reach a position. The list inserts in O(1) only where it already holds a pointer, such as the head. Real hardware moves memory in cache lines, which favors the array's contiguous block and penalizes the list's scattered nodes, often enough to reverse the Big-O comparison in practice. Dynamic arrays grow by a constant factor, which makes appends amortized O(1), and a list spends extra memory on every node's pointer.
+An array stores items in one block and finds any position by arithmetic in O(1); a linked list chains separate nodes and must walk O(n) to reach a position. The list inserts in O(1) only where it already holds a pointer, such as the head. Real hardware moves memory in cache lines, which favors the array's contiguous block and penalizes the list's scattered nodes, which can make the array faster in practice even where Big-O calls it a tie. Dynamic arrays grow by a constant factor, which makes appends amortized O(1), and a list spends extra memory on every node's pointer.

@@ -103,7 +103,7 @@ export default function DijkstraViz() {
       speedControl
       status={status}
       readouts={readouts}
-      tryThis="Pick a source and step through the run, watching the queue: every step either pops its smallest entry or pushes a cheaper distance. Before H is finalized, predict which of its entries will come out first. When the run ends, click any node to trace its cheapest path."
+      tryThis="Pick a source and step through the run, watching the queue: a step pops the smallest entry, or relaxes an edge and pushes an entry only if the new distance is cheaper. Before H is finalized, predict which of its entries will come out first. When the run ends, click any node to trace its cheapest path."
     >
       <div className={shared.group}>
         <span className={shared.groupLabel}>source</span>
@@ -171,7 +171,8 @@ export default function DijkstraViz() {
       <p className={shared.caption}>
         Dijkstra runs on the same 8-node, 11-edge graph as Graph Traversal, using its hand-set weights, with a real binary
         min-heap as the queue; every distance, queue entry and path is computed by the run. Each push or pop costs
-        O(log n) in the heap, so the whole run is O((V + E) log V), here V = {V} and E = {E}. It needs non-negative
+        O(log n) when the heap is changed in place, so the whole run is O((V + E) log V), here V = {V} and E = {E}; the
+        figure copies the heap at each step so that it can show it. It needs non-negative
         weights; with a negative edge, locking in the nearest node is no longer safe, and Bellman-Ford is the standard
         alternative.
       </p>

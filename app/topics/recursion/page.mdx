@@ -14,13 +14,13 @@ Each recursive call has to remember its own place. The computer does this with t
 
 ## Towers of Hanoi
 
-Towers of Hanoi is a classic recursion example. The goal is to move a tower of disks from one peg to another, while never putting a bigger disk on top of a smaller one. The trick is that moving a tall tower has the same shape as moving a slightly shorter one. Move the smaller tower out of the way, move the largest disk, then move the smaller tower back on top of it. The same plan repeats inside itself, which makes the puzzle a natural fit for recursion.
+Towers of Hanoi is a classic recursion example. The goal is to move a tower of disks from one peg to another, moving one disk at a time and never putting a bigger disk on top of a smaller one. The trick is that moving a tall tower has the same shape as moving a slightly shorter one. Move the smaller tower out of the way, move the largest disk, then move the smaller tower back on top of it. The same plan repeats inside itself, which makes the puzzle a natural fit for recursion.
 
 ## What recursion costs
 
 The stack matters because every unfinished call takes space. Deeper recursion means a taller stack, and that memory is not free. For small problems this is fine, but very deep recursion can use a lot of memory. Some languages can reuse a frame when the recursive call is the very last thing a function does, called tail-call optimization; most JavaScript engines do not, and the figure counts every frame.
 
-Memory and time grow separately. The stack's depth sets the memory, and the total number of calls sets the time. For Towers of Hanoi with n disks the depth is only n, while the solve makes `2^n − 1` calls, one per move.
+Memory and time grow separately. When each call does a fixed amount of work and uses a fixed amount of space, the stack's depth sets the memory and the total number of calls sets the time. For Towers of Hanoi with n disks the depth is only n, while the solve makes `2^n − 1` calls, one per move.
 
 ## Watching the stack grow
 

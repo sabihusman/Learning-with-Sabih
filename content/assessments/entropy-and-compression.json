@@ -74,7 +74,7 @@
         "1 bit per symbol; using context from earlier symbols can bring the cost well below 0.47"
       ],
       "answer": 0,
-      "explanation": "With two symbols Huffman makes one merge, so each gets a 1-bit code, and no code can use less than a whole bit per symbol; coding long blocks together averages out the fractional bits and lets the cost per symbol approach the entropy. Huffman is optimal only among prefix-free codes that give each symbol its own bit string, and context cannot help here because independent symbols do not predict each other.",
+      "explanation": "With two symbols Huffman makes one merge, so each gets a 1-bit code, and no code that gives each symbol its own bit string can use less than a whole bit per symbol; coding long blocks together averages out the fractional bits and lets the cost per symbol approach the entropy. Huffman is optimal only among prefix-free codes that give each symbol its own bit string, and context cannot help here because independent symbols do not predict each other.",
       "section": "What the bound covers"
     }
   ]

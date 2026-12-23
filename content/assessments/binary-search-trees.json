@@ -38,13 +38,13 @@
       "difficulty": "medium",
       "prompt": "A classmate says plain binary search trees are a bad idea, because their worst case is a line where search takes n comparisons. Which response matches the page?",
       "options": [
-        "Sorted input causes that line; random order keeps the tree about log n tall on average",
+        "Sorted input causes that line; random order keeps the height in proportion to log n on average",
         "Each comparison still rules out a subtree, so even the line is searched in log n steps",
         "The line forms only when duplicates are allowed, so refusing duplicates prevents it",
         "The line can form from any insert order, so a plain tree is slow on most inputs"
       ],
       "answer": 0,
-      "explanation": "The worst case is real but needs sorted or nearly sorted input; for random insert order the expected height grows only in proportion to log n, and self-balancing trees guarantee the short shape. In the line, each comparison rules out an empty subtree, so nothing is halved, and the figure's sorted preset makes the line with distinct values.",
+      "explanation": "The worst case is real, and sorted input is the common way to hit it, but few insert orders cause it; for random insert order the expected height grows only in proportion to log n, and self-balancing trees guarantee the short shape. In the line, each comparison rules out an empty subtree, so nothing is halved, and the figure's degenerate preset, which inserts sorted values, makes the line with distinct values.",
       "section": "Shape depends on insert order"
     },
     {
@@ -74,7 +74,7 @@
         "O(n^2): each insert compares the value with all earlier ones"
       ],
       "answer": 0,
-      "explanation": "A self-balancing tree keeps its height near log2 n, so each of the n inserts costs O(log n), and the walk adds O(n), for O(n log n) in all. The walk alone is O(n), but building the tree is the expensive part; the O(n^2) case belongs to a plain tree fed sorted input, which collapses into a line.",
+      "explanation": "A self-balancing tree keeps its height within a small constant factor of log2 n, so each of the n inserts costs O(log n), and the walk adds O(n), for O(n log n) in all. The walk alone is O(n), but building the tree is the expensive part; the O(n^2) case belongs to a plain tree fed sorted input, which collapses into a line.",
       "section": "The in-order walk"
     }
   ]

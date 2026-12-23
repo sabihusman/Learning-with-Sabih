@@ -108,7 +108,7 @@ export function buildFrames(values) {
       }
 
       if (largest === i) {
-        push({ phase, focus: i, note: `${a[i]} is already larger than both children, so it stays` })
+        push({ phase, focus: i, note: `${a[i]} is already larger than any child, so it stays` })
         return
       }
 

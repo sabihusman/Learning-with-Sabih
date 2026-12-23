@@ -59,7 +59,7 @@
         "The scan grows to O(V³), because each of the V² edges triggers a scan of every node"
       ],
       "answer": 0,
-      "explanation": "The heap pays O(log V) per push or pop, but it makes about one push per edge, so with E near V² the run is about V² log V, while the scan does one pass over V nodes for each of V finalizations. The scan happens once per finalized node, not once per edge, and the edges are why the heap's log V saving disappears.",
+      "explanation": "The heap pays O(log V) per push or pop, but it can make up to one push per edge, so with E near V² the run is about V² log V, while the scan does one pass over V nodes for each of V finalizations. The scan happens once per finalized node, not once per edge, and the edges are why the heap's log V saving disappears.",
       "section": "What the run costs"
     },
     {
