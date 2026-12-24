@@ -27,7 +27,12 @@
       "authors": "Lamport, L.",
       "year": 2001,
       "title": "Paxos Made Simple",
-      "venue": "ACM SIGACT News"
+      "venue": "ACM SIGACT News",
+      "part": "§2",
+      "id": {
+        "kind": "web",
+        "value": "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf"
+      }
     },
     {
       "authors": "etcd Authors",
