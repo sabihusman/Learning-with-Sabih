@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import ChoiceGroup from './ChoiceGroup'
 import Figure from './Figure'
 import { useTickSim } from './useTickSim'
 import { MAJORITY, RUNS, SERVER_IDS, framesOf, leadersOf, lostWrites } from './consensusData'
@@ -73,7 +74,7 @@ export default function ConsensusViz() {
     playMs: 2600,
   })
   const { cluster, result, note } = frames[sim.tick]
-  const splitY = cluster.side && rowY(cluster.side.length) - ROW_GAP / 2
+  const splitY = cluster.side ? rowY(cluster.side.length) - ROW_GAP / 2 : null
 
   return (
     <Figure
@@ -96,22 +97,16 @@ export default function ConsensusViz() {
       ]}
       tryThis="In Leader crashes, find the two servers that refuse S5 and compare their logs with its log. In Network splits, count the leaders after the split and see which one can confirm a write. In Too few servers, see what happens to x=3 while only two servers run."
     >
-      <div className={shared.group} role="group" aria-label="Run">
-        {RUNS.map((r) => (
-          <button
-            key={r.id}
-            type="button"
-            className={shared.btn}
-            aria-pressed={r === run}
-            onClick={() => {
-              reset()
-              setRun(r)
-            }}
-          >
-            {r.label}
-          </button>
-        ))}
-      </div>
+      <ChoiceGroup
+        label="run"
+        options={RUNS}
+        value={run.id}
+        onChange={(id) => {
+          reset()
+          setRun(RUNS.find((r) => r.id === id))
+        }}
+        testPrefix="run"
+      />
 
       <div className={shared.scroll}>
         <svg viewBox={`0 0 ${VB_W} ${VB_H}`} className={styles.svg} role="img" aria-label={`Five servers and their logs. ${note}`}>
@@ -120,7 +115,7 @@ export default function ConsensusViz() {
           {SERVER_IDS.map((id, i) => (
             <Server key={id} id={id} server={cluster.servers[id]} y={rowY(i)} answer={result.answers?.[id]} />
           ))}
-          {splitY && (
+          {splitY !== null && (
             <g data-split="true">
               <line x1={2} y1={splitY} x2={VB_W - 2} y2={splitY} stroke={ACCENT} strokeWidth={1.6} strokeDasharray="6 4" />
               <text x={VB_W - 4} y={splitY - 4} fontSize={8.5} fill={ACCENT} fontFamily={MONO} textAnchor="end">network split</text>
@@ -132,11 +127,11 @@ export default function ConsensusViz() {
       <div className={shared.legend}>
         <span className={shared.legendItem}>
           <span className={shared.swatch} style={{ background: OK_BG, borderColor: OK }} />
-          this server knows the entry is committed
+          <span>this server knows the entry is committed</span>
         </span>
         <span className={shared.legendItem}>
           <span className={shared.swatch} style={{ background: AMBER_BG, borderColor: AMBER_STROKE }} />
-          stored, not known to be committed
+          <span>stored, not known to be committed</span>
         </span>
       </div>
 

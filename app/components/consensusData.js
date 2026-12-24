@@ -229,7 +229,7 @@ const list = (ids) => (ids.length < 3 ? ids.join(' and ') : `${ids.slice(0, -1).
 
 const NOTES = {
   campaign: ({ id, term, votes, won }) =>
-    `${id} hears from no leader, starts term ${term} and asks for votes. It gets ${votes} of ${N}, counting its own: ${won ? `a majority, so ${id} leads.` : 'no majority, so it does not lead.'}`,
+    `${id} hears from no leader, starts term ${term} and asks for votes. It gets ${votes} of ${N}, counting its own: ${won ? 'a majority, so it leads.' : 'no majority, so it does not lead.'}`,
   write: ({ id, value, copies, confirmed }) =>
     `A client sends ${value} to ${id}. ${copies} of ${N} servers store it: ${confirmed ? 'a majority, so the client is told it is safe.' : 'no majority, so the client gets no confirmation.'}`,
   crash: ({ ids }) => `${list(ids)} ${ids.length > 1 ? 'crash' : 'crashes'}.`,
