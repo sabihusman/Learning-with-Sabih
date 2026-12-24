@@ -14,7 +14,7 @@ A request cannot leave until the client has somewhere to send it. On a new conne
 
 - **DNS lookup.** The client asks a DNS resolver for the server's address. If the resolver has the answer cached, that is one round trip; [DNS](/topics/dns/) shows the longer walk when it does not.
 - **TCP handshake.** The client and server exchange the opening messages of a TCP connection: one round trip before any data can follow.
-- **TLS handshake.** For HTTPS, the two sides agree on keys for encryption. TLS (Transport Layer Security) version 1.3 does this in one round trip. [Encryption and Public Keys](/topics/encryption-and-public-keys/) covers the certificates it checks.
+- **TLS handshake.** For HTTPS, the two sides agree on keys for encryption. TLS (Transport Layer Security) version 1.3 does this in one round trip. [TLS in Action](/topics/tls-in-action/) steps through the handshake, and [Encryption and Public Keys](/topics/encryption-and-public-keys/) covers the certificates it checks.
 
 Only then does the request go out, and its response comes back: a fourth round trip. On a network where a round trip takes 50 milliseconds, the first response arrives after about 200 milliseconds even if the server answers instantly.
 

@@ -92,7 +92,7 @@ server agree on a fresh shared secret, usually with ephemeral Diffie-Hellman, so
 stolen later cannot unlock recorded traffic (forward secrecy), and the server's
 certificate key only signs its side of that exchange. Envelope encryption is
 real and common, for files, email, and stored data, but it is not how the
-connection's session key is set up. The cryptography proves that keys match messages;
+connection's session key is set up. [TLS in Action](/topics/tls-in-action/) steps through that exchange. The cryptography proves that keys match messages;
 certificates are how you know whose key you are holding.
 
 ## What the demo shows

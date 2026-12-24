@@ -1,0 +1,105 @@
+/* Two sides on top, then the messages between them, then the browser's checks.
+   Plain text blocks, so long values wrap on a phone. */
+.wrap {
+  max-width: 600px;
+  margin: 0 auto;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.party {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #d8d4cc;
+  border-radius: 6px;
+  background: #faf9f6;
+}
+
+.partyName {
+  font-weight: 700;
+}
+
+.sharedNumber {
+  color: #1f6f5c;
+}
+
+.public {
+  margin: 8px 0 12px;
+  color: var(--fade);
+}
+
+/* .wrap in the selector: the article's own list styles would win otherwise */
+.wrap .messages,
+.wrap .checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wrap .message {
+  margin: 0 0 5px;
+  padding: 5px 10px;
+  border: 1px solid #caa24a;
+  border-radius: 6px;
+  background: #f6e7c8;
+  overflow-wrap: anywhere;
+}
+
+.message[data-encrypted='true'] {
+  border-color: #2f6f8f;
+  background: #eef3f7;
+}
+
+/* each message leans toward the side that sent it */
+.wrap .browser {
+  margin-right: 10%;
+}
+
+.wrap .peer {
+  margin-left: 10%;
+}
+
+.route span {
+  color: #5c5a55;
+}
+
+.wire {
+  color: #5c5a55;
+}
+
+.changed {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.wrap .checks li {
+  margin: 0 0 2px;
+  display: flex;
+  gap: 8px;
+}
+
+.none {
+  color: var(--fade);
+}
+
+.pass {
+  color: #1f6f5c;
+}
+
+.fail {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.checksLabel {
+  margin-top: 14px;
+}

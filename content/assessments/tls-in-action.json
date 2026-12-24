@@ -1,0 +1,81 @@
+{
+  "topic": "tls-in-action",
+  "version": 1,
+  "questions": [
+    {
+      "id": "tls-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "Someone records every message of a TLS 1.3 connection. In the No attack run, which part of the handshake can they read?",
+      "options": [
+        "ClientHello and ServerHello, which are sent before there is a key",
+        "The certificate, because certificates are public documents",
+        "Nothing at all, because every TLS message is encrypted",
+        "All of the handshake, because only the request is encrypted"
+      ],
+      "answer": 0,
+      "explanation": "The first two messages carry the key exchange, so they cannot be encrypted yet. Everything after ServerHello is encrypted, including the certificate, even though the certificate itself is not a secret.",
+      "section": "Agreeing on a secret in public"
+    },
+    {
+      "id": "tls-2",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "In the Copied certificate run, Mallory sends the shop's real certificate. At which check does the browser stop?",
+      "options": [
+        "The proof that the sender holds the certificate's private key",
+        "The check that a trusted CA signed the certificate",
+        "The check that the certificate names the right site",
+        "The first encrypted message, which the browser cannot open"
+      ],
+      "answer": 0,
+      "explanation": "The copy is a genuine certificate for the right name, so both certificate checks pass, and Mallory shares a key with the browser, so the message opens. Mallory cannot sign this handshake without the shop's private key, so CertificateVerify fails.",
+      "section": "Mallory answers instead of the server"
+    },
+    {
+      "id": "tls-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "In the Message changed run, the server's number is changed from 87 to 88 on the way. Why does the browser close the connection?",
+      "options": [
+        "The two sides compute different keys, so the browser cannot open the next message",
+        "The browser sees that 88 is not the number the server picked",
+        "The CA's signature on the certificate no longer matches",
+        "The server notices the change and tells the browser to stop"
+      ],
+      "answer": 0,
+      "explanation": "The browser has no way to know that 87 was sent. It computes 122 where the server has 367, so their keys differ and the first encrypted message does not open. The certificate is never read.",
+      "section": "A message changed on the way"
+    },
+    {
+      "id": "tls-4",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "A friend says: \"The address starts with https and there is no warning, so this shop must be honest.\" What does the secure connection really show?",
+      "options": [
+        "That the browser reached the name in the address bar over a private connection",
+        "That a certificate authority has checked that the shop treats customers fairly",
+        "That nobody can see which site the friend is visiting",
+        "That the shop's server has never been broken into"
+      ],
+      "answer": 0,
+      "explanation": "A certificate ties a public key to a name, and nothing more. A dishonest site can hold a real certificate for its own name, as Mallory does for mallory.example.",
+      "section": "What TLS does not hide"
+    },
+    {
+      "id": "tls-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "An attacker records a company's TLS 1.3 traffic for a year. Both sides used new secret numbers for each connection and deleted them. Then the attacker steals the server's private key. What can the attacker do?",
+      "options": [
+        "Pose as the server in new connections, but not read the recorded ones",
+        "Read the recorded connections, but not pose as the server",
+        "Both read the recorded connections and pose as the server",
+        "Neither, because the private key was only used to sign"
+      ],
+      "answer": 0,
+      "explanation": "The private key only signs handshakes. The encryption keys came from secret numbers that no longer exist, so the recording stays closed. With the key, though, the attacker can sign new handshakes as the server for as long as the certificate is accepted.",
+      "section": "Why the secrets are thrown away"
+    }
+  ]
+}
