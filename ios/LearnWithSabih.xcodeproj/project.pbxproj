@@ -1,0 +1,297 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		5AB1A5000000000000000001 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LearnWithSabihApp.swift;
+			sourceTree = "<group>";
+		};
+		5AB1A5000000000000000002 = {
+			isa = PBXBuildFile;
+			fileRef = 5AB1A5000000000000000001;
+		};
+		5AB1A5000000000000000003 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SiteView.swift;
+			sourceTree = "<group>";
+		};
+		5AB1A5000000000000000004 = {
+			isa = PBXBuildFile;
+			fileRef = 5AB1A5000000000000000003;
+		};
+		5AB1A5000000000000000005 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SiteFiles.swift;
+			sourceTree = "<group>";
+		};
+		5AB1A5000000000000000006 = {
+			isa = PBXBuildFile;
+			fileRef = 5AB1A5000000000000000005;
+		};
+		5AB1A5000000000000000007 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SiteSchemeHandler.swift;
+			sourceTree = "<group>";
+		};
+		5AB1A5000000000000000008 = {
+			isa = PBXBuildFile;
+			fileRef = 5AB1A5000000000000000007;
+		};
+		5AB1A5000000000000000009 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		5AB1A500000000000000000A = {
+			isa = PBXBuildFile;
+			fileRef = 5AB1A5000000000000000009;
+		};
+		5AB1A500000000000000000B = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = PrivacyInfo.xcprivacy;
+			sourceTree = "<group>";
+		};
+		5AB1A500000000000000000C = {
+			isa = PBXBuildFile;
+			fileRef = 5AB1A500000000000000000B;
+		};
+		5AB1A500000000000000000D = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		5AB1A500000000000000000E = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Config.xcconfig;
+			sourceTree = "<group>";
+		};
+		5AB1A500000000000000000F = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = www;
+			sourceTree = "<group>";
+		};
+		5AB1A5000000000000000010 = {
+			isa = PBXBuildFile;
+			fileRef = 5AB1A500000000000000000F;
+		};
+		5AB1A5000000000000000011 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = LearnWithSabih.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		5AB1A5000000000000000012 = {
+			isa = PBXGroup;
+			children = (
+				5AB1A5000000000000000001,
+				5AB1A5000000000000000003,
+				5AB1A5000000000000000005,
+				5AB1A5000000000000000007,
+				5AB1A5000000000000000009,
+				5AB1A500000000000000000B,
+				5AB1A500000000000000000D,
+			);
+			path = LearnWithSabih;
+			sourceTree = "<group>";
+		};
+		5AB1A5000000000000000013 = {
+			isa = PBXGroup;
+			children = (
+				5AB1A5000000000000000011,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5AB1A5000000000000000014 = {
+			isa = PBXGroup;
+			children = (
+				5AB1A5000000000000000012,
+				5AB1A500000000000000000F,
+				5AB1A500000000000000000E,
+				5AB1A5000000000000000013,
+			);
+			sourceTree = "<group>";
+		};
+		5AB1A5000000000000000015 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5AB1A5000000000000000002,
+				5AB1A5000000000000000004,
+				5AB1A5000000000000000006,
+				5AB1A5000000000000000008,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5AB1A5000000000000000016 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5AB1A5000000000000000017 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5AB1A500000000000000000A,
+				5AB1A500000000000000000C,
+				5AB1A5000000000000000010,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5AB1A5000000000000000018 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+			baseConfigurationReference = 5AB1A500000000000000000E;
+		};
+		5AB1A5000000000000000019 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+			baseConfigurationReference = 5AB1A500000000000000000E;
+		};
+		5AB1A500000000000000001A = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5AB1A5000000000000000018,
+				5AB1A5000000000000000019,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5AB1A500000000000000001B = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LearnWithSabih/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.learnwithsabih.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5AB1A500000000000000001C = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LearnWithSabih/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.learnwithsabih.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5AB1A500000000000000001D = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5AB1A500000000000000001B,
+				5AB1A500000000000000001C,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5AB1A500000000000000001E = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5AB1A500000000000000001D;
+			buildPhases = (
+				5AB1A5000000000000000015,
+				5AB1A5000000000000000016,
+				5AB1A5000000000000000017,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LearnWithSabih;
+			productName = LearnWithSabih;
+			productReference = 5AB1A5000000000000000011;
+			productType = "com.apple.product-type.application";
+		};
+		5AB1A500000000000000001F = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					5AB1A500000000000000001E = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = 5AB1A500000000000000001A;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 5AB1A5000000000000000014;
+			productRefGroup = 5AB1A5000000000000000013;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5AB1A500000000000000001E,
+			);
+		};
+	};
+	rootObject = 5AB1A500000000000000001F;
+}

@@ -1,0 +1,5 @@
+# These run or are read on a Mac
+prepare.sh text eol=lf
+*.pbxproj text eol=lf
+*.swift text eol=lf
+*.xcconfig text eol=lf

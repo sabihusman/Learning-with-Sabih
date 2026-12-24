@@ -1,0 +1,15 @@
+# The packed site, made by prepare.sh
+/www/
+
+# Your signing team
+/Local.xcconfig
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcarchive
+*.ipa
+*.p8
+*.p12
+*.mobileprovision

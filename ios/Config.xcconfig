@@ -1,0 +1,3 @@
+// Signing details stay out of the repo. Local.xcconfig is ignored by git and holds
+// one line: DEVELOPMENT_TEAM = <your ten-character team ID>
+#include? "Local.xcconfig"
