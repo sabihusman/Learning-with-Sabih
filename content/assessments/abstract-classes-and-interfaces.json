@@ -44,7 +44,7 @@
         "A class with two parents could never be created with new"
       ],
       "answer": 0,
-      "explanation": "Inheriting from two classes raises the question of which version of a shared member the subclass gets. Java's designers avoided it by allowing one parent class. A list of methods to provide raises no such question, though default methods have brought back a small version of it.",
+      "explanation": "Inheriting from two classes raises the question of which version of a shared member the subclass gets. Allowing one parent class avoids it. A list of methods to provide raises no such question, though default methods have brought back a small version of it.",
       "section": "One parent class, many interfaces"
     },
     {
@@ -66,7 +66,7 @@
       "id": "ai-5",
       "kind": "transfer",
       "difficulty": "hard",
-      "prompt": "GuardBot extends Robot and implements Alarmed. Robot has a public method describe(), and Alarmed has a default method describe(). GuardBot declares neither. What does describe() run on a GuardBot?",
+      "prompt": "GuardBot extends Robot and implements Alarmed. Robot has a public method describe() with a body, and Alarmed has a default method describe(). GuardBot declares neither. What does describe() run on a GuardBot?",
       "options": [
         "Robot's describe(): a parent class's method wins over an interface default, with no error",
         "Alarmed's describe(), because the interface default is more specific",
@@ -74,7 +74,7 @@
         "Both, Robot's first and then Alarmed's"
       ],
       "answer": 0,
-      "explanation": "When a parent class and an interface both supply a method, the class's version wins silently. The compile error the page mentions arises when the clash is between two interfaces, with no parent class supplying the method.",
+      "explanation": "When a parent class and an interface both supply a method, the class's version wins silently. The compile error the page mentions arises when the clash is between two unrelated interfaces, with no parent class supplying the method.",
       "section": "Where the line has blurred"
     }
   ]

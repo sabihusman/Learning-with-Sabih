@@ -10,9 +10,9 @@ A method cannot always do its job. The file it should read is missing, or the te
 
 ## Throw, then unwind
 
-When a line throws an exception, the rest of its method does not run. Java looks for a handler in the current method: a `try` block around the line with a `catch` clause for that kind of exception. If there is none, the method ends at once, its frame is popped off the call stack, and the search continues in the caller, at the line that made the call. This continues, frame by frame, until a matching `catch` is found. If the search leaves `main`, nothing catches the exception, and a program with one thread stops with a stack trace.
+When a line throws an exception, the lines after it do not run. Java looks for a handler in the current method: a `try` block around the line with a `catch` clause for that kind of exception. If there is none, the method ends at once, its frame is popped off the call stack, and the search continues in the caller, at the line that made the call. This continues, frame by frame, until a matching `catch` is found. If the search leaves `main`, nothing catches the exception, and a program with one thread stops, normally with a stack trace.
 
-Nothing between the throw and the catch returns a value or runs its remaining lines. That is the point: the code in the middle does not need to check for the error at every step.
+No method between the throw and the catch returns a value or runs its remaining lines, apart from the `finally` blocks described below. That is the point: the code in the middle does not need to check for the error at every step.
 
 ## try, catch and finally
 
@@ -26,7 +26,7 @@ try {
 
 A `catch` clause names the kind of exception it handles. Exceptions are classes, so a clause also catches every subclass: `catch (IOException e)` catches a `FileNotFoundException`, as [Inheritance](/topics/inheritance/) would lead you to expect. When a `try` has several clauses, Java checks them in order and uses the first that matches, so the more specific ones go first.
 
-A `finally` block runs whether the `try` block finishes normally or an exception leaves it. It is where cleanup goes, such as closing a file, so that the cleanup happens even when something fails. The try-with-resources form, `try (var r = open()) { ... }`, writes that cleanup for you.
+A `finally` block runs whether the `try` block finishes normally or an exception leaves it. It is where cleanup goes, such as closing a file, so that the cleanup happens even when something fails. The try-with-resources form, `try (var r = open()) { ... }`, writes that cleanup for you when the object is `AutoCloseable`, meaning it has a `close()` method Java can call.
 
 Before you step through it: the file holds "abc", so `parse` throws a `NumberFormatException`, and `main` only catches `IOException`. Does `close()` in `loadConfig`'s `finally` block still run, and does "done" get printed?
 
@@ -40,10 +40,10 @@ Before you step through it: the file holds "abc", so `parse` throws a `NumberFor
 
 ## Checked and unchecked
 
-Java divides exceptions into two kinds. Checked exceptions, such as `IOException`, describe problems a correct program should still expect, like a missing file. The compiler insists that a method either catches them or declares them with `throws`, which is why `loadConfig` and `readFile` say `throws IOException`. Unchecked exceptions are `RuntimeException`, `Error` and their subclasses. The first group, such as `NumberFormatException` and `NullPointerException`, usually signals a bug or bad input. The second signals serious trouble that a program is not expected to recover from. The compiler does not force anyone to handle either.
+Java divides exceptions into two kinds. Checked exceptions, such as `IOException`, describe problems a correct program should still expect, like a missing file. The compiler insists that a method either catches them or declares them with `throws`, which is why `loadConfig` and `readFile` say `throws IOException`. Unchecked exceptions are `RuntimeException`, `Error` and their subclasses; everything else is checked. The first group, such as `NumberFormatException` and `NullPointerException`, usually signals a bug or bad input. The second signals serious trouble that a program is not expected to recover from. The compiler does not force anyone to handle either.
 
-The usual advice is to catch an exception only where something useful can be done about it, and to let it travel up otherwise. Catching an exception and doing nothing hides the problem: the program carries on with wrong data, and the stack trace that would have pointed at the cause is lost.
+The usual advice is to catch an exception only where something useful can be done about it, and to let it travel up otherwise. Catching an exception and doing nothing hides the problem: the program can carry on with wrong data, and the stack trace that would have pointed at the cause is lost.
 
 ## Summary
 
-When a line throws an exception, the rest of its method is skipped, and Java searches up the call stack, popping frames, for a `catch` clause that matches the exception's class or one of its parent classes. `finally` blocks on the way run before their method is left, so cleanup happens whether or not the exception is caught. Ending the whole program with `System.exit` inside the `try` is the exception. If no clause matches, the exception leaves `main` and a program with one thread stops with a stack trace. Checked exceptions must be caught or declared; unchecked ones, `RuntimeException`, `Error` and their subclasses, need not be. Catch an exception where you can act on it, and let it travel otherwise.
+When a line throws an exception, the lines after it are skipped, and Java searches up the call stack, popping frames, for a `catch` clause that matches the exception's class or one of its parent classes. `finally` blocks on the way run before their method is left, so cleanup happens whether or not the exception is caught. They do not run if the whole program ends first, for example through `System.exit`. If no clause matches, the exception leaves `main` and a program with one thread stops, normally with a stack trace. Checked exceptions must be caught or declared; unchecked ones, `RuntimeException`, `Error` and their subclasses, need not be. Catch an exception where you can act on it, and let it travel otherwise.

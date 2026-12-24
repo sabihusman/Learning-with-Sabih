@@ -153,7 +153,8 @@ export default function AbstractInterfaceViz() {
       <p className={shared.caption}>
         Every verdict above is computed from the same rule function against the toggles you set; nothing is
         hand-typed per combination. The &quot;does not compile&quot; cases are simulated, the same treatment as the
-        Encapsulation figure: nothing is compiled in your browser.
+        Encapsulation figure: nothing is compiled in your browser. Alarmed is the same kind of contract as Robot: a
+        second abstract class in one mode, a second interface in the other.
       </p>
     </Figure>
   )

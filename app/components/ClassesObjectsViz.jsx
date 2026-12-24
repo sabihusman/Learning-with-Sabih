@@ -277,7 +277,8 @@ export default function ClassesObjectsViz() {
         Each card is a separate object with its own name and batteryLevel, and a change touches only that object.
         robotCount is a single value held by the class and raised by the constructor. The blueprint panel describes
         the class; it is not source code being compiled, and the refusal in private mode is a check in this figure
-        standing in for the compiler&apos;s error.
+        standing in for the compiler&apos;s error. The figure keeps batteryLevel between 0 and 100 even for a direct
+        write, which Java would not do, and Reset starts the whole program again.
       </p>
     </Figure>
   )

@@ -12,7 +12,7 @@ export const metadata = {
 
 First, `Dog a` declares a variable that can hold a reference to a Dog. A reference is what lets code reach an object. No Dog exists yet, and the variable has no value yet.
 
-Second, `new` allocates. It sets aside memory for a new Dog, with room for its fields. The object and the variable are separate things: the variable belongs to the method that is running, and the object lives on its own for as long as the program can still reach it.
+Second, `new` allocates. It sets aside memory for a new Dog, with room for its fields. The object and the variable are separate things: the variable belongs to the method that is running, and the object lives on its own, at least for as long as the program can still reach it.
 
 Third, the constructor runs and fills in the object's fields, here setting `name` to "Rex". Then `a` is given the reference.
 
@@ -48,7 +48,7 @@ Before you step through: after `b.name = "Max"`, what is `a.name`?
 
 ## Two names, one object
 
-At the end there are two references and one object, and `a.name` is "Max", though no line of the code mentions `a` after the first. Most bugs in which an object seems to change by itself come down to this: something else held a reference to it.
+At the end there are two references and one object, and `a.name` is "Max", though no line of the code mentions `a` after the first. Many bugs in which an object seems to change by itself come down to this: something else held a reference to it.
 
 ## While the constructor is running
 
@@ -56,7 +56,7 @@ At the end there are two references and one object, and `a.name` is "Max", thoug
 
 That matters when a constructor hands `this` to other code, for instance by adding the new object to a list, before it has finished setting the fields. That other code can then see an object that is only half set up. The safe habit is for a constructor to finish its own work before it lets `this` out.
 
-In a class that extends another, the parent's constructor runs before the field initialisers, then the rest of the constructor. The Inheritance topic covers that order.
+In a class that extends another, the parent's constructor runs first, then this class's own field initialisers, then the rest of its constructor. The Inheritance topic covers that order.
 
 ## Summary
 

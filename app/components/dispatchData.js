@@ -7,8 +7,8 @@
 
 export const CLASSES = {
   Robot: { parent: null, overridesActivate: true, label: 'Generic activation' },
-  GuardBot: { parent: 'Robot', overridesActivate: true, label: 'Arming sensors' },
-  CleaningBot: { parent: 'Robot', overridesActivate: true, label: 'Starting vacuum' },
+  GuardBot: { parent: 'Robot', overridesActivate: true, label: 'Arming sensors and patrol route' },
+  CleaningBot: { parent: 'Robot', overridesActivate: true, label: 'Starting vacuum and mop' },
   NightGuardBot: { parent: 'GuardBot', overridesActivate: false, label: null },
 }
 export const CLASS_NAMES = Object.keys(CLASSES)

@@ -16,7 +16,7 @@ This is how class-based languages work, Java among them. It is not the only way 
 
 ## An object is one instance
 
-An object is one thing made from a class, created in Java with `new`. Three robots made from one `Robot` class are three separate objects.
+An object is one thing made from a class, usually created in Java with `new`. Three robots made from one `Robot` class are three separate objects.
 
 ```java
 class Robot {
@@ -53,7 +53,7 @@ Before you press anything: after three robots have been made, how many `batteryL
 
 ## Controlling access
 
-By default, any code in the same package can change a robot's fields directly, and a `public` field can be changed from anywhere, including to values that make no sense, such as a battery level of 500. Marking a field `private` stops code outside the class from touching it. Access then goes through the class's own methods.
+By default, any code in the same package can change a robot's fields directly, and a `public` field can be changed by any code that can reach the class, including to values that make no sense, such as a battery level of 500. Marking a field `private` stops code outside the class from touching it. Access then goes through the class's own methods.
 
 A method does not make a field safe just by existing. A setter that stores whatever it is given protects nothing. The protection comes from the check inside the method, such as refusing a level below 0 or above 100.
 
@@ -61,4 +61,4 @@ One detail of Java is easy to miss. `private` means private to the class, not to
 
 ## Summary
 
-A class is a blueprint: it lists fields and methods. An object is one instance made from it with `new`. Each object has its own instance fields, so changing one object does not change another. Methods are held once by the class, and so is a `static` field, which all objects share. A `private` field can be reached only by the class's own code, and it is the checks in that code that keep an object's state valid.
+A class is a blueprint: it lists fields and methods. An object is one instance made from it, usually with `new`. Each object has its own instance fields, so changing one object does not change another. Methods are held once by the class, and so is a `static` field, which all objects share. A `private` field can be reached only by the class's own code, and it is the checks in that code that keep an object's state valid.

@@ -8,13 +8,13 @@
       "difficulty": "easy",
       "prompt": "While `balance` is a public field of `BankAccount`, which statement about the invariant (the balance never goes negative) is accurate?",
       "options": [
-        "Any code can assign the field, so one sign error anywhere can break it.",
+        "Any code that can reach the account can assign the field, so one sign error can break it.",
         "The guard in `withdraw()` protects it, since every withdrawal is checked there.",
         "Only deliberately malicious code can break it, since honest callers use `withdraw()`.",
         "The compiler protects it, since a negative value cannot be assigned to `balance`."
       ],
       "answer": 0,
-      "explanation": "A public field can be written by any line in the program, so a typo, a sign error or a refund applied twice is enough to leave the account in an impossible state. The guard in `withdraw()` only runs when a caller chooses to call it; nothing forces outside code to go through it.",
+      "explanation": "A public field can be written by any code that can reach the account, so a typo, a sign error or a refund applied twice is enough to leave the account in an impossible state. The guard in `withdraw()` only runs when a caller chooses to call it; nothing forces outside code to go through it.",
       "section": "An invariant the class must keep"
     },
     {
@@ -44,14 +44,14 @@
         "In a separate checker that callers run on the account after each change they make."
       ],
       "answer": 0,
-      "explanation": "With the field private, `withdraw()` is the only door to the data, so a check placed there runs on every change and only the class has to get it right. Checks in each caller depend on every caller remembering them, and one forgetful caller breaks the rule.",
+      "explanation": "With the field private, and `withdraw()` the only method here that changes it, that method is the only door to the data, so a check placed there runs on every change and only the class has to get it right. Checks in each caller depend on every caller remembering them, and one forgetful caller breaks the rule.",
       "section": "Who may touch the data"
     },
     {
       "id": "enc-4",
       "kind": "misconception",
       "difficulty": "medium",
-      "prompt": "Suppose `balance` stays private but `withdraw()` loses its check and becomes just `balance -= amount`. Starting from $100, outside code tries `account.withdraw(40)`, then `account.balance = -500`, then `account.withdraw(200)`. Where does the balance end?",
+      "prompt": "Suppose `balance` stays private but `withdraw()` loses its check and becomes just `balance -= amount`. Starting from $100, outside code tries `account.withdraw(40)`, then `account.balance = -500`, then `account.withdraw(200)`. Any line that does not compile is taken out before the program runs. Where does the balance end?",
       "options": [
         "-$140, because `withdraw(200)` now applies with nothing to refuse it",
         "$60, because a private field cannot be pushed below zero",
