@@ -5,12 +5,12 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-24 07:50 America/Chicago)
+## State (2026-12-24 15:45 America/Chicago)
 
-- Live: learnwithsabih.com, 91 topics. Tier 2 done; Tier 3 done so far:
+- Live: learnwithsabih.com, 92 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
   completion, Message Queues, HTTP and APIs, Circuit Breaker, Idempotency, Rate Limiting,
-  Minimum Spanning Trees, A* Search,
+  Minimum Spanning Trees, A* Search, Consensus,
   OOP completion.
 - In flight and the order: pinned queue issue #272. Owner status:
   pinned issue #304.
@@ -18,11 +18,11 @@ Code map: [CODEMAP.md](CODEMAP.md)
   live. Report: `docs/audit/2026-12-source-audit.md`.
 - iOS app for TestFlight: #381, `ios/` on branch `claude-code-ios-app`,
   built by a separate Claude Code session on Sabih's Mac.
-- Next topic: Consensus in One Page (#348).
-- Parked Tier 3 items (Sabih to pick): Data and Compression (needs a
-  chapter home), TLS in Action (depends on an Encryption rebuild),
-  Software practice. The site stops at 95 topics (Sabih, 2026-12-22,
-  quoted: "halt new topics after 95.").
+- Last three topics, one at a time, in this order: TLS in Action (#384),
+  Write-Ahead Log (#385), Git: Commits and Branches (#386).
+- The site stops at 95 topics (Sabih, 2026-12-22, quoted: "halt new
+  topics after 95."). #386 is topic 95, so Data and Compression stays
+  parked with no slot left.
 - History before this date: `docs/log/archive/index-2026-12-16.md`.
 
 ## Settings
@@ -342,3 +342,6 @@ is made.
 - 2026-12-22 CT: Sabih's pick (14:49 CT, "yes"): up to 8 sources per topic, and links to official documentation allowed; accepted cost: links may break and need fixing. #360 (17:15 CT) made both possible.
 - 2026-12-22 CT: missing citations added: #362 (OOP) and #364 (Systems, both 18:55 CT), #366 (AI and ML, 20:27 CT), #368 (Databases) and #370 (Algorithms, both 21:20 CT).
 - 2026-12-22 to 24 CT: a 1 in 5 recheck found more, so Sabih said yes to rechecking all of Algorithms, Databases and OOP. Fixes: #372 (Dec 22, 22:44 CT), #374 (Dec 22, 23:03 CT), #376 (Algorithms, Dec 23, 07:46 CT), #378 (Databases, Dec 23, 12:06 CT), #380 (OOP, Dec 24, 00:04 CT). Live text checked by curl after each. #380 was merged from Sabih's account, not by the captain, before Muse's review; Muse reviewed it after merge, Dec 24: pass.
+- 2026-12-24 CT: #382 merged (10:18 CT, Sabih in chat: "sure"): the source audit report and INDEX update; #346 closed. Muse reviewed it before merge at e553a7c.
+- 2026-12-24 CT: #383 Consensus merged (15:39 CT, for #348, Sabih in chat: "sure"; Claude Code built it, Muse asked for SonarCloud green and a link for one source at 83ea840, then passed it before merge at ca70b03); live with 92 topics, linked both ways with Replication and CAP Theorem; all three runs, the links and the page width checked live at 375 and 1280 px. Tests: CI full suite and SonarCloud green.
+- 2026-12-24 CT: Sabih's pick (14:40 CT, quoted: "yes, queue TLS in Action, Write-Ahead Log and Git"): the last three topics, #384 to #386, in that order.
