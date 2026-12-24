@@ -1,0 +1,47 @@
+{
+  "topic": "consensus",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Ongaro, D., & Ousterhout, J.",
+      "year": 2014,
+      "title": "In Search of an Understandable Consensus Algorithm (Extended Version)",
+      "venue": "Stanford University",
+      "part": "§2, §5 and §8",
+      "id": {
+        "kind": "web",
+        "value": "https://raft.github.io/raft.pdf"
+      }
+    },
+    {
+      "authors": "Fischer, M. J., Lynch, N. A., & Paterson, M. S.",
+      "year": 1985,
+      "title": "Impossibility of Distributed Consensus with One Faulty Process",
+      "venue": "Journal of the ACM",
+      "id": {
+        "kind": "doi",
+        "value": "10.1145/3149.214121"
+      }
+    },
+    {
+      "authors": "Lamport, L.",
+      "year": 2001,
+      "title": "Paxos Made Simple",
+      "venue": "ACM SIGACT News",
+      "part": "§2",
+      "id": {
+        "kind": "web",
+        "value": "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf"
+      }
+    },
+    {
+      "authors": "etcd Authors",
+      "title": "etcd Documentation: Frequently Asked Questions",
+      "part": "Deployment",
+      "id": {
+        "kind": "web",
+        "value": "https://etcd.io/docs/v3.5/faq/"
+      }
+    }
+  ]
+}

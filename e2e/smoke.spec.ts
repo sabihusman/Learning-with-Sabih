@@ -78,6 +78,7 @@ const TOPICS = [
   { slug: 'load-balancing', name: 'Load Balancing' },
   { slug: 'message-queues', name: 'Message Queues' },
   { slug: 'cap-theorem', name: 'CAP Theorem' },
+  { slug: 'consensus', name: 'Consensus' },
   { slug: 'sharding', name: 'Sharding' },
   { slug: 'consistent-hashing', name: 'Consistent Hashing' },
   { slug: 'race-conditions', name: 'Race Conditions and Locks' },

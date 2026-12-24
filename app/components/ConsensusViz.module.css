@@ -1,0 +1,10 @@
+/* Five servers, one row each: the server and its vote on the left, its log on the
+   right. Narrow enough that a phone shows all of it without scrolling sideways. */
+.svg {
+  width: 100%;
+  min-width: 250px;
+  max-width: 460px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}

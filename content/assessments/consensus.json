@@ -1,0 +1,81 @@
+{
+  "topic": "consensus",
+  "version": 1,
+  "questions": [
+    {
+      "id": "cs-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "In a cluster of five servers, when may the leader tell a client that its write succeeded?",
+      "options": [
+        "When three servers, counting the leader, have stored it",
+        "As soon as the leader has added it to its own log",
+        "When all five servers have stored it",
+        "When three followers, not counting the leader, have stored it"
+      ],
+      "answer": 0,
+      "explanation": "A write is committed once a majority of the whole cluster has stored it, and the leader's own copy counts. A majority of five is three, so the leader and two followers are enough.",
+      "section": "When a write is safe"
+    },
+    {
+      "id": "cs-2",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "In the Network splits run, S1 takes the write x=2 while it can reach only S2. What has happened to x=2 at the end of the run?",
+      "options": [
+        "S1 and S2 dropped it, and its client was never told it succeeded",
+        "All five servers hold it, placed after x=3 in the log",
+        "S1 and S2 still hold it, while the other three hold x=3 in its place",
+        "It was confirmed to the client during the split and lost when the network healed"
+      ],
+      "answer": 0,
+      "explanation": "Only 2 of 5 servers stored x=2, so S1 never confirmed it. After the network heals, S1 steps down because a newer term exists, and S1 and S2 replace x=2 with the entry from the new leader's log.",
+      "section": "When the network splits"
+    },
+    {
+      "id": "cs-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "In the Leader crashes run, S5 asks for votes in term 2, and S2 and S3 refuse. Why?",
+      "options": [
+        "Their logs hold x=2, which is missing from S5's log",
+        "They have already voted for another candidate in term 2",
+        "Their term number is higher than the term S5 is asking for",
+        "They cannot reach S5 because the network is split"
+      ],
+      "answer": 0,
+      "explanation": "A server refuses a candidate whose log is less up to date than its own. The last entries have the same term, and the logs of S2 and S3 are longer. This rule keeps a server that lacks a confirmed write from leading.",
+      "section": "When the leader crashes"
+    },
+    {
+      "id": "cs-4",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "A team adds a fourth server to its three-server cluster so that it can survive two servers failing. Does that work?",
+      "options": [
+        "No: a majority of four is three, so four servers still survive only one failure",
+        "Yes: two servers would be left, and two is half of four",
+        "Yes: each added server lets the cluster survive one more failure",
+        "No: a cluster with an even number of servers cannot elect a leader"
+      ],
+      "answer": 0,
+      "explanation": "With two of four servers down, the two that remain are half of the cluster, and a majority must be more than half. It takes five servers to survive two failures. An even cluster can elect leaders; the extra server just does not raise the number of failures it survives.",
+      "section": "Why a majority"
+    },
+    {
+      "id": "cs-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "Seven servers run Raft in three data centers holding 3, 2 and 2 servers. All links between the data centers fail at once, and every server keeps running. Which data centers can confirm new writes?",
+      "options": [
+        "None of them, because no group reaches the majority of 4",
+        "The one with 3 servers, because it is the largest group",
+        "The one that held the leader before the links failed",
+        "All three, because each group elects its own leader and merges later"
+      ],
+      "answer": 0,
+      "explanation": "A majority is counted against the whole cluster, so seven servers need four, and the largest group has three. Being the largest group or holding the old leader is not enough. Writes wait until links return and some group reaches four servers.",
+      "section": "When too few servers are left"
+    }
+  ]
+}
