@@ -270,7 +270,7 @@ Muse rechecked every wrong finding from batches 1 to 3, 6, 7 and 8: 41 of 43 con
 | Algorithms and Databases, the rest | 24 | 32 | 2 | 43 | #376, #378 | [1](https://github.com/sabihusman/Learning-with-Sabih/issues/346#issuecomment-7980549164), [2](https://github.com/sabihusman/Learning-with-Sabih/issues/346#issuecomment-7980551571), [3](https://github.com/sabihusman/Learning-with-Sabih/issues/346#issuecomment-7980553640) |
 | OOP, the rest | 8 | 31 | 11 | | #380 | [comment](https://github.com/sabihusman/Learning-with-Sabih/issues/346#issuecomment-7980729675) |
 
-#380 lists the findings that were left as they are, with a reason for each.
+#380 lists the findings that were left as they are, with a reason for each. It merged before its review by Muse, so that review is still owed.
 
 ## Fixes
 
