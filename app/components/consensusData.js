@@ -154,12 +154,11 @@ export const heal = (cluster) => ({ cluster: { ...clone(cluster), side: null }, 
 
 export const leadersOf = (c) => SERVER_IDS.filter((id) => c.servers[id].up && c.servers[id].role === 'leader')
 
-// Confirmed values missing from the log of the newest leader. The rules keep this at zero.
+// Confirmed values no longer stored on a majority of the disks (a crashed server keeps its
+// log). While a majority holds a value, only a server that has it can win an election.
 export function lostWrites(c) {
-  const newest = leadersOf(c).sort((a, b) => c.servers[b].term - c.servers[a].term)[0]
-  if (!newest) return []
-  const held = c.servers[newest].log.map((e) => e.value)
-  return c.confirmed.filter((v) => !held.includes(v))
+  const copies = (value) => SERVER_IDS.filter((id) => c.servers[id].log.some((e) => e.value === value)).length
+  return c.confirmed.filter((value) => copies(value) < MAJORITY)
 }
 
 // ── The three runs ────────────────────────────────────────────────────────────────

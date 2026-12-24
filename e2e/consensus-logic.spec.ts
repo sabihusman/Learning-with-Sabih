@@ -72,14 +72,25 @@ test.describe('Raft rules', () => {
           if (r.result.won) {
             expect(leaderOfTerm[r.result.term], `trial ${trial}`).toBeUndefined()
             leaderOfTerm[r.result.term] = id
+            expect(logOf(c, id), `trial ${trial} step ${i}`).toEqual(expect.arrayContaining(c.confirmed))
           }
         } else if (isLeader) c = act === 5 ? sendRound(c, id, some).cluster : write(c, id, `t${trial}w${i}`, some).cluster
         expect(lostWrites(c), `trial ${trial} step ${i}`).toEqual([])
+        // what two servers know to be committed never disagrees: one list starts with the other
+        const known = SERVER_IDS.map((s) => logOf(c, s).slice(0, c.servers[s].commit)).sort((a, b) => b.length - a.length)
+        for (const k of known) expect(known[0].slice(0, k.length)).toEqual(k)
       }
       confirmed += c.confirmed.length
     }
     expect(confirmed).toBeGreaterThan(300) // the runs did confirm writes, so the check means something
   })
+})
+
+test('the lost count is not stuck at zero: it rises when a confirmed write leaves the majority', () => {
+  const c = structuredClone(framesFor('crash')[4].cluster)
+  expect(lostWrites(c)).toEqual([])
+  c.servers.S2.log.pop()
+  expect(lostWrites(c)).toEqual(['x=2'])
 })
 
 test.describe('the numbers on the page', () => {
