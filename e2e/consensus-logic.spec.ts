@@ -53,6 +53,8 @@ test.describe('Raft rules', () => {
       seed = (seed * 1103515245 + 12345) % 2147483648
       return Math.floor((seed / 2147483648) * n)
     }
+    // plain comparisons, asserted once at the end: an expect() per step takes minutes
+    const broken: string[] = []
     let confirmed = 0
     for (let trial = 0; trial < 300; trial += 1) {
       let c = initialCluster()
@@ -70,18 +72,20 @@ test.describe('Raft rules', () => {
           const r = campaign(c, id)
           c = r.cluster
           if (r.result.won) {
-            expect(leaderOfTerm[r.result.term], `trial ${trial}`).toBeUndefined()
+            if (leaderOfTerm[r.result.term]) broken.push(`trial ${trial} step ${i}: two leaders in term ${r.result.term}`)
             leaderOfTerm[r.result.term] = id
-            expect(logOf(c, id), `trial ${trial} step ${i}`).toEqual(expect.arrayContaining(c.confirmed))
+            const held = logOf(c, id)
+            if (!c.confirmed.every((v: string) => held.includes(v))) broken.push(`trial ${trial} step ${i}: ${id} leads without a confirmed write`)
           }
         } else if (isLeader) c = act === 5 ? sendRound(c, id, some).cluster : write(c, id, `t${trial}w${i}`, some).cluster
-        expect(lostWrites(c), `trial ${trial} step ${i}`).toEqual([])
+        if (lostWrites(c).length) broken.push(`trial ${trial} step ${i}: lost ${lostWrites(c)}`)
         // what two servers know to be committed never disagrees: one list starts with the other
         const known = SERVER_IDS.map((s) => logOf(c, s).slice(0, c.servers[s].commit)).sort((a, b) => b.length - a.length)
-        for (const k of known) expect(known[0].slice(0, k.length)).toEqual(k)
+        if (!known.every((k) => k.every((v, n) => v === known[0][n]))) broken.push(`trial ${trial} step ${i}: committed entries disagree`)
       }
       confirmed += c.confirmed.length
     }
+    expect(broken).toEqual([])
     expect(confirmed).toBeGreaterThan(300) // the runs did confirm writes, so the check means something
   })
 })
@@ -171,9 +175,11 @@ test.describe('consensus figure', () => {
     await expect(readoutValue(page, 'confirmed to a client')).toHaveText('x=1, x=2')
   })
 
-  test('the page fits a 375 px phone', async ({ page }) => {
+  test('on a 375 px phone the page fits and the whole drawing shows without scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 })
-    await open(page)
+    const { fig } = await open(page)
+    const hidden = await fig.locator('svg').first().evaluate((el) => el.parentElement!.scrollWidth - el.parentElement!.clientWidth)
+    expect(hidden).toBeLessThanOrEqual(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
   })
 

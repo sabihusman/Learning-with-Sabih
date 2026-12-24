@@ -9,15 +9,14 @@ import shared from './vizShared.module.css'
 import styles from './ConsensusViz.module.css'
 
 // geometry
-const VB_W = 460
+const VB_W = 290
 const TOP = 22
-const ROW_H = 38
-const ROW_GAP = 12
-const BOX_W = 128
-const LOG_X = 142
-const CELL_W = 54
-const CELL_GAP = 6
-const ANSWER_X = 334
+const ROW_H = 46
+const ROW_GAP = 14
+const BOX_W = 124
+const LOG_X = 136
+const CELL_W = 46
+const CELL_GAP = 5
 const VB_H = TOP + SERVER_IDS.length * (ROW_H + ROW_GAP)
 
 const rowY = (i) => TOP + i * (ROW_H + ROW_GAP)
@@ -34,29 +33,29 @@ const orNone = (values) => values.join(', ') || 'none'
 function Entry({ entry, index, y, known }) {
   return (
     <g data-entry={entry.value} data-known={known}>
-      <rect x={cellX(index)} y={y + 3} width={CELL_W} height={ROW_H - 6} rx={5} fill={known ? OK_BG : AMBER_BG} stroke={known ? OK : AMBER_STROKE} strokeWidth={1.2} />
-      <text x={cellX(index) + CELL_W / 2} y={y + 17} fontSize={11} fontWeight={700} fill={INK} fontFamily={MONO} textAnchor="middle">{entry.value}</text>
-      <text x={cellX(index) + CELL_W / 2} y={y + 29} fontSize={8.5} fill={FADE} fontFamily={MONO} textAnchor="middle">term {entry.term}</text>
+      <rect x={cellX(index)} y={y + 4} width={CELL_W} height={ROW_H - 8} rx={5} fill={known ? OK_BG : AMBER_BG} stroke={known ? OK : AMBER_STROKE} strokeWidth={1.2} />
+      <text x={cellX(index) + CELL_W / 2} y={y + 21} fontSize={11} fontWeight={700} fill={INK} fontFamily={MONO} textAnchor="middle">{entry.value}</text>
+      <text x={cellX(index) + CELL_W / 2} y={y + 34} fontSize={8.5} fill={FADE} fontFamily={MONO} textAnchor="middle">term {entry.term}</text>
     </g>
   )
 }
 
 function Server({ id, server, y, answer }) {
-  const box = BOX[server.role]
   const role = server.up ? server.role : 'crashed'
+  const box = BOX[role] ?? BOX.follower
   return (
     <g data-server={id} data-role={role} data-term={server.term}>
       <g opacity={server.up ? 1 : 0.4}>
         <rect x={2} y={y} width={BOX_W} height={ROW_H} rx={7} fill={box.fill} stroke={box.stroke} strokeWidth={box.width} strokeDasharray={box.dash} />
-        <text x={12} y={y + 23} fontSize={12} fontWeight={700} fill={INK} fontFamily={MONO}>{id}</text>
-        <text x={36} y={y + 16} fontSize={9.5} fill={server.role === 'leader' ? BLUE : INK} fontFamily={MONO}>{role}</text>
-        <text x={36} y={y + 29} fontSize={8.5} fill={FADE} fontFamily={MONO}>term {server.term}</text>
+        <text x={12} y={y + 27} fontSize={12} fontWeight={700} fill={INK} fontFamily={MONO}>{id}</text>
+        <text x={36} y={y + 15} fontSize={9.5} fill={role === 'leader' ? BLUE : INK} fontFamily={MONO}>{role}</text>
+        <text x={36} y={y + 27} fontSize={8.5} fill={FADE} fontFamily={MONO}>term {server.term}</text>
         {server.log.map((entry, i) => (
           <Entry key={entry.value} entry={entry} index={i} y={y} known={i < server.commit} />
         ))}
       </g>
       {answer && (
-        <text data-answer={answer} x={ANSWER_X} y={y + 23} fontSize={10} fontWeight={700} fill={answer === 'yes' ? OK : ACCENT} fontFamily={MONO}>
+        <text data-answer={answer} x={36} y={y + 39} fontSize={9} fontWeight={700} fill={answer === 'yes' ? OK : ACCENT} fontFamily={MONO}>
           {answer === 'yes' ? 'vote: yes' : `no: ${answer}`}
         </text>
       )}
@@ -124,7 +123,7 @@ export default function ConsensusViz() {
           {splitY && (
             <g data-split="true">
               <line x1={2} y1={splitY} x2={VB_W - 2} y2={splitY} stroke={ACCENT} strokeWidth={1.6} strokeDasharray="6 4" />
-              <text x={VB_W - 4} y={splitY - 5} fontSize={9} fill={ACCENT} fontFamily={MONO} textAnchor="end">network split</text>
+              <text x={VB_W - 4} y={splitY - 4} fontSize={8.5} fill={ACCENT} fontFamily={MONO} textAnchor="end">network split</text>
             </g>
           )}
         </svg>

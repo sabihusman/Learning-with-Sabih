@@ -1,9 +1,9 @@
-/* Five servers, one row each: the server on the left, its log in the middle, its
-   answer to a vote on the right. The floor keeps the text readable on a phone. */
+/* Five servers, one row each: the server and its vote on the left, its log on the
+   right. Narrow enough that a phone shows all of it without scrolling sideways. */
 .svg {
   width: 100%;
-  min-width: 400px;
-  max-width: 600px;
+  min-width: 250px;
+  max-width: 460px;
   height: auto;
   display: block;
   margin: 0 auto;
