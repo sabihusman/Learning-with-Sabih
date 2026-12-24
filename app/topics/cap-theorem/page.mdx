@@ -40,7 +40,7 @@ With two nodes, a partition leaves neither side a majority, since a majority of 
 
 With three nodes and node C cut off, nodes A and B hold 2 of 3, a majority. Preferring consistency, they keep serving while node C refuses its 3 operations and falls behind. On heal, node C catches up to x = 4 with no conflict, because it never accepted a write. Preferring availability, node C accepts its own write, and the heal leaves a conflict instead.
 
-When the network partitions, the system chooses which cost to pay: refused operations or diverged copies. It cannot avoid both. A majority rule keeps the larger side serving, which is how production systems make the consistent choice less costly.
+When the network partitions, the system chooses which cost to pay: refused operations or diverged copies. It cannot avoid both. A majority rule keeps the larger side serving, which is how production systems make the consistent choice less costly. The [Consensus](/topics/consensus/) topic steps through the rules that let that side choose a leader and confirm writes.
 
 ## Two meanings of consistency
 

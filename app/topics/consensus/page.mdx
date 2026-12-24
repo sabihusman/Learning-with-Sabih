@@ -1,0 +1,75 @@
+import ConsensusViz from '@/app/components/ConsensusViz'
+
+export const metadata = {
+  title: 'Consensus - Learn with Sabih',
+}
+
+# Consensus
+
+Several servers keep copies of the same data so that the data outlives any one of them. The copies are only useful if the servers agree on what was written and in what order. Servers crash, and networks lose messages, so agreement takes a set of rules. Reaching it is called consensus. This page follows Raft, a consensus algorithm published in 2014 and designed to be easy to understand.
+
+## One log on every server
+
+Each server keeps a log, a numbered list of writes. A server applies the writes in log order. If every server holds the same writes in the same order, every server ends with the same data. So the job is to keep the logs the same, even when some servers stop.
+
+Raft gives that job to one server at a time, the leader. Clients send writes to the leader, the leader adds each write to its log, and it copies its log to the other servers, called followers. This is the single-leader design from the [Replication](/topics/replication/) topic. Consensus adds the rules for choosing the leader and for deciding when a write is safe.
+
+## Why a majority
+
+Both rules use a majority, which means more than half of all the servers, counting the ones that are down. In a cluster of five, a majority is three.
+
+Any two majorities of the same cluster share at least one server. That shared server connects one decision to the next: whatever one majority stored, at least one member of the next majority has seen.
+
+A majority also sets how many failures the cluster can take. Three servers can lose one and still have a majority. Five can lose two. Four can lose only one, because a majority of four is three, so a fourth server adds no safety against failures. That is why clusters usually have an odd number of servers.
+
+## Choosing a leader
+
+Raft divides time into terms, numbered 1, 2, 3 and so on. Each term begins with an election and has at most one leader.
+
+The leader sends messages to its followers all the time, even when there is nothing to write. A follower that hears nothing for a while assumes the leader is gone. It raises the term number by one, becomes a candidate, votes for itself, and asks the others for their votes. It leads if a majority of the whole cluster votes for it.
+
+A server gives its vote under two conditions. It votes for at most one candidate in each term, so two candidates cannot both win the same term. It also refuses a candidate whose log is less up to date than its own. To compare two logs, look at their last entries: the one with the later term is more up to date, and if the terms are equal, the longer log is.
+
+Two candidates can split the votes so that neither wins. Raft makes this rare by giving each server a random waiting time, so one usually starts well before the others. If a vote does split, a new term begins and they try again.
+
+## When a write is safe
+
+A write is committed when the leader that received it has stored it on a majority of the servers. Only then does the leader tell the client that the write succeeded. A committed write stays: every later leader will have it in its log.
+
+Before you step through the first run: S1 confirms x=2 when only S1, S2 and S3 have it. Then S1 crashes, and S5, which never received x=2, asks for votes first. Can S5 become the leader?
+
+<ConsensusViz />
+
+## When the leader crashes
+
+S5 cannot win. S4 votes for it, and with its own vote it has 2 of 5. S2 and S3 refuse because their logs hold x=2 and S5's log does not. This is where the shared server matters. The write was stored on three servers, and a candidate needs three votes, so at least one voter always has the write and refuses any candidate without it.
+
+S2 asks next, in term 3. Its log holds everything, so S3, S4 and S5 all vote for it and it leads with 4 of 5. When it sends x=3 to the others, x=2 goes to S4 and S5 with it. S1 comes back as a follower and receives what it missed. No confirmed write is lost.
+
+One detail shows in the colors. When S2 takes over, it does not yet treat x=2 as committed, although three servers stored it. A new leader does not count copies of entries from earlier terms, because an old entry can sit on a majority of servers and still be replaced by a later leader. Once an entry from the leader's own term is committed, here x=3, everything before it in the log is committed too.
+
+## When the network splits
+
+In the second run the network separates S1 and S2 from the other three. S1 still acts as leader and accepts x=2, but only 2 of 5 servers store it, so S1 never confirms it. On the other side, S3 wins term 2 with 3 of 5 votes and commits x=3.
+
+For a while there are two leaders, one in term 1 and one in term 2. That is safe, because only the side with a majority can commit. When the network heals, the others refuse S1's messages because their term is newer, and S1 steps down. S1 and S2 then drop x=2 and copy S3's log.
+
+The client that sent x=2 was never told it succeeded, so nothing confirmed was lost. That client has to send its write again. The smaller side chose to wait instead of giving an answer it might have to take back, which is the consistent choice in the [CAP Theorem](/topics/cap-theorem/) topic.
+
+## When too few servers are left
+
+In the third run S4 and S5 crash. Three servers are still a majority, so x=2 is confirmed as usual. Then S3 crashes too, and x=3 reaches only 2 of 5. The leader keeps the write in its log and waits. The cluster has stopped accepting new writes, but it has not lost or changed anything. When S3 returns, the leader sends the log again, x=3 reaches 3 of 5, and it is confirmed.
+
+## What consensus does not promise
+
+Raft keeps the logs correct however slow the messages are, but it needs reasonable timing to make progress. If messages take longer than the time servers wait before calling an election, the cluster can keep holding elections without a lasting leader. Some limit of this kind cannot be avoided. In 1985, Fischer, Lynch and Paterson proved that when messages can take any amount of time and even one server may stop, no deterministic algorithm can guarantee that the servers always reach a decision.
+
+Raft also assumes that a failed server stops. It does not protect against a server that sends false messages.
+
+Reads need care as well. A leader that has been cut off may not know that a newer leader exists, and could answer a read with old data. In Raft, a leader first checks that it can still reach a majority.
+
+Raft is not the only consensus algorithm. Paxos, by Leslie Lamport, came earlier and also relies on majorities. The key-value store etcd is one system that uses Raft.
+
+## Summary
+
+Consensus keeps the same log on several servers even when some fail. Servers elect one leader per term by majority vote, and a write is confirmed only after a majority has stored it. Any two majorities overlap, so a new leader always has every confirmed write. With fewer than a majority the cluster stops confirming writes until enough servers return, and it keeps everything it confirmed before.

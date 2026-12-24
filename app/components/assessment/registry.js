@@ -13,6 +13,7 @@ export const ASSESSMENTS = {
   'isolation-levels': () => import('../../../content/assessments/isolation-levels.json'),
   joins: () => import('../../../content/assessments/joins.json'),
   'cap-theorem': () => import('../../../content/assessments/cap-theorem.json'),
+  consensus: () => import('../../../content/assessments/consensus.json'),
   caching: () => import('../../../content/assessments/caching.json'),
   embeddings: () => import('../../../content/assessments/embeddings.json'),
   encapsulation: () => import('../../../content/assessments/encapsulation.json'),

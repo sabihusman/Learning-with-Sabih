@@ -73,29 +73,30 @@ Systems and Networking|65|Percentiles and Tail Latency|Drag a percentile handle 
 Systems and Networking|66|Load Balancing|Send one fixed request stream through a balancer to three servers and watch round robin pile long requests onto one server while least connections keeps them level, then kill a server mid-run and see which policy copes|load-balancing
 Systems and Networking|67|Message Queues|Set a producer and a consumer rate, fire a burst, and watch queue depth climb, drain, or hit capacity, then choose between dropping messages and blocking the producer|message-queues
 Systems and Networking|68|CAP Theorem|Replicate one key across two nodes, cut the network between them, and choose: refuse writes to stay consistent or serve both sides and let the copies diverge, the tradeoff a partition forces|cap-theorem
-Systems and Networking|69|Sharding|Pick a partition key and watch rows hash into shards, then see a low-cardinality key pile most rows onto one hot shard|sharding
-Systems and Networking|70|Consistent Hashing|Place keys on a hash ring, then add a node and watch only a small slice of keys move, while plain hash-mod-N would reshuffle almost everything|consistent-hashing
-Systems and Networking|71|How Computers Run Code|Step one processor core through two processes and three threads, and watch which memory the threads share and which switches change the memory map|how-computers-run-code
-Systems and Networking|72|Race Conditions and Locks|Step two threads through a shared balance by hand or on auto-play, watch a bad interleaving lose an update, then turn on a lock and try to break it again|race-conditions
-Systems and Networking|73|Deadlock|Two threads, two locks, grabbed in opposite orders, and watch the resource-allocation graph close into a circular deadlock, then switch to one lock order and see it become impossible|deadlock
-Systems and Networking|74|TCP and UDP|Send the same 8 packets across an identical lossy channel and watch UDP finish fast with permanent gaps while TCP detects each drop, resends it, and holds arrivals out of order until the gap behind them fills in|tcp-and-udp
-Systems and Networking|75|DNS|Resolve a name through root, TLD, and authoritative servers, watching each one hand back a referral instead of an answer, then look it up again and watch the cached answer skip the whole chain|dns
-Systems and Networking|76|HTTP and APIs|Step one request through DNS, TCP and TLS to its response, watch the next request need one round trip, and call a small notes API to see what each method and status code means|http-and-apis
-Systems and Networking|77|Circuit Breaker|Fail a dependency and watch calls wait out the timeout until the breaker trips open, fail fast through the cooldown, then send one trial call that closes it or opens it again|circuit-breaker
-Systems and Networking|78|Idempotency|Send a $20 charge, lose the reply, and retry: count the charges with and without an idempotency key and a key store, then let a stored key expire mid-retry|idempotency
-Systems and Networking|79|Rate Limiting|Step a token bucket and see which requests pass when a client sends a burst|rate-limiting
-Systems and Networking|80|Encryption and Public Keys|Lock a message with someone's public key and see that only their private key opens it, then flip the keys to sign|encryption-and-public-keys
-Systems and Networking|81|Streaming and Buffering|Watch a playback buffer fill from a variable network and drain at a steady rate, then drop the network speed and see the stall coming before it happens|streaming-and-buffering
-Object-Oriented Programming|82|Classes and Objects|Stamp objects off a class blueprint, give each its own state, then lock a field down with encapsulation|classes-and-objects
-Object-Oriented Programming|83|References, the Heap, and Aliasing|Trace new step by step as it allocates a Dog on the heap, then copy the reference and watch two names change one object|constructors-and-the-heap
-Object-Oriented Programming|84|Encapsulation|Give a bank account one rule, break it through a public field, then make the field private so the object can refuse the writes that would violate it|encapsulation
-Object-Oriented Programming|85|Inheritance|Build a robot family tree and watch method lookup climb the chain until an override wins|inheritance
-Object-Oriented Programming|86|Polymorphism|Send one activate() call to robots all typed as Robot and watch each run its own behavior|polymorphism
-Object-Oriented Programming|87|Equality: equals and hashCode|Put two equal points in a HashSet and watch it keep both, refuse one, or lose one, depending on which of equals and hashCode the class overrides|equals-and-hashcode
-Object-Oriented Programming|88|Abstract Classes and Interfaces|Build GuardBot against a Robot contract, switch the contract between an abstract class and an interface, and see live whether each choice compiles|abstract-classes-and-interfaces
-Object-Oriented Programming|89|Generics|Run the same four lines with a raw List and a List<String> and see one fail while running and the other refuse to compile, then try erasure and why a List<Integer> is not a List<Number>|generics
-Object-Oriented Programming|90|Exceptions|Step an exception from the line that throws it, through a finally block, to the catch that handles it, or out of main when nothing does|exceptions
-Object-Oriented Programming|91|Composition vs Inheritance|Grow an inheritance tree until it tangles, then build the same robot by snapping modules in|composition-vs-inheritance
+Systems and Networking|69|Consensus|Crash the leader, split the network, or stop too many of five servers, and watch which writes get a majority and survive|consensus
+Systems and Networking|70|Sharding|Pick a partition key and watch rows hash into shards, then see a low-cardinality key pile most rows onto one hot shard|sharding
+Systems and Networking|71|Consistent Hashing|Place keys on a hash ring, then add a node and watch only a small slice of keys move, while plain hash-mod-N would reshuffle almost everything|consistent-hashing
+Systems and Networking|72|How Computers Run Code|Step one processor core through two processes and three threads, and watch which memory the threads share and which switches change the memory map|how-computers-run-code
+Systems and Networking|73|Race Conditions and Locks|Step two threads through a shared balance by hand or on auto-play, watch a bad interleaving lose an update, then turn on a lock and try to break it again|race-conditions
+Systems and Networking|74|Deadlock|Two threads, two locks, grabbed in opposite orders, and watch the resource-allocation graph close into a circular deadlock, then switch to one lock order and see it become impossible|deadlock
+Systems and Networking|75|TCP and UDP|Send the same 8 packets across an identical lossy channel and watch UDP finish fast with permanent gaps while TCP detects each drop, resends it, and holds arrivals out of order until the gap behind them fills in|tcp-and-udp
+Systems and Networking|76|DNS|Resolve a name through root, TLD, and authoritative servers, watching each one hand back a referral instead of an answer, then look it up again and watch the cached answer skip the whole chain|dns
+Systems and Networking|77|HTTP and APIs|Step one request through DNS, TCP and TLS to its response, watch the next request need one round trip, and call a small notes API to see what each method and status code means|http-and-apis
+Systems and Networking|78|Circuit Breaker|Fail a dependency and watch calls wait out the timeout until the breaker trips open, fail fast through the cooldown, then send one trial call that closes it or opens it again|circuit-breaker
+Systems and Networking|79|Idempotency|Send a $20 charge, lose the reply, and retry: count the charges with and without an idempotency key and a key store, then let a stored key expire mid-retry|idempotency
+Systems and Networking|80|Rate Limiting|Step a token bucket and see which requests pass when a client sends a burst|rate-limiting
+Systems and Networking|81|Encryption and Public Keys|Lock a message with someone's public key and see that only their private key opens it, then flip the keys to sign|encryption-and-public-keys
+Systems and Networking|82|Streaming and Buffering|Watch a playback buffer fill from a variable network and drain at a steady rate, then drop the network speed and see the stall coming before it happens|streaming-and-buffering
+Object-Oriented Programming|83|Classes and Objects|Stamp objects off a class blueprint, give each its own state, then lock a field down with encapsulation|classes-and-objects
+Object-Oriented Programming|84|References, the Heap, and Aliasing|Trace new step by step as it allocates a Dog on the heap, then copy the reference and watch two names change one object|constructors-and-the-heap
+Object-Oriented Programming|85|Encapsulation|Give a bank account one rule, break it through a public field, then make the field private so the object can refuse the writes that would violate it|encapsulation
+Object-Oriented Programming|86|Inheritance|Build a robot family tree and watch method lookup climb the chain until an override wins|inheritance
+Object-Oriented Programming|87|Polymorphism|Send one activate() call to robots all typed as Robot and watch each run its own behavior|polymorphism
+Object-Oriented Programming|88|Equality: equals and hashCode|Put two equal points in a HashSet and watch it keep both, refuse one, or lose one, depending on which of equals and hashCode the class overrides|equals-and-hashcode
+Object-Oriented Programming|89|Abstract Classes and Interfaces|Build GuardBot against a Robot contract, switch the contract between an abstract class and an interface, and see live whether each choice compiles|abstract-classes-and-interfaces
+Object-Oriented Programming|90|Generics|Run the same four lines with a raw List and a List<String> and see one fail while running and the other refuse to compile, then try erasure and why a List<Integer> is not a List<Number>|generics
+Object-Oriented Programming|91|Exceptions|Step an exception from the line that throws it, through a finally block, to the catch that handles it, or out of main when nothing does|exceptions
+Object-Oriented Programming|92|Composition vs Inheritance|Grow an inheritance tree until it tangles, then build the same robot by snapping modules in|composition-vs-inheritance
 `
 
 export const SECTION_ORDER = ['AI and ML', 'Algorithms and Data Structures', 'Databases and SQL', 'Systems and Networking', 'Object-Oriented Programming']

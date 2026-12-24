@@ -59,7 +59,7 @@ Before you step: the network cuts the primary off from both replicas, and nothin
 
 With no protection, both sides accept a deposit. The old primary holds 150 and the new one holds 120, and each has told a client its write succeeded. When the network heals there are two histories and one has to give way. Here the cluster keeps the new primary's history, and client A's confirmed deposit of 50 is discarded.
 
-Requiring a majority prevents it. A machine may accept writes only while it can reach more than half of the cluster. The two replicas are 2 of 3, so the one they promote can accept writes. The old primary can reach only itself, 1 of 3, so it refuses client A's deposit. Nothing diverges and nothing confirmed is lost. The cost is that client A was turned away while the split lasted.
+Requiring a majority prevents it. A machine may accept writes only while it can reach more than half of the cluster. The two replicas are 2 of 3, so the one they promote can accept writes. The old primary can reach only itself, 1 of 3, so it refuses client A's deposit. Nothing diverges and nothing confirmed is lost. The cost is that client A was turned away while the split lasted. The [Consensus](/topics/consensus/) topic shows how servers use majorities to choose the new primary and to agree on one order of writes.
 
 That is the same choice the [CAP Theorem](/topics/cap-theorem/) topic examines: during a partition a system either refuses some requests or lets its copies disagree.
 

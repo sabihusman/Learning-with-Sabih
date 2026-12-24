@@ -1,0 +1,10 @@
+/* Five servers, one row each: the server on the left, its log in the middle, its
+   answer to a vote on the right. The floor keeps the text readable on a phone. */
+.svg {
+  width: 100%;
+  min-width: 400px;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
