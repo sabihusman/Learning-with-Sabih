@@ -5,7 +5,7 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-22 00:55 America/Chicago)
+## State (2026-12-24 07:50 America/Chicago)
 
 - Live: learnwithsabih.com, 91 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
@@ -14,10 +14,15 @@ Code map: [CODEMAP.md](CODEMAP.md)
   OOP completion.
 - In flight and the order: pinned queue issue #272. Owner status:
   pinned issue #304.
+- Source audit of all 91 topics: done (#346). No topic failed; every fix is
+  live. Report: `docs/audit/2026-12-source-audit.md`.
+- iOS app for TestFlight: #381, `ios/` on branch `claude-code-ios-app`,
+  built by a separate Claude Code session on Sabih's Mac.
+- Next topic: Consensus in One Page (#348).
 - Parked Tier 3 items (Sabih to pick): Data and Compression (needs a
   chapter home), TLS in Action (depends on an Encryption rebuild),
-  Consensus in One Page, Software practice. They wait for the source
-  audit (#346); the site stops at 95 topics.
+  Software practice. The site stops at 95 topics (Sabih, 2026-12-22,
+  quoted: "halt new topics after 95.").
 - History before this date: `docs/log/archive/index-2026-12-16.md`.
 
 ## Settings
@@ -332,3 +337,8 @@ is made.
 - 2026-12-21 CT: #342 merged (22:12 CT, for #341, Sabih's phone screenshot; Sabih in chat: "sure"): below 768 px the Contents tab is 26 px wide, so it no longer covers the article text. New phone test in e2e/drawer.spec.ts. Tests: CI and SonarCloud green. Muse's review after merge passed.
 - 2026-12-21 CT: #343 merged (INDEX after #339 and #342); Muse's review after merge passed.
 - 2026-12-21 CT: #345 merged (22:31 CT, for #344, Sabih's phone report; Sabih in chat: "sure"): a topic's assessment keeps its place when you leave and come back, has a Start over link, and always shows that topic's own questions. Checked live at 402 px. Tests: CI and SonarCloud green. Codex reviews after merge.
+- 2026-12-22 CT: source audit #346 confirmed by Sabih ("YES") before any new topic: 91 topics in 8 batches (Claude Code 1 to 3 and 6 to 8, Muse 4 and 5). First pass: 6 pass, 85 pass with fixes, 0 fail; 1,193 rows checked, 58 wrong, 60 unsupported, 68 more unchecked.
+- 2026-12-22 CT: wording fixes merged with Sabih's go-ahead for each: #352 (Systems, 13:30 CT), #351 (AI and ML, 13:31 CT), #355 (Databases) and #356 (Algorithms, both 14:17 CT), #358 (OOP, 16:49 CT). Muse's reviews passed.
+- 2026-12-22 CT: Sabih's pick (14:49 CT, "yes"): up to 8 sources per topic, and links to official documentation allowed; accepted cost: links may break and need fixing. #360 (17:15 CT) made both possible.
+- 2026-12-22 CT: missing citations added: #362 (OOP) and #364 (Systems, both 18:55 CT), #366 (AI and ML, 20:27 CT), #368 (Databases) and #370 (Algorithms, both 21:20 CT).
+- 2026-12-22 to 24 CT: a 1 in 5 recheck found more, so Sabih said yes to rechecking all of Algorithms, Databases and OOP. Fixes: #372 (Dec 22, 22:44 CT), #374 (Dec 22, 23:03 CT), #376 (Algorithms, Dec 23, 07:46 CT), #378 (Databases, Dec 23, 12:06 CT), #380 (OOP, Dec 24, 00:04 CT). Live text checked by curl after each. #380 was merged from Sabih's account, not by the captain, before Muse's review; Muse reviewed it after merge, Dec 24: pass.
