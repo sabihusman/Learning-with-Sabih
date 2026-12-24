@@ -29,7 +29,7 @@
         "Only when a catch clause in the same try matches"
       ],
       "answer": 0,
-      "explanation": "finally runs on every way out of the try block, which is why it is the place for cleanup such as closing a file.",
+      "explanation": "finally runs on the way out of the try block, normal or not, unless the whole program ends first, which is why it is the place for cleanup such as closing a file.",
       "section": "try, catch and finally"
     },
     {
@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "A classmate wraps every call in try { ... } catch (Exception e) { } so the program never crashes. What is wrong?",
       "options": [
-        "The program carries on with wrong data and the stack trace that pointed at the cause is lost",
+        "The program can carry on with wrong data, and the stack trace that pointed at the cause is lost",
         "Nothing: catching everything is the safest choice",
         "Java forbids catching Exception",
         "An empty catch block rethrows the exception automatically"

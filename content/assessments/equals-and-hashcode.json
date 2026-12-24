@@ -36,7 +36,7 @@
       "id": "eh-3",
       "kind": "predict",
       "difficulty": "medium",
-      "prompt": "Point overrides equals and hashCode from x and y. You add a = new Point(1, 2) to a HashSet, then run a.x = 5. What does set.contains(a) return?",
+      "prompt": "Point overrides equals to compare x and y, and hashCode to return Objects.hash(x, y). You add a = new Point(1, 2) to a HashSet with 16 buckets, then run a.x = 5. What does set.contains(a) return?",
       "options": [
         "false, because a now hashes to a different bucket from the one it is stored in",
         "true, because a is the very object that was added",

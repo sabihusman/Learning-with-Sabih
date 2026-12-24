@@ -38,7 +38,7 @@ function classLines(mode) {
   const fieldLine =
     mode === 'public'
       ? { text: 'public double balance;', comment: '// anyone can write it', hot: true }
-      : { text: 'private double balance;', comment: '// only withdraw() can', hot: true }
+      : { text: 'private double balance;', comment: '// only this class can', hot: true }
   return [
     { text: 'class BankAccount {', comment: '' },
     { text: `    ${fieldLine.text}`, comment: fieldLine.comment, hot: true },

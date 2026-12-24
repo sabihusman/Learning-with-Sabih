@@ -51,7 +51,7 @@ export function evaluate({ kind, implementsDoJob, hasBattery, takesAlarmed, trie
   if (isAbstract && takesAlarmed) {
     return {
       compiles: false,
-      message: 'class GuardBot extends Robot, Alarmed does not compile: a class can extend only one class.',
+      message: 'class GuardBot extends Robot, Alarmed does not compile: Alarmed is a second class here, and a class can extend only one class. If Alarmed were an interface, extends Robot implements Alarmed would compile.',
     }
   }
   if (!implementsDoJob) {
