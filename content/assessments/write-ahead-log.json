@@ -1,0 +1,81 @@
+{
+  "topic": "write-ahead-log",
+  "version": 1,
+  "questions": [
+    {
+      "id": "wal-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "With a write-ahead log, when may the database tell you that your transaction has committed?",
+      "options": [
+        "When the commit record and every log record before it are on disk",
+        "When every row the transaction changed is written to the table on disk",
+        "When the new values are in memory and the log record is too",
+        "When the next checkpoint has written the changed rows"
+      ],
+      "answer": 0,
+      "explanation": "Once the log is on disk, a crash can be repaired from it, so the commit is safe. The table on disk can still be old at that moment. Log records that are only in memory would be lost in a crash.",
+      "section": "Write it down first"
+    },
+    {
+      "id": "wal-2",
+      "kind": "predict",
+      "difficulty": "medium",
+      "prompt": "The log is on and T1 has just been confirmed. The table on disk still shows Ada 100 and Ben 50. The power fails. What are the two balances after recovery?",
+      "options": [
+        "Ada 70 and Ben 80",
+        "Ada 100 and Ben 50",
+        "Ada 70 and Ben 50",
+        "Ada 100 and Ben 80"
+      ],
+      "answer": 0,
+      "explanation": "The log on disk holds both changes and T1's commit record. Redo finds that the table has neither change and repeats both, so the transfer is complete.",
+      "section": "Before and after the commit record"
+    },
+    {
+      "id": "wal-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "T2 lowered Cal from 80 to 20 and never committed, but the table on disk already says 20. How does recovery know what to put back?",
+      "options": [
+        "The log record of the change holds the old value, 80",
+        "It adds up the confirmed transactions from the start of the log",
+        "It reads the old value from the checkpoint record",
+        "The page keeps a copy of its last committed value"
+      ],
+      "answer": 0,
+      "explanation": "Each log record has the old and the new value. T2 has no commit record, so undo writes the old value back. This is why the log record must reach the disk before the changed row does.",
+      "section": "Redo, then undo"
+    },
+    {
+      "id": "wal-4",
+      "kind": "misconception",
+      "difficulty": "easy",
+      "prompt": "A friend says: \"After a checkpoint, everything is in the table, so recovery never needs the older log records.\" What is wrong with that in the figure?",
+      "options": [
+        "T2 was still open at the checkpoint, so undo needs its older record",
+        "The checkpoint only copies the log and does not write the table",
+        "Redo always starts from the very first record in the log",
+        "The checkpoint removes changes that have not been committed"
+      ],
+      "answer": 0,
+      "explanation": "Redo can start at the checkpoint, and reads 2 records instead of 6. But the checkpoint also wrote T2's unfinished change to the table, and the record with Cal's old balance is from before the checkpoint.",
+      "section": "Checkpoints keep the log short"
+    },
+    {
+      "id": "wal-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "A website counts page views in a database. To go faster, it lets the database confirm a commit before the log is on disk. The power fails. What should the owner expect?",
+      "options": [
+        "The last few counts may be gone, but no transaction is half there",
+        "Nothing is lost, because every commit was confirmed",
+        "The whole table may be unreadable, because the log is incomplete",
+        "Every count since the last checkpoint is gone"
+      ],
+      "answer": 0,
+      "explanation": "Recovery replays the log up to the last record that reached the disk. Commits after that point are lost even though they were confirmed, but each transaction is there completely or not at all. For page views that can be a fair trade; for payments it is not.",
+      "section": "Where the promise ends"
+    }
+  ]
+}

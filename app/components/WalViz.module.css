@@ -1,0 +1,96 @@
+/* Memory on top, then the two places on disk. Plain text blocks, so nothing
+   needs to scroll sideways on a phone. */
+.wrap {
+  max-width: 600px;
+  margin: 0 auto;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.box {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px dashed #b8b3a8;
+  border-radius: 6px;
+}
+
+.disk {
+  border: 1px solid #2f6f8f;
+  background: #eef3f7;
+}
+
+.name {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.sub {
+  margin-top: 6px;
+  color: #5c5a55;
+}
+
+.empty {
+  color: #5c5a55;
+}
+
+.balances {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.balance {
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid #d8d4cc;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.balance[data-dirty='true'] {
+  border-color: #caa24a;
+  background: #f6e7c8;
+}
+
+.right {
+  color: #1f6f5c;
+}
+
+.wrong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* .wrap in the selector: the article's own list styles would win otherwise */
+.wrap .records {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wrap .records li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin: 0;
+  padding: 0 4px;
+}
+
+.wrap .records li[data-current='true'] {
+  background: #f6e7c8;
+}
+
+.lsn {
+  min-width: 1.2em;
+  color: #5c5a55;
+}
+
+.mark {
+  color: #1f6f5c;
+  font-weight: 700;
+}

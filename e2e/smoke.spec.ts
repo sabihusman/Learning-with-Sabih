@@ -71,6 +71,7 @@ const TOPICS = [
   { slug: 'atomicity', name: 'Atomicity' },
   { slug: 'concurrency', name: 'Concurrency' },
   { slug: 'isolation-levels', name: 'Isolation Levels' },
+  { slug: 'write-ahead-log', name: 'Write-Ahead Log' },
   { slug: 'finding-similar-rows', name: 'Finding Similar Rows' },
   { slug: 'caching', name: 'Caching' },
   { slug: 'caching-layers', name: 'Where Caches Live: Browser to Database' },
