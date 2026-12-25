@@ -5,12 +5,13 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-24 18:45 America/Chicago)
+## State (2026-12-24 23:30 America/Chicago)
 
-- Live: learnwithsabih.com, 93 topics. Tier 2 done; Tier 3 done so far:
+- Live: learnwithsabih.com, 95 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
   completion, Message Queues, HTTP and APIs, Circuit Breaker, Idempotency, Rate Limiting,
   Minimum Spanning Trees, A* Search, Consensus, TLS in Action,
+  Write-Ahead Log, Git: Commits and Branches,
   OOP completion.
 - In flight and the order: pinned queue issue #272. Owner status:
   pinned issue #304.
@@ -18,12 +19,10 @@ Code map: [CODEMAP.md](CODEMAP.md)
   live. Report: `docs/audit/2026-12-source-audit.md`.
 - iOS app for TestFlight: #381, `ios/` on branch `claude-code-ios-app`,
   built by a separate Claude Code session on Sabih's Mac.
-- Last two topics, one at a time, in this order: Write-Ahead Log (#385),
-  Git: Commits and Branches (#386). The Git topic takes the place of the
-  old parked item "Software practice".
-- The site stops at 95 topics (Sabih, 2026-12-22, quoted: "halt new
-  topics after 95."). #386 is topic 95, so Data and Compression stays
-  parked with no slot left.
+- The site is at its cap of 95 topics (Sabih, 2026-12-22, quoted: "halt
+  new topics after 95."). No new topics: Data and Compression stays
+  parked with no slot left. The Git topic took the place of the old
+  parked item "Software practice".
 - History before this date: `docs/log/archive/index-2026-12-16.md`.
 
 ## Settings
@@ -348,3 +347,7 @@ is made.
 - 2026-12-24 CT: Sabih's pick (14:40 CT, quoted: "yes, queue TLS in Action, Write-Ahead Log and Git"): the last three topics, #384 to #386, in that order.
 - 2026-12-24 CT: #387 merged (18:24 CT, Sabih in chat: "yes, merge #387 and #388 once Muse passes them"): INDEX after Consensus. Muse reviewed it before merge at 20ecd23 and asked where "Software practice" went; the State section now says.
 - 2026-12-24 CT: #388 TLS in Action merged (18:24 CT, for #384, same go-ahead; Claude Code built it, Muse passed it before merge at a4efb3b); live with 93 topics, linked both ways with Encryption and Public Keys and HTTP and APIs; all five runs, the links and the page width checked live at 375 and 1280 px. Tests: CI full suite and SonarCloud green.
+- 2026-12-24 CT: #389 merged (22:51 CT, Sabih in chat: "sure"): INDEX after TLS in Action. Muse reviewed it before merge at 2564717, no notes.
+- 2026-12-24 CT: #390 Write-Ahead Log merged (22:56 CT, for #385, same go-ahead; Claude Code built it, Muse passed it before merge at 8f7f8fb); live with 94 topics, linked both ways with Atomicity, Concurrency, Isolation Levels and Replication; all three modes, five crashes, the links and the page width checked live at 375 and 1280 px. Tests: CI full suite and SonarCloud green.
+- 2026-12-24 CT: #392 merged (23:02 CT, for #391, Sabih in chat: "yes, merge #392 once Muse passes it"): the last note in the Consensus figure, and a disabled Step button that stayed solid black in every figure. Both came from Muse's live check. Muse passed it before merge at 58d9b61; checked live at 375 and 1280 px.
+- 2026-12-24 CT: #393 Git: Commits and Branches merged (23:21 CT, for #386, Sabih in chat: "yes, merge #393 once Muse passes it"; Claude Code built it, Muse passed it before merge at 7b344ff); live with 95 topics, the cap; linked both ways with Graph Traversal and Topological Sort; all four runs, the links and the page width checked live at 375 and 1280 px. Tests: CI full suite and SonarCloud green.
