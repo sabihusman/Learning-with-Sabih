@@ -1,0 +1,82 @@
+import WalViz from '@/app/components/WalViz'
+
+export const metadata = {
+  title: 'Write-Ahead Log - Learn with Sabih',
+}
+
+# Write-Ahead Log
+
+A database tells you that your transaction has committed. A moment later the power fails. When the machine starts again, your change has to be there. That promise is called durability, the D in ACID (atomicity, consistency, isolation, durability). This page shows how a database keeps it, by writing every change to a log first.
+
+## Fast memory, safe disk
+
+A database changes rows in memory, because memory is fast. But memory is empty after a power failure. What is on disk stays.
+
+So at any moment there can be two versions of a row: a new one in memory and an old one in the table on disk. If the power fails in between, two things can go wrong. A change that was confirmed may be missing from the table. And a change from a transaction that never finished may already be in it, because the database sometimes writes rows to disk early to free memory.
+
+## Write it down first
+
+A write-ahead log is a list on disk of every change, in order. Each record says which transaction made the change, which row it changed, and the old and the new value. A commit is a record too.
+
+Two rules make it work:
+
+- **The log goes first.** A changed row may be written to the table on disk only after the log record for that change is on disk.
+- **A commit waits for the log.** The database confirms a commit only after the commit record, and every record before it, is on disk.
+
+The table itself can wait. If the power fails, the log on disk has everything needed to repair it.
+
+## Crash it yourself
+
+Three transactions run on three balances. T1 moves 30 from Ada to Ben, T2 takes 60 from Cal, and T3 adds 25 to Ada. T2 never commits. You can cut the power after any step.
+
+Before you start: with the log on, T1 has asked to commit, but its commit record is still in memory. If the power fails now, what will Ada's balance be after the restart?
+
+<WalViz />
+
+## Before and after the commit record
+
+If you crash while T1's commit record is still in memory, the log on disk is empty. After the restart Ada has 100 and Ben has 50, as if T1 had never run. That is correct. The database had not confirmed T1, so no promise is broken.
+
+Go one step further, so that the log reaches the disk, and then crash. The table on disk still says 100 and 50. But the log has three records, and replaying them gives Ada 70 and Ben 80. The confirmed transfer is back, although it was never written to the table before the crash.
+
+Now turn the log off and crash right after T1 is confirmed. The balances are 100 and 50 again, and this time that is wrong. Only 1 of 3 balances is right, and nothing on disk shows that something is missing.
+
+## Redo, then undo
+
+Run all the steps with the log on, then crash. Recovery reads the log and works in two passes:
+
+1. **Redo.** Go through the log in order and repeat every change the table does not have yet, even the changes of transactions that did not commit. Each page of the table stores the number of the last log record applied to it, so recovery knows which changes are already there. That is why it skips record 4.
+2. **Undo.** Go back through the log and reverse the changes of every transaction that has no commit record. T2 took 60 from Cal and that change had already reached the table, so recovery sets Cal from 20 back to 80, the old value in the log.
+
+The replay reads 6 records and undoes 1 change, and all three balances are right. With the log off, the same crash leaves 0 of 3 right. Both confirmed transactions are lost, and T2's unfinished change is stuck in the table.
+
+This order comes from ARIES, a recovery method published in 1992. It also starts with a pass over the log to find out which transactions were still open. Databases differ in the details.
+
+## Why not just write the table?
+
+A database could write every changed row to the table before it confirms a commit. That would also survive a crash, but it is slower. The rows of one transaction can be in many places on the disk, while the log is written in one place, one record after another. One write of the log can also commit many transactions at once.
+
+It would not remove the need for a log either. If the power fails when Ada's row has been written and Ben's has not, the table holds half a transfer, and something has to say how to take it back.
+
+## Checkpoints keep the log short
+
+Without a limit, recovery would have to read the log from its very beginning. A checkpoint prevents that. The database writes all changed rows to the table, then adds a checkpoint record to the log. Everything before that point is already in the table, so redo can start there.
+
+In the figure, crash at the end of the run with a checkpoint. The replay reads 2 records instead of 6. Undo may still have to look further back: T2 was open at the checkpoint, so its record from before the checkpoint is needed to restore Cal.
+
+Checkpoints cost time as well, because they write many rows. More of them means faster recovery and more writing. PostgreSQL starts one every 5 minutes by default, or sooner if the log grows quickly.
+
+## Where the promise ends
+
+- **You can choose speed.** PostgreSQL can confirm a commit before its log records are on disk. A crash can then lose the last few transactions, but it does not leave half of one behind.
+- **The disk has to be honest.** Some drives keep data in a cache of their own that is lost when the power fails. If a drive ignores the request to empty that cache, the log is not safe either.
+- **The last record may be damaged.** PostgreSQL stores a checksum with every log record, a number computed from its contents. Recovery uses it to tell whether a record is correct.
+- **One disk is one disk.** The log helps after a crash. If the disk itself is lost, the log is lost with it, and you need a copy on another machine, which is what [Replication](/topics/replication/) is for.
+
+## Where this fits
+
+The database chapter has four topics on transactions, each about a different way things go wrong. [Atomicity: All or Nothing](/topics/atomicity/) covers one transaction that fails partway through. [Concurrency and the Lost Update](/topics/concurrency/) covers two transactions that write the same row. [Isolation Levels: What Transactions See](/topics/isolation-levels/) covers what concurrent transactions can see of each other's work. This topic covers a crash of the whole database.
+
+## Summary
+
+A database changes rows in memory and writes each change to a log on disk before it touches the table on disk. It confirms a commit only when the commit record is on disk. After a crash it repeats the changes in the log and then undoes those of transactions that never committed, so every confirmed change survives and no unfinished one does. Checkpoints write the changed rows to the table so that the replay stays short.

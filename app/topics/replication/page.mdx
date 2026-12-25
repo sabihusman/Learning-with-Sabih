@@ -35,7 +35,7 @@ Systems restore these guarantees for one user at a time without making every rea
 
 ## When the primary dies
 
-When the primary fails, a replica is promoted to take its place. The figure promotes the replica that has received the most writes. Any write that had not reached it is gone, because the only machine that held it has failed.
+When the primary fails, a replica is promoted to take its place. The figure promotes the replica that has received the most writes. Any write that had not reached it is gone, because the only machine that held it has failed. If that machine starts again later, its own log still holds the write, as [Write-Ahead Log](/topics/write-ahead-log/) shows, but the failover has gone on without it.
 
 In asynchronous mode this costs confirmed data. The primary confirms each write as soon as it has it, before any replica does, so a write can be acknowledged to the client and then lost in a failover.
 

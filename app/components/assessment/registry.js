@@ -11,6 +11,7 @@ export const ASSESSMENTS = {
   inheritance: () => import('../../../content/assessments/inheritance.json'),
   'hash-tables': () => import('../../../content/assessments/hash-tables.json'),
   'isolation-levels': () => import('../../../content/assessments/isolation-levels.json'),
+  'write-ahead-log': () => import('../../../content/assessments/write-ahead-log.json'),
   joins: () => import('../../../content/assessments/joins.json'),
   'cap-theorem': () => import('../../../content/assessments/cap-theorem.json'),
   consensus: () => import('../../../content/assessments/consensus.json'),

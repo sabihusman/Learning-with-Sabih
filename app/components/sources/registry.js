@@ -46,6 +46,7 @@ import S_heaps_and_priority_queues from '../../../content/sources/heaps-and-prio
 import S_indexes from '../../../content/sources/indexes.json'
 import S_inheritance from '../../../content/sources/inheritance.json'
 import S_isolation_levels from '../../../content/sources/isolation-levels.json'
+import S_write_ahead_log from '../../../content/sources/write-ahead-log.json'
 import S_joins from '../../../content/sources/joins.json'
 import S_linked_list_vs_array from '../../../content/sources/linked-list-vs-array.json'
 import S_load_balancing from '../../../content/sources/load-balancing.json'
@@ -141,6 +142,7 @@ export const SOURCES = {
   'indexes': S_indexes,
   'inheritance': S_inheritance,
   'isolation-levels': S_isolation_levels,
+  'write-ahead-log': S_write_ahead_log,
   'joins': S_joins,
   'linked-list-vs-array': S_linked_list_vs_array,
   'load-balancing': S_load_balancing,
