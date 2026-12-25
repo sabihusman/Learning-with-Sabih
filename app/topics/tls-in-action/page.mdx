@@ -1,0 +1,67 @@
+import TlsViz from '@/app/components/TlsViz'
+
+export const metadata = {
+  title: 'TLS in Action - Learn with Sabih',
+}
+
+# TLS in Action
+
+When a web address starts with `https`, the browser and the server protect everything they send with TLS (Transport Layer Security). Before the first request can go out, the two sides have to solve two problems over a connection that anyone may be watching. They need a secret key that nobody else has, and the browser needs proof that it is talking to the right server. They solve both in a short exchange of messages called the handshake. This page follows the handshake of TLS 1.3, the current version, and then attacks it.
+
+It builds on [Encryption and Public Keys](/topics/encryption-and-public-keys/), which explains signatures and certificates.
+
+## Agreeing on a secret in public
+
+The first two messages, ClientHello and ServerHello, are not encrypted, because there is no key yet. They carry a key exchange called Diffie-Hellman.
+
+Each side picks a secret number and never sends it. It uses the secret to compute a second number, and sends that one. Each side then combines its own secret with the number it received, and both arrive at the same result. In the figure the browser sends 224, the server sends 87, and both compute 367.
+
+A listener sees 224 and 87 but neither secret, and with large enough numbers nobody knows a practical way to get from those two to the shared one. The figure's numbers are far too small for that: there are only 466 secrets to try. Real connections use numbers hundreds of digits long, or a version of the same idea built on elliptic curves.
+
+Both sides turn the shared number, together with the messages so far, into encryption keys. Everything after ServerHello is encrypted.
+
+## Proving who answered
+
+The key exchange says nothing about who is at the other end. An attacker can take part in it just as well as the real server can. So the server now sends three more messages, all encrypted.
+
+- **Certificate:** a statement signed by a certificate authority (CA), a company or group the browser already trusts, that a public key belongs to a name. The browser checks the CA's signature, and checks that the name is the site it asked for.
+- **CertificateVerify:** a signature over the handshake so far, made with the private key that matches the certificate. It shows that the sender holds that private key, and that it signed this handshake and not an older one.
+- **Finished:** a code computed from the shared secret and all the messages so far. If the browser computes the same code, both sides hold the same keys and saw the same messages.
+
+The browser sends its own Finished message, and right behind it the first request. The server's messages arrive together, so the browser waits for one round trip before it can send data. [HTTP and APIs](/topics/http-and-apis/) counts that trip along with the others a new connection needs.
+
+Before you try the attacks: Mallory sits between the browser and the server and sends the browser a copy of the shop's real certificate. The CA's signature is genuine and the name is right. What stops Mallory?
+
+<TlsViz />
+
+## A message changed on the way
+
+In the second run someone changes the server's number from 87 to 88 as it passes. The browser now computes 122 while the server has 367, so their keys differ. When the first encrypted message arrives, the browser cannot open it and closes the connection.
+
+Changing an encrypted message would fail too. Each one carries a tag computed with the key, and a message whose tag does not match is rejected. An attacker on the path can always break the connection. What they cannot do is change it without being noticed.
+
+## Mallory answers instead of the server
+
+In the last three runs Mallory answers the browser and does the whole key exchange with it. The encryption works, and both compute 355. This is the important case: the browser has a private connection, but to the wrong party.
+
+- **Fake certificate:** Mallory writes a certificate for the shop's name and signs it. The CA did not sign it, so the first certificate check fails.
+- **Wrong name:** Mallory owns `mallory.example` and has a real certificate for it. The CA's signature is fine, but the name is not the site the browser asked for.
+- **Copied certificate:** certificates are public, so Mallory can send the shop's real one. Both certificate checks pass. But Mallory does not have the shop's private key and cannot sign this handshake with it. Passing on a signature the shop made in another connection fails, because that signature covers different messages.
+
+In every attack the browser stops before it sends a request, so Mallory never sees one. That is why a certificate warning in a browser matters: if you click past it, you may be sending your data over a private connection to a stranger.
+
+## Why the secrets are thrown away
+
+The server's certificate key signs the handshake, but it does not encrypt anything. The encryption keys come from the two secret numbers, and those can be new for every connection and deleted afterward. Someone who records the traffic today and steals the server's private key next year still cannot read the recording. This is called forward secrecy.
+
+A stolen private key is still serious. Until the certificate expires or is no longer accepted, the thief can pose as the server in new connections.
+
+## What TLS does not hide
+
+- **Where you connect.** The server's address is visible to anyone on the path. The site's name is usually visible too, because ClientHello carries it before there is a key. A newer extension, Encrypted Client Hello, can hide the name.
+- **How much and when.** The size and timing of encrypted messages can give away something about what is inside.
+- **Whether the site is honest.** A certificate shows that you reached the name in the address bar. It does not say that the people behind that name can be trusted. Mallory's certificate for `mallory.example` is a real one.
+
+## Summary
+
+A TLS 1.3 handshake first agrees on a shared secret in public with Diffie-Hellman, and encrypts everything after that. The server then proves who it is with a certificate for its name, a signature over this handshake, and a code that shows both sides saw the same messages. The browser sends its first request only after every check passes. A changed message, a fake certificate, a certificate for another name and a copied certificate each fail a different check.

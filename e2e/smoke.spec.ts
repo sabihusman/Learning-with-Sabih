@@ -86,6 +86,7 @@ const TOPICS = [
   { slug: 'tcp-and-udp', name: 'TCP and UDP' },
   { slug: 'dns', name: 'DNS' },
   { slug: 'encryption-and-public-keys', name: 'Encryption and Public Keys' },
+  { slug: 'tls-in-action', name: 'TLS in Action' },
   { slug: 'streaming-and-buffering', name: 'Streaming and Buffering' },
   { slug: 'network-stack-and-routing', name: 'Network Stack and Routing' },
   { slug: 'classes-and-objects', name: 'Classes and Objects' },

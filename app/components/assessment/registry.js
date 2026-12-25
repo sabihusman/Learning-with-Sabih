@@ -80,6 +80,7 @@ export const ASSESSMENTS = {
   'race-conditions': () => import('../../../content/assessments/race-conditions.json'),
   deadlock: () => import('../../../content/assessments/deadlock.json'),
   'encryption-and-public-keys': () => import('../../../content/assessments/encryption-and-public-keys.json'),
+  'tls-in-action': () => import('../../../content/assessments/tls-in-action.json'),
   'activation-functions': () => import('../../../content/assessments/activation-functions.json'),
   overfitting: () => import('../../../content/assessments/overfitting.json'),
   'confusion-matrix': () => import('../../../content/assessments/confusion-matrix.json'),

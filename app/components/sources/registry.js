@@ -34,6 +34,7 @@ import S_embeddings from '../../../content/sources/embeddings.json'
 import S_encapsulation from '../../../content/sources/encapsulation.json'
 import S_encoders_and_decoders from '../../../content/sources/encoders-and-decoders.json'
 import S_encryption_and_public_keys from '../../../content/sources/encryption-and-public-keys.json'
+import S_tls_in_action from '../../../content/sources/tls-in-action.json'
 import S_entropy_and_compression from '../../../content/sources/entropy-and-compression.json'
 import S_finding_similar_rows from '../../../content/sources/finding-similar-rows.json'
 import S_funnel_analysis from '../../../content/sources/funnel-analysis.json'
@@ -128,6 +129,7 @@ export const SOURCES = {
   'encapsulation': S_encapsulation,
   'encoders-and-decoders': S_encoders_and_decoders,
   'encryption-and-public-keys': S_encryption_and_public_keys,
+  'tls-in-action': S_tls_in_action,
   'entropy-and-compression': S_entropy_and_compression,
   'finding-similar-rows': S_finding_similar_rows,
   'funnel-analysis': S_funnel_analysis,
