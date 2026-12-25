@@ -246,7 +246,8 @@ function roundNote({ id, refusedBy, dropped, steppedDown }, before, after) {
   if (removed.length) parts.push(`${list(removed.map(([s]) => s))} drop ${[...new Set(removed.flatMap(([, v]) => v))].join(', ')} and take ${id}'s entries instead.`)
   const news = after.confirmed.filter((v) => !before.confirmed.includes(v))
   if (news.length) parts.push(`${news.join(' and ')} now has a majority, so the client is told it is safe.`)
-  if (logsMatch(after)) parts.push('Every log now matches.')
+  const allUp = SERVER_IDS.every((s) => after.servers[s].up)
+  if (logsMatch(after)) parts.push(allUp ? 'Every log now matches.' : 'The logs of all the running servers now match.')
   return parts.join(' ')
 }
 

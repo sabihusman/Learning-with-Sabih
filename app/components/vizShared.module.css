@@ -60,7 +60,9 @@
   border-color: var(--ink);
 }
 
-.btn:disabled {
+/* the primary button has to be named, or its dark fill would win */
+.btn:disabled,
+.btn[data-variant='primary']:disabled {
   color: var(--fade);
   background: #ffffff;
   border-color: var(--rule);

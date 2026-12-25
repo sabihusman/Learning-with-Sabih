@@ -132,6 +132,9 @@ test.describe('the numbers on the page', () => {
     expect(f[4].result).toMatchObject({ value: 'x=3', copies: 2, confirmed: false })
     expect(f[4].cluster.confirmed).toEqual(['x=1', 'x=2'])
     expect(f[6].result.copies).toBe(3)
+    // S4 and S5 are still down with older logs, so the note must not speak of every log.
+    expect(f[6].note).toContain('The logs of all the running servers now match.')
+    expect(framesFor('crash').at(-1)!.note).toContain('Every log now matches.')
     expect(f[6].cluster.confirmed).toEqual(['x=1', 'x=2', 'x=3'])
   })
 
@@ -152,6 +155,9 @@ test.describe('consensus figure', () => {
     await expect(readoutValue(page, 'leader')).toHaveText('S2')
     await clickTimes(step, 3)
     await expect(step).toBeDisabled()
+    // A finished Step button looks as finished as Play does.
+    const play = await fig.getByRole('button', { name: 'Play' }).evaluate((el) => getComputedStyle(el).backgroundColor)
+    await expect(step).toHaveCSS('background-color', play)
     await expect(fig.locator('g[data-entry="x=3"][data-known="true"]')).toHaveCount(5)
     await expect(readoutValue(page, 'confirmed writes lost')).toHaveText('0')
     await fig.getByRole('button', { name: 'Back' }).click()
