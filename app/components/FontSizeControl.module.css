@@ -46,3 +46,11 @@
   color: var(--paper);
   border-color: var(--ink);
 }
+
+/* on the smallest phones the word gives its room to the three buttons; the group
+   keeps its name for screen readers */
+@media (max-width: 359px) {
+  .label {
+    display: none;
+  }
+}

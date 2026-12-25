@@ -8,7 +8,8 @@ import { r2 } from './vizRound'
 import shared from './vizShared.module.css'
 import styles from './BackpropViz.module.css'
 
-const f3 = (x) => x.toFixed(3)
+// a tiny negative number rounds to "-0.000"; show plain zero instead
+const f3 = (x) => x.toFixed(3).replace(/^-(0\.000)$/, '$1')
 const VB_W = 560
 const VB_H = 260
 const COL_X = [60, 210, 360, 500]
