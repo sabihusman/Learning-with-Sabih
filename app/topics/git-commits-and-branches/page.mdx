@@ -1,0 +1,79 @@
+import GitGraphViz from '@/app/components/GitGraphViz'
+
+export const metadata = {
+  title: 'Git: Commits and Branches - Learn with Sabih',
+}
+
+# Git: Commits and Branches
+
+Git keeps the history of a project. It can look like a long list of commands to learn, but underneath it is a graph with two kinds of things: commits, and names that point to commits. Once you can see the graph, merge and rebase are easy to tell apart. This page shows which commits each command makes and which names it moves.
+
+## A commit is a snapshot with a parent
+
+A commit stores a snapshot of all the files in the project, not a list of differences. It also stores who made it and when, a message, and its parent: the commit that came right before it. The first commit has no parent, a normal commit has one, and a merge can have more.
+
+Every commit has an id, a checksum computed from its content. The parent's id is part of that content. So if anything about a commit changes, its parent included, its id changes too, and Git sees a different commit.
+
+(Before you commit, you choose which changes go into the snapshot with `git add`. This page leaves that step out.)
+
+## A branch is a name for one commit
+
+A branch is not a copy of the project. It is a movable name that points to one commit. Creating a branch writes that commit's id into a small file, which is why it is so quick.
+
+HEAD is the name of the branch you are on. When you commit, the new commit's parent is the one your branch points to, and the branch then moves to the new commit. Other branches stay where they are. When you switch branches, HEAD names the other branch and your files change to its snapshot.
+
+## Run it yourself
+
+The project has two files. Commits on `feature` add dishes to `menu.txt`, and commits on `main` add days to `hours.txt`. The first three runs are fixed. In the last one you choose the commands.
+
+Before you start: Merge and Rebase begin with the same work, C and D on `feature` and E on `main`. At the end of the two runs, will the files on `main` be the same? Will the commits be the same?
+
+<GitGraphViz />
+
+## Merge: move a name, or make a commit
+
+A merge brings the work of another branch into the current one. What Git does depends on the graph.
+
+**Fast-forward.** In the first run, `main` is still at B, and `feature` has gone on to C and D. Everything on `main` is already in the history of D. So Git makes no commit. It moves the name `main` from B to D, and the project still has 4 commits.
+
+**A merge commit.** In the second run, `main` has a commit of its own, E, so moving a name is not enough. Git compares three snapshots: the two ends, E and D, and the latest commit they share, B. It combines the changes from both sides in a new commit, M, which has two parents, E and D. None of the 5 earlier commits changes.
+
+If both sides changed the same part of a file, Git cannot choose. It stops and asks you to settle the conflict. In the figure the branches change different files, so that never happens.
+
+## Rebase: copy the commits
+
+Rebase is another way to combine the same work. You are on `feature` and run `git rebase main`. Git finds the commits that only `feature` has, C and D, and repeats their changes one at a time on top of E. Then it moves the name `feature` to the last copy.
+
+The copies are C' and D'. They make the same changes with the same messages, but C' has a different parent from C, so it gets a different id. D' follows C', so its id is new as well. In the figure C is `a70d827` and C' is `00251a0`.
+
+After that, `main` can fast-forward to D'. There is no merge commit, and the history is one straight line: A, B, E, C', D'.
+
+## Same files, different history
+
+At the end of both runs, `main` has the same files: Soup, Salad and Bread on the menu, and hours for Monday and Tuesday. Only the history differs. The merge shows that the work happened side by side. The rebase reads as if C and D had been written after E.
+
+Neither is the right answer for every team. Some want the history to record what really happened. Others want it to be easy to read later.
+
+## Do not rebase what others build on
+
+A rebase does not move commits. It leaves the old ones behind and makes new ones. That is harmless while the commits are only on your computer.
+
+Now suppose a colleague already has C and D and has started from D. Their branch still leads to the old commits. When their work is merged with yours, the history holds C and C', and D and D': the same two changes, twice. Somebody then has to clean that up by hand.
+
+So a common rule is to rebase your own work before you share it, and not to rebase commits that other people may have built on.
+
+## The old commits stay for a while
+
+After the rebase the figure still shows C and D, marked as left behind. No branch leads to them, but they are not gone. Git keeps a log of where each branch used to point, the reflog, and you can find the old id there if the rebase was a mistake.
+
+By default, entries like these are kept for 30 days. After that, Git's clean-up may delete commits that nothing refers to any more.
+
+## Why the history is a graph
+
+Commits are nodes, and each arrow goes from a commit to its parent. The graph never contains a cycle. A commit's id is computed from its parents' ids, so the parents have to exist first, and a commit cannot be its own ancestor. Git's own documentation calls the history a directed acyclic graph.
+
+That makes two topics from this chapter useful here. `git log` starts at a commit and follows the parent arrows to everything it can reach, which is [Graph Traversal](/topics/graph-traversal/). With `--topo-order` it never shows a parent before all of its children, which is a [Topological Sort](/topics/topological-sort/) of the commits.
+
+## Summary
+
+A commit is a snapshot with an id and a link to its parent, and a branch is a name that points to one commit. A fast-forward only moves a name. A merge commit joins two lines of work and changes no existing commit. A rebase copies commits onto a new parent, so the copies have new ids. Merge and rebase can end with the same files, but they leave a different history, so rebase only what nobody else has built on.

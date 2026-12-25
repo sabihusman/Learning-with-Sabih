@@ -1,0 +1,81 @@
+{
+  "topic": "git-commits-and-branches",
+  "version": 1,
+  "questions": [
+    {
+      "id": "git-1",
+      "kind": "core",
+      "difficulty": "easy",
+      "prompt": "What is a branch in Git?",
+      "options": [
+        "A movable name that points to one commit",
+        "A separate copy of all the project's files",
+        "A list of the differences from main",
+        "A group of commits that Git stores together"
+      ],
+      "answer": 0,
+      "explanation": "A branch is only a name for a commit. When you commit on it, Git moves the name to the new commit. The rest of the branch's history is found by following the parents from there.",
+      "section": "A branch is a name for one commit"
+    },
+    {
+      "id": "git-2",
+      "kind": "predict",
+      "difficulty": "easy",
+      "prompt": "main points to B. feature started at B and now points to D, with C in between. Nobody has committed on main since. You are on main and merge feature. What does Git do?",
+      "options": [
+        "It moves main from B to D and makes no commit",
+        "It makes a merge commit with the parents B and D",
+        "It copies C and D and puts the copies on main",
+        "It moves feature back to B and then deletes C and D"
+      ],
+      "answer": 0,
+      "explanation": "B is already in the history of D, so main has nothing of its own to combine. Moving the name is enough. This is a fast-forward.",
+      "section": "Merge: move a name, or make a commit"
+    },
+    {
+      "id": "git-3",
+      "kind": "core",
+      "difficulty": "medium",
+      "prompt": "feature has the commits C and D, and main has E. You rebase feature onto main. Why does the copy C' have a different id from C?",
+      "options": [
+        "Its parent is E and not B, and the parent's id is part of what the id is computed from",
+        "Git gives every branch its own range of ids, and C' is on another branch",
+        "Git changes the message of a commit when it copies it",
+        "It makes a different change to the menu than C does"
+      ],
+      "answer": 0,
+      "explanation": "The change and the message are the same, but the id is a checksum of the whole commit, its parent included. A new parent means a new id, and D' then gets a new id too because its parent is C'.",
+      "section": "Rebase: copy the commits"
+    },
+    {
+      "id": "git-4",
+      "kind": "misconception",
+      "difficulty": "medium",
+      "prompt": "A friend says: \"Rebase moves my commits onto main, so the old ones are gone at once.\" What is wrong with that?",
+      "options": [
+        "Rebase makes copies, and the old commits stay stored for a while with no branch leading to them",
+        "Rebase moves main onto your commits, and not the other way round",
+        "Rebase only changes the names of the branches and makes no commits",
+        "Nothing: after a rebase the old commits cannot be found again"
+      ],
+      "answer": 0,
+      "explanation": "The old commits are left behind and not moved. Git's reflog remembers where the branch pointed before, by default for 30 days in a case like this, so you can go back if the rebase was a mistake.",
+      "section": "The old commits stay for a while"
+    },
+    {
+      "id": "git-5",
+      "kind": "transfer",
+      "difficulty": "hard",
+      "prompt": "You shared a branch last week, and a teammate has built on its last commit. main has moved on since, and you want main's changes in your branch. What is the safest choice?",
+      "options": [
+        "Merge main into your branch, because that changes none of the commits your teammate has",
+        "Rebase your branch onto main, because that makes the history a straight line",
+        "Rebase your branch onto main, because the copies make the same changes",
+        "Start a new branch at main and make each of your commits again by hand"
+      ],
+      "answer": 0,
+      "explanation": "A merge only adds a commit, so your teammate's work still starts from a commit in your branch. A rebase would leave their starting point behind, and merging later would bring in the same changes twice. Doing the commits again by hand has the same problem.",
+      "section": "Do not rebase what others build on"
+    }
+  ]
+}

@@ -49,7 +49,7 @@ Run on the figure's graph, starting from Programming, then starting again from D
 
 ## Where it is used
 
-Any set of tasks where some must finish before others start is a directed graph, and a topological order is a schedule that respects it. Course prerequisites are one example. Others are compiling the parts of a program so each part is built after the parts it uses, and running the jobs of a data pipeline so each job starts after the jobs that feed it. In each case a cycle is a mistake in the dependencies, and the leftover tasks point to it.
+Any set of tasks where some must finish before others start is a directed graph, and a topological order is a schedule that respects it. Course prerequisites are one example. Others are compiling the parts of a program so each part is built after the parts it uses, and running the jobs of a data pipeline so each job starts after the jobs that feed it. In each case a cycle is a mistake in the dependencies, and the leftover tasks point to it. A Git history is a directed acyclic graph too, and [Git: Commits and Branches](/topics/git-commits-and-branches/) shows why it can never contain a cycle.
 
 ## Summary
 
