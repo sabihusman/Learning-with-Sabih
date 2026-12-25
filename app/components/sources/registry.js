@@ -39,6 +39,7 @@ import S_entropy_and_compression from '../../../content/sources/entropy-and-comp
 import S_finding_similar_rows from '../../../content/sources/finding-similar-rows.json'
 import S_funnel_analysis from '../../../content/sources/funnel-analysis.json'
 import S_gradient_descent from '../../../content/sources/gradient-descent.json'
+import S_git_commits_and_branches from '../../../content/sources/git-commits-and-branches.json'
 import S_graph_traversal from '../../../content/sources/graph-traversal.json'
 import S_group_by from '../../../content/sources/group-by.json'
 import S_hash_tables from '../../../content/sources/hash-tables.json'
@@ -135,6 +136,7 @@ export const SOURCES = {
   'finding-similar-rows': S_finding_similar_rows,
   'funnel-analysis': S_funnel_analysis,
   'gradient-descent': S_gradient_descent,
+  'git-commits-and-branches': S_git_commits_and_branches,
   'graph-traversal': S_graph_traversal,
   'group-by': S_group_by,
   'hash-tables': S_hash_tables,

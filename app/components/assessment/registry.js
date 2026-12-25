@@ -10,6 +10,7 @@ export const ASSESSMENTS = {
   indexes: () => import('../../../content/assessments/indexes.json'),
   inheritance: () => import('../../../content/assessments/inheritance.json'),
   'hash-tables': () => import('../../../content/assessments/hash-tables.json'),
+  'git-commits-and-branches': () => import('../../../content/assessments/git-commits-and-branches.json'),
   'isolation-levels': () => import('../../../content/assessments/isolation-levels.json'),
   'write-ahead-log': () => import('../../../content/assessments/write-ahead-log.json'),
   joins: () => import('../../../content/assessments/joins.json'),

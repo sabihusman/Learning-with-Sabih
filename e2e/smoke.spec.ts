@@ -98,6 +98,7 @@ const TOPICS = [
   { slug: 'abstract-classes-and-interfaces', name: 'Abstract Classes and Interfaces' },
   { slug: 'composition-vs-inheritance', name: 'Composition vs Inheritance' },
   { slug: 'entropy-and-compression', name: 'Entropy and Compression' },
+  { slug: 'git-commits-and-branches', name: 'Git: Commits and Branches' },
 ]
 
 test('home page loads with its chapter cards and no console errors', async ({ page }) => {

@@ -1,0 +1,94 @@
+/* The graph is a column of lanes beside a list of commits, one fixed-height row
+   each, so nothing scrolls sideways on a phone. */
+.wrap {
+  max-width: 600px;
+  margin: 0 auto;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.command {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #f4f2ec;
+}
+
+.graph {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+  min-width: 0;
+}
+
+.lanes {
+  flex: none;
+}
+
+/* .wrap in the selector: the article's own list styles would win otherwise */
+.wrap .commits {
+  flex: 1;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 40px must match ROW in GitGraphViz.jsx */
+.wrap .commits li {
+  box-sizing: border-box;
+  height: 40px;
+  margin: 0;
+  padding: 1px 6px;
+  font-size: 11.5px;
+  line-height: 18px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: 4px;
+}
+
+.wrap .commits li[data-new='true'] {
+  background: #f6e7c8;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.id,
+.note {
+  color: #5c5a55;
+}
+
+.note {
+  font-size: 10.5px;
+}
+
+.tag {
+  padding: 0 5px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: #ffffff;
+  font-size: 10.5px;
+  line-height: 14px;
+}
+
+.tag[data-head='true'] {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.files {
+  padding: 8px 10px;
+  border: 1px solid #2f6f8f;
+  border-radius: 6px;
+  background: #eef3f7;
+}
+
+.name {
+  font-weight: 700;
+}

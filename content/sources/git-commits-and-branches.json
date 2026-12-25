@@ -1,0 +1,78 @@
+{
+  "topic": "git-commits-and-branches",
+  "label": "Sources",
+  "sources": [
+    {
+      "authors": "Chacon, S., & Straub, B.",
+      "title": "Pro Git (2nd ed.)",
+      "part": "§3.1 Branches in a Nutshell",
+      "id": {
+        "kind": "web",
+        "value": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
+      }
+    },
+    {
+      "authors": "Chacon, S., & Straub, B.",
+      "title": "Pro Git (2nd ed.)",
+      "part": "§3.2 Basic Branching and Merging",
+      "id": {
+        "kind": "web",
+        "value": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+      }
+    },
+    {
+      "authors": "Chacon, S., & Straub, B.",
+      "title": "Pro Git (2nd ed.)",
+      "part": "§3.6 Rebasing",
+      "id": {
+        "kind": "web",
+        "value": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing"
+      }
+    },
+    {
+      "authors": "Chacon, S., & Straub, B.",
+      "title": "Pro Git (2nd ed.)",
+      "part": "§10.2 Git Objects",
+      "id": {
+        "kind": "web",
+        "value": "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects"
+      }
+    },
+    {
+      "authors": "Git project",
+      "title": "Git Documentation: gitglossary",
+      "part": "branch, commit object, DAG, fast-forward, HEAD",
+      "id": {
+        "kind": "web",
+        "value": "https://git-scm.com/docs/gitglossary"
+      }
+    },
+    {
+      "authors": "Git project",
+      "title": "Git Documentation: git-rebase",
+      "part": "Description, Recovering from Upstream Rebase",
+      "id": {
+        "kind": "web",
+        "value": "https://git-scm.com/docs/git-rebase"
+      }
+    },
+    {
+      "authors": "Git project",
+      "title": "Git Documentation: git-log",
+      "part": "Description, Commit Ordering",
+      "id": {
+        "kind": "web",
+        "value": "https://git-scm.com/docs/git-log"
+      }
+    },
+    {
+      "authors": "Git project",
+      "title": "Git Documentation: git-gc",
+      "part": "Configuration (gc.reflogExpireUnreachable), Notes",
+      "id": {
+        "kind": "web",
+        "value": "https://git-scm.com/docs/git-gc"
+      }
+    }
+  ]
+}
