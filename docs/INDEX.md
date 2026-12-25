@@ -5,12 +5,12 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-24 15:45 America/Chicago)
+## State (2026-12-24 18:45 America/Chicago)
 
-- Live: learnwithsabih.com, 92 topics. Tier 2 done; Tier 3 done so far:
+- Live: learnwithsabih.com, 93 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
   completion, Message Queues, HTTP and APIs, Circuit Breaker, Idempotency, Rate Limiting,
-  Minimum Spanning Trees, A* Search, Consensus,
+  Minimum Spanning Trees, A* Search, Consensus, TLS in Action,
   OOP completion.
 - In flight and the order: pinned queue issue #272. Owner status:
   pinned issue #304.
@@ -18,8 +18,9 @@ Code map: [CODEMAP.md](CODEMAP.md)
   live. Report: `docs/audit/2026-12-source-audit.md`.
 - iOS app for TestFlight: #381, `ios/` on branch `claude-code-ios-app`,
   built by a separate Claude Code session on Sabih's Mac.
-- Last three topics, one at a time, in this order: TLS in Action (#384),
-  Write-Ahead Log (#385), Git: Commits and Branches (#386).
+- Last two topics, one at a time, in this order: Write-Ahead Log (#385),
+  Git: Commits and Branches (#386). The Git topic takes the place of the
+  old parked item "Software practice".
 - The site stops at 95 topics (Sabih, 2026-12-22, quoted: "halt new
   topics after 95."). #386 is topic 95, so Data and Compression stays
   parked with no slot left.
@@ -345,3 +346,5 @@ is made.
 - 2026-12-24 CT: #382 merged (10:18 CT, Sabih in chat: "sure"): the source audit report and INDEX update; #346 closed. Muse reviewed it before merge at e553a7c.
 - 2026-12-24 CT: #383 Consensus merged (15:39 CT, for #348, Sabih in chat: "sure"; Claude Code built it, Muse asked for SonarCloud green and a link for one source at 83ea840, then passed it before merge at ca70b03); live with 92 topics, linked both ways with Replication and CAP Theorem; all three runs, the links and the page width checked live at 375 and 1280 px. Tests: CI full suite and SonarCloud green.
 - 2026-12-24 CT: Sabih's pick (14:40 CT, quoted: "yes, queue TLS in Action, Write-Ahead Log and Git"): the last three topics, #384 to #386, in that order.
+- 2026-12-24 CT: #387 merged (18:24 CT, Sabih in chat: "yes, merge #387 and #388 once Muse passes them"): INDEX after Consensus. Muse reviewed it before merge at 20ecd23 and asked where "Software practice" went; the State section now says.
+- 2026-12-24 CT: #388 TLS in Action merged (18:24 CT, for #384, same go-ahead; Claude Code built it, Muse passed it before merge at a4efb3b); live with 93 topics, linked both ways with Encryption and Public Keys and HTTP and APIs; all five runs, the links and the page width checked live at 375 and 1280 px. Tests: CI full suite and SonarCloud green.
