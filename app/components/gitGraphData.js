@@ -3,7 +3,7 @@ import { commitId } from './gitObjectId'
 // A small Git: commits, branch names and HEAD. Every command returns a new
 // state and never changes a commit, so a merge or a rebase is worked out from
 // the graph and not scripted. The ids are the ones real Git gives these commits
-// (the spec runs the same commands in a real repository and compares).
+// (the spec compares them with ids recorded from git 2.55).
 
 const START_TIME = 1700000000
 
