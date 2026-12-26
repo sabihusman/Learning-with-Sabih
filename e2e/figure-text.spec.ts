@@ -33,20 +33,25 @@ function overridden() {
   return { wrong, checked }
 }
 
-for (const section of SECTIONS) {
-  test(`${section.name}: text and code in every figure keep their own style`, async ({ page }) => {
-    test.setTimeout(90_000)
-    let compared = 0
-    for (const { slug } of section.topics) {
-      await page.goto(`/topics/${slug}/`)
-      const { wrong, checked } = await page.evaluate(overridden)
-      expect.soft(wrong, slug).toEqual([])
-      compared += checked
-    }
-    // a page may have no such text, but a chapter without any means the check is broken
+// The styles are in the built pages, so the sweep leaves scripts off. That keeps 95 page
+// loads light while other specs run beside it.
+test.describe('every topic page', () => {
+  test.use({ javaScriptEnabled: false })
+  for (const section of SECTIONS) {
+    test(`${section.name}: text and code in every figure keep their own style`, async ({ page }) => {
+      test.setTimeout(90_000)
+      let compared = 0
+      for (const { slug } of section.topics) {
+        await page.goto(`/topics/${slug}/`)
+        const { wrong, checked } = await page.evaluate(overridden)
+        expect.soft(wrong, slug).toEqual([])
+        compared += checked
+      }
+      // a page may have no such text, but a chapter without any means the check is broken
     expect(compared).toBeGreaterThan(section.topics.length)
-  })
-}
+    })
+  }
+})
 
 const GREY = 'rgb(115, 113, 108)'
 
