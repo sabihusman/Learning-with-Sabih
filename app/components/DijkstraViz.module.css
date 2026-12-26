@@ -110,7 +110,7 @@
 .pqEmpty,
 .pqNote {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--fade);
 }
 

@@ -39,7 +39,7 @@
   border: 1px solid var(--rule);
   border-radius: 6px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12.5px;
+  font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--ink);
   overflow-x: auto;
@@ -60,10 +60,9 @@
 
 /* Wide screens: the result table has a natural cap (712px); the legend and the
    SQL beneath it take the same width and centre with it, so the three stop
-   stepping in and out. (.sql is doubled to outrank the article's
-   `.prose pre` margin rule.) */
+   stepping in and out. */
 @media (min-width: 1280px) {
-  .sql.sql,
+  .sql,
   .legendRow {
     max-width: 712px;
     margin-left: auto;

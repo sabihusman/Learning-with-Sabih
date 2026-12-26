@@ -135,8 +135,7 @@
 }
 
 /* one caption voice under every drawing */
-/* "figure p" outranks the article's paragraph style, which would show captions at body size */
-figure p.caption {
+.caption {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.8125rem;
   line-height: 1.55;

@@ -23,7 +23,7 @@
 
 .lastRun {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--ink);
   background: #f4f2ec;
   border-radius: 4px;
@@ -61,7 +61,7 @@
 .treeHead,
 .treeNone {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--fade);
 }
 

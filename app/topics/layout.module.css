@@ -47,14 +47,17 @@
   margin-bottom: 0.5rem;
 }
 
-.prose p {
+/* :where() gives these two rules the weight of a bare tag, so a class of its own on
+   a figure's note, label or code box always wins. As ".prose p" and ".prose pre" they
+   outranked those classes and showed them in the article's size and colour. */
+:where(.prose) p {
   font-size: 1em;
   line-height: 1.75;
   margin-bottom: 1.25rem;
   color: var(--ink);
 }
 
-.prose pre {
+:where(.prose) pre {
   background: #f0ede6;
   padding: 1rem 1.25rem;
   border: 1px solid var(--rule);
