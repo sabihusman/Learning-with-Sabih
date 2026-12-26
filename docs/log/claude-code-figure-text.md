@@ -8,3 +8,5 @@ Notes, labels, formulas and code boxes inside figures show in their own style ag
 - Positional Encoding: the two formulas each have their own line.
 
 New spec `e2e/figure-text.spec.ts` goes through every topic page.
+
+One Sorting test (`e2e/sorting-logic.spec.ts`, the duplicates input) may now take 90 seconds instead of 30. It ran out of time on main as well when the computer was busy. Its steps and checks are the same. Sabih in chat, 2026-12-25: "yes, raise the Sorting test limit to 90 seconds".

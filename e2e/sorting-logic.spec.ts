@@ -89,6 +89,8 @@ test.describe('sorting figure', () => {
   })
 
   test('the duplicates input reports stability when the run ends', async ({ page }) => {
+    // two full sorts, about 180 clicks: up to 28 s of the usual 30 on a busy computer
+    test.setTimeout(90_000)
     await page.getByTestId('sort-input-duplicates').click()
     await page.getByTestId('sort-algo-merge').click()
     await runToEnd(page)
