@@ -5,7 +5,7 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-24 23:30 America/Chicago)
+## State (2026-12-25 21:00 America/Chicago)
 
 - Live: learnwithsabih.com, 95 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
@@ -17,6 +17,8 @@ Code map: [CODEMAP.md](CODEMAP.md)
   pinned issue #304.
 - Source audit of all 91 topics: done (#346). No topic failed; every fix is
   live. Report: `docs/audit/2026-12-source-audit.md`.
+- Audit of the live site (2026-12-25): the seven display bugs are fixed
+  (#398). The other findings wait for Sabih's pick.
 - iOS app for TestFlight: #381, `ios/` on branch `claude-code-ios-app`,
   built by a separate Claude Code session on Sabih's Mac.
 - The site is at its cap of 95 topics (Sabih, 2026-12-22, quoted: "halt
@@ -351,3 +353,6 @@ is made.
 - 2026-12-24 CT: #390 Write-Ahead Log merged (22:56 CT, for #385, same go-ahead; Claude Code built it, Muse passed it before merge at 8f7f8fb); live with 94 topics, linked both ways with Atomicity, Concurrency, Isolation Levels and Replication; all three modes, five crashes, the links and the page width checked live at 375 and 1280 px. Tests: CI full suite and SonarCloud green.
 - 2026-12-24 CT: #392 merged (23:02 CT, for #391, Sabih in chat: "yes, merge #392 once Muse passes it"): the last note in the Consensus figure, and a disabled Step button that stayed solid black in every figure. Both came from Muse's live check. Muse passed it before merge at 58d9b61; checked live at 375 and 1280 px.
 - 2026-12-24 CT: #393 Git: Commits and Branches merged (23:21 CT, for #386, Sabih in chat: "yes, merge #393 once Muse passes it"; Claude Code built it, Muse passed it before merge at 7b344ff); live with 95 topics, the cap; linked both ways with Graph Traversal and Topological Sort; all four runs, the links and the page width checked live at 375 and 1280 px. Tests: CI full suite and SonarCloud green.
+- 2026-12-25 CT: #394 merged (00:40 CT, Sabih in chat: "yes, merge #394 once Muse passes it and build the cleanup PR"): INDEX after the Git topic. Muse passed it before merge at ce15325.
+- 2026-12-25 CT: #396 merged (00:40 CT, for #395, Sabih in chat: "yes, merge #396 once Muse passes it"): tests for how the primary button looks, and one corrected comment. Muse passed it before merge at 22f0c7b.
+- 2026-12-25 CT: #398 merged (20:51 CT, for #397, Sabih in chat: "yes, merge #398 once Muse passes it"; Claude Code built it, Muse passed it before merge at 9d1ebe0): seven display bugs from the audit of the live site, with 10 tests. All 95 topics checked live at 320, 375 and 1280 px. Tests: CI and SonarCloud green.
