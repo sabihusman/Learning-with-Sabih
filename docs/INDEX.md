@@ -5,7 +5,7 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-25 22:20 America/Chicago)
+## State (2026-12-26 01:06 America/Chicago)
 
 - Live: learnwithsabih.com, 95 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
@@ -18,8 +18,8 @@ Code map: [CODEMAP.md](CODEMAP.md)
 - Source audit of all 91 topics: done (#346). No topic failed; every fix is
   live. Report: `docs/audit/2026-12-source-audit.md`.
 - Audit of the live site (2026-12-25): the seven display bugs are fixed
-  (#398), and so are the figure text and code boxes found after it (#401).
-  The other findings wait for Sabih's pick.
+  (#398), and so are the figure text, code boxes and titles found after it
+  (#401, #404). The remaining audit findings wait for Sabih's pick.
 - iOS app for TestFlight: #381, `ios/` on branch `claude-code-ios-app`,
   built by a separate Claude Code session on Sabih's Mac.
 - The site is at its cap of 95 topics (Sabih, 2026-12-22, quoted: "halt
@@ -359,3 +359,5 @@ is made.
 - 2026-12-25 CT: #398 merged (20:51 CT, for #397, Sabih in chat: "yes, merge #398 once Muse passes it"; Claude Code built it, Muse passed it before merge at 9d1ebe0): seven display bugs from the audit of the live site, with 10 tests. All 95 topics checked live at 320, 375 and 1280 px. Tests: CI and SonarCloud green.
 - 2026-12-25 CT: #399 merged (21:18 CT, Sabih in chat: "yes, merge #399 once Muse passes it and build the fix PR"): INDEX after the display fixes. Muse passed it before merge at d490e2f.
 - 2026-12-25 CT: #401 merged (22:13 CT, for #400, Sabih in chat: "yes, merge #401 once Muse passes it"; Claude Code built it, Muse passed it before merge at 9fa3ed8): a figure's own text and code styles win over the article's, on 37 pages, with a test that goes through all 95. One Sorting test may take 90 seconds (Sabih in chat: "yes, raise the Sorting test limit to 90 seconds"). Checked live at 320, 375 and 1280 px. Tests: CI and SonarCloud green.
+- 2026-12-25 CT: #402 merged (23:35 CT, Sabih in chat: "yes, merge #402 once Muse passes it and build the small PR"): INDEX after the figure text fix. Muse passed it before merge at 94923b5.
+- 2026-12-26 CT: #404 merged (01:02 CT, for #403, Sabih in chat: "yes, merge #404 once Muse passes it"; Claude Code built it, Muse passed it before merge at 8f72dc2): figure titles at 18 px on all 95 pages, one TLS in Action sentence at 13 px, and Positional Encoding labels on their own line. Checked live at 320, 375 and 1280 px. Tests: CI and SonarCloud green.
