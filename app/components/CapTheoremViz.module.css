@@ -18,7 +18,7 @@
 /* the consistency rule for the current cluster size, under the controls */
 .rule {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
+  font-size: 0.8125rem;
   color: var(--fade);
   margin: 2px 0 10px;
 }

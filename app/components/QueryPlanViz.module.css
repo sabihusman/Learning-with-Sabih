@@ -17,7 +17,7 @@
   border: 1px solid var(--rule);
   border-radius: 6px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12.5px;
+  font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--ink);
   overflow-x: auto;
@@ -129,8 +129,7 @@
   margin-top: 2px;
 }
 
-/* "figure pre" outranks the article's own pre style, which would drop the dark box */
-figure pre.explain {
+.explain {
   margin: 0;
   padding: 9px 11px;
   background: var(--ink);
