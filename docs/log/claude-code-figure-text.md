@@ -5,5 +5,6 @@ Notes, labels, formulas and code boxes inside figures show in their own style ag
 - Cause: `.prose p` and `.prose pre` in the article layout outranked a figure's own classes. They now use `:where(.prose)`, so any class wins over them. Text in the article itself is unchanged.
 - Notes, formulas and code that were designed smaller than 13 px show at 13 px, like the captions since #398. Short labels keep their designed 11 px.
 - The workarounds from #398 (`figure p.caption`, `figure pre.explain`) and the doubled `.sql.sql` are gone, since nothing outranks those classes now.
+- Positional Encoding: the two formulas each have their own line.
 
 New spec `e2e/figure-text.spec.ts` goes through every topic page.

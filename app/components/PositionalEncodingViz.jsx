@@ -242,7 +242,9 @@ export default function PositionalEncodingViz() {
       </div>
 
       <p className={styles.formula}>
-        {'PE(pos, 2i) = sin(pos / 10000^(2i / d_model))    PE(pos, 2i+1) = cos(pos / 10000^(2i / d_model))'}
+        PE(pos, 2i) = sin(pos / 10000^(2i / d_model))
+        <br />
+        PE(pos, 2i+1) = cos(pos / 10000^(2i / d_model))
       </p>
       <p className={shared.caption}>
         Every value above comes from that formula, computed at d_model = {D_MODEL} for {POSITIONS.length} positions.
