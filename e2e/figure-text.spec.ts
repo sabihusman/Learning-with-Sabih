@@ -48,7 +48,7 @@ test.describe('every topic page', () => {
         compared += checked
       }
       // a page may have no such text, but a chapter without any means the check is broken
-    expect(compared).toBeGreaterThan(section.topics.length)
+      expect(compared).toBeGreaterThan(section.topics.length)
     })
   }
 })
