@@ -64,7 +64,8 @@ export default function AttentionHeatmap({ matrix, selected, onSelect }) {
         role="img"
         aria-label={`Attention weight heatmap: ${N} rows and ${N} columns, one per word in the sentence, in reading order. Each cell is the softmax weight from the row word to the column word, shaded relative to the strongest weight in the grid; every row sums to 1. ${selected != null ? `Row "${WORDS.find((w) => w.id === selected)?.label}" is selected.` : 'No row is selected.'}`}
       >
-        {/* column labels, rotated so 10 words fit in narrow columns */}
+        {/* column labels, rotated so 10 words fit in narrow columns; each starts at its
+            column and rises away from the cells, which are drawn on top */}
         {WORDS.map((colWord, col) => (
           <text
             key={colWord.id}
@@ -73,7 +74,7 @@ export default function AttentionHeatmap({ matrix, selected, onSelect }) {
             fontSize={10.5}
             fill={FADE}
             fontFamily={MONO}
-            textAnchor="end"
+            textAnchor="start"
             transform={`rotate(-45 ${cellX(col) + CELL / 2} ${GRID_Y - 8})`}
           >
             {colWord.label}

@@ -142,7 +142,7 @@ export default function RlhfViz() {
               y={MH - 6}
               fontSize={8}
               fill={FADE}
-              textAnchor="middle"
+              textAnchor={s > 0 ? 'end' : 'start'}
               fontFamily={MONO}
             >
               {s > 0 ? 'prefers' : 'avoids'}

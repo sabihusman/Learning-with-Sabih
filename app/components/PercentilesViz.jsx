@@ -142,9 +142,9 @@ export default function PercentilesViz() {
           )
         })}
 
-        {/* the draggable percentile handle */}
-        <line x1={handleX} y1={MARK_TOP - 4} x2={handleX} y2={AXIS_Y} stroke={INK} strokeWidth={2} />
-        <path d={`M ${r2(handleX - 5)} ${MARK_TOP - 4} L ${r2(handleX + 5)} ${MARK_TOP - 4} L ${handleX} ${MARK_TOP + 4} z`} fill={INK} />
+        {/* the draggable percentile handle; it starts below the marker numbers */}
+        <line x1={handleX} y1={MARK_TOP} x2={handleX} y2={AXIS_Y} stroke={INK} strokeWidth={2} />
+        <path d={`M ${r2(handleX - 5)} ${MARK_TOP} L ${r2(handleX + 5)} ${MARK_TOP} L ${handleX} ${MARK_TOP + 8} z`} fill={INK} />
         <text x={labelX} y={AXIS_Y + 30} fontSize={10} fill={ACCENT} fontFamily={MONO} fontWeight={700} textAnchor={labelAnchor}>
           {`p${p} = ${handleValue} ms`}
         </text>

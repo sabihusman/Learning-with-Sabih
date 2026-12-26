@@ -129,7 +129,8 @@
   margin-top: 2px;
 }
 
-.explain {
+/* "figure pre" outranks the article's own pre style, which would drop the dark box */
+figure pre.explain {
   margin: 0;
   padding: 9px 11px;
   background: var(--ink);
