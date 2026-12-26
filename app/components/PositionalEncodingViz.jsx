@@ -117,8 +117,9 @@ const WAVE_VB_W = 500
 const WAVE_PAD_X = 34
 const WAVE_ROW_H = 74
 const WAVE_ROW_GAP = 10
+const WAVE_LABEL_H = 20 // the line of labels above each wave, so no curve crosses them
 const WAVE_PLOT_W = WAVE_VB_W - WAVE_PAD_X * 2
-const WAVE_VB_H = NUM_PAIRS * (WAVE_ROW_H + WAVE_ROW_GAP)
+const WAVE_VB_H = NUM_PAIRS * (WAVE_LABEL_H + WAVE_ROW_H + WAVE_ROW_GAP)
 const SAMPLES = 80
 const MAX_POS = POSITIONS.length - 1
 // The "pair N" labels sit at x=0 and the "period ..." labels sit at x=WAVE_VB_W with
@@ -149,7 +150,8 @@ function pathFor(pairIndex, kind, rowTop) {
 }
 
 function WaveRow({ pairIndex, selected }) {
-  const rowTop = pairIndex * (WAVE_ROW_H + WAVE_ROW_GAP)
+  const labelTop = pairIndex * (WAVE_LABEL_H + WAVE_ROW_H + WAVE_ROW_GAP)
+  const rowTop = labelTop + WAVE_LABEL_H
   const midY = rowTop + 8 + (WAVE_ROW_H - 16) / 2
   const selX = xOf(selected)
   const selSin = waveAt(pairIndex, selected, 'sin', D_MODEL)
@@ -160,18 +162,15 @@ function WaveRow({ pairIndex, selected }) {
   return (
     <g>
       <line x1={WAVE_PAD_X} y1={midY} x2={WAVE_VB_W - WAVE_PAD_X} y2={midY} stroke={RULE} strokeWidth={1} />
-      <text x={0} y={rowTop + 10} fontSize={13} fill={FADE} fontFamily={MONO}>
-        {`pair ${pairIndex}`}
-      </text>
-      <text x={0} y={rowTop + 21} fontSize={11} fill={FADE} fontFamily={MONO}>
-        {`dims ${pairIndex * 2},${pairIndex * 2 + 1}`}
+      <text x={0} y={labelTop + 11} fontSize={13} fill={FADE} fontFamily={MONO}>
+        {`pair ${pairIndex}, dims ${pairIndex * 2} and ${pairIndex * 2 + 1}`}
       </text>
       <path d={pathFor(pairIndex, 'sin', rowTop)} fill="none" stroke={SIN_COLOR} strokeWidth={1.6} />
       <path d={pathFor(pairIndex, 'cos', rowTop)} fill="none" stroke={COS_COLOR} strokeWidth={1.6} strokeDasharray="4,3" />
       <line x1={selX} y1={rowTop} x2={selX} y2={rowTop + WAVE_ROW_H - 8} stroke={INK} strokeWidth={1} strokeDasharray="2,2" opacity={0.55} />
       <circle cx={selX} cy={r2(yOf(rowTop, selSin))} r={3.4} fill={SIN_COLOR} stroke="#ffffff" strokeWidth={1} />
       <circle cx={selX} cy={r2(yOf(rowTop, selCos))} r={3.4} fill={COS_COLOR} stroke="#ffffff" strokeWidth={1} />
-      <text x={WAVE_VB_W} y={rowTop + 10} fontSize={11} fill={FADE} fontFamily={MONO} textAnchor="end">
+      <text x={WAVE_VB_W} y={labelTop + 11} fontSize={13} fill={FADE} fontFamily={MONO} textAnchor="end">
         {`period ≈ ${periodLabel} pos`}
       </text>
     </g>

@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test'
 import { SECTIONS } from '../app/topicList'
 
-// The article's paragraph and code styles used to win over a figure's own classes, so
-// notes, labels and code boxes inside figures showed at the wrong size or colour (#400).
+// The article's heading, paragraph and code styles used to win over a figure's own classes,
+// so titles, notes, labels and code boxes showed at the wrong size or colour (#400, #403).
 
-// Runs in the page. For every paragraph and code box inside a figure, compares what its own
+// Runs in the page. For every title, paragraph and code box inside a figure, compares what its own
 // class asks for with what the reader gets, and returns the differences.
 function overridden() {
   const PROPS = ['font-size', 'color', 'background-color']
@@ -17,7 +17,7 @@ function overridden() {
   const probe = document.body.appendChild(document.createElement('div'))
   const wrong: string[] = []
   let checked = 0
-  for (const el of document.querySelectorAll('figure p[class], figure pre[class]')) {
+  for (const el of document.querySelectorAll('figure h3[class], figure p[class], figure pre[class]')) {
     const mine = own.filter((rule) => el.matches(rule.selectorText))
     for (const prop of PROPS) {
       const asked = mine.map((rule) => rule.style.getPropertyValue(prop)).filter(Boolean).pop()
@@ -85,4 +85,33 @@ test('paragraphs in the article keep the article style', async ({ page }) => {
   await expect(text).toHaveCSS('margin-bottom', '20px')
   await page.getByRole('button', { name: 'Large', exact: true }).click()
   await expect(text).not.toHaveCSS('font-size', '16px')
+})
+
+test('a figure title is 18 px, close under its small heading', async ({ page }) => {
+  await page.goto('/topics/tls-in-action/')
+  const title = page.locator('figure h3')
+  await expect(title).toHaveCSS('font-size', '18px')
+  await expect(title).toHaveCSS('margin-top', '0px')
+})
+
+test('tls: the sentence about the public numbers is 13 px', async ({ page }) => {
+  await page.goto('/topics/tls-in-action/')
+  await expect(page.getByText(/^Everyone knows/)).toHaveCSS('font-size', '13px')
+})
+
+test('positional encoding: no wave, dot or marker line crosses a label', async ({ page }) => {
+  await page.goto('/topics/positional-encoding/')
+  const waves = page.getByRole('img', { name: /One row per dimension pair/ })
+  const crossed = await waves.evaluate((svg) => {
+    const box = (el: Element) => el.getBoundingClientRect()
+    const marks = [...svg.querySelectorAll('path, circle, line')].map(box)
+    return [...svg.querySelectorAll('text')]
+      .filter((label) => {
+        const l = box(label)
+        return marks.some((m) => m.left < l.right && m.right > l.left && m.top < l.bottom && m.bottom > l.top)
+      })
+      .map((label) => label.textContent)
+  })
+  await expect(waves.locator('text')).toHaveCount(12)
+  expect(crossed).toEqual([])
 })
