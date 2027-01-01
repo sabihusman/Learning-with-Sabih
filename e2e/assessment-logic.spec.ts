@@ -37,15 +37,13 @@ const seq = (...xs: number[]) => {
 // takes its topics off this list; never add one.
 const LENGTHS_TO_FIX = new Set([
   'a-star-search', 'abstract-classes-and-interfaces', 'beam-search', 'big-o', 'caching', 'cap-theorem',
-  'circuit-breaker', 'clustering', 'composition-vs-inheritance', 'consensus', 'consistent-hashing',
-  'constructors-and-the-heap', 'decision-boundary', 'embeddings', 'encoders-and-decoders',
-  'equals-and-hashcode', 'generics', 'git-commits-and-branches', 'heaps-and-priority-queues',
-  'how-computers-run-code', 'http-and-apis', 'idempotency', 'indexes', 'inheritance', 'isolation-levels',
-  'linear-regression', 'linked-list-vs-array', 'matrix-multiplication', 'message-queues',
-  'minimum-spanning-trees', 'neural-networks', 'normalization', 'polymorphism', 'positional-encoding',
-  'probability', 'query-planning', 'rag', 'rate-limiting', 'replication', 'streaming-and-buffering',
-  'temperature', 'tls-in-action', 'topological-sort', 'train-validation-test', 'transformers',
-  'trees-and-ensembles', 'union-find', 'vectors-and-dot-products', 'why-models-struggle-with-math',
+  'circuit-breaker', 'composition-vs-inheritance', 'consensus', 'consistent-hashing', 'decision-boundary',
+  'embeddings', 'encoders-and-decoders', 'equals-and-hashcode', 'generics', 'git-commits-and-branches',
+  'heaps-and-priority-queues', 'how-computers-run-code', 'http-and-apis', 'idempotency', 'indexes',
+  'inheritance', 'isolation-levels', 'linked-list-vs-array', 'matrix-multiplication', 'message-queues',
+  'minimum-spanning-trees', 'neural-networks', 'polymorphism', 'positional-encoding', 'probability',
+  'rate-limiting', 'replication', 'streaming-and-buffering', 'temperature', 'tls-in-action',
+  'train-validation-test', 'vectors-and-dot-products', 'why-models-struggle-with-math',
 ])
 
 // What a reader could learn from option lengths alone, over one topic's questions.

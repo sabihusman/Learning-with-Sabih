@@ -8,10 +8,10 @@
       "difficulty": "easy",
       "prompt": "What does a topological order of a directed graph guarantee?",
       "options": [
-        "Every arrow points from a node earlier in the list to a node later in it",
-        "Nodes are listed by how many arrows leave them",
-        "Each node is next to the nodes it is joined to",
-        "The list follows the shortest path from the first node"
+        "Every arrow points from an earlier node in the list to a later one",
+        "Nodes are listed by how many arrows leave them, from most to fewest",
+        "Each node is next to every node that it is joined to by an arrow",
+        "The list follows the shortest path from the first node to the last"
       ],
       "answer": 0,
       "explanation": "A topological order is any list of all the nodes in which every edge points forward. For courses, no course appears before one of its prerequisites.",
@@ -23,13 +23,13 @@
       "difficulty": "easy",
       "prompt": "In Kahn's algorithm, which nodes can be taken next?",
       "options": [
-        "Nodes whose in-degree, counting only arrows from nodes not yet taken, is zero",
-        "The node with the most outgoing arrows",
-        "Any node that has not been taken yet",
-        "Nodes with no outgoing arrows"
+        "Nodes with no arrows coming in from nodes not yet taken",
+        "The node with the most outgoing arrows of those left",
+        "Any node that has not been taken yet, in any order",
+        "Nodes with no arrows going out to nodes not yet taken"
       ],
       "answer": 0,
-      "explanation": "A node is ready when every arrow into it comes from a node already in the order. Taking a node crosses off its outgoing arrows, which can bring other nodes down to zero.",
+      "explanation": "A node is ready when every arrow into it comes from a node already in the order, so its in-degree, counting only arrows from nodes not yet taken, is zero. Taking a node crosses off its outgoing arrows, which can bring other nodes down to zero.",
       "section": "Kahn's algorithm: take what is ready"
     },
     {
@@ -53,13 +53,13 @@
       "difficulty": "medium",
       "prompt": "Two programs sort the same prerequisite graph and print different orders. Must one of them be wrong?",
       "options": [
-        "No: a graph often has many valid orders, and the eight courses here have 42",
-        "Yes: a graph has exactly one topological order",
-        "Yes, unless the graph contains a cycle",
-        "No, because the order of courses never matters"
+        "No: a graph can have many valid orders, and both may be right",
+        "Yes: a directed graph has exactly one topological order",
+        "Yes, unless the graph contains a cycle that allows a choice",
+        "No, because the order in which courses are taken never matters"
       ],
       "answer": 0,
-      "explanation": "Any list where every arrow points forward is correct. Whenever two nodes are both ready, either can go first, so different tie-breaking gives different valid orders.",
+      "explanation": "Any list where every arrow points forward is correct. Whenever two nodes are both ready, either can go first, so different tie-breaking gives different valid orders. The eight courses here have 42.",
       "section": "Every arrow must point forward"
     },
     {
@@ -68,13 +68,13 @@
       "difficulty": "hard",
       "prompt": "A build tool orders 10 build steps with Kahn's algorithm. The ready queue empties after 7 steps are placed. What should you conclude?",
       "options": [
-        "The 3 steps left contain a dependency cycle or depend on one, so a dependency must be fixed",
-        "The 3 steps left can run last in any order",
+        "The 3 steps left are on a dependency cycle or depend on one",
+        "The 3 steps left depend on nothing, so they can run last in any order",
         "The tool should restart with a different tie-breaking rule",
-        "The 7 placed steps must contain the cycle"
+        "The 7 placed steps contain a dependency cycle and must be checked"
       ],
       "answer": 0,
-      "explanation": "Kahn's algorithm stops early only when every remaining step waits on another remaining step, which happens only if there is a cycle among them. Steps that were placed are not on any cycle, and no tie-breaking rule can place the rest.",
+      "explanation": "Kahn's algorithm stops early only when every remaining step waits on another remaining step, which happens only if there is a cycle among them. Steps that were placed are not on any cycle, and no tie-breaking rule can place the rest: a dependency has to be fixed.",
       "section": "A cycle leaves courses behind"
     }
   ]

@@ -8,10 +8,10 @@
       "difficulty": "easy",
       "prompt": "Which three things happen in Dog a = new Dog(\"Rex\")?",
       "options": [
-        "A variable is declared, an object is allocated, and the constructor sets its fields",
-        "A class is defined, compiled, and then loaded into memory",
-        "An object is copied, renamed, and then deleted",
-        "A variable is declared, set to null, and then removed"
+        "Java declares a variable, allocates an object and runs the constructor",
+        "Java defines a class, compiles it and then loads it into memory",
+        "Java copies an object, renames the copy and then deletes the original",
+        "Java declares a variable, sets it to null and then fills it in"
       ],
       "answer": 0,
       "explanation": "Dog a declares a variable that can hold a reference. new sets aside memory for the object. The constructor fills in its fields, and the variable is then given the reference to it.",
@@ -39,9 +39,9 @@
       "prompt": "In Java, a class has a field Dog resident that is never assigned, and a method has a local variable Dog visitor that is never assigned. What happens when each is printed?",
       "options": [
         "The field prints null; reading the local variable does not compile",
-        "Both print null",
-        "Neither compiles",
-        "The field does not compile; the local variable prints null"
+        "Both print null, the default value for a reference",
+        "Neither compiles, because neither was assigned a value",
+        "The field does not compile; the local variable prints null, its default"
       ],
       "answer": 0,
       "explanation": "Fields get a default value: null for a reference, 0 for a number, false for a boolean. Local variables get no default, and the compiler refuses code that reads one before it has been assigned.",
@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "A classmate says: Dog b = a makes a second dog, so I can change b without affecting a. Which correction matches the page?",
       "options": [
-        "It copies the reference, not the object: a and b name one dog, and a change through either shows through both",
+        "It copies the reference, not the object: a and b name the same dog",
         "That is right: assignment always makes an independent copy of the object",
         "That is right, as long as the Dog class has a constructor",
         "It moves the dog: after the line, a no longer refers to anything"
@@ -68,7 +68,7 @@
       "difficulty": "hard",
       "prompt": "A constructor's first line is registry.add(this), and its second line sets this.name. Another thread reads the registry between those two lines. What can it see?",
       "options": [
-        "The new object with name still null, because the object exists and this refers to it before the fields are set",
+        "The new object with name still null, because the second line has not run yet",
         "Nothing, because an object cannot be referred to until its constructor has finished",
         "The object with name already set, because fields are set before the constructor body runs",
         "A compile error, because this cannot be used inside a constructor"
