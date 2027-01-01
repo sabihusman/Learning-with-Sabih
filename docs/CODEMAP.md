@@ -49,6 +49,10 @@ Breaking one costs a CI round trip, so check before pushing.
   `doi`, `arxiv`, `rfc`, or `web` for official documentation (https only).
 - Assessment: exactly 5 questions, mix 2 core, 1 predict,
   1 misconception, 1 transfer; difficulty 2 easy, 2 medium, 1 hard.
+  Option lengths must not give the answer away: the right option is the
+  longest in at most 2 of the 5, the shortest in at most 2, and never
+  more than 15% longer than the longest wrong one. Put the reasoning in
+  the explanation.
 - No Markdown tables in page content. There is no remark-gfm plugin,
   so a table renders as raw text.
 - No em dashes or en dashes in page content.

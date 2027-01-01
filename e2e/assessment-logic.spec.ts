@@ -33,6 +33,35 @@ const seq = (...xs: number[]) => {
   return () => xs[i++ % xs.length]
 }
 
+// Topics whose option lengths still give the answer away (#406). Each batch of fixes
+// takes its topics off this list; never add one.
+const LENGTHS_TO_FIX = new Set([
+  'a-star-search', 'abstract-classes-and-interfaces', 'beam-search', 'big-o', 'caching', 'cap-theorem',
+  'circuit-breaker', 'clustering', 'composition-vs-inheritance', 'consensus', 'consistent-hashing',
+  'constructors-and-the-heap', 'decision-boundary', 'embeddings', 'encoders-and-decoders',
+  'equals-and-hashcode', 'generics', 'git-commits-and-branches', 'heaps-and-priority-queues',
+  'how-computers-run-code', 'http-and-apis', 'idempotency', 'indexes', 'inheritance', 'isolation-levels',
+  'linear-regression', 'linked-list-vs-array', 'matrix-multiplication', 'message-queues',
+  'minimum-spanning-trees', 'neural-networks', 'normalization', 'polymorphism', 'positional-encoding',
+  'probability', 'query-planning', 'rag', 'rate-limiting', 'replication', 'streaming-and-buffering',
+  'temperature', 'tls-in-action', 'topological-sort', 'train-validation-test', 'transformers',
+  'trees-and-ensembles', 'union-find', 'vectors-and-dot-products', 'why-models-struggle-with-math',
+])
+
+// What a reader could learn from option lengths alone, over one topic's questions.
+function lengthClues(qs: Q[]) {
+  const pairs = qs.map((q) => {
+    const wrong = q.options.filter((_, i) => i !== q.answer).map((o) => o.length)
+    return { id: q.id, right: q.options[q.answer].length, longest: Math.max(...wrong), shortest: Math.min(...wrong) }
+  })
+  const clues = pairs.filter((p) => p.right > 1.15 * p.longest).map((p) => `${p.id} stands out: ${p.right} characters against ${p.longest}`)
+  const longest = pairs.filter((p) => p.right > p.longest).length
+  const shortest = pairs.filter((p) => p.right < p.shortest).length
+  if (longest > 2) clues.push(`the right answer is the longest in ${longest} of ${qs.length}`)
+  if (shortest > 2) clues.push(`the right answer is the shortest in ${shortest} of ${qs.length}`)
+  return clues
+}
+
 test.describe('assessment logic', () => {
   test('permutation is a shuffle of 0..n-1', () => {
     for (let k = 0; k < 50; k += 1) {
@@ -164,6 +193,16 @@ test.describe('assessment logic', () => {
     expect(href.startsWith('mailto:')).toBe(true)
     expect(decodeURIComponent(href)).toContain('Joins, question jn-3')
     expect(decodeURIComponent(href)).toContain('Topic: Joins (joins)')
+  })
+
+  test('option lengths do not give the answer away', () => {
+    const topics = readdirSync(CONTENT).map((f) => f.replace(/\.json$/, ''))
+    for (const slug of topics) {
+      const clues = lengthClues(load(slug))
+      if (LENGTHS_TO_FIX.has(slug)) expect(clues, `${slug} is fixed: take it off LENGTHS_TO_FIX`).not.toEqual([])
+      else expect(clues, slug).toEqual([])
+    }
+    expect([...LENGTHS_TO_FIX].filter((slug) => !topics.includes(slug))).toEqual([])
   })
 
   test('every question section resolves to a real heading id on its built page', () => {
