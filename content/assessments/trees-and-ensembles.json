@@ -8,9 +8,9 @@
       "difficulty": "easy",
       "prompt": "What does a single split in a decision tree do?",
       "options": [
-        "Compares one measurement with one threshold and sends points one way or the other",
-        "Draws a straight line at any angle across the page",
-        "Averages the classes of all the training points",
+        "Compares one measurement with one threshold, to divide the points",
+        "Draws a straight line at any angle across the page to separate the classes",
+        "Averages the classes of all the training points in the group",
         "Removes the training points that are hardest to classify"
       ],
       "answer": 0,
@@ -38,10 +38,10 @@
       "difficulty": "easy",
       "prompt": "A tree is grown deeper until it gets every training point right. What usually happens to its accuracy on new points?",
       "options": [
-        "It rises at first, then falls as the tree starts fitting noise",
-        "It keeps rising along with the training accuracy",
-        "It stays exactly the same at every depth",
-        "It falls from the very first split"
+        "It rises at first, then falls as the tree fits noise",
+        "It keeps rising for as long as the training accuracy rises",
+        "It stays the same at every depth, because the data is the same",
+        "It falls from the very first split, and keeps falling"
       ],
       "answer": 0,
       "explanation": "In the figure, new-point accuracy goes from 77.5% at depth 1 to 81.0% at depth 3, then down to 71.0% for the fully grown tree, which gets all 60 training points right.",
@@ -53,13 +53,13 @@
       "difficulty": "medium",
       "prompt": "A classmate says: each tree in a random forest overfits, so a vote of 50 overfitting trees must overfit too. What is wrong?",
       "options": [
-        "The trees are trained on different bootstrap samples with random splits, so their mistakes differ and partly cancel in the vote",
+        "The trees see different samples, so their mistakes differ and partly cancel out",
         "Nothing: a forest always does worse on new points than its best single tree",
-        "The forest prunes every tree back to depth 1 before voting",
-        "The forest ignores the training points and votes at random"
+        "The forest prunes every tree back to depth 1 before the vote is taken",
+        "The forest drops every tree that gets a training point wrong before it votes"
       ],
       "answer": 0,
-      "explanation": "One fully grown tree here gets 71.3% of new points right. Fifty such trees, each on its own bootstrap sample, get 84.5% by majority vote, because their errors are not all the same.",
+      "explanation": "One fully grown tree here gets 71.3% of new points right. Fifty such trees, each on its own bootstrap sample and with random splits, get 84.5% by majority vote, because their errors are not all the same.",
       "section": "Many trees vote"
     },
     {
@@ -68,10 +68,10 @@
       "difficulty": "hard",
       "prompt": "You predict whether a loan is repaid from income in dollars and age in years. Before training a decision tree, should you rescale income so it sits on the same scale as age?",
       "options": [
-        "No: each split compares one measurement with its own threshold, so units and scale do not change which splits are best",
+        "No: each split has its own threshold, so the scale makes no difference",
         "Yes: otherwise every split will use income, because its numbers are larger",
-        "Yes: trees need inputs centred on zero to train at all",
-        "No, but only because trees ignore income entirely"
+        "Yes: trees need inputs centred on zero before they can be trained at all",
+        "No, but only because a tree uses age first and income last"
       ],
       "answer": 0,
       "explanation": "A split on income at 40,000 dollars separates the same points as a split on income in thousands at 40. Rescaling a measurement moves its thresholds but not which points fall on each side.",

@@ -8,10 +8,10 @@
       "difficulty": "easy",
       "prompt": "A line predicts ŷ = 2x + 1. For the point (3, 9), what is the residual?",
       "options": [
-        "2, because the line predicts 7 and the point is 2 above it",
+        "2, because the line predicts 7",
         "-2, because the line predicts 11",
-        "4, the residual squared",
-        "9, the point's y value"
+        "4, because the residual is squared",
+        "9, because that is the point's y value"
       ],
       "answer": 0,
       "explanation": "The line predicts 2 × 3 + 1 = 7. The residual is y - ŷ = 9 - 7 = 2: the point sits 2 above the line.",
@@ -23,10 +23,10 @@
       "difficulty": "easy",
       "prompt": "What does fitting a line by least squares choose?",
       "options": [
-        "The slope and intercept that make the mean squared error smallest",
-        "The line through the first and last points",
+        "The slope and intercept with the smallest mean squared error",
+        "The line through the first point and the last point",
         "The line that passes through as many points as possible",
-        "The steepest line that stays below every point"
+        "The steepest line that stays below every one of the points"
       ],
       "answer": 0,
       "explanation": "Least squares scores every possible line by the mean of its squared residuals and picks the line with the lowest score. It need not pass through any of the points.",
@@ -40,7 +40,7 @@
       "options": [
         "On the same line as the formula, y = x + 1.75",
         "On a different line, because it started somewhere else",
-        "Nowhere: it never settles",
+        "Nowhere: it keeps stepping from side to side and never settles",
         "On the flat line at the mean, y = 6.25"
       ],
       "answer": 0,
@@ -53,8 +53,8 @@
       "difficulty": "medium",
       "prompt": "A classmate says: one wrong point out of eight cannot change a fitted line much, because the other seven outvote it. What is wrong?",
       "options": [
-        "Squaring makes a large residual dominate the mean, so one far-off point can pull the line a long way",
-        "Nothing: least squares ignores points that do not fit",
+        "Squaring makes one large residual outweigh many small ones in the mean",
+        "Nothing: least squares ignores points that do not fit the pattern",
         "Least squares gives every point exactly the same influence on the slope",
         "The line always passes through every point, so one wrong point changes everything"
       ],
@@ -68,13 +68,13 @@
       "difficulty": "hard",
       "prompt": "You fit price against floor area by gradient descent. Floor areas run from 900 to 1,500 square feet, and the fit crawls: any larger step size blows up. What is the standard fix?",
       "options": [
-        "Shift the floor areas to mean zero and divide by their spread, then use a larger step",
-        "Use a smaller step size and wait longer",
-        "Square the floor areas before fitting",
-        "Start from a different line"
+        "Shift the floor areas to mean zero and divide them by their spread",
+        "Use an even smaller step size and let the fit run for many more steps",
+        "Square the floor areas before fitting, so that the line can bend",
+        "Start from a different line, closer to the points, with the same step size"
       ],
       "answer": 0,
-      "explanation": "Inputs far from zero tangle the slope and intercept, and inputs in the thousands make the slope's gradient huge, so the largest safe step is tiny. Centring removes the tangle and dividing by the spread removes the scale; on the page's eight points, centring alone cuts the fit from 529 steps to 19.",
+      "explanation": "Inputs far from zero tangle the slope and intercept, and inputs in the thousands make the slope's gradient huge, so the largest safe step is tiny. Centring removes the tangle and dividing by the spread removes the scale, so a larger step is safe; on the page's eight points, centring alone cuts the fit from 529 steps to 19.",
       "section": "Fitting it by gradient descent"
     }
   ]

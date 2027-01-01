@@ -8,7 +8,7 @@
       "difficulty": "easy",
       "prompt": "In the Augment step, what does the language model actually receive?",
       "options": [
-        "One prompt holding instructions, the retrieved chunks, and the question",
+        "One prompt with instructions, the retrieved chunks and the question",
         "A connection to the knowledge base, which it searches while it writes",
         "A short round of extra training on the chunks that were retrieved",
         "The question alone; the chunks are used afterwards to check its answer"
@@ -23,7 +23,7 @@
       "difficulty": "easy",
       "prompt": "In the figure, the voice-control question with 2 chunks retrieved makes a prompt of 76 tokens. You raise the number of chunks to 4. What happens?",
       "options": [
-        "The prompt grows to 113 tokens, and the two added chunks are not about the question",
+        "The prompt grows to 113 tokens, and the added chunks are not about the question",
         "The prompt stays at 76 tokens, since only the best chunk is ever placed in it",
         "The prompt grows to 152 tokens, since twice the chunks means twice the prompt",
         "The prompt shrinks, since more context lets the instructions be left out"
@@ -38,7 +38,7 @@
       "difficulty": "medium",
       "prompt": "A colleague says a model using RAG cannot hallucinate, because its answers come from retrieved documents. Which correction matches the page?",
       "options": [
-        "Retrieval can return a chunk that lacks the answer, and the model can still ignore its context",
+        "A retrieved chunk can lack the answer, and the model can still ignore its context",
         "That is right, provided the knowledge base holds at least one chunk on the topic",
         "That is right: a chunk retrieved with a high score is certain to contain the answer",
         "That was true only of early systems; current models follow their context exactly"
@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "For the Alexa question, the chunk about voice control scores 0.62 and is retrieved, though it never mentions Alexa. What does that show about the score?",
       "options": [
-        "It measures closeness of meaning, a stand-in for relevance, not whether the answer is there",
+        "It measures how close two meanings are, not whether the answer is in the chunk",
         "It is in error: a chunk that does not contain the answer should always score 0",
         "A score above 0.5 means the answer is present, so the chunk must imply Alexa support",
         "It counts shared words, so any long chunk scores well against any question"
@@ -68,7 +68,7 @@
       "difficulty": "hard",
       "prompt": "A support assistant uses embedding search. When users ask about error code E-4172, it retrieves chunks about errors in general and misses the one chunk that documents that code. Which change addresses this most directly?",
       "options": [
-        "Add keyword search beside the embeddings, since keywords match an exact string directly",
+        "Add keyword search beside the embeddings, to match an exact string directly",
         "Retrieve fewer chunks, so that only the single closest one reaches the prompt",
         "Make every chunk much larger, so that each chunk mentions more error codes",
         "Train the language model further on the documentation for the error codes"
