@@ -8,7 +8,7 @@
       "difficulty": "easy",
       "prompt": "What does class CleaningBot extends Robot give CleaningBot?",
       "options": [
-        "Robot's fields and methods, to which it can add its own and override some",
+        "Robot's fields and methods, which it can add to and partly override",
         "A private copy of Robot's source code that it can edit freely",
         "Robot's constructors, so that CleaningBot needs none of its own",
         "Nothing until each inherited method is declared again in CleaningBot"
@@ -23,7 +23,7 @@
       "difficulty": "easy",
       "prompt": "In the figure, reportStatus() is declared in Robot and overridden in GuardBot. You call it on AttackGuardBot, which extends GuardBot and does not declare it. Where does the lookup stop?",
       "options": [
-        "At GuardBot: the search starts at AttackGuardBot, moves up one class, and takes the first match",
+        "At GuardBot, the first class on the way up that declares it",
         "At Robot, because the original declaration always wins",
         "At AttackGuardBot, because the call was made on that class",
         "Nowhere: the call fails, because AttackGuardBot does not declare the method"
@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "A classmate says: a subclass inherits everything, so CleaningBot's code can read Robot's private fields directly. Which correction matches the page?",
       "options": [
-        "The private field is inside every CleaningBot object, but CleaningBot's code cannot name it and must use Robot's methods",
+        "The field is in every CleaningBot object, but only Robot's own code can name it",
         "That is right: private means private to the class and to all of its subclasses",
         "The private field is not part of a CleaningBot object at all, so there is nothing to read",
         "That is right, as long as CleaningBot is declared in the same file as Robot"
@@ -68,10 +68,10 @@
       "difficulty": "hard",
       "prompt": "A Stack class is written as class Stack extends ArrayList, to reuse its storage. Code elsewhere receives a Stack as a List and calls add(0, item), inserting at the bottom. Why does the page's rule say this design is wrong?",
       "options": [
-        "A Stack cannot stand in for a list without breaking its own rules, so it wanted the code but cannot keep the promise of the type",
+        "A Stack cannot stand in for a list without breaking its own rules",
         "ArrayList is too slow to be used as the storage for a stack",
         "A class may extend another only if both are declared in the same package",
-        "Stack should have overridden every ArrayList method, which would have made the design correct"
+        "Stack should have overridden every ArrayList method, which would fix the design"
       ],
       "answer": 0,
       "explanation": "Extending ArrayList says a Stack is a kind of list, usable wherever a list is expected. But list operations such as inserting anywhere contradict what a stack is. The class only wanted the storage. The Liskov substitution principle says not to extend in that case; holding a list as a field is the alternative.",

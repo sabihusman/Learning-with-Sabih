@@ -38,13 +38,13 @@
       "difficulty": "medium",
       "prompt": "A raw List gets names.add(\"Ada\"), then names.add(42), then String s = (String) names.get(1). What happens?",
       "options": [
-        "It compiles with warnings, then throws ClassCastException on the last line",
-        "The compiler rejects names.add(42)",
-        "It runs to the end and s holds \"42\"",
-        "It throws an exception at names.add(42)"
+        "It compiles with warnings, then throws an exception on the last line",
+        "The compiler rejects names.add(42), because 42 is not a String",
+        "It runs to the end, and s holds the text \"42\"",
+        "It compiles, then throws an exception at names.add(42)"
       ],
       "answer": 0,
-      "explanation": "A raw List accepts any object, so the compiler can only warn. The cast is checked when it runs, and an Integer is not a String.",
+      "explanation": "A raw List accepts any object, so the compiler can only warn. The cast is checked when it runs, and an Integer is not a String, so it throws ClassCastException.",
       "section": "Reading the five cases"
     },
     {
@@ -53,10 +53,10 @@
       "difficulty": "medium",
       "prompt": "A classmate says: Integer is a Number, so a List<Integer> can be passed wherever a List<Number> is expected. What is wrong?",
       "options": [
-        "A List<Number> may be given a Double, which would then sit inside the List<Integer>, so the compiler forbids it",
-        "Nothing: generic types follow their element types",
-        "Integer is not a subtype of Number",
-        "It is allowed, but only for raw types"
+        "Code could then add a Double to what is really a List<Integer>",
+        "Nothing: generic types follow the subtype rules of their element types",
+        "Integer is not a subtype of Number, because both are classes",
+        "It is allowed, but only when both of the lists are raw types"
       ],
       "answer": 0,
       "explanation": "If List<Integer> were a List<Number>, code could add 3.14 through the Number view and break the Integer list. For reading only, List<? extends Number> works.",
@@ -68,10 +68,10 @@
       "difficulty": "hard",
       "prompt": "You want a method that checks at run time whether an Object is a List<String>, using obj instanceof List<String>. Why does Java reject this?",
       "options": [
-        "Type arguments are erased after compiling, so at run time a List<String> is just a List",
-        "instanceof only works on classes, not interfaces",
-        "List<String> is not a type",
-        "Strings cannot be stored in lists at run time"
+        "Type arguments are erased, so at run time it is just a List",
+        "instanceof works only on classes, and List is an interface",
+        "List<String> is not a type, only a note to the reader",
+        "Strings lose their type when they are stored in a list"
       ],
       "answer": 0,
       "explanation": "Erasure removes String from List<String> once the compiler has checked the code, so the run time has nothing to test. Checking obj instanceof List<?> is allowed.",

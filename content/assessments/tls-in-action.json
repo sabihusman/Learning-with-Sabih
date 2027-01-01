@@ -8,7 +8,7 @@
       "difficulty": "easy",
       "prompt": "Someone records every message of a TLS 1.3 connection. In the No attack run, which part of the handshake can they read?",
       "options": [
-        "ClientHello and ServerHello, which are sent before there is a key",
+        "ClientHello and ServerHello, which come before there is a key",
         "The certificate, because certificates are public documents",
         "Nothing at all, because every TLS message is encrypted",
         "All of the handshake, because only the request is encrypted"
@@ -23,7 +23,7 @@
       "difficulty": "medium",
       "prompt": "In the Copied certificate run, Mallory sends the shop's real certificate. At which check does the browser stop?",
       "options": [
-        "The proof that the sender holds the certificate's private key",
+        "The proof that the sender holds the matching private key",
         "The check that a trusted CA signed the certificate",
         "The check that the certificate names the right site",
         "The first encrypted message, which the browser cannot open"
@@ -38,9 +38,9 @@
       "difficulty": "medium",
       "prompt": "In the Message changed run, the server's number is changed from 87 to 88 on the way. Why does the browser close the connection?",
       "options": [
-        "The two sides compute different keys, so the browser cannot open the next message",
-        "The browser sees that 88 is not the number the server picked",
-        "The CA's signature on the certificate no longer matches",
+        "The two sides compute different keys, so the next message will not open",
+        "The browser sees that 88 is not the number that the server picked",
+        "The CA's signature on the certificate no longer matches its contents",
         "The server notices the change and tells the browser to stop"
       ],
       "answer": 0,
@@ -68,10 +68,10 @@
       "difficulty": "hard",
       "prompt": "An attacker records a company's TLS 1.3 traffic for a year. Both sides used new secret numbers for each connection and deleted them. Then the attacker steals the server's private key. What can the attacker do?",
       "options": [
-        "Pose as the server in new connections, but not read the recorded ones",
+        "Pose as the server from now on, but not read the recording",
         "Read the recorded connections, but not pose as the server",
         "Both read the recorded connections and pose as the server",
-        "Neither, because the private key was only used to sign"
+        "Neither of these, because the private key was only used to sign"
       ],
       "answer": 0,
       "explanation": "The private key only signs handshakes. The encryption keys came from secret numbers that no longer exist, so the recording stays closed. With the key, though, the attacker can sign new handshakes as the server for as long as the certificate is accepted.",

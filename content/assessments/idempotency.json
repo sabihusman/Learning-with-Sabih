@@ -8,10 +8,10 @@
       "difficulty": "easy",
       "prompt": "A client sends POST /charges and hears nothing before its timeout. Why is simply sending the same request again risky?",
       "options": [
-        "The server will reject any request it has seen before",
-        "The server may already have charged the card and only the reply was lost",
-        "A second POST always cancels the first one",
-        "The timeout means the card was declined"
+        "The server will reject any request that it has already seen before",
+        "The server may have charged the card, and only the reply was lost",
+        "A second POST to the same address always cancels the first one",
+        "The timeout means that the card was declined the first time"
       ],
       "answer": 1,
       "explanation": "Silence looks the same whether the request or the reply was lost. If the server did the work and the reply was lost, a resend does the work again and charges twice.",
@@ -23,10 +23,10 @@
       "difficulty": "easy",
       "prompt": "What does the server need, besides the key on the request, to stop a retried charge from charging twice?",
       "options": [
-        "A longer timeout on the client",
-        "A rule that POST requests are sent only once",
-        "A store of the keys it has seen, with the saved result of each",
-        "A second server that checks the first one's work"
+        "A longer timeout, so that the client waits for the reply",
+        "A rule that each POST request may be sent only once",
+        "A store of the keys it has seen, with the result of each",
+        "A second server that checks the work of the first one"
       ],
       "answer": 2,
       "explanation": "The server saves the result of the first request under its key. A retry with the same key gets that saved result back, and the work is not done again.",
@@ -63,10 +63,10 @@
       "difficulty": "hard",
       "prompt": "A consumer reads 'user signed up' messages from a queue with at-least-once delivery and sends a welcome email for each. Some users get two emails. Which change stops the duplicates?",
       "options": [
-        "Acknowledge each message before sending the email",
-        "Run two consumers so that each message is handled faster",
-        "Make the broker's queue bigger so that it never redelivers",
-        "Record each message's identifier when its email is sent, and skip any message whose identifier is already recorded"
+        "Send the email before acknowledging, so that no message is ever lost",
+        "Run two consumers, so that each message is handled sooner",
+        "Make the broker's queue bigger, so that it never delivers a message again",
+        "Record each message's identifier, and skip any that is already recorded"
       ],
       "answer": 3,
       "explanation": "At-least-once delivery can hand the same message over twice. Recording identifiers turns the consumer into an idempotent one: a repeat is recognized and skipped. A crash between sending the email and recording it can still repeat one, but that gap is small. Acknowledging first would risk losing emails instead of repeating them.",

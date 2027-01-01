@@ -8,7 +8,7 @@
       "difficulty": "easy",
       "prompt": "Robot r = new GuardBot(); r.activate(); GuardBot overrides activate(). Which version runs?",
       "options": [
-        "GuardBot's, because an overridden method is chosen from the object's actual class while the program runs",
+        "GuardBot's, because the object's actual class decides",
         "Robot's, because the variable is declared as Robot",
         "Both, Robot's first and then GuardBot's",
         "Neither: the call does not compile, because Robot and GuardBot are different types"
@@ -23,9 +23,9 @@
       "difficulty": "easy",
       "prompt": "In the second figure, r is declared as Robot and holds a GuardBot. The overloads are inspect(Robot r) and inspect(GuardBot r). Which does inspect(r) call?",
       "options": [
-        "inspect(Robot r), because overloads are chosen by the compiler from the declared type",
+        "inspect(Robot r), because r is declared as a Robot",
         "inspect(GuardBot r), because the object is a GuardBot",
-        "Both, one after the other",
+        "Both, first the Robot version and then the GuardBot one",
         "Neither: the call is ambiguous and does not compile"
       ],
       "answer": 0,
