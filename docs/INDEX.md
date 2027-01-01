@@ -5,7 +5,7 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2026-12-26 01:06 America/Chicago)
+## State (2027-01-01 15:25 America/Chicago)
 
 - Live: learnwithsabih.com, 95 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
@@ -19,7 +19,9 @@ Code map: [CODEMAP.md](CODEMAP.md)
   live. Report: `docs/audit/2026-12-source-audit.md`.
 - Audit of the live site (2026-12-25): the seven display bugs are fixed
   (#398), and so are the figure text, code boxes and titles found after it
-  (#401, #404). The remaining audit findings wait for Sabih's pick.
+  (#401, #404). Page speed is fixed on the server (2027-01-01). Assessment
+  answer lengths are in progress in batches (#406): 5 of 54 topics done
+  (#407). The remaining audit findings wait for Sabih's pick.
 - iOS app for TestFlight: #381, `ios/` on branch `claude-code-ios-app`,
   built by a separate Claude Code session on Sabih's Mac.
 - The site is at its cap of 95 topics (Sabih, 2026-12-22, quoted: "halt
@@ -361,3 +363,6 @@ is made.
 - 2026-12-25 CT: #401 merged (22:13 CT, for #400, Sabih in chat: "yes, merge #401 once Muse passes it"; Claude Code built it, Muse passed it before merge at 9fa3ed8): a figure's own text and code styles win over the article's, on 37 pages, with a test that goes through all 95. One Sorting test may take 90 seconds (Sabih in chat: "yes, raise the Sorting test limit to 90 seconds"). Checked live at 320, 375 and 1280 px. Tests: CI and SonarCloud green.
 - 2026-12-25 CT: #402 merged (23:35 CT, Sabih in chat: "yes, merge #402 once Muse passes it and build the small PR"): INDEX after the figure text fix. Muse passed it before merge at 94923b5.
 - 2026-12-26 CT: #404 merged (01:02 CT, for #403, Sabih in chat: "yes, merge #404 once Muse passes it"; Claude Code built it, Muse passed it before merge at 8f72dc2): figure titles at 18 px on all 95 pages, one TLS in Action sentence at 13 px, and Positional Encoding labels on their own line. Checked live at 320, 375 and 1280 px. Tests: CI and SonarCloud green.
+- 2026-12-26 CT: #405 merged (05:05 CT, Sabih in chat: "yes, merge #405 now"): INDEX after the figure titles. Muse passed it before merge at 841a74f.
+- 2027-01-01 CT: server change, no PR (14:46 CT, Sabih in chat: "yes, apply the page speed change"): scripts, styles and data files are now compressed, and browsers keep scripts and styles between visits. Most first visits to a topic went from about 675 KB to about 200 to 220 KB. All 95 topics checked live (#266).
+- 2027-01-01 CT: #407 merged (15:19 CT, for #406, Sabih in chat: "yes, merge #407 once Muse passes it"; Claude Code built it, Muse passed it before merge at 595ea0e): in five topics the right assessment answer is no longer the longest every time, and a test checks option lengths in all 95 topics. Checked live at 375 and 1280 px. Tests: CI and SonarCloud green.
