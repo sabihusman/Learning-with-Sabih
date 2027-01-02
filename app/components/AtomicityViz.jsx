@@ -5,7 +5,7 @@ import Figure from './Figure'
 import { usePacedInterval } from './usePacedInterval'
 import styles from './AtomicityViz.module.css'
 import shared from './vizShared.module.css'
-import { INK, FADE, OK, OK_BG, AMBER, AMBER_BG, AMBER_STROKE, PANEL, RULE, MONO } from './vizPalette'
+import { INK, FADE, OK, OK_BG, AMBER_TEXT, AMBER_BG, AMBER_STROKE, PANEL, RULE, MONO } from './vizPalette'
 
 // Fixed starting numbers. Everything below is real integer arithmetic on these, so a
 // rolled-back transaction literally restores A to A_START and the total to the start
@@ -105,7 +105,7 @@ function accountColors(aChanged, bChanged, broken) {
     bStroke: bChanged ? OK : IDLE_STROKE,
     totalFill: broken ? AMBER_BG : OK_BG,
     totalStroke: broken ? AMBER_STROKE : OK,
-    totalText: broken ? AMBER : OK,
+    totalText: broken ? AMBER_TEXT : OK,
   }
 }
 
@@ -165,7 +165,7 @@ export default function AtomicityViz() {
   // The two account cards are identical markup with different data, so render them
   // from a small config to keep one copy of the card.
   const cards = [
-    { key: 'A', x: AX, label: 'Account A', balance: a, changed: aChanged, fill: c.aFill, stroke: c.aStroke, delta: `-${AMOUNT}`, deltaColor: AMBER },
+    { key: 'A', x: AX, label: 'Account A', balance: a, changed: aChanged, fill: c.aFill, stroke: c.aStroke, delta: `-${AMOUNT}`, deltaColor: AMBER_TEXT },
     { key: 'B', x: BX, label: 'Account B', balance: b, changed: bChanged, fill: c.bFill, stroke: c.bStroke, delta: `+${AMOUNT}`, deltaColor: OK },
   ]
 

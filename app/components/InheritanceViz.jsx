@@ -20,7 +20,7 @@ import {
 } from './inheritanceData'
 import { useAnimationSpeedRef } from './animationSpeed'
 import { prefersReducedMotion } from './motion'
-import { OK, FADE, AMBER, LINE } from './vizPalette'
+import { OK, FADE, AMBER, LINE, textColor } from './vizPalette'
 import shared from './vizShared.module.css'
 import styles from './InheritanceViz.module.css'
 
@@ -196,7 +196,7 @@ export default function InheritanceViz() {
                       <span key={f} className={styles.chipField}>{f}</span>
                     ))}
                     {bm.map((m) => (
-                      <span key={m.name} className={styles.chipMethod} style={{ color: TAG_COLOR[m.tag] }}>
+                      <span key={m.name} className={styles.chipMethod} style={{ color: textColor(TAG_COLOR[m.tag]) }}>
                         {m.tag === 'overridden' ? '↻' : '+'}
                         {m.name}()
                       </span>
@@ -234,7 +234,7 @@ export default function InheritanceViz() {
               <li key={f.name} className={styles.memberItem}>
                 <span className={styles.dot} style={{ background: TAG_COLOR[f.tag] }} />
                 <span className={styles.memberName}>{f.name}</span>
-                <span className={styles.memberTag} style={{ color: TAG_COLOR[f.tag] }}>{TAG_LABEL[f.tag]}</span>
+                <span className={styles.memberTag} style={{ color: textColor(TAG_COLOR[f.tag]) }}>{TAG_LABEL[f.tag]}</span>
               </li>
             ))}
           </ul>
@@ -245,7 +245,7 @@ export default function InheritanceViz() {
               <li key={m.name} className={styles.memberItem}>
                 <span className={styles.dot} style={{ background: TAG_COLOR[m.tag] }} />
                 <span className={styles.memberName}>{m.name}()</span>
-                <span className={styles.memberTag} style={{ color: TAG_COLOR[m.tag] }}>
+                <span className={styles.memberTag} style={{ color: textColor(TAG_COLOR[m.tag]) }}>
                   {m.tag === 'inherited' ? `inherited from ${m.from}` : TAG_LABEL[m.tag]}
                 </span>
               </li>

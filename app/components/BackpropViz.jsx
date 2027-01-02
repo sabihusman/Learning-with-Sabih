@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Figure from './Figure'
 import { ACTIVATIONS, B, LAYERS, STEPS, W, X, Y, backward, costForShape, withBias } from './backpropData'
-import { FADE, ACCENT, BLUE, AMBER, RULE, MONO } from './vizPalette'
+import { FADE, ACCENT, BLUE, AMBER, AMBER_TEXT, RULE, MONO } from './vizPalette'
 import { r2 } from './vizRound'
 import shared from './vizShared.module.css'
 import styles from './BackpropViz.module.css'
@@ -149,7 +149,7 @@ export default function BackpropViz() {
                     {fwd ? f3(run.a[l][j]) : ''}
                   </text>
                   {bwd && (
-                    <text x={cx} y={cy + R + 13} fontSize={11} fill={AMBER} fontFamily={MONO} textAnchor="middle" fontWeight={700} data-delta={NAMES[l][j]}>
+                    <text x={cx} y={cy + R + 13} fontSize={11} fill={AMBER_TEXT} fontFamily={MONO} textAnchor="middle" fontWeight={700} data-delta={NAMES[l][j]}>
                       {f3(run.delta[l][j])}
                     </text>
                   )}

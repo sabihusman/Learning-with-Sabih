@@ -6,7 +6,7 @@ import Figure from './Figure'
 import RobotAvatar from './RobotAvatar'
 import { useAnimationSpeedRef } from './animationSpeed'
 import { prefersReducedMotion } from './motion'
-import { BLUE, OK, AMBER } from './vizPalette'
+import { BLUE, OK, AMBER, textColor } from './vizPalette'
 import shared from './vizShared.module.css'
 import styles from './CompositionViz.module.css'
 
@@ -258,7 +258,7 @@ export default function CompositionViz() {
                     }}
                     onClick={() => toggleModule(cap)}
                     className={`${styles.module} ${on ? styles.moduleOn : ''}`}
-                    style={on ? { borderColor: CAP[cap].color, color: CAP[cap].color } : undefined}
+                    style={on ? { borderColor: CAP[cap].color, color: textColor(CAP[cap].color) } : undefined}
                     aria-pressed={on}
                   >
                     <span className={styles.moduleDot} style={{ background: on ? CAP[cap].color : 'transparent', borderColor: CAP[cap].color }} />

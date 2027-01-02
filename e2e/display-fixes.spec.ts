@@ -30,7 +30,7 @@ for (const slug of ['binary-search-trees', 'replication']) {
     expect(await captions.count()).toBeGreaterThan(0)
     for (const caption of await captions.all()) {
       await expect(caption).toHaveCSS('font-size', '13px')
-      await expect(caption).toHaveCSS('color', 'rgb(115, 113, 108)')
+      await expect(caption).toHaveCSS('color', 'rgb(103, 101, 95)')
     }
   })
 }

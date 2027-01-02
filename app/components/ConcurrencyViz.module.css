@@ -101,7 +101,7 @@
 
 .badge_wait {
   background: #f6e7c8;
-  color: #b07a2e;
+  color: var(--amber-text);
   border-color: #caa24a;
 }
 
@@ -130,7 +130,7 @@
 
 .sqlTodo {
   color: var(--ink);
-  opacity: 0.55;
+  opacity: 0.7;
 }
 
 .sqlNext {
@@ -141,7 +141,7 @@
 }
 
 .sqlWait {
-  color: #b07a2e;
+  color: var(--amber-text);
   font-weight: 700;
   background: #f6e7c8;
   border-left-color: #caa24a !important;

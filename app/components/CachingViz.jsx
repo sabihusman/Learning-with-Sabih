@@ -295,12 +295,12 @@ export default function CachingViz() {
             markerEnd="url(#cache-fetch)"
           />
         )}
-        <g opacity={state.originFetch ? 1 : 0.45}>
+        <g opacity={state.originFetch ? 1 : 0.65}>
           <rect x={ORIGIN_X} y={ORIGIN_Y} width={ORIGIN_W} height={ORIGIN_H} rx={8} fill="#ffffff" stroke={FADE} strokeWidth={1.4} />
           <text x={ORIGIN_CX} y={ORIGIN_Y + 20} fontSize={11} fill={INK} fontFamily={MONO} fontWeight={700} textAnchor="middle">
             ORIGIN
           </text>
-          <text x={ORIGIN_CX} y={ORIGIN_Y + 35} fontSize={8.5} fill={FADE} fontFamily={MONO} textAnchor="middle">
+          <text x={ORIGIN_CX} y={ORIGIN_Y + 35} fontSize={8.5} fill={state.originFetch ? FADE : INK} fontFamily={MONO} textAnchor="middle">
             slow store, touched only on a miss
           </text>
         </g>

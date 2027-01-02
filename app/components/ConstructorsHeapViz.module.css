@@ -81,7 +81,7 @@
 .dash {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 14px;
-  fill: #b9c6d8;
+  fill: var(--fade);
   text-anchor: middle;
 }
 

@@ -80,7 +80,11 @@
 }
 
 .dimmed {
-  opacity: 0.5;
+  opacity: 0.7;
+}
+
+.dimmed .scoreNum {
+  color: var(--ink);
 }
 
 .chunkText {
@@ -236,7 +240,7 @@
 
 .bareBadge {
   background: #f6e7c8;
-  color: #b07a2e;
+  color: var(--amber-text);
 }
 
 .groundedBadge {

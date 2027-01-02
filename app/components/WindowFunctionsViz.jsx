@@ -16,7 +16,7 @@ import {
   sqlLines,
   statusFor,
 } from './windowFnData'
-import { INK, FADE, ACCENT, RULE, MUTED_BG, AMBER, AMBER_BG, PANEL, CARD, MONO } from './vizPalette'
+import { INK, FADE, ACCENT, RULE, MUTED_BG, AMBER, AMBER_TEXT, AMBER_BG, PANEL, CARD, MONO } from './vizPalette'
 import shared from './vizShared.module.css'
 import styles from './WindowFunctionsViz.module.css'
 
@@ -182,7 +182,7 @@ export default function WindowFunctionsViz() {
                         rx={3}
                       />
                     )}
-                    <text x={cx} y={ty} fontSize={open ? 12 : 13} fill={open ? AMBER : isActive ? ACCENT : INK} fontFamily={MONO} fontWeight={isActive || c.bar ? 700 : 400}>
+                    <text x={cx} y={ty} fontSize={open ? 12 : 13} fill={open ? AMBER_TEXT : isActive ? ACCENT : INK} fontFamily={MONO} fontWeight={isActive || c.bar ? 700 : 400}>
                       {cellText(r, c.key)}
                     </text>
                     {c.bar && (

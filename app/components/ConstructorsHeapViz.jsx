@@ -158,11 +158,12 @@ export default function ConstructorsHeapViz() {
             const present = Boolean(slot)
             const y = slotY(i)
             return (
-              <g key={varName} opacity={present ? 1 : 0.28}>
-                <text x={SLOT_X - 4} y={y + SLOT_H / 2 + 4} className={styles.slotName}>
+              <g key={varName}>
+                <text opacity={present ? 1 : 0.65} x={SLOT_X - 4} y={y + SLOT_H / 2 + 4} className={styles.slotName}>
                   {varName}
                 </text>
                 <rect
+                  opacity={present ? 1 : 0.28}
                   x={SLOT_X + 16}
                   y={y}
                   width={SLOT_W - 16}
