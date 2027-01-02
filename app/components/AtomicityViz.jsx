@@ -246,7 +246,7 @@ export default function AtomicityViz() {
         </svg>
       </div>
 
-      <div className={styles.script} aria-hidden="true">
+      <div className={styles.script}>
         {frames.map((fr, i) => (
           <div key={fr.line} className={`${styles.scriptLine} ${i === activeIndex ? styles.scriptLineActive : ''}`}>
             {fr.line}

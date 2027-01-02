@@ -58,6 +58,9 @@ Breaking one costs a CI round trip, so check before pushing.
 - No em dashes or en dashes in page content.
 - Figure main button is labelled exactly `Step`. The e2e helper
   `openFigure()` in `e2e/util.ts` finds it by that label.
+- Anything that scrolls can be reached by keyboard
+  (`e2e/keyboard-scroll.spec.ts`). `ScrollAreas.jsx` in the topic layout
+  does this for every `div`, `pre`, list and table; figures add nothing.
 - Numbers rendered into SVG go through `r2()` from `vizRound.js`.
   Raw floats cause hydration mismatches.
 - Anything random uses a seeded generator, so numbers are the same on
