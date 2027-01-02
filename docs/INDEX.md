@@ -5,7 +5,7 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2027-01-02 01:39 America/Chicago)
+## State (2027-01-02 03:41 America/Chicago)
 
 - Live: learnwithsabih.com, 95 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
@@ -24,8 +24,9 @@ Code map: [CODEMAP.md](CODEMAP.md)
   #409 to #413). The main accessibility problems are fixed (#415; #416,
   #417, #420): text contrast, a main-content marker, scrolling by
   keyboard, and the faded words in the two 3D figures. Their label font
-  now comes from our own site (#418; #419). The remaining audit findings
-  wait for Sabih's pick.
+  now comes from our own site (#418; #419), and both figures fit a phone
+  screen with no word on another as they load (#422; #423). The remaining
+  audit findings wait for Sabih's pick.
 - iOS app for TestFlight: #381, `ios/` on branch `claude-code-ios-app`,
   built by a separate Claude Code session on Sabih's Mac.
 - The site is at its cap of 95 topics (Sabih, 2026-12-22, quoted: "halt
@@ -381,3 +382,5 @@ is made.
 - 2027-01-01 CT: #417 merged (23:19 CT, for #415, Sabih in chat: "yes, merge #417 once Muse passes it and build the font fix"; Claude Code built it, Muse passed it before merge at 42e6f7d): each topic page has one main-content marker, and boxes that scroll can be reached and scrolled by keyboard. The quicksort test may also take 90 seconds (Sabih in chat: "yes, raise the Sorting test limit to 90 seconds"). Checked live at 375 and 1280 px (#266); not checked in Safari, Firefox or a screen reader. Tests: CI and SonarCloud green.
 - 2027-01-01 CT: #419 merged (23:52 CT, for #418, Sabih in chat: "yes, merge the font fix once Muse passes it"; Claude Code built it, Muse passed it before merge at 214ce41): the two 3D figures load their label font from our own site, not an outside server. Checked live with outside servers blocked (#266). Tests: CI and SonarCloud green.
 - 2027-01-02 CT: #420 merged (01:36 CT, for #415, Sabih in chat: "yes, merge #420 now and write the index update"; Claude Code built it, Muse passed it before merge at 6db27fa): words in the Attention and Embeddings 3D figures are drawn solid, so the faded ones have enough contrast. Checked live at 375 and 1100 px (#266). Still open: some labels overlap in Embeddings, and the Attention figure runs off both sides at 375 px. Tests: CI and SonarCloud green.
+- 2027-01-02 CT: #421 merged (03:36 CT, docs only, Sabih in chat: "yes, merge #421 once Muse passes it and fix both figures"; Claude Code wrote it, Muse passed it before merge at 71188ec): this index, brought up to date after the accessibility fixes (#415). Tests: CI and SonarCloud green.
+- 2027-01-02 CT: #423 merged (03:39 CT, for #422, Sabih in chat, asked whether to merge #423 once Muse passes it and all checks are green: "yes"; Claude Code built it, Muse passed it before merge at 0bdcb85): the Attention and Embeddings 3D figures fit a phone screen, and no word sits on another as a figure loads or after a pick. This fixes both problems left open in the #420 line. Checked live at 320, 375, 768 and 1280 px (#266). Limit: a reader can still turn a figure until words meet. Not checked on a real phone, Safari or Firefox. Tests: CI and SonarCloud green.
