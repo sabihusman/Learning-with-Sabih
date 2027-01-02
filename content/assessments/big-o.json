@@ -24,7 +24,7 @@
       "prompt": "An algorithm takes 3n + 50 steps. Why is it O(n), with the 3 and the 50 dropped?",
       "options": [
         "They change the amount of work, but not how the work grows as n gets large",
-        "They are small; a constant like 1,000 would be kept as part of the label",
+        "They are small; a constant as large as 1,000 would be kept as part of the label",
         "Big-O describes the best case, where setup costs and multipliers vanish",
         "They depend on hardware, and Big-O only counts steps every machine runs"
       ],
@@ -71,7 +71,7 @@
         "O(n): only one chain of calls is waiting at a time, at most n deep",
         "Exponential: every call needs a frame, and the calls grow like φⁿ",
         "O(1): each call returns its answer before the next call starts",
-        "O(log n): the tree of calls loses half its branches at each level"
+        "O(log n): the tree of calls loses about half its branches at each level"
       ],
       "answer": 0,
       "explanation": "Calls happen one after another, and a finished call's frame is freed before its sibling starts, so the stack only ever holds the current path from fib(n) down, at most n frames. The total number of calls sets the time, not the memory; time and space are separate measures.",

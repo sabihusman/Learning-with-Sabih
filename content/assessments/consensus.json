@@ -53,7 +53,7 @@
       "difficulty": "easy",
       "prompt": "A team adds a fourth server to its three-server cluster so that it can survive two servers failing. Does that work?",
       "options": [
-        "No: a majority of four is three, so four servers still survive only one failure",
+        "No: a majority of four is three, so it still survives only one failure",
         "Yes: two servers would be left, and two is half of four",
         "Yes: each added server lets the cluster survive one more failure",
         "No: a cluster with an even number of servers cannot elect a leader"

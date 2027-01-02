@@ -23,7 +23,7 @@
       "difficulty": "easy",
       "prompt": "In the second figure, with king selected, you switch the measure from straight-line distance to cosine. What happens to the nearest word?",
       "options": [
-        "It changes from prince to monarch, which points the same way but is much farther off",
+        "It changes from prince to monarch, which points in nearly the same direction",
         "It stays prince, because the nearest word is the same under either measure",
         "It changes from prince to queen, because cosine measures closeness of meaning",
         "It changes from monarch to prince, because cosine favors the shorter vector"
@@ -68,7 +68,7 @@
       "difficulty": "hard",
       "prompt": "A search tool stores one vector per word. Queries about the programming language Python keep returning pages about snakes. What explains this, and what kind of embedding addresses it?",
       "options": [
-        "One vector has to cover both senses; a contextual embedding gives python a different vector in each use",
+        "One vector has to cover both senses; a contextual embedding gives each use its own vector",
         "The vectors are too short; giving the single vector for python more dimensions separates the senses",
         "Cosine similarity was used; switching to straight-line distance tells the two senses apart",
         "python is too rare a word; common words never have this problem with a single vector"

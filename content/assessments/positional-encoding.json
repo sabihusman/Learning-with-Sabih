@@ -38,13 +38,13 @@
       "difficulty": "medium",
       "prompt": "A classmate says: the farther apart two positions are, the less alike their sine and cosine patterns always are. Which correction matches the grid?",
       "options": [
-        "Similarity falls overall but not at every step: with 12 dimensions, 6 apart (0.87) is more alike than 3 apart (0.63)",
+        "Similarity falls overall but not at every step: 6 apart (0.87) is more alike than 3 (0.63)",
         "That is right: similarity goes down at every step, which is what lets the model measure distance",
         "It is the reverse: similarity grows with distance, because the slow waves need room to line up",
         "Distance has no effect: every pair of different positions has the same similarity"
       ],
       "answer": 0,
-      "explanation": "The fastest wave repeats about every 6.3 positions, so six apart it is nearly back where it began and the two patterns look alike again. More dimensions shrink these rises but do not remove them: with 512 the first one comes at distance 44.",
+      "explanation": "The fastest wave repeats about every 6.3 positions, so six apart it is nearly back where it began and the two patterns look alike again in this grid of 12 dimensions. More dimensions shrink these rises but do not remove them: with 512 the first one comes at distance 44.",
       "section": "What the grid shows"
     },
     {
@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "How do many current language models supply position, according to the page?",
       "options": [
-        "They rotate each query and key by an angle set by its position, inside attention (RoPE)",
+        "They rotate each query and key inside attention by an angle set by position (RoPE)",
         "They add the original sine and cosine pattern to each embedding, unchanged since 2017",
         "They need no position signal, because large models work out word order by themselves",
         "They sort the words into order before attention runs, so no pattern is needed"
