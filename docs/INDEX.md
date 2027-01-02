@@ -5,7 +5,7 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2027-01-01 21:21 America/Chicago)
+## State (2027-01-02 01:39 America/Chicago)
 
 - Live: learnwithsabih.com, 95 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
@@ -21,7 +21,11 @@ Code map: [CODEMAP.md](CODEMAP.md)
   (#398), and so are the figure text, code boxes and titles found after it
   (#401, #404). Page speed is fixed on the server (2027-01-01). Assessment
   answer lengths are fixed in all 54 topics that needed it (#406; #407,
-  #409 to #413). The remaining audit findings wait for Sabih's pick.
+  #409 to #413). The main accessibility problems are fixed (#415; #416,
+  #417, #420): text contrast, a main-content marker, scrolling by
+  keyboard, and the faded words in the two 3D figures. Their label font
+  now comes from our own site (#418; #419). The remaining audit findings
+  wait for Sabih's pick.
 - iOS app for TestFlight: #381, `ios/` on branch `claude-code-ios-app`,
   built by a separate Claude Code session on Sabih's Mac.
 - The site is at its cap of 95 topics (Sabih, 2026-12-22, quoted: "halt
@@ -372,3 +376,8 @@ is made.
 - 2027-01-01 CT: #411 merged (19:17 CT, for #406, Sabih in chat: "yes, merge #411 once Muse passes it and build batch 5"; Claude Code built it, Muse passed it before merge at 2abc177): assessment answer lengths, batch 4, ten topics. Checked live at 375 and 1280 px (#266). Tests: CI and SonarCloud green.
 - 2027-01-01 CT: #412 merged (20:16 CT, for #406, Sabih in chat: "yes, merge #412 once Muse passes it and build batch 6"; Claude Code built it, Muse passed it before merge at 45cb1ac): assessment answer lengths, batch 5, ten topics. Checked live at 375 and 1280 px (#266). Tests: CI and SonarCloud green.
 - 2027-01-01 CT: #413 merged (21:21 CT, for #406, Sabih in chat: "yes, merge #413 once Muse passes it and write the index update"; Claude Code built it, Muse passed it before merge at 6e5cfd7): assessment answer lengths, batch 6, the last nine topics. The length rule in the test now covers all 95 topics with no exceptions. Checked live at 375 and 1280 px (#266). Tests: CI and SonarCloud green.
+- 2027-01-01 CT: #414 merged (22:44 CT, Sabih in chat: "yes, merge #414 once Muse passes it and start the accessibility fixes"): INDEX after the last assessment batch. Muse passed it before merge at 8917347.
+- 2027-01-01 CT: #416 merged (22:50 CT, for #415, Sabih in chat: "yes, merge #416 once Muse passes it"; Claude Code built it, Muse passed it before merge at 3ada9cc): page text has a contrast of at least 4.5:1 on every topic page. Words drawn inside the 3D figures were not covered (fixed in #420). Checked live at 375 and 1280 px (#266). Tests: CI and SonarCloud green.
+- 2027-01-01 CT: #417 merged (23:19 CT, for #415, Sabih in chat: "yes, merge #417 once Muse passes it and build the font fix"; Claude Code built it, Muse passed it before merge at 42e6f7d): each topic page has one main-content marker, and boxes that scroll can be reached and scrolled by keyboard. The quicksort test may also take 90 seconds (Sabih in chat: "yes, raise the Sorting test limit to 90 seconds"). Checked live at 375 and 1280 px (#266); not checked in Safari, Firefox or a screen reader. Tests: CI and SonarCloud green.
+- 2027-01-01 CT: #419 merged (23:52 CT, for #418, Sabih in chat: "yes, merge the font fix once Muse passes it"; Claude Code built it, Muse passed it before merge at 214ce41): the two 3D figures load their label font from our own site, not an outside server. Checked live with outside servers blocked (#266). Tests: CI and SonarCloud green.
+- 2027-01-02 CT: #420 merged (01:36 CT, for #415, Sabih in chat: "yes, merge #420 now and write the index update"; Claude Code built it, Muse passed it before merge at 6db27fa): words in the Attention and Embeddings 3D figures are drawn solid, so the faded ones have enough contrast. Checked live at 375 and 1100 px (#266). Still open: some labels overlap in Embeddings, and the Attention figure runs off both sides at 375 px. Tests: CI and SonarCloud green.
