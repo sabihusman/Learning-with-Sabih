@@ -11,7 +11,8 @@ import { zoomSafeEvents } from './r3fZoomSafeEvents'
 import { OrbitControls, Text, Billboard, Line } from '@react-three/drei'
 import { WORDS, SENTENCE } from './attentionData'
 import { LABEL_FONT } from './labelFont'
-import { ACCENT, INK, FADE, PAPER } from './vizPalette'
+import { attentionColor, fadeToAccent } from './sceneColors'
+import { PAPER } from './vizPalette'
 
 const byId = (id) => WORDS.find((w) => w.id === id)
 
@@ -21,28 +22,13 @@ const byId = (id) => WORDS.find((w) => w.id === id)
 const LABEL_GAP = 0.34
 const labelSide = (id) => (id % 2 === 0 ? 1 : -1)
 
-// interpolate between two hex colors by t in [0,1]
-const hexToRgb = (h) => [Number.parseInt(h.slice(1, 3), 16), Number.parseInt(h.slice(3, 5), 16), Number.parseInt(h.slice(5, 7), 16)]
-const FADE_RGB = hexToRgb(FADE)
-const ACCENT_RGB = hexToRgb(ACCENT)
-const lerpColor = (t) => {
-  const c = FADE_RGB.map((a, i) => Math.round(a + (ACCENT_RGB[i] - a) * t))
-  return `rgb(${c[0]},${c[1]},${c[2]})`
-}
-
-// Sizing/coloring by selection state, pulled out of WordPoint so the styling is
-// readable if/else instead of nested ternaries. The selected word is largest and
-// accent; with a selection active, the others scale and tint by their weight.
+// Sizing by selection state, pulled out of WordPoint so the styling is readable
+// if/else instead of nested ternaries. The selected word is largest and accent;
+// with a selection active, the others scale and tint by their weight.
 function nodeRadius(selected, anySelected, weight) {
   if (selected) return 0.32
   if (anySelected) return 0.14 + weight * 0.16
   return 0.18
-}
-
-function nodeColor(selected, anySelected, weight) {
-  if (selected) return ACCENT
-  if (anySelected) return lerpColor(weight)
-  return INK
 }
 
 function WordPoint({ word, selected, weight, anySelected, onSelect, onHover }) {
@@ -50,9 +36,7 @@ function WordPoint({ word, selected, weight, anySelected, onSelect, onHover }) {
   // when a word is selected, every other word is styled by how strongly the
   // selected word attends to it (weight). With nothing selected, all are neutral.
   const radius = nodeRadius(selected, anySelected, weight)
-  const color = nodeColor(selected, anySelected, weight)
-  const labelColor = nodeColor(selected, anySelected, weight)
-  const labelOpacity = selected || !anySelected ? 1 : 0.35 + weight * 0.65
+  const color = attentionColor(selected, anySelected, weight)
 
   return (
     <group position={word.pos}>
@@ -79,12 +63,11 @@ function WordPoint({ word, selected, weight, anySelected, onSelect, onHover }) {
         <Text
           font={LABEL_FONT}
           fontSize={0.46}
-          color={labelColor}
+          color={color}
           anchorX="center"
           anchorY="middle"
           outlineWidth={0.012}
           outlineColor={PAPER}
-          fillOpacity={labelOpacity}
         >
           {word.label}
         </Text>
@@ -127,7 +110,7 @@ export default function AttentionScene({ selected, row, onSelect }) {
               <Line
                 key={w.id}
                 points={[sel.pos, w.pos]}
-                color={lerpColor(wt)}
+                color={fadeToAccent(wt)}
                 lineWidth={1 + wt * 5}
                 transparent
                 opacity={0.3 + wt * 0.7}

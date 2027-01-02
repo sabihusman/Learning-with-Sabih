@@ -11,23 +11,18 @@ import { zoomSafeEvents } from './r3fZoomSafeEvents'
 import { OrbitControls, Text, Billboard, Line } from '@react-three/drei'
 import { WORDS, CLUSTERS } from './embeddingsData'
 import { LABEL_FONT } from './labelFont'
-import { ACCENT, INK, FADE, PAPER } from './vizPalette'
+import { embeddingLabelColor } from './sceneColors'
+import { ACCENT, PAPER } from './vizPalette'
 
 const byId = (id) => WORDS.find((w) => w.id === id)
 
-// Sizing/coloring by selection state, pulled out of WordPoint so the styling is
+// Sizing by selection state, pulled out of WordPoint so the styling is
 // readable if/else instead of nested ternaries. state: 'selected' | 'neighbor' |
 // 'dim' | 'normal'.
 function pointRadius(state) {
   if (state === 'selected') return 0.3
   if (state === 'neighbor') return 0.22
   return 0.16
-}
-
-function labelColorFor(state) {
-  if (state === 'dim') return FADE
-  if (state === 'selected' || state === 'neighbor') return ACCENT
-  return INK
 }
 
 function WordPoint({ word, state, hovered, onHover, onSelect }) {
@@ -37,7 +32,6 @@ function WordPoint({ word, state, hovered, onHover, onSelect }) {
   // before any click; selection keeps the site's accent red.
   const color = state === 'selected' || state === 'neighbor' ? ACCENT : CLUSTERS[word.group]
   const opacity = state === 'dim' ? 0.25 : 1
-  const labelColor = labelColorFor(state)
 
   return (
     <group position={word.pos}>
@@ -60,12 +54,11 @@ function WordPoint({ word, state, hovered, onHover, onSelect }) {
         <Text
           font={LABEL_FONT}
           fontSize={0.42}
-          color={labelColor}
+          color={embeddingLabelColor(state)}
           anchorX="center"
           anchorY="middle"
           outlineWidth={0.012}
           outlineColor={PAPER}
-          fillOpacity={opacity}
         >
           {word.label}
         </Text>

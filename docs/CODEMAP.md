@@ -67,7 +67,9 @@ Breaking one costs a CI round trip, so check before pushing.
   or `--amber-text` in CSS. Text that is faded stays at opacity 0.65 or more.
 - Words inside a 3D figure: give `<Text>` the font `LABEL_FONT` from
   `labelFont.js`. Without it the font comes from an outside server and the
-  figure waits for it (`e2e/scene-font.spec.ts`).
+  figure waits for it (`e2e/scene-font.spec.ts`). Their colours are in
+  `sceneColors.js`, and the words are never see-through: the page contrast
+  test cannot read them (`e2e/scene-contrast.spec.ts`).
 - Numbers rendered into SVG go through `r2()` from `vizRound.js`.
   Raw floats cause hydration mismatches.
 - Anything random uses a seeded generator, so numbers are the same on
