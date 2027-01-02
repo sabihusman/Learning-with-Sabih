@@ -9,7 +9,7 @@
       "prompt": "The figure's three presets hold the same 15 values in different orders. Which one needs the most swaps in the bottom-up build?",
       "options": [
         "Ascending, since every parent starts out smaller than its children",
-        "Scrambled, since a random order breaks the parent rule most often",
+        "Scrambled, since a random order breaks the parent rule in the most places",
         "Ascending and descending tie, since both start out fully sorted",
         "All three tie, since they hold exactly the same 15 values"
       ],
@@ -38,7 +38,7 @@
       "difficulty": "medium",
       "prompt": "Building bottom-up is O(n), while inserting the items one at a time is O(n log n), even though both move an item one level per swap. What makes the difference?",
       "options": [
-        "Sifting down is bounded by height, small for most items; sifting up is bounded by depth, large for most",
+        "Sifting down is bounded by height, small for most items; sifting up by depth, large for most",
         "Bottom-up skips the leaves, so it handles only half of the items that one at a time must handle",
         "Sifting down compares an item with both children, so each swap can move it down two levels at once",
         "Each insert has to sift every item already in the heap again, while bottom-up visits each item once"

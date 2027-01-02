@@ -8,7 +8,7 @@
       "difficulty": "easy",
       "prompt": "An architect says: \"We will keep consistency and availability, and give up partition tolerance.\" What is wrong with this plan?",
       "options": [
-        "A partition is not chosen; the network imposes it, so the plan leaves undecided what happens when the link fails.",
+        "A partition is not chosen; the network imposes it, and the plan does not say what happens then.",
         "Consistency and availability cannot both hold even on a healthy network, so the chosen pair is impossible.",
         "Giving up partition tolerance works only in a cluster of two nodes, where no side can hold a majority.",
         "Nothing is wrong; a designer may keep any two of the three properties and drop the third one."
@@ -56,7 +56,7 @@
         "It keeps ACID's consistency, since each node honors its rules, but it breaks CAP's consistency.",
         "It keeps both kinds of consistency, since every node still honors the rule about balances.",
         "It breaks both kinds of consistency, since the two balances disagree with each other.",
-        "It keeps CAP's consistency but breaks ACID's, since the copies no longer act as one database."
+        "It keeps CAP's consistency but breaks ACID's, since the two copies no longer act as one database."
       ],
       "answer": 0,
       "explanation": "ACID's consistency asks whether a database honors its own rules, and each node does; CAP's consistency asks whether every read sees the latest write as if there were one copy, and two sides returning different balances fails that. The two Cs measure different things, so honoring the rules says nothing about whether the copies agree.",

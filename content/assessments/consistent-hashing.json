@@ -38,7 +38,7 @@
       "difficulty": "medium",
       "prompt": "For the same change from three nodes to four, why does adding node-D change far fewer owners on the ring than hash mod n does?",
       "options": [
-        "Ring positions do not depend on the node count, so only keys in node-D's new stretch move",
+        "A key's ring position ignores the node count, so only keys in node-D's stretch move",
         "The ring's hash spreads keys more evenly, so fewer of them collide when a node joins",
         "The ring stores each key's owner in a table, so existing keys keep their old entries",
         "The ring moves a key only when it is next read, so most keys are never moved at all"
@@ -53,7 +53,7 @@
       "difficulty": "easy",
       "prompt": "Before adding node-D, a classmate predicts the ring will move a quarter of the 14 keys, since node-D is the fourth node. What does the figure show?",
       "options": [
-        "Fewer than a quarter, since with one position per node the share depends on where node-D lands",
+        "Fewer than a quarter, since the share depends on where on the ring node-D happens to land",
         "Exactly a quarter, since every node owns an equal quarter of the ring once node-D joins",
         "Most of the keys, since adding a node changes n and so nearly every key changes owner",
         "More than a quarter, since node-D takes keys from all three nodes to even out the load"

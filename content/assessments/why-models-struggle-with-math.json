@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "A model is prompted with chain-of-thought to write out each partial product of a long multiplication before its final answer. According to the page, what does this change?",
       "options": [
-        "Multi-step arithmetic becomes far more reliable, though each written step is a prediction that can still slip",
+        "Multi-step arithmetic becomes far more reliable, though each written step is a prediction that can slip",
         "The answer becomes exact, because writing out the steps makes the model follow the calculator's procedure",
         "Very little changes, because each written step is still only a token prediction from the same patterns",
         "Reliability improves, because the model hands each partial product to a calculator tool as it writes it"
@@ -70,7 +70,7 @@
       "options": [
         "The model writes the sum as an expression, and a calculator tool computes the total",
         "The model is prompted to add the items one at a time before stating the total",
-        "A larger model, trained on many past orders, predicts the total in a single answer",
+        "A larger model, trained on many more past orders, predicts the total in a single answer",
         "The model answers three times, and the app keeps the total given most often"
       ],
       "answer": 0,

@@ -33,13 +33,6 @@ const seq = (...xs: number[]) => {
   return () => xs[i++ % xs.length]
 }
 
-// Topics whose option lengths still give the answer away (#406). Each batch of fixes
-// takes its topics off this list; never add one.
-const LENGTHS_TO_FIX = new Set([
-  'big-o', 'cap-theorem', 'consensus', 'consistent-hashing', 'embeddings', 'heaps-and-priority-queues',
-  'linked-list-vs-array', 'positional-encoding', 'why-models-struggle-with-math',
-])
-
 // What a reader could learn from option lengths alone, over one topic's questions.
 function lengthClues(qs: Q[]) {
   const pairs = qs.map((q) => {
@@ -190,11 +183,8 @@ test.describe('assessment logic', () => {
   test('option lengths do not give the answer away', () => {
     const topics = readdirSync(CONTENT).map((f) => f.replace(/\.json$/, ''))
     for (const slug of topics) {
-      const clues = lengthClues(load(slug))
-      if (LENGTHS_TO_FIX.has(slug)) expect(clues, `${slug} is fixed: take it off LENGTHS_TO_FIX`).not.toEqual([])
-      else expect(clues, slug).toEqual([])
+      expect(lengthClues(load(slug)), slug).toEqual([])
     }
-    expect([...LENGTHS_TO_FIX].filter((slug) => !topics.includes(slug))).toEqual([])
   })
 
   test('every question section resolves to a real heading id on its built page', () => {
