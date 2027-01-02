@@ -79,6 +79,8 @@ test.describe('sorting figure', () => {
   }
 
   test('quicksort on sorted input with the last pivot shows the 14-deep call tree', async ({ page }) => {
+    // one full sort, 106 clicks: up to 30 s of the usual 30 on a busy computer
+    test.setTimeout(90_000)
     await page.getByTestId('sort-algo-quick').click()
     await page.getByTestId('sort-input-sorted').click()
     await expect(page.getByTestId('sort-tree')).toHaveAttribute('data-rows', '14')

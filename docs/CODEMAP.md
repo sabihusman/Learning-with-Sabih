@@ -58,6 +58,9 @@ Breaking one costs a CI round trip, so check before pushing.
 - No em dashes or en dashes in page content.
 - Figure main button is labelled exactly `Step`. The e2e helper
   `openFigure()` in `e2e/util.ts` finds it by that label.
+- Anything that scrolls can be reached by keyboard
+  (`e2e/keyboard-scroll.spec.ts`). `ScrollAreas.jsx` in the topic layout
+  does this for every `div`, `pre`, list and table; figures add nothing.
 - Text contrast: at least 4.5:1 on every topic page as it loads
   (`e2e/contrast.spec.ts`). Amber and olive are for lines, bars and dots;
   text in those colours goes through `textColor()` in `vizPalette.js`,
