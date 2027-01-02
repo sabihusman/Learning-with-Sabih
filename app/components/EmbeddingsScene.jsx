@@ -5,16 +5,27 @@
 // this route's client chunk: it never enters another page's bundle and never runs
 // during the static export.
 
-import { useState } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { useMemo, useState } from 'react'
+import { Canvas, useThree } from '@react-three/fiber'
 import { zoomSafeEvents } from './r3fZoomSafeEvents'
 import { OrbitControls, Text, Billboard, Line } from '@react-three/drei'
 import { WORDS, CLUSTERS } from './embeddingsData'
 import { LABEL_FONT } from './labelFont'
+import SceneLayout from './SceneLayout'
+import { isTall, labelName, turnPoint } from './sceneLabels'
 import { embeddingLabelColor } from './sceneColors'
 import { ACCENT, PAPER } from './vizPalette'
 
 const byId = (id) => WORDS.find((w) => w.id === id)
+
+const CAMERA = [7, 4.5, 12]
+// On a tall canvas the cloud is turned, and from this side no word sits closer to another word's dot.
+const TALL_CAMERA = [-5, 4.5, 13]
+const MAX_DISTANCE = 28
+const FONT_SIZE = 0.42
+const LINK_WIDTH = 2
+// The spots a word tries first.
+const FIRST_SPOTS = ['above', 'right', 'left', 'below']
 
 // Sizing by selection state, pulled out of WordPoint so the styling is
 // readable if/else instead of nested ternaries. state: 'selected' | 'neighbor' |
@@ -25,7 +36,7 @@ function pointRadius(state) {
   return 0.16
 }
 
-function WordPoint({ word, state, hovered, onHover, onSelect }) {
+function WordPoint({ word, pos, state, hovered, onHover, onSelect }) {
   // state: 'selected' | 'neighbor' | 'dim' | 'normal'
   const radius = pointRadius(state)
   // Base color is the word's cluster color, so the four groups read as groups
@@ -34,7 +45,7 @@ function WordPoint({ word, state, hovered, onHover, onSelect }) {
   const opacity = state === 'dim' ? 0.25 : 1
 
   return (
-    <group position={word.pos}>
+    <group position={pos}>
       <mesh
         onClick={(e) => {
           e.stopPropagation()
@@ -50,10 +61,11 @@ function WordPoint({ word, state, hovered, onHover, onSelect }) {
         <meshStandardMaterial color={color} transparent opacity={opacity} roughness={0.5} metalness={0.05} />
       </mesh>
 
-      <Billboard position={[0, radius + 0.32, 0]}>
+      <Billboard>
         <Text
+          name={labelName(word.id)}
           font={LABEL_FONT}
-          fontSize={0.42}
+          fontSize={FONT_SIZE}
           color={embeddingLabelColor(state)}
           anchorX="center"
           anchorY="middle"
@@ -64,6 +76,50 @@ function WordPoint({ word, state, hovered, onHover, onSelect }) {
         </Text>
       </Billboard>
     </group>
+  )
+}
+
+// Everything inside the canvas. Apart from the component below because only a child of
+// <Canvas> can ask for the canvas size.
+function Cloud({ selected, neighborIds, stateFor, hoveredId, onHover, onSelect }) {
+  const tall = useThree((s) => isTall(s.size))
+  const placed = useMemo(() => Object.fromEntries(WORDS.map((w) => [w.id, turnPoint(w.pos, tall)])), [tall])
+  // from the selected word to its nearest points
+  const links = selected ? neighborIds.filter((id) => placed[id]) : []
+
+  return (
+    <>
+      {links.map((id) => (
+        <Line key={id} points={[placed[selected], placed[id]]} color={ACCENT} lineWidth={LINK_WIDTH} />
+      ))}
+
+      {WORDS.map((w) => (
+        <WordPoint
+          key={w.id}
+          word={w}
+          pos={placed[w.id]}
+          state={stateFor(w.id)}
+          hovered={hoveredId === w.id}
+          onHover={onHover}
+          onSelect={onSelect}
+        />
+      ))}
+
+      <SceneLayout
+        items={WORDS.map((w) => ({
+          id: w.id,
+          label: w.label,
+          pos: placed[w.id],
+          radius: pointRadius(stateFor(w.id)),
+          first: FIRST_SPOTS,
+        }))}
+        lines={links.map((id) => ({ from: placed[selected], to: placed[id], width: LINK_WIDTH }))}
+        camera={tall ? TALL_CAMERA : CAMERA}
+        maxDistance={MAX_DISTANCE}
+        fontSize={FONT_SIZE}
+        radius={0.3}
+      />
+    </>
   )
 }
 
@@ -97,7 +153,7 @@ export default function EmbeddingsScene({ selected, neighborIds, onSelect }) {
       style={{ height: 440, width: '100%', cursor: hoveredId ? 'pointer' : 'auto' }}
     >
       <Canvas
-        camera={{ position: [7, 4.5, 12], fov: 45 }}
+        camera={{ position: CAMERA, fov: 45 }}
         dpr={[1, 2]}
         // measure layout pixels, not getBoundingClientRect, so the canvas is not
         // double-scaled when the topic column is zoomed on wide screens
@@ -110,23 +166,14 @@ export default function EmbeddingsScene({ selected, neighborIds, onSelect }) {
         <ambientLight intensity={0.9} />
         <directionalLight position={[6, 9, 7]} intensity={0.7} />
 
-        {/* neighbour links from the selected word to its nearest points */}
-        {sel &&
-          neighborIds.map((nid) => {
-            const n = byId(nid)
-            return n ? <Line key={nid} points={[sel.pos, n.pos]} color={ACCENT} lineWidth={2} /> : null
-          })}
-
-        {WORDS.map((w) => (
-          <WordPoint
-            key={w.id}
-            word={w}
-            state={stateFor(w.id)}
-            hovered={hoveredId === w.id}
-            onHover={setHoveredId}
-            onSelect={onSelect}
-          />
-        ))}
+        <Cloud
+          selected={selected}
+          neighborIds={neighborIds}
+          stateFor={stateFor}
+          hoveredId={hoveredId}
+          onHover={setHoveredId}
+          onSelect={onSelect}
+        />
 
         <OrbitControls
           makeDefault
@@ -134,7 +181,7 @@ export default function EmbeddingsScene({ selected, neighborIds, onSelect }) {
           enableZoom
           enableRotate
           minDistance={6}
-          maxDistance={28}
+          maxDistance={MAX_DISTANCE}
         />
       </Canvas>
     </div>

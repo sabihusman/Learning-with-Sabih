@@ -70,6 +70,11 @@ Breaking one costs a CI round trip, so check before pushing.
   figure waits for it (`e2e/scene-font.spec.ts`). Their colours are in
   `sceneColors.js`, and the words are never see-through: the page contrast
   test cannot read them (`e2e/scene-contrast.spec.ts`).
+- Layout of a 3D figure: `SceneLayout.jsx` inside the `<Canvas>` moves the
+  camera back until everything fits, and keeps each word off the other
+  words, dots and lines as the reader turns the figure. On a canvas taller
+  than it is wide the scene takes a quarter turn. The sums are in
+  `sceneLabels.js` (`e2e/scene-layout.spec.ts`).
 - Numbers rendered into SVG go through `r2()` from `vizRound.js`.
   Raw floats cause hydration mismatches.
 - Anything random uses a seeded generator, so numbers are the same on
