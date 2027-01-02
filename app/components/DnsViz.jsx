@@ -6,7 +6,7 @@ import Figure from './Figure'
 import { useAnimationSpeedRef } from './animationSpeed'
 import { usePacedInterval } from './usePacedInterval'
 import { prefersReducedMotion } from './motion'
-import { INK, FADE, OK, OK_BG, AMBER, AMBER_BG, RULE, PANEL, MONO } from './vizPalette'
+import { INK, FADE, OK, OK_BG, AMBER, AMBER_BG, RULE, PANEL, MONO, textColor } from './vizPalette'
 import shared from './vizShared.module.css'
 import {
   DOMAIN,
@@ -265,7 +265,7 @@ export default function DnsViz() {
                 />
                 <g data-pulse>
                   <rect x={midX - labelW / 2} y={peakY - 10} width={labelW} height={20} rx={5} fill={bg} stroke={color} strokeWidth={1.3} />
-                  <text x={midX} y={peakY + 4} fontSize={8.5} fill={color} fontFamily={MONO} fontWeight={700} textAnchor="middle">
+                  <text x={midX} y={peakY + 4} fontSize={8.5} fill={textColor(color)} fontFamily={MONO} fontWeight={700} textAnchor="middle">
                     {e.label}
                   </text>
                 </g>

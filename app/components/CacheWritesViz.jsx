@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import Figure from './Figure'
 import { usePacedInterval } from './usePacedInterval'
 import { WRITE_MODES, WRITE_TICKS, WRITE_AT, CRASH_AT, writeTimeline } from './cachingData'
-import { INK, FADE, ACCENT, OK, OK_BG, ERR_BG, AMBER_BG, RULE, PANEL, MONO } from './vizPalette'
+import { INK, FADE, ACCENT, OK, OK_BG, ERR_BG, AMBER_BG, RULE, PANEL, MONO, AMBER_TEXT } from './vizPalette'
 import shared from './vizShared.module.css'
 import styles from './CachingViz.module.css'
 
@@ -133,7 +133,7 @@ export default function CacheWritesViz() {
           <text x={CACHE_X + BOX_W / 2} y={BOX_Y + 27} fontSize={14} fill={cache ? INK : FADE} fontFamily={MONO} fontWeight={700} textAnchor="middle">
             {cache ? `version ${cache.version}` : 'empty'}
           </text>
-          <text x={CACHE_X + BOX_W / 2} y={BOX_Y + 46} fontSize={8.5} fill={cacheStale || cacheAhead ? ACCENT : FADE} fontFamily={MONO} textAnchor="middle">
+          <text x={CACHE_X + BOX_W / 2} y={BOX_Y + 46} fontSize={8.5} fill={cacheStale ? ACCENT : cacheAhead ? AMBER_TEXT : FADE} fontFamily={MONO} textAnchor="middle">
             {!cache ? '' : f && f.pending ? 'not yet written to the origin' : cacheStale ? `stale until tick ${cache.expiresAt}` : `expires at tick ${cache.expiresAt}`}
           </text>
 

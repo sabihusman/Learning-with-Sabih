@@ -136,7 +136,7 @@ export default function SplitBrainViz() {
             const active = writeArrow === id
             const refused = id === 'A' && refusedNow
             return (
-              <g key={`client-${id}`} opacity={active ? 1 : 0.55}>
+              <g key={`client-${id}`} opacity={active ? 1 : 0.65}>
                 <rect x={c.x} y={c.y} width={NODE_W} height={24} rx={12} fill="#ffffff" stroke={active ? INK : RULE} strokeWidth={active ? 1.5 : 1} />
                 <text x={c.x + NODE_W / 2} y={c.y + 16} fontSize={9.5} fill={INK} fontFamily={MONO} textAnchor="middle">
                   {active ? `client ${id}: deposit ${SPLIT_DEPOSITS[id]}` : `client ${id}`}

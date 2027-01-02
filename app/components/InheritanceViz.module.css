@@ -141,7 +141,7 @@
 }
 
 .badgeChecking {
-  color: #b07a2e;
+  color: var(--amber-text);
 }
 
 .badgeFound {

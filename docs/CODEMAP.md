@@ -61,6 +61,10 @@ Breaking one costs a CI round trip, so check before pushing.
 - Anything that scrolls can be reached by keyboard
   (`e2e/keyboard-scroll.spec.ts`). `ScrollAreas.jsx` in the topic layout
   does this for every `div`, `pre`, list and table; figures add nothing.
+- Text contrast: at least 4.5:1 on every topic page as it loads
+  (`e2e/contrast.spec.ts`). Amber and olive are for lines, bars and dots;
+  text in those colours goes through `textColor()` in `vizPalette.js`,
+  or `--amber-text` in CSS. Text that is faded stays at opacity 0.65 or more.
 - Numbers rendered into SVG go through `r2()` from `vizRound.js`.
   Raw floats cause hydration mismatches.
 - Anything random uses a seeded generator, so numbers are the same on

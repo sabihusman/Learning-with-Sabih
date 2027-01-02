@@ -217,7 +217,7 @@ export default function EncapsulationViz() {
                     ? { glyph: '✗', color: FADE, label: 'does not compile' }
                     : null
             return (
-              <g key={action.id} opacity={dim ? 0.4 : 1}>
+              <g key={action.id} opacity={dim ? 0.65 : 1}>
                 {current && (
                   <rect x={CODE_X - 6} y={y - 16} width={VB_W - CODE_X - 4} height={ROW_H - 8} rx={5} fill={BLUE_BG} />
                 )}

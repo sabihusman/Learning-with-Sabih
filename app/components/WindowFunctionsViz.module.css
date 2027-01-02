@@ -49,7 +49,7 @@
 .sqlActive {
   color: var(--accent);
   font-weight: 700;
-  background: rgba(192, 57, 43, 0.06);
+  background: rgba(192, 57, 43, 0.03);
 }
 
 @media (prefers-reduced-motion: reduce) {

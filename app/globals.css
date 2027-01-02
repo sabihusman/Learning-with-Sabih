@@ -1,8 +1,10 @@
 :root {
   --ink: #1a1a1a;
   --paper: #f7f6f2;
-  --fade: #73716c;
+  --fade: #67655f;
   --accent: #c0392b;
+  /* amber for text; lines, bars and dots keep #b07a2e */
+  --amber-text: #8a5c1a;
   --rule: #e2e0d8;
   /* Reading-text size multiplier set by the font-size control. Applied pre-paint
      by an inline script in the root layout and persisted in localStorage. Only

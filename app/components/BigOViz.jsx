@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef, useState } from 'react'
 import Figure from './Figure'
 import { useAnimationSpeedRef } from './animationSpeed'
 import { usePacedInterval } from './usePacedInterval'
-import { CATEGORICAL, MONO } from './vizPalette'
+import { CATEGORICAL, MONO, textColor } from './vizPalette'
 import { r2 } from './vizRound'
 import { LANES as DATA_LANES, N_MAX, DEFAULT_N, doublingFactors, canDouble } from './bigOData'
 import styles from './BigOViz.module.css'
@@ -173,11 +173,11 @@ export default function BigOViz() {
           return (
             <div key={l.key} className={styles.lane}>
               <div className={styles.laneHead}>
-                <span className={styles.laneLabel} style={{ color: l.color }}>
+                <span className={styles.laneLabel} style={{ color: textColor(l.color) }}>
                   {l.label}
                   <span className={styles.laneAlgo}>{l.algo}</span>
                 </span>
-                <span className={styles.laneStat} style={{ color: finished ? l.color : 'var(--fade)' }}>
+                <span className={styles.laneStat} style={{ color: finished ? textColor(l.color) : 'var(--fade)' }}>
                   {finished ? 'done' : `${fmtOps(done)} / ${fmtOps(total)}`}
                 </span>
               </div>
@@ -205,7 +205,7 @@ export default function BigOViz() {
         <div className={styles.wallGrid}>
           {LANES.map((l) => (
             <div key={l.key} className={styles.wallRow}>
-              <span className={styles.wallRowLabel} style={{ color: l.color }}>{l.label}</span>
+              <span className={styles.wallRowLabel} style={{ color: textColor(l.color) }}>{l.label}</span>
               <span>{fmtTime(totals[l.key] / OPS_PER_SECOND)}</span>
             </div>
           ))}
@@ -218,7 +218,7 @@ export default function BigOViz() {
         <div className={styles.wallGrid}>
           {LANES.map((l) => (
             <div key={l.key} className={styles.wallRow} data-lane={l.key}>
-              <span className={styles.wallRowLabel} style={{ color: l.color }}>{l.label}</span>
+              <span className={styles.wallRowLabel} style={{ color: textColor(l.color) }}>{l.label}</span>
               <span>{fmtFactor(factors[l.key])}</span>
             </div>
           ))}
@@ -274,7 +274,7 @@ export default function BigOViz() {
         <div className={styles.spaceGrid}>
           {LANES.map((l) => (
             <div key={l.key} className={styles.spaceRow} data-lane={l.key}>
-              <span className={styles.wallRowLabel} style={{ color: l.color }}>{l.algo.split(',')[0]}</span>
+              <span className={styles.wallRowLabel} style={{ color: textColor(l.color) }}>{l.algo.split(',')[0]}</span>
               <span>{l.spaceLabel}</span>
               <span>{fmtOps(l.space(n))} {l.space(n) === 1 ? 'unit' : 'units'}</span>
               <span className={styles.spaceNote}>{l.spaceNote}</span>

@@ -240,6 +240,6 @@
 
 /* a copy of a node that is already visited: it will be skipped when it comes off */
 .frontierStale {
-  opacity: 0.45;
+  color: var(--fade);
   text-decoration: line-through;
 }

@@ -6,7 +6,7 @@ import Figure from './Figure'
 import { useAnimationSpeedRef } from './animationSpeed'
 import { usePacedInterval } from './usePacedInterval'
 import { prefersReducedMotion } from './motion'
-import { INK, FADE, ACCENT, OK, OK_BG, ERR_BG, AMBER, AMBER_STROKE, AMBER_BG, RULE, PANEL, MONO } from './vizPalette'
+import { INK, FADE, ACCENT, OK, OK_BG, ERR_BG, AMBER_TEXT, AMBER_STROKE, AMBER_BG, RULE, PANEL, MONO } from './vizPalette'
 import shared from './vizShared.module.css'
 import {
   DEFAULT_LOSS_PCT,
@@ -232,7 +232,7 @@ export default function TcpUdpViz() {
               }
             }
             return (
-              <g key={`ev-${i}`} opacity={executed && !current ? 0.55 : 1}>
+              <g key={`ev-${i}`} opacity={executed && !current ? 0.65 : 1}>
                 <rect
                   x={x0 + i * (w + QUEUE_GAP)}
                   y={QUEUE_Y}
@@ -330,7 +330,7 @@ export default function TcpUdpViz() {
           } else if (held.includes(seq)) {
             bg = HOLD_BG
             stroke = HOLD
-            textColor = AMBER
+            textColor = AMBER_TEXT
           }
           return (
             <g key={`slot-${seq}`} data-seq={seq} data-slot={isUdp ? (state.delivered.includes(seq) ? 'delivered' : sendTicked ? 'gap' : 'pending') : state.released.includes(seq) ? 'released' : held.includes(seq) ? 'held' : 'pending'}>

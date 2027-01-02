@@ -5,7 +5,7 @@ this page points to. Do not copy that detail here.
 
 Code map: [CODEMAP.md](CODEMAP.md)
 
-## State (2027-01-01 15:25 America/Chicago)
+## State (2027-01-01 21:21 America/Chicago)
 
 - Live: learnwithsabih.com, 95 topics. Tier 2 done; Tier 3 done so far:
   ML trio (Regression, Trees, Clustering), Algorithms
@@ -20,8 +20,8 @@ Code map: [CODEMAP.md](CODEMAP.md)
 - Audit of the live site (2026-12-25): the seven display bugs are fixed
   (#398), and so are the figure text, code boxes and titles found after it
   (#401, #404). Page speed is fixed on the server (2027-01-01). Assessment
-  answer lengths are in progress in batches (#406): 5 of 54 topics done
-  (#407). The remaining audit findings wait for Sabih's pick.
+  answer lengths are fixed in all 54 topics that needed it (#406; #407,
+  #409 to #413). The remaining audit findings wait for Sabih's pick.
 - iOS app for TestFlight: #381, `ios/` on branch `claude-code-ios-app`,
   built by a separate Claude Code session on Sabih's Mac.
 - The site is at its cap of 95 topics (Sabih, 2026-12-22, quoted: "halt
@@ -366,3 +366,9 @@ is made.
 - 2026-12-26 CT: #405 merged (05:05 CT, Sabih in chat: "yes, merge #405 now"): INDEX after the figure titles. Muse passed it before merge at 841a74f.
 - 2027-01-01 CT: server change, no PR (14:46 CT, Sabih in chat: "yes, apply the page speed change"): scripts, styles and data files are now compressed, and browsers keep scripts and styles between visits. Most first visits to a topic went from about 675 KB to about 200 to 220 KB. All 95 topics checked live (#266).
 - 2027-01-01 CT: #407 merged (15:19 CT, for #406, Sabih in chat: "yes, merge #407 once Muse passes it"; Claude Code built it, Muse passed it before merge at 595ea0e): in five topics the right assessment answer is no longer the longest every time, and a test checks option lengths in all 95 topics. Checked live at 375 and 1280 px. Tests: CI and SonarCloud green.
+- 2027-01-01 CT: #408 merged (16:13 CT, Sabih in chat: "yes, merge #408 once Muse passes it and build batch 2"): INDEX after the first assessment batch. Muse passed it before merge at 6937410.
+- 2027-01-01 CT: #409 merged (17:10 CT, for #406, Sabih in chat: "yes, merge #409 now and start batch 3"; Claude Code built it, Muse passed it before merge at 61c8d05): assessment answer lengths, batch 2, ten topics. Checked live at 375 and 1280 px (#266). Tests: CI and SonarCloud green.
+- 2027-01-01 CT: #410 merged (18:25 CT, for #406, Sabih in chat: "yes, merge #410 once Muse passes it and build batch 4"; Claude Code built it, Muse passed it before merge at 7570ba6): assessment answer lengths, batch 3, ten topics. Checked live at 375 and 1280 px (#266). Tests: CI and SonarCloud green.
+- 2027-01-01 CT: #411 merged (19:17 CT, for #406, Sabih in chat: "yes, merge #411 once Muse passes it and build batch 5"; Claude Code built it, Muse passed it before merge at 2abc177): assessment answer lengths, batch 4, ten topics. Checked live at 375 and 1280 px (#266). Tests: CI and SonarCloud green.
+- 2027-01-01 CT: #412 merged (20:16 CT, for #406, Sabih in chat: "yes, merge #412 once Muse passes it and build batch 6"; Claude Code built it, Muse passed it before merge at 45cb1ac): assessment answer lengths, batch 5, ten topics. Checked live at 375 and 1280 px (#266). Tests: CI and SonarCloud green.
+- 2027-01-01 CT: #413 merged (21:21 CT, for #406, Sabih in chat: "yes, merge #413 once Muse passes it and write the index update"; Claude Code built it, Muse passed it before merge at 6e5cfd7): assessment answer lengths, batch 6, the last nine topics. The length rule in the test now covers all 95 topics with no exceptions. Checked live at 375 and 1280 px (#266). Tests: CI and SonarCloud green.
