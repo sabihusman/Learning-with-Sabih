@@ -8,7 +8,7 @@
       "difficulty": "easy",
       "prompt": "A viewer's network slows to half the playback rate, and the video keeps playing smoothly for several seconds before it stalls. Why does the stall come later than the slowdown?",
       "options": [
-        "Playback draws on video already buffered and stalls only when that reserve is used up",
+        "Playback draws on buffered video, and stalls only when that reserve is used up",
         "The player needs a few seconds to notice that the network has become slower",
         "The network keeps delivering at the old rate for a while after it has slowed",
         "The screen replays the most recent frames until newly downloaded video arrives"
@@ -23,7 +23,7 @@
       "difficulty": "easy",
       "prompt": "Why does switching to a lower bitrate help a player whose buffer is draining?",
       "options": [
-        "Each second of video needs fewer bits, so the same network delivers more seconds of video",
+        "Each second of video takes fewer bits, so the same network delivers more seconds",
         "Lower-quality video plays back more slowly, so the buffer loses less each second",
         "The network delivers smaller files at a higher speed than it delivers large ones",
         "The player skips frames at low quality, so there is less video left to download"
@@ -38,7 +38,7 @@
       "difficulty": "medium",
       "prompt": "In the second figure at fixed quality, the first dip begins at 12 seconds with 10 seconds buffered. The network delivers 2 megabits per second and the video needs 5. When does playback first stall?",
       "options": [
-        "At about 29 seconds: the buffer loses 0.6 seconds each second, so it lasts about 17 seconds",
+        "At about 29 seconds: the buffer loses 0.6 seconds each second and lasts about 17",
         "At 12 seconds, the moment the network falls below what the video needs",
         "At 22 seconds: the buffer loses a full second each second, so 10 seconds lasts 10",
         "It does not stall: a full buffer outlasts a dip of that size"

@@ -23,7 +23,7 @@
       "difficulty": "easy",
       "prompt": "The figure shades the page by the model's predicted probability of class 1. What does a point's distance from the line tell you?",
       "options": [
-        "How confident the model is: near the line the probability is close to 0.5, far from it close to 0 or 1",
+        "How confident the model is: near the line about 0.5, far from it close to 0 or 1",
         "How many training steps were needed before the point ended up on the correct side",
         "How much the point contributes to the loss: far points cost the most when they are right",
         "Nothing about the model: distance only matters for points that are misclassified"
@@ -38,7 +38,7 @@
       "difficulty": "medium",
       "prompt": "The fit has stopped after 200 steps with all 14 points on the correct side. You press Train 200 more. What happens?",
       "options": [
-        "The line turns only slightly, the weights grow, the loss keeps falling, and the shaded bands tighten",
+        "The line turns only slightly, while the weights grow and the loss keeps falling",
         "Nothing changes, because the fit had already found the best possible line",
         "The line swings to a new position, because the extra steps undo the earlier ones",
         "The loss rises, because training past zero mistakes makes the model worse"

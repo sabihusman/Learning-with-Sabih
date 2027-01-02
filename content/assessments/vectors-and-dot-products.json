@@ -53,10 +53,10 @@
       "difficulty": "medium",
       "prompt": "A classmate says: a dot product of 0 means the two vectors are unrelated because one of them must be all zeros. What is the better reading?",
       "options": [
-        "The vectors are at right angles; neither needs to be zero, as with (3, 4) and (-4, 3)",
-        "The vectors point in opposite directions",
-        "The vectors are identical",
-        "The vectors have different dimensions"
+        "The vectors are at right angles, and neither one needs to be zero",
+        "The vectors point in opposite directions, and so they cancel out",
+        "The vectors are identical, and the difference between them is 0",
+        "The vectors have different dimensions, so there is nothing to add up"
       ],
       "answer": 0,
       "explanation": "a · b = |a| |b| cos θ, so the dot product is 0 whenever the angle is 90°. (3, 4) · (-4, 3) = -12 + 12 = 0. Opposite directions give a negative dot product.",
@@ -68,7 +68,7 @@
       "difficulty": "hard",
       "prompt": "You compare documents by word counts. A short article and a much longer report cover the same subject in the same proportions. Which measure rates them as most alike, and why?",
       "options": [
-        "Cosine similarity, because it ignores the report's larger magnitude and compares only direction",
+        "Cosine similarity, because it compares direction and ignores magnitude",
         "The dot product, because the report's larger-magnitude vector gives a larger score",
         "Magnitude, because similar documents have similar lengths",
         "Neither: vectors of different lengths cannot be compared"
