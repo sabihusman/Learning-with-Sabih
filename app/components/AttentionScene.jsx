@@ -5,22 +5,30 @@
 // this route's client chunk: it never enters another page's bundle and never runs
 // during the static export. (Same isolation as the embeddings topic.)
 
-import { useState } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { useMemo, useState } from 'react'
+import { Canvas, useThree } from '@react-three/fiber'
 import { zoomSafeEvents } from './r3fZoomSafeEvents'
 import { OrbitControls, Text, Billboard, Line } from '@react-three/drei'
 import { WORDS, SENTENCE } from './attentionData'
 import { LABEL_FONT } from './labelFont'
+import SceneLayout from './SceneLayout'
+import { isTall, labelName, turnPoint } from './sceneLabels'
 import { attentionColor, fadeToAccent } from './sceneColors'
 import { PAPER } from './vizPalette'
 
 const byId = (id) => WORDS.find((w) => w.id === id)
 
-// Word labels alternate above and below their node: adjacent words sit only
-// 1.3 units apart, so two neighbouring labels on the same side would overlap
-// ("animal"/"didn't", "street"/"because", "was"/"tired") at the desktop camera.
-const LABEL_GAP = 0.34
-const labelSide = (id) => (id % 2 === 0 ? 1 : -1)
+const CAMERA = [0, 2.2, 15]
+const MAX_DISTANCE = 30
+const FONT_SIZE = 0.46
+
+// The spots a word tries first. Across the screen, words alternate above and below
+// their dot, because neighbours are only 1.3 units apart. On a tall canvas the
+// sentence runs down the screen and the words sit beside their dots.
+const firstSpots = (id, tall) => {
+  if (tall) return ['right', 'left']
+  return id % 2 === 0 ? ['above', 'below'] : ['below', 'above']
+}
 
 // Sizing by selection state, pulled out of WordPoint so the styling is readable
 // if/else instead of nested ternaries. The selected word is largest and accent;
@@ -31,7 +39,9 @@ function nodeRadius(selected, anySelected, weight) {
   return 0.18
 }
 
-function WordPoint({ word, selected, weight, anySelected, onSelect, onHover }) {
+const linkWidth = (weight) => 1 + weight * 5
+
+function WordPoint({ word, pos, selected, weight, anySelected, onSelect, onHover }) {
   const [hovered, setHovered] = useState(false)
   // when a word is selected, every other word is styled by how strongly the
   // selected word attends to it (weight). With nothing selected, all are neutral.
@@ -39,7 +49,7 @@ function WordPoint({ word, selected, weight, anySelected, onSelect, onHover }) {
   const color = attentionColor(selected, anySelected, weight)
 
   return (
-    <group position={word.pos}>
+    <group position={pos}>
       <mesh
         onClick={(e) => {
           e.stopPropagation()
@@ -59,10 +69,11 @@ function WordPoint({ word, selected, weight, anySelected, onSelect, onHover }) {
         <meshStandardMaterial color={color} roughness={0.5} metalness={0.05} />
       </mesh>
 
-      <Billboard position={[0, labelSide(word.id) * (radius + LABEL_GAP), 0]}>
+      <Billboard>
         <Text
+          name={labelName(word.id)}
           font={LABEL_FONT}
-          fontSize={0.46}
+          fontSize={FONT_SIZE}
           color={color}
           anchorX="center"
           anchorY="middle"
@@ -73,6 +84,62 @@ function WordPoint({ word, selected, weight, anySelected, onSelect, onHover }) {
         </Text>
       </Billboard>
     </group>
+  )
+}
+
+// Everything inside the canvas. Apart from the component below because only a child of
+// <Canvas> can ask for the canvas size.
+function Sentence({ selected, weights, onSelect, onHover }) {
+  const tall = useThree((s) => isTall(s.size))
+  const placed = useMemo(() => Object.fromEntries(WORDS.map((w) => [w.id, turnPoint(w.pos, tall)])), [tall])
+  const anySelected = selected != null
+  const links = anySelected ? WORDS.filter((w) => w.id !== selected && (weights[w.id] ?? 0) >= 0.05) : []
+
+  return (
+    <>
+      {/* attention links from the selected word; thicker + brighter = stronger */}
+      {links.map((w) => {
+        const wt = weights[w.id]
+        return (
+          <Line
+            key={w.id}
+            points={[placed[selected], placed[w.id]]}
+            color={fadeToAccent(wt)}
+            lineWidth={linkWidth(wt)}
+            transparent
+            opacity={0.3 + wt * 0.7}
+          />
+        )
+      })}
+
+      {WORDS.map((w) => (
+        <WordPoint
+          key={w.id}
+          word={w}
+          pos={placed[w.id]}
+          selected={selected === w.id}
+          weight={weights[w.id] ?? 0}
+          anySelected={anySelected}
+          onSelect={onSelect}
+          onHover={onHover}
+        />
+      ))}
+
+      <SceneLayout
+        items={WORDS.map((w) => ({
+          id: w.id,
+          label: w.label,
+          pos: placed[w.id],
+          radius: nodeRadius(selected === w.id, anySelected, weights[w.id] ?? 0),
+          first: firstSpots(w.id, tall),
+        }))}
+        lines={links.map((w) => ({ from: placed[selected], to: placed[w.id], width: linkWidth(weights[w.id]) }))}
+        camera={CAMERA}
+        maxDistance={MAX_DISTANCE}
+        fontSize={FONT_SIZE}
+        radius={0.32}
+      />
+    </>
   )
 }
 
@@ -96,41 +163,14 @@ export default function AttentionScene({ selected, row, onSelect }) {
     <div style={{ height: 440, width: '100%', cursor: hovering ? 'pointer' : 'auto' }} role="img" aria-label={ariaLabel}>
       {/* offsetSize: measure layout pixels, not getBoundingClientRect, so the canvas
           is not double-scaled when the topic column is zoomed on wide screens */}
-      <Canvas camera={{ position: [0, 2.2, 15], fov: 45 }} dpr={[1, 2]} resize={{ offsetSize: true }} events={zoomSafeEvents} onPointerMissed={() => onSelect(null)}>
+      <Canvas camera={{ position: CAMERA, fov: 45 }} dpr={[1, 2]} resize={{ offsetSize: true }} events={zoomSafeEvents} onPointerMissed={() => onSelect(null)}>
         <color attach="background" args={[PAPER]} />
         <ambientLight intensity={0.9} />
         <directionalLight position={[5, 9, 7]} intensity={0.7} />
 
-        {/* attention links from the selected word; thicker + brighter = stronger */}
-        {sel &&
-          WORDS.filter((w) => w.id !== selected).map((w) => {
-            const wt = weights[w.id] ?? 0
-            if (wt < 0.05) return null
-            return (
-              <Line
-                key={w.id}
-                points={[sel.pos, w.pos]}
-                color={fadeToAccent(wt)}
-                lineWidth={1 + wt * 5}
-                transparent
-                opacity={0.3 + wt * 0.7}
-              />
-            )
-          })}
+        <Sentence selected={selected} weights={weights} onSelect={onSelect} onHover={setHovering} />
 
-        {WORDS.map((w) => (
-          <WordPoint
-            key={w.id}
-            word={w}
-            selected={selected === w.id}
-            weight={weights[w.id] ?? 0}
-            anySelected={selected != null}
-            onSelect={onSelect}
-            onHover={setHovering}
-          />
-        ))}
-
-        <OrbitControls makeDefault enablePan={false} enableZoom enableRotate minDistance={7} maxDistance={30} />
+        <OrbitControls makeDefault enablePan={false} enableZoom enableRotate minDistance={7} maxDistance={MAX_DISTANCE} />
       </Canvas>
     </div>
   )
