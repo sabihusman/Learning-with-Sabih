@@ -69,7 +69,9 @@ test('a list that scrolls stays a list, and keeps its own name', async ({ page }
 
 test('a scrolling area that is added later becomes a stop', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
-  await page.goto('/topics/joins/')
+  await page.goto('/topics/generics/')
+  // the page is running once its own code box is a stop; anything added earlier would be removed
+  await expect(code(page)).toHaveAttribute('tabindex', '0')
   await page.locator('article').evaluate((el) => el.insertAdjacentHTML('beforeend', `<pre id="late">${'wide '.repeat(60)}</pre>`))
   await expect(page.locator('#late')).toHaveAttribute('tabindex', '0')
 })
