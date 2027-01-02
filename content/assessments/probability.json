@@ -38,9 +38,9 @@
       "difficulty": "medium",
       "prompt": "A classmate says: the test is 99% accurate, so if you test positive there is a 99% chance you have the condition. What is wrong with this?",
       "options": [
-        "It ignores the base rate: when the condition is rare, false positives from the many healthy people can match or outnumber the true ones",
+        "It ignores the base rate: if the condition is rare, many positives are false",
         "Nothing: accuracy and the chance a positive is right are the same number",
-        "It should use specificity instead, which makes the chance 1%",
+        "It should use specificity instead of accuracy, which makes the chance 1%",
         "A positive result can never be more than 50% likely to be right"
       ],
       "answer": 0,
@@ -53,10 +53,10 @@
       "difficulty": "easy",
       "prompt": "In Bayes' rule, P(has it | positive) = P(positive | has it) × P(has it) / P(positive). What does P(positive) count?",
       "options": [
-        "Every way of testing positive: the sick people the test catches plus the healthy people it wrongly flags",
-        "Only the sick people who test positive",
-        "Only the healthy people who test positive",
-        "The share of people who have the condition"
+        "Everyone who tests positive, whether they have the condition or not",
+        "Only the sick people who test positive, since the rule is about them",
+        "Only the healthy people who test positive, who are the test's mistakes",
+        "The share of all the people tested who have the condition"
       ],
       "answer": 0,
       "explanation": "The bottom of the fraction is all positive results, true and false. Dividing the true positives by it gives the share of positives that are right, the grid's 99 / (99 + 99).",

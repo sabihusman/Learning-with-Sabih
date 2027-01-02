@@ -8,7 +8,7 @@
       "difficulty": "easy",
       "prompt": "Why can greedy decoding miss the most probable sequence?",
       "options": [
-        "It commits to the best next token and never goes back, so a weaker start with a strong continuation is lost",
+        "It commits to the best next token, and so loses weaker starts that end better",
         "It picks tokens at random, so it only finds the most probable sequence by chance",
         "It scores sequences by their length, so it stops at the first short one it finds",
         "It keeps several partial sequences but always returns the one it found first"
@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "A teammate says a wider beam always gives better output, and that only the cost of computing it holds the width back. Which response matches the page?",
       "options": [
-        "A wider beam finds higher-scoring sequences, but the highest score is not always the best text",
+        "A wider beam finds higher scores, but the highest score is not always the best text",
         "That is right: with a large enough beam the search is certain to find the best sequence",
         "That is wrong: a wider beam returns sequences with lower probability than a narrow one",
         "That is right, provided the sequences are ranked by total log-probability"

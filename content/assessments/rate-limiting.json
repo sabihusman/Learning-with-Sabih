@@ -23,8 +23,8 @@
       "difficulty": "easy",
       "prompt": "A client receives 429 with Retry-After: 3. What does the value 3 say?",
       "options": [
-        "Three requests are already waiting",
-        "Wait three seconds before a follow-up request",
+        "Three requests are already waiting in line",
+        "Wait three seconds before trying again",
         "Send three requests together on retry",
         "The server has three tokens reserved"
       ],
@@ -56,7 +56,7 @@
         "Send twelve just before the current minute ends",
         "Keep six requests queued until the server doubles the limit",
         "Split the requests across two servers that share a counter",
-        "Send six just before the window ends and six just after the next one begins"
+        "Send six just before a window ends and six just after"
       ],
       "answer": 3,
       "explanation": "Each group of six counts against a different fixed window, even when the groups arrive close to each other.",
@@ -68,7 +68,7 @@
       "difficulty": "hard",
       "prompt": "Requests from one signed-in client can reach either of two gateways. Each gateway keeps an independent bucket per client. How can the service enforce one quota for that client across both gateways?",
       "options": [
-        "Use shared bucket state keyed by account and update it atomically when admitting a request",
+        "Use one shared bucket per account, updated atomically on each request",
         "Use the same refill settings on both gateways and leave their state separate",
         "Use the address of each gateway as the bucket key",
         "Make each gateway start every request with a full bucket"

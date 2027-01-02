@@ -38,7 +38,7 @@
       "difficulty": "medium",
       "prompt": "Why does choosing a model by its test error make the test error an unreliable estimate?",
       "options": [
-        "The test set has helped choose the model, so the winner's score is partly luck on those particular points",
+        "The test set helped to choose the model, so the winner's score is partly luck",
         "The test set is always smaller than the training set, so its errors are always larger",
         "Test error is measured with a different formula from validation error",
         "Models that are compared on the test set are trained for less time"
@@ -53,13 +53,13 @@
       "difficulty": "medium",
       "prompt": "A classmate says: I never trained on the test set, so there can be no leakage, even though I picked my final settings by looking at test scores. Which correction matches the page?",
       "options": [
-        "Choosing settings by test score lets the test set shape the model, so its error is no longer an honest estimate",
+        "Choosing settings by test score lets the test set shape the model it measures",
         "That is right: leakage only happens when test rows are used to fit coefficients",
         "That is right, as long as the test set is larger than the validation set",
         "Leakage only matters for deep learning models, not for simple curves"
       ],
       "answer": 0,
-      "explanation": "Every choice made by looking at a data set uses it as part of training, one decision at a time. In 240 repeats of the figure's experiment, choosing by test error reported a figure that was too low three times out of four.",
+      "explanation": "Every choice made by looking at a data set uses it as part of training, one decision at a time, and its error stops being an honest estimate. In 240 repeats of the figure's experiment, choosing by test error reported a figure that was too low three times out of four.",
       "section": "How typical that is"
     },
     {
@@ -68,7 +68,7 @@
       "difficulty": "hard",
       "prompt": "A team scales every feature using the mean and spread of the whole data set, then splits it into training and test sets. Their test score turns out better than their results after launch. What went wrong?",
       "options": [
-        "The scaling was computed with the test rows, so information from the test set leaked into training",
+        "The scaling used the test rows, so information from them leaked into training",
         "Scaling features always makes test scores worse, so the launch results are the unusual ones",
         "The test set was too large, which makes scores optimistic",
         "Nothing: the order of scaling and splitting makes no difference"

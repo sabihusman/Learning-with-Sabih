@@ -23,7 +23,7 @@
       "difficulty": "easy",
       "prompt": "The optimal policy has the fewest misses of any policy. Why is it a benchmark and not something a real cache runs?",
       "options": [
-        "It must know which requests will come next, and a cache cannot see them",
+        "It must know which requests come next, and a cache cannot see them",
         "It needs far more memory than LRU, one counter for every key ever seen",
         "It only works when every key is requested about equally often",
         "It is too slow, because it has to sort the whole cache on every hit"
@@ -38,7 +38,7 @@
       "difficulty": "medium",
       "prompt": "A teammate says raising the cache's hit rate always makes things better for users. Which response matches the page?",
       "options": [
-        "Not if the hits are stale: a hit on an old copy is fast and wrong, and hit rate cannot show it",
+        "Not if the hits are stale: an old copy is fast and wrong, and still counts as a hit",
         "Yes: every hit is a correct answer that was delivered without a trip to the origin",
         "Not if the cache is large: a big cache answers its hits more slowly than the origin",
         "Yes, provided the eviction policy is LRU, since LRU keeps only current data"
@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "In the second figure, with the crash turned on, which strategy loses version 2 altogether, and why?",
       "options": [
-        "Write-back: the write was only in the cache, waiting to be sent to the origin",
+        "Write-back: the write was only in the cache, not yet sent to the origin",
         "TTL only: the cached copy had not expired yet when the cache went down",
         "Invalidate on write: deleting the copy also removed the new version",
         "Write-through: the cache and the origin are written in the same step"

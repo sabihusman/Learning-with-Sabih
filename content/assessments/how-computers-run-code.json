@@ -23,10 +23,10 @@
       "difficulty": "easy",
       "prompt": "What does the operating system save when it switches a core from one thread to another?",
       "options": [
-        "The outgoing thread's registers, including its program counter and stack pointer, so it can resume where it stopped",
-        "A full copy of the process's heap",
+        "The outgoing thread's registers, so that it can resume where it stopped",
+        "A full copy of the process's heap, so that no other thread can change it",
         "Nothing: the next thread starts again from its first instruction",
-        "The contents of the processor's caches"
+        "The contents of the processor's caches, so that they can be loaded again"
       ],
       "answer": 0,
       "explanation": "A context switch saves the running thread's registers and loads the next thread's. The program counter says where to continue and the stack pointer where the thread's stack is. Memory stays where it is.",
@@ -53,13 +53,13 @@
       "difficulty": "medium",
       "prompt": "A classmate says: threads and processes are the same thing, except processes are bigger. Which correction matters most?",
       "options": [
-        "Threads in a process share one address space; separate processes each have their own and share nothing unless the OS sets up a channel",
-        "Processes run on separate computers, threads on one",
-        "Only processes can run in parallel on several cores",
-        "Threads cannot have local variables"
+        "Threads in a process share one address space; processes each have their own",
+        "Processes run on separate computers, and threads share a single computer",
+        "Only processes can run in parallel on several cores; threads take turns",
+        "Threads cannot have local variables of their own, and processes can"
       ],
       "answer": 0,
-      "explanation": "The difference that matters is memory. Shared memory makes threads cheap to cooperate but open to race conditions; separate memory makes processes isolated but slower to share data.",
+      "explanation": "The difference that matters is memory. Shared memory makes threads cheap to cooperate but open to race conditions; separate memory makes processes isolated but slower to share data, through a channel that the operating system sets up.",
       "section": "Why threads share memory and processes do not"
     },
     {

@@ -36,12 +36,10 @@ const seq = (...xs: number[]) => {
 // Topics whose option lengths still give the answer away (#406). Each batch of fixes
 // takes its topics off this list; never add one.
 const LENGTHS_TO_FIX = new Set([
-  'a-star-search', 'beam-search', 'big-o', 'caching', 'cap-theorem', 'circuit-breaker', 'consensus',
-  'consistent-hashing', 'decision-boundary', 'embeddings', 'encoders-and-decoders', 'git-commits-and-branches',
-  'heaps-and-priority-queues', 'how-computers-run-code', 'http-and-apis', 'indexes', 'linked-list-vs-array',
-  'matrix-multiplication', 'message-queues', 'neural-networks', 'positional-encoding', 'probability',
-  'rate-limiting', 'replication', 'streaming-and-buffering', 'temperature', 'train-validation-test',
-  'vectors-and-dot-products', 'why-models-struggle-with-math',
+  'a-star-search', 'big-o', 'cap-theorem', 'circuit-breaker', 'consensus', 'consistent-hashing', 'embeddings',
+  'encoders-and-decoders', 'heaps-and-priority-queues', 'http-and-apis', 'indexes', 'linked-list-vs-array',
+  'matrix-multiplication', 'message-queues', 'neural-networks', 'positional-encoding', 'replication',
+  'temperature', 'why-models-struggle-with-math',
 ])
 
 // What a reader could learn from option lengths alone, over one topic's questions.

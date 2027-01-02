@@ -38,7 +38,7 @@
       "difficulty": "medium",
       "prompt": "feature has the commits C and D, and main has E. You rebase feature onto main. Why does the copy C' have a different id from C?",
       "options": [
-        "Its parent is E and not B, and the parent's id is part of what the id is computed from",
+        "Its parent is E and not B, and the id is computed from the parent's id too",
         "Git gives every branch its own range of ids, and C' is on another branch",
         "Git changes the message of a commit when it copies it",
         "It makes a different change to the menu than C does"
@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "A friend says: \"Rebase moves my commits onto main, so the old ones are gone at once.\" What is wrong with that?",
       "options": [
-        "Rebase makes copies, and the old commits stay stored for a while with no branch leading to them",
+        "Rebase makes copies, and the old commits stay stored for a while",
         "Rebase moves main onto your commits, and not the other way round",
         "Rebase only changes the names of the branches and makes no commits",
         "Nothing: after a rebase the old commits cannot be found again"
@@ -68,7 +68,7 @@
       "difficulty": "hard",
       "prompt": "You shared a branch last week, and a teammate has built on its last commit. main has moved on since, and you want main's changes in your branch. What is the safest choice?",
       "options": [
-        "Merge main into your branch, because that changes none of the commits your teammate has",
+        "Merge main into your branch, because that changes no commit your teammate has",
         "Rebase your branch onto main, because that makes the history a straight line",
         "Rebase your branch onto main, because the copies make the same changes",
         "Start a new branch at main and make each of your commits again by hand"
