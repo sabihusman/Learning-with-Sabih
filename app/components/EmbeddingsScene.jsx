@@ -10,6 +10,7 @@ import { Canvas } from '@react-three/fiber'
 import { zoomSafeEvents } from './r3fZoomSafeEvents'
 import { OrbitControls, Text, Billboard, Line } from '@react-three/drei'
 import { WORDS, CLUSTERS } from './embeddingsData'
+import { LABEL_FONT } from './labelFont'
 import { ACCENT, INK, FADE, PAPER } from './vizPalette'
 
 const byId = (id) => WORDS.find((w) => w.id === id)
@@ -57,6 +58,7 @@ function WordPoint({ word, state, hovered, onHover, onSelect }) {
 
       <Billboard position={[0, radius + 0.32, 0]}>
         <Text
+          font={LABEL_FONT}
           fontSize={0.42}
           color={labelColor}
           anchorX="center"
