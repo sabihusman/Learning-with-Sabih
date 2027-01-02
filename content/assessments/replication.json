@@ -38,7 +38,7 @@
       "difficulty": "medium",
       "prompt": "A three-machine cluster confirms a write once the primary and one replica hold it. What does this middle choice gain over waiting for neither replica, and over waiting for both?",
       "options": [
-        "A confirmed write survives the loss of any one machine, and one slow replica cannot stall writes",
+        "Losing any one machine loses no confirmed write, and one slow replica stalls nothing",
         "Every replica is always current, so no read from any replica can ever be stale",
         "Writes are confirmed as fast as in asynchronous mode, with no waiting at all",
         "No primary is needed, because any two machines can order the writes between them"

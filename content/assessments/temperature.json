@@ -68,7 +68,7 @@
       "difficulty": "hard",
       "prompt": "A team runs a writing assistant at a temperature near zero and finds it sometimes repeats the same sentence over and over. Which explanation and remedy fit the page?",
       "options": [
-        "Always taking the top token can lock into a loop; a moderate temperature with top-p adds variety without the tail",
+        "Always taking the top token can lock into a loop; use a moderate temperature with top-p",
         "The temperature is still too high; setting it to exactly zero removes repetition entirely",
         "Top-p is cutting the right continuation; raising top-p to 1.00 will end the repetition",
         "A low temperature erases the model's memory of earlier text, so it writes it again"

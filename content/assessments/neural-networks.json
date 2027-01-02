@@ -8,9 +8,9 @@
       "difficulty": "easy",
       "prompt": "What does a single artificial neuron compute?",
       "options": [
-        "A weighted sum of its inputs plus a bias, passed through an activation function",
-        "The average of its inputs, rounded to either 0 or 1",
-        "The largest of its inputs, multiplied by a single weight",
+        "A weighted sum of its inputs plus a bias, put through an activation",
+        "The average of its inputs, rounded to the nearer of 0 and 1",
+        "The largest of its inputs, multiplied by a single weight of its own",
         "A copy of each input, passed on unchanged to the next layer"
       ],
       "answer": 0,
@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "A classmate says: training always lowers the loss, and a low loss means the network has learned the real pattern. Which correction matches the page?",
       "options": [
-        "Neither is guaranteed: the loss can stall or swing, and a network can reach a low loss by memorizing its examples",
+        "Neither is guaranteed: the loss can stall, and a low loss can come from memorizing examples",
         "That is right: gradient descent always finds the weights with the lowest possible loss",
         "The first half is wrong but the second is right: a low loss always means the pattern was learned",
         "It is the reverse: a falling loss means the network is forgetting what it learned earlier"

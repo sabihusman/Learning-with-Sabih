@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "A classmate says: encoders understand and decoders generate, so a decoder-only model cannot be used to classify text. Which correction matches the page?",
       "options": [
-        "That split describes common usage, not a limit: decoder-only models classify and answer questions by writing the answer",
+        "That describes common usage, not a limit: a decoder-only model can classify by writing the answer",
         "That is right: classification needs both directions of context, which a decoder never has",
         "That is right, which is why current chat models are all built from an encoder joined to a decoder",
         "It is the reverse: decoders are the ones that understand, and encoders are the ones that generate"
@@ -68,7 +68,7 @@
       "difficulty": "hard",
       "prompt": "A team trains a decoder to predict the next word but forgets the causal mask, so every word can see the whole sentence during training. What should they expect?",
       "options": [
-        "Training looks very successful, because the model can copy each answer, but it writes poorly when the later words are missing",
+        "Training looks very successful, but the model writes poorly once the later words are missing",
         "Nothing changes, because the mask only matters when the model is writing, not in training",
         "Training fails to start, because a decoder cannot process words that come after the current one",
         "The model becomes an encoder and works just as well for writing text"

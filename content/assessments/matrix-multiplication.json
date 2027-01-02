@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "A classmate says: since 2 × 3 times 3 × 2 works, 3 × 2 times 2 × 3 must give the same answer. What is wrong?",
       "options": [
-        "Both products exist, but the second is 3 × 3 with different entries: matrix multiplication depends on order",
+        "Both exist, but the second is 3 × 3: matrix multiplication depends on order",
         "Nothing: matrix multiplication gives the same result in either order",
         "The second product does not exist, because the inner sizes do not match",
         "The second product is the same 2 × 2 matrix, transposed"

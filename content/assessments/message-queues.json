@@ -8,9 +8,9 @@
       "difficulty": "easy",
       "prompt": "What does putting a message queue between a producer and a consumer let the producer do?",
       "options": [
-        "Hand the message over and carry on without waiting for the consumer",
-        "Skip the consumer and do the work itself",
-        "Make the consumer handle messages faster",
+        "Hand the message over and carry on without waiting",
+        "Skip the consumer and do the work itself, when it has time",
+        "Make the consumer handle the messages faster than before",
         "Guarantee that every message is handled exactly once"
       ],
       "answer": 0,
@@ -53,10 +53,10 @@
       "difficulty": "medium",
       "prompt": "A teammate says a consumer will only ever see the same message twice if the broker has a bug. What is wrong with that?",
       "options": [
-        "A consumer that crashes before acknowledging gets the message redelivered, so repeats are expected",
+        "A consumer that crashes before acknowledging gets the message again",
         "Nothing: a working broker delivers every message exactly once",
         "Repeats only happen when the queue is full and the producer is blocked",
-        "Repeats only happen when messages are dropped"
+        "Repeats only happen when messages are dropped and sent again"
       ],
       "answer": 0,
       "explanation": "The broker deletes a message only after it is acknowledged. If the consumer did the work but crashed before acknowledging, the message comes again. That is at-least-once delivery, which is why consumers are built to be idempotent.",

@@ -10,8 +10,8 @@
       "options": [
         "It is a client error: the problem is on the side that sent the request",
         "It is a server error: the server failed while handling a good request",
-        "It is a redirect: the resource has moved",
-        "It is a success with nothing to send back"
+        "It is a redirect: the resource has moved to a different address",
+        "It is a success, but the server has nothing to send back"
       ],
       "answer": 0,
       "explanation": "Status codes are grouped by their first digit: 2xx success, 3xx redirection, 4xx client error, 5xx server error. 404 Not Found is a client error: the target names no resource the server has.",
@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "DELETE /notes/2 returns 204 the first time and 404 the second. A classmate says this proves DELETE is not idempotent. What is wrong?",
       "options": [
-        "Idempotent means the same effect on the server, not the same response; after either request the note is gone",
+        "Idempotent means the same effect on the server, not the same response",
         "Nothing: an idempotent method must always return the same status code",
         "The second request should have returned 204 too, so the server is broken",
         "DELETE was never meant to be idempotent; only GET is"

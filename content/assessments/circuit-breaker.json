@@ -8,7 +8,7 @@
       "difficulty": "easy",
       "prompt": "What does a circuit breaker do with a call while it is open?",
       "options": [
-        "Refuses it at once with an error, without calling the dependency",
+        "Refuses it at once, without calling the dependency",
         "Holds it until the dependency recovers, then sends it",
         "Sends it to the dependency with a shorter timeout",
         "Sends it to the dependency and retries it if it fails"

@@ -54,8 +54,8 @@
       "prompt": "A classmate says A* always finds the cheapest path, whatever heuristic you give it, because it still adds up the real costs in g. What is wrong with that?",
       "options": [
         "Nothing; g keeps the real cost, so the path is always the cheapest",
-        "A* only finds the cheapest path when h is exactly 0",
-        "A guess that overestimates can make a cheaper route look worse, so the goal is popped before that route is tried",
+        "A* finds the cheapest path only when h is exactly 0 everywhere",
+        "A guess that is too high can make a cheaper route look worse",
         "A* never finds the cheapest path; it only finds a fast one"
       ],
       "answer": 2,

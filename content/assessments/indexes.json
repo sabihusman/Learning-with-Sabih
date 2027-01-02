@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "A classmate says: an index on (last_name, first_name) speeds up any query that filters on either of those columns. Which correction matches the page?",
       "options": [
-        "As a rule it helps only if the query constrains last_name, the first column; here, first_name alone means reading every entry",
+        "As a rule it helps only if the query filters on last_name, the first column",
         "That is right: both columns are stored in the index, so either one can be searched directly",
         "It helps only queries that filter on both columns together, never on one alone",
         "It helps a filter on first_name but not on last_name, because the last column is the most specific"
@@ -68,7 +68,7 @@
       "difficulty": "hard",
       "prompt": "A table of 1,000,000 orders has an index on status. A query asks for status = 'shipped', which matches 400,000 rows. The database ignores the index and scans the table. Why is that a reasonable choice?",
       "options": [
-        "Fetching 400,000 rows one pointer at a time costs more than reading the whole table through once",
+        "Fetching 400,000 rows one at a time costs more than reading the table once",
         "An index can be used only when a query matches exactly one row",
         "The index is out of date, so the database cannot trust what it says",
         "Indexes work for numbers and dates but not for text values such as a status"
