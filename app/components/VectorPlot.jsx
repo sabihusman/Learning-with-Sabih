@@ -34,7 +34,7 @@ export default function VectorPlot({ xMax, yMax, points, arrows = [], ariaLabel,
       ))}
 
       {points.map((p) => (
-        <g key={p.id} data-point={p.id} data-role={p.role ?? 'plain'} opacity={p.dim ? 0.4 : 1}>
+        <g key={p.id} data-point={p.id} data-role={p.role ?? 'plain'} opacity={p.dim ? 0.65 : 1}>
           <circle cx={px(p.x)} cy={py(p.y)} r={p.big ? 6.5 : 4.5} fill={p.hollow ? '#ffffff' : p.color} stroke={p.color} strokeWidth={p.hollow ? 2 : 1} />
           <text x={px(p.x) + (p.labelLeft ? -9 : 9)} y={py(p.y) + (p.labelBelow ? 14 : 4)} fontSize={11} fill={INK} fontFamily={MONO} fontWeight={p.big ? 700 : 400} textAnchor={p.labelLeft ? 'end' : 'start'}>
             {p.label}

@@ -58,6 +58,10 @@ Breaking one costs a CI round trip, so check before pushing.
 - No em dashes or en dashes in page content.
 - Figure main button is labelled exactly `Step`. The e2e helper
   `openFigure()` in `e2e/util.ts` finds it by that label.
+- Text contrast: at least 4.5:1 on every topic page as it loads
+  (`e2e/contrast.spec.ts`). Amber and olive are for lines, bars and dots;
+  text in those colours goes through `textColor()` in `vizPalette.js`,
+  or `--amber-text` in CSS. Text that is faded stays at opacity 0.65 or more.
 - Numbers rendered into SVG go through `r2()` from `vizRound.js`.
   Raw floats cause hydration mismatches.
 - Anything random uses a seeded generator, so numbers are the same on

@@ -53,7 +53,7 @@ test.describe('every topic page', () => {
   }
 })
 
-const GREY = 'rgb(115, 113, 108)'
+const GREY = 'rgb(103, 101, 95)'
 
 test('a note in a figure is 13 px and grey', async ({ page }) => {
   await page.goto('/topics/rlhf/')

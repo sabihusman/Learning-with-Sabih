@@ -186,8 +186,9 @@ export default function DynamicProgrammingViz() {
               const isCurrent = node.id === step - 1
               const cached = node.type === 'cached'
               return (
-                <g key={node.id} className={styles.node} opacity={made ? 1 : 0.28}>
+                <g key={node.id} className={styles.node}>
                   <rect
+                    opacity={made ? 1 : 0.28}
                     x={node.x - NODE_W / 2}
                     y={node.y - NODE_H / 2}
                     width={NODE_W}
@@ -199,7 +200,7 @@ export default function DynamicProgrammingViz() {
                     strokeWidth={isCurrent ? 2.5 : 1}
                     strokeDasharray={cached ? '3 2' : undefined}
                   />
-                  <text x={node.x} y={node.y + 4} className={styles.nodeText} fill={cached ? FADE : INK} textAnchor="middle">{node.k}</text>
+                  <text x={node.x} y={node.y + 4} opacity={made ? 1 : 0.65} className={styles.nodeText} fill={cached && made ? FADE : INK} textAnchor="middle">{node.k}</text>
                 </g>
               )
             })}

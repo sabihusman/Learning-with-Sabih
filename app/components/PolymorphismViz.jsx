@@ -7,7 +7,7 @@ import RobotAvatar from './RobotAvatar'
 import { usePacedInterval } from './usePacedInterval'
 import { useAnimationSpeedRef } from './animationSpeed'
 import { prefersReducedMotion } from './motion'
-import { BLUE, AMBER, PURPLE, LINE } from './vizPalette'
+import { BLUE, AMBER, PURPLE, LINE, textColor } from './vizPalette'
 import shared from './vizShared.module.css'
 import styles from './PolymorphismViz.module.css'
 
@@ -199,7 +199,7 @@ export default function PolymorphismViz() {
                   Robot <span className={styles.slotIdx}>[{i}]</span>
                 </div>
                 <RobotAvatar color={bot.color} size={44} title={`${type} robot`} />
-                <div className={styles.actual} style={{ color: bot.color }}>
+                <div className={styles.actual} style={{ color: textColor(bot.color) }}>
                   {type}
                 </div>
 

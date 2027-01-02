@@ -5,7 +5,7 @@ import Figure from './Figure'
 import { usePacedInterval } from './usePacedInterval'
 import styles from './IsolationLevelsViz.module.css'
 import shared from './vizShared.module.css'
-import { INK, FADE, ACCENT, OK, OK_BG, BLUE, PURPLE, AMBER, AMBER_STROKE, AMBER_BG, CONTROL_BG, RULE, LINE } from './vizPalette'
+import { INK, FADE, ACCENT, OK, OK_BG, BLUE, PURPLE, AMBER_TEXT, AMBER_STROKE, AMBER_BG, CONTROL_BG, RULE, LINE } from './vizPalette'
 import { LEVELS, PHENOMENA, buildTimeline } from './isolationData'
 
 // Timer cadence for auto-play. setInterval + setState only (never requestAnimationFrame)
@@ -19,7 +19,7 @@ const T2_COLOR = PURPLE
 function laneStyle(status) {
   // uncommitted / rolled back / aborted: a tentative, in-between state (amber family)
   if (status === 'aborted' || status === 'rolled back' || status === 'uncommitted write') {
-    return { background: AMBER_BG, color: AMBER, border: `1px solid ${AMBER_STROKE}` }
+    return { background: AMBER_BG, color: AMBER_TEXT, border: `1px solid ${AMBER_STROKE}` }
   }
   if (status === 'committed') return { background: OK_BG, color: OK, border: `1px solid ${OK}` }
   if (status === 'idle') return { background: CONTROL_BG, color: FADE, border: `1px solid ${RULE}` }

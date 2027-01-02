@@ -5,7 +5,7 @@ import Figure from './Figure'
 import { usePacedInterval } from './usePacedInterval'
 import styles from './IndexViz.module.css'
 import shared from './vizShared.module.css'
-import { INK, FADE, OK, AMBER, AMBER_STROKE, AMBER_BG, MUTED_BG, LINE, PANEL, RULE, MONO } from './vizPalette'
+import { INK, FADE, OK, AMBER, AMBER_TEXT, AMBER_STROKE, AMBER_BG, MUTED_BG, LINE, PANEL, RULE, MONO } from './vizPalette'
 import { ROWS, INDEX, N, QUERIES, LEAVES, LEAF_SIZE, ROOT_KEYS, buildFrames, queryLabel, querySql } from './indexData'
 
 const PLAY_MS = 700
@@ -71,7 +71,7 @@ function indexKind(pos, f) {
 
 const fillFor = (k) => (k === 'match' ? OK : k === 'cursor' || k === 'mid' ? AMBER_BG : k === 'elim' || k === 'seen' || k === 'dim' ? MUTED_BG : PANEL)
 const strokeFor = (k) => (k === 'match' ? OK : k === 'cursor' || k === 'mid' ? AMBER_STROKE : RULE)
-const textFor = (k) => (k === 'match' ? '#ffffff' : k === 'elim' || k === 'seen' || k === 'dim' ? LINE : INK)
+const textFor = (k) => (k === 'match' ? '#ffffff' : k === 'elim' || k === 'seen' || k === 'dim' ? FADE : INK)
 
 export default function IndexViz() {
   const [query, setQuery] = useState(QUERIES[0])
@@ -247,7 +247,7 @@ export default function IndexViz() {
                   <g key={`leaf-${k}`} data-leaf={k} data-current={current ? 'yes' : 'no'}>
                     <rect x={INDEX_X - 3} y={leafTop(k) - 2} width={INDEX_W + 6} height={leaf.length * ROW_H + 2} rx={4} fill="none" stroke={current ? AMBER_STROKE : FADE} strokeWidth={current ? 2 : 1} />
                     {k > 0 && (
-                      <text x={INDEX_X - 9} y={leafTop(k) + 3} fontSize={11} fill={f && f.phase === 'link' && f.child === k ? AMBER : FADE} fontFamily={MONO} textAnchor="middle">
+                      <text x={INDEX_X - 9} y={leafTop(k) + 3} fontSize={11} fill={f && f.phase === 'link' && f.child === k ? AMBER_TEXT : FADE} fontFamily={MONO} textAnchor="middle">
                         ↓
                       </text>
                     )}

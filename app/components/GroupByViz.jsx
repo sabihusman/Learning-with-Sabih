@@ -12,7 +12,7 @@ import {
   passesHaving,
   buildSql,
 } from './groupByData'
-import { INK, FADE, MUTED_BG, MONO, CATEGORICAL } from './vizPalette'
+import { INK, FADE, MUTED_BG, MONO, CATEGORICAL, textColor } from './vizPalette'
 import shared from './vizShared.module.css'
 import styles from './GroupByViz.module.css'
 
@@ -170,7 +170,7 @@ export default function GroupByViz() {
                 x={COL.country}
                 y={RH / 2 + 3.3}
                 fontSize={12.5}
-                fill={groupCol === 'country' ? L.color : INK}
+                fill={groupCol === 'country' ? textColor(L.color) : INK}
                 fontFamily={MONO}
                 fontWeight={groupCol === 'country' ? 700 : 400}
               >
@@ -180,7 +180,7 @@ export default function GroupByViz() {
                 x={COL.plan}
                 y={RH / 2 + 3.3}
                 fontSize={12.5}
-                fill={groupCol === 'plan' ? L.color : INK}
+                fill={groupCol === 'plan' ? textColor(L.color) : INK}
                 fontFamily={MONO}
                 fontWeight={groupCol === 'plan' ? 700 : 400}
               >
@@ -202,7 +202,7 @@ export default function GroupByViz() {
             <g key={`card-${groupCol}-${g.key}`} className={styles.summaryCard}>
               <rect x={X_R} y={top} width={W_R} height={CARD_H} rx={5} fill="#ffffff" stroke={g.color} strokeWidth={1.5} />
               <rect x={X_R} y={top} width={5} height={CARD_H} rx={1} fill={g.color} />
-              <text x={X_R + 14} y={top + 15} fontSize={15.5} fill={g.color} fontFamily={MONO} fontWeight="bold">
+              <text x={X_R + 14} y={top + 15} fontSize={15.5} fill={textColor(g.color)} fontFamily={MONO} fontWeight="bold">
                 {g.key}
               </text>
               <text x={X_R + 14} y={top + 29} fontSize={12.5} fill={FADE} fontFamily={MONO}>

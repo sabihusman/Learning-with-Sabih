@@ -4,7 +4,7 @@ import Figure from './Figure'
 import { useTickSim } from './useTickSim'
 import StepSlider, { StepSliders } from './StepSlider'
 import { r2 } from './vizRound'
-import { INK, FADE, ACCENT, ERR_BG, OK as OK_INK, OK_BG, BLUE, BLUE_BG, AMBER, AMBER_BG, AMBER_STROKE, RULE, PANEL, MONO } from './vizPalette'
+import { INK, FADE, ACCENT, ERR_BG, OK as OK_INK, OK_BG, BLUE, BLUE_BG, AMBER_TEXT, AMBER_BG, AMBER_STROKE, RULE, PANEL, MONO } from './vizPalette'
 import shared from './vizShared.module.css'
 import {
   TIMEOUT_MS,
@@ -52,7 +52,7 @@ const CELL_W = STRIP_W / WINDOW
 const BREAKER_STYLE = {
   closed: { fill: OK_BG, stroke: OK_INK, ink: OK_INK, label: 'CLOSED' },
   open: { fill: ERR_BG, stroke: ACCENT, ink: ACCENT, label: 'OPEN' },
-  'half-open': { fill: AMBER_BG, stroke: AMBER_STROKE, ink: AMBER, label: 'HALF-OPEN' },
+  'half-open': { fill: AMBER_BG, stroke: AMBER_STROKE, ink: AMBER_TEXT, label: 'HALF-OPEN' },
 }
 
 function cellStyle(h) {
@@ -243,7 +243,7 @@ export default function CircuitBreakerViz() {
                   fill={h.trial ? AMBER_BG : c.fill}
                   stroke={h.trial ? AMBER_STROKE : c.stroke}
                 />
-                <text x={r2(x + CELL_W / 2)} y={STRIP_Y + 15} fontSize={10} fill={h.trial ? AMBER : c.ink} fontFamily={MONO} textAnchor="middle">
+                <text x={r2(x + CELL_W / 2)} y={STRIP_Y + 15} fontSize={10} fill={h.trial ? AMBER_TEXT : c.ink} fontFamily={MONO} textAnchor="middle">
                   {c.mark}
                 </text>
               </g>

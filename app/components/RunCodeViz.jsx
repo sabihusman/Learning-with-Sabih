@@ -15,7 +15,7 @@ function Cell({ x, y, w, h, label, value, hot, testId }) {
   return (
     <g data-testid={testId}>
       <rect x={x} y={y} width={w} height={h} rx={4} fill={hot ? ACCENT_SOFT : '#ffffff'} stroke={hot ? ACCENT : RULE} />
-      <text x={x + 8} y={y + h / 2 + 4} fontFamily={MONO} fontSize={11} fill={FADE}>
+      <text x={x + 8} y={y + h / 2 + 4} fontFamily={MONO} fontSize={11} fill={hot ? INK : FADE}>
         {label}
       </text>
       {value !== undefined && (

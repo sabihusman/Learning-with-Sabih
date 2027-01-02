@@ -87,7 +87,7 @@ export default function FunnelViz() {
               <g key={`${cohortId}-${mode}-${windowId}-${messy}-${s.event}`}>
                 {showDropoff && s.dropped != null && s.dropped > 0 && (
                   <g className={styles.dropoff}>
-                    <rect x={ghostX} y={top} width={prevW} height={BAR_H} rx={4} fill={GHOST_FILL} opacity={0.6} />
+                    <rect x={ghostX} y={top} width={prevW} height={BAR_H} rx={4} fill={GHOST_FILL} opacity={0.4} />
                     <text
                       x={CENTER_X + w / 2 + (prevW - w) / 4}
                       y={top + BAR_H / 2 + 3.5}

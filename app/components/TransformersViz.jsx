@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Figure from './Figure'
 import { WORDS, SENTENCE, HEADS, weightsFor, topLinks, INK } from './transformerData'
-import { MONO } from './vizPalette'
+import { MONO, textColor } from './vizPalette'
 import styles from './TransformersViz.module.css'
 
 // ── SVG geometry ──────────────────────────────────────────────────────────────
@@ -43,7 +43,7 @@ function HeadPanel({ head, panelIndex, selected, onSelect }) {
 
   return (
     <g transform={`translate(${x0}, 0)`}>
-      <text x={LABEL_X} y={HEADER_H} fontSize={11} fontWeight={700} fill={head.color} fontFamily={MONO} letterSpacing="0.03em">
+      <text x={LABEL_X} y={HEADER_H} fontSize={11} fontWeight={700} fill={textColor(head.color)} fontFamily={MONO} letterSpacing="0.03em">
         {head.name}
       </text>
 
@@ -96,7 +96,7 @@ function HeadPanel({ head, panelIndex, selected, onSelect }) {
               x={LABEL_X}
               y={rowY(w.id) + 4}
               fontSize={11}
-              fill={isPicked ? head.color : INK}
+              fill={isPicked ? textColor(head.color) : INK}
               fontWeight={isPicked ? 700 : 400}
               fontFamily={MONO}
             >

@@ -3,11 +3,11 @@
 import { useState } from 'react'
 import Figure from './Figure'
 import { SCENARIOS, code, outcome } from './genericsData'
-import { ACCENT, AMBER, FADE, OK } from './vizPalette'
+import { ACCENT, AMBER_TEXT, FADE, OK } from './vizPalette'
 import shared from './vizShared.module.css'
 import styles from './GenericsViz.module.css'
 
-const COLOUR = { ok: OK, warning: AMBER, error: ACCENT }
+const COLOUR = { ok: OK, warning: AMBER_TEXT, error: ACCENT }
 
 export default function GenericsViz() {
   const [id, setId] = useState(SCENARIOS[0].id)

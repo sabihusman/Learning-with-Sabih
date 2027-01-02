@@ -4,7 +4,7 @@ import Figure from './Figure'
 import { useTickSim } from './useTickSim'
 import StepSlider, { StepSliders } from './StepSlider'
 import { r2 } from './vizRound'
-import { INK, FADE, ACCENT, ERR_BG, BLUE, BLUE_BG, AMBER, AMBER_BG, AMBER_STROKE, OK, RULE, PANEL, MONO } from './vizPalette'
+import { INK, FADE, ACCENT, ERR_BG, BLUE, BLUE_BG, AMBER_TEXT, AMBER_BG, AMBER_STROKE, OK, RULE, PANEL, MONO } from './vizPalette'
 import shared from './vizShared.module.css'
 import {
   BURST,
@@ -163,7 +163,7 @@ export default function MessageQueueViz() {
         <text x={PROD_X + BOX_W / 2} y={ROW_Y + 15} fontSize={11} fill={INK} fontFamily={MONO} textAnchor="middle">
           {`${settings.producer}/tick`}
         </text>
-        <text x={PROD_X + BOX_W / 2} y={ROW_Y + 29} fontSize={11} fill={sim.held > 0 ? AMBER : FADE} fontFamily={MONO} textAnchor="middle" data-testid="mq-held">
+        <text x={PROD_X + BOX_W / 2} y={ROW_Y + 29} fontSize={11} fill={sim.held > 0 ? AMBER_TEXT : FADE} fontFamily={MONO} textAnchor="middle" data-testid="mq-held">
           {sim.held > 0 ? `holds ${sim.held}` : 'sending'}
         </text>
 

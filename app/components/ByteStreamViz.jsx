@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Figure from './Figure'
-import { CATEGORICAL } from './vizPalette'
+import { CATEGORICAL, textColor } from './vizPalette'
 import { MESSAGES, READ_SIZES, udpReads, tcpReads, byteOwners } from './tcpUdpData'
 import shared from './vizShared.module.css'
 import styles from './TcpUdpViz.module.css'
@@ -16,7 +16,7 @@ function Chip({ letters, owners, note }) {
   return (
     <span className={styles.chip}>
       {letters.split('').map((ch, i) => (
-        <span key={i} className={styles.byte} style={{ background: COLOR(owners[i]) }}>
+        <span key={i} className={styles.byte} style={{ background: textColor(COLOR(owners[i])) }}>
           {ch}
         </span>
       ))}

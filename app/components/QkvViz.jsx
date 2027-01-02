@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Figure from './Figure'
 import { WORDS, DIMS, matches, output, topMatches, Q_COLOR, K_COLOR, V_COLOR, INK, FADE } from './qkvData'
-import { ERR_BG, RULE, MONO } from './vizPalette'
+import { ERR_BG, RULE, MONO, textColor } from './vizPalette'
 import { r2 } from './vizRound'
 import shared from './vizShared.module.css'
 import styles from './QkvViz.module.css'
@@ -98,7 +98,7 @@ export default function QkvViz() {
         {/* column headers */}
         <text x={LABEL_X} y={TOP - 12} fontSize={11} fill={FADE} fontFamily={MONO} letterSpacing="0.04em">word</text>
         <text x={Q_X} y={TOP - 12} fontSize={11} fill={Q_COLOR} fontFamily={MONO} fontWeight={700}>Q query</text>
-        <text x={K_X} y={TOP - 12} fontSize={11} fill={K_COLOR} fontFamily={MONO} fontWeight={700}>K key</text>
+        <text x={K_X} y={TOP - 12} fontSize={11} fill={textColor(K_COLOR)} fontFamily={MONO} fontWeight={700}>K key</text>
         <text x={V_X} y={TOP - 12} fontSize={11} fill={V_COLOR} fontFamily={MONO} fontWeight={700}>V value</text>
         {picked != null && (
           <text x={MATCH_X} y={TOP - 12} fontSize={11} fill={FADE} fontFamily={MONO} letterSpacing="0.04em">

@@ -119,7 +119,7 @@
 }
 
 .dupMethod {
-  color: #b07a2e;
+  color: var(--amber-text);
   background: #f6e7c8;
   padding: 0 0.2rem;
   border-radius: 2px;
@@ -231,7 +231,6 @@
   margin-left: auto;
   font-size: 0.5625rem;
   letter-spacing: 0.04em;
-  opacity: 0.8;
 }
 
 .note {

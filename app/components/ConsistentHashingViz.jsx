@@ -13,7 +13,7 @@ import {
   movedKeys,
   modNRemapOnChange,
 } from './consistentHashingData'
-import { CATEGORICAL, RULE, MONO } from './vizPalette'
+import { CATEGORICAL, RULE, MONO, textColor } from './vizPalette'
 import { r2 } from './vizRound'
 import shared from './vizShared.module.css'
 import styles from './ConsistentHashingViz.module.css'
@@ -126,7 +126,7 @@ export default function ConsistentHashingViz() {
                 fontSize={11}
                 fontFamily={MONO}
                 fontWeight={700}
-                fill={color}
+                fill={textColor(color)}
                 textAnchor="middle"
               >
                 {node}
