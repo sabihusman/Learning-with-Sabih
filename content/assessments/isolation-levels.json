@@ -38,7 +38,7 @@
       "difficulty": "medium",
       "prompt": "In PostgreSQL, what is the one difference between Read Committed and Repeatable Read that explains their behaviour?",
       "options": [
-        "When the snapshot is taken: for every statement, or once for the whole transaction",
+        "When the snapshot is taken: for each statement, or once per transaction",
         "Whether readers have to wait for writers to finish before they can read a row",
         "Whether an update overwrites the row or writes a new version of it",
         "Whether uncommitted versions from other transactions are visible"
@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "A classmate says: under Repeatable Read, T1 keeps reading 100 because T2's update is held back until T1 finishes. Which correction matches the page?",
       "options": [
-        "T2's update is written and committed as a new version straight away; T1 does not see it because its snapshot is older",
+        "T2's update commits straight away as a new version, which T1's older snapshot misses",
         "That is right: T2 has to wait for T1 to commit before its update can be written",
         "T2's update overwrites the row, and T1 reads its old value from a private copy made at the start",
         "T2's update is cancelled, because Repeatable Read does not allow two transactions to touch one row"
@@ -68,13 +68,13 @@
       "difficulty": "hard",
       "prompt": "A nightly report runs many queries in one transaction and its totals must all describe the same moment, while orders keep arriving. Which level suits it, and what should its code be ready for?",
       "options": [
-        "Repeatable Read, so every query uses one snapshot; if the report also updates rows, be ready to retry on a serialization error",
+        "Repeatable Read, so every query uses one snapshot; retry any update that is refused",
         "Read Committed, so every query sees the newest orders; no errors are possible at this level",
         "Read Uncommitted, so the report can also count orders that have not committed yet",
         "Any level, because all queries inside one transaction always see the same data"
       ],
       "answer": 0,
-      "explanation": "With one snapshot for the whole transaction, every query sees the data as it was at the first statement, so the totals agree with each other. Read Committed would let later queries see orders that earlier ones missed. The cost of the older snapshot is that an update based on an out-of-date version is refused and has to be retried.",
+      "explanation": "With one snapshot for the whole transaction, every query sees the data as it was at the first statement, so the totals agree with each other. Read Committed would let later queries see orders that earlier ones missed. The cost of the older snapshot is that an update based on an out-of-date version is refused with a serialization error and has to be retried.",
       "section": "How it works: versions and snapshots"
     }
   ]

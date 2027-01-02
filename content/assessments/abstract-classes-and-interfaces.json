@@ -23,7 +23,7 @@
       "difficulty": "easy",
       "prompt": "In the figure, Robot is an interface and you add a battery field to it. What happens?",
       "options": [
-        "It compiles, but battery is a constant shared by every implementer, so no robot has its own",
+        "It compiles, but battery is one constant shared by every robot",
         "It does not compile, because interfaces cannot declare fields",
         "It compiles, and each robot gets its own battery to change",
         "It compiles only if every implementer declares battery again"
@@ -38,9 +38,9 @@
       "difficulty": "medium",
       "prompt": "Why can a Java class implement many interfaces but extend only one class?",
       "options": [
-        "Two parent classes could both supply a field or method of the same name, and Java avoids having to decide between them",
+        "Two parent classes could both supply a member with the same name",
         "Interfaces are smaller in memory, so a class can afford to hold many of them",
-        "Extending a class is slower than implementing an interface",
+        "Extending a class is slower at run time than implementing an interface",
         "A class with two parents could never be created with new"
       ],
       "answer": 0,
@@ -53,7 +53,7 @@
       "difficulty": "medium",
       "prompt": "A classmate sees Robot r = new Robot() { void doJob() { } }; where Robot is abstract, and says: so abstract classes can be created with new after all. Which correction matches the page?",
       "options": [
-        "This declares a nameless subclass that supplies doJob(), and creates one object of that subclass, not a Robot",
+        "This declares a nameless subclass and creates an object of that subclass",
         "That is right: new works on an abstract class as long as it is followed by braces",
         "It does not compile, because new can never appear next to an abstract class's name",
         "It creates a Robot whose abstract methods are filled in with empty defaults by the compiler"
@@ -68,10 +68,10 @@
       "difficulty": "hard",
       "prompt": "GuardBot extends Robot and implements Alarmed. Robot has a public method describe() with a body, and Alarmed has a default method describe(). GuardBot declares neither. What does describe() run on a GuardBot?",
       "options": [
-        "Robot's describe(): a parent class's method wins over an interface default, with no error",
+        "Robot's describe(), because a parent class's method wins over a default",
         "Alarmed's describe(), because the interface default is more specific",
         "Nothing: it does not compile until GuardBot overrides describe()",
-        "Both, Robot's first and then Alarmed's"
+        "Both of them, Robot's describe() first and then Alarmed's"
       ],
       "answer": 0,
       "explanation": "When a parent class and an interface both supply a method, the class's version wins silently. The compile error the page mentions arises when the clash is between two unrelated interfaces, with no parent class supplying the method.",

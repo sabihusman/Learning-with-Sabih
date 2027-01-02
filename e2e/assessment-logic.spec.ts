@@ -36,14 +36,12 @@ const seq = (...xs: number[]) => {
 // Topics whose option lengths still give the answer away (#406). Each batch of fixes
 // takes its topics off this list; never add one.
 const LENGTHS_TO_FIX = new Set([
-  'a-star-search', 'abstract-classes-and-interfaces', 'beam-search', 'big-o', 'caching', 'cap-theorem',
-  'circuit-breaker', 'composition-vs-inheritance', 'consensus', 'consistent-hashing', 'decision-boundary',
-  'embeddings', 'encoders-and-decoders', 'equals-and-hashcode', 'generics', 'git-commits-and-branches',
-  'heaps-and-priority-queues', 'how-computers-run-code', 'http-and-apis', 'idempotency', 'indexes',
-  'inheritance', 'isolation-levels', 'linked-list-vs-array', 'matrix-multiplication', 'message-queues',
-  'minimum-spanning-trees', 'neural-networks', 'polymorphism', 'positional-encoding', 'probability',
-  'rate-limiting', 'replication', 'streaming-and-buffering', 'temperature', 'tls-in-action',
-  'train-validation-test', 'vectors-and-dot-products', 'why-models-struggle-with-math',
+  'a-star-search', 'beam-search', 'big-o', 'caching', 'cap-theorem', 'circuit-breaker', 'consensus',
+  'consistent-hashing', 'decision-boundary', 'embeddings', 'encoders-and-decoders', 'git-commits-and-branches',
+  'heaps-and-priority-queues', 'how-computers-run-code', 'http-and-apis', 'indexes', 'linked-list-vs-array',
+  'matrix-multiplication', 'message-queues', 'neural-networks', 'positional-encoding', 'probability',
+  'rate-limiting', 'replication', 'streaming-and-buffering', 'temperature', 'train-validation-test',
+  'vectors-and-dot-products', 'why-models-struggle-with-math',
 ])
 
 // What a reader could learn from option lengths alone, over one topic's questions.

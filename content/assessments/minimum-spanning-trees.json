@@ -10,7 +10,7 @@
       "options": [
         "Takes it, because it is the cheapest edge not yet examined",
         "Takes it and merges the two groups with a union",
-        "Skips it, because X and Y are already connected and the edge would close a cycle",
+        "Skips it, because X and Y are already joined by other edges",
         "Puts it back at the end of the sorted list to try again later"
       ],
       "answer": 2,
@@ -24,7 +24,7 @@
       "prompt": "In the figure, Kruskal's sorted list starts D-E (1), B-E (2), F-H (2), A-D (3), E-F (3), A-B (4). The first five are all taken. What happens to A-B?",
       "options": [
         "It is taken, because it is the next cheapest edge",
-        "It is skipped, because A and B are already connected through D and E",
+        "It is skipped, because A and B are already connected",
         "It is taken, because A has only one tree edge so far",
         "It is skipped, because G-H has the same weight and comes first"
       ],
@@ -39,12 +39,12 @@
       "prompt": "A classmate says a minimum spanning tree also gives the shortest route from any node to every other node, since it uses the cheapest edges. What is wrong with that?",
       "options": [
         "Nothing; the minimum spanning tree route between two nodes is always a shortest path",
-        "It is only wrong when some edge weights are negative",
+        "It is only wrong when some of the edge weights are negative",
         "It is only wrong when the graph has more than one minimum spanning tree",
-        "The tree minimizes the total of all its edges, not any one route; on the shared graph its route from A to G costs 13, while the shortest path costs 10"
+        "The tree keeps the total of its edges small, not the length of any one route"
       ],
       "answer": 3,
-      "explanation": "A minimum spanning tree keeps the sum of its edges small. It can leave out an edge, such as D-G (7), that a shortest route needs, so the route through the tree can be longer. Dijkstra's tree from A is a different tree, with a larger total of 25.",
+      "explanation": "A minimum spanning tree keeps the sum of its edges small. It can leave out an edge, such as D-G (7), that a shortest route needs, so the route through the tree can be longer: on the shared graph, A to G costs 13 through the tree and 10 by the shortest path. Dijkstra's tree from A is a different tree, with a larger total of 25.",
       "section": "Not a shortest-path tree"
     },
     {
@@ -68,9 +68,9 @@
       "difficulty": "hard",
       "prompt": "A road planner has 1,000 towns and a possible road between almost every pair, about 500,000 edges. Which way of finding the minimum spanning tree does the least work?",
       "options": [
-        "Kruskal, because sorting is always cheaper than a heap",
+        "Kruskal, because sorting the edges once is always cheaper than using a heap",
         "Prim with a binary heap, at about E log V, or 5 million steps",
-        "Prim scanning every outside town for its cheapest connection, at about V², or 1 million steps",
+        "Prim with a scan of every outside town, at about V², or 1 million steps",
         "Any of them, since every method costs the same on a dense graph"
       ],
       "answer": 2,
